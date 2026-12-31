@@ -1,10 +1,11 @@
 # ensembits-eval-paper
 
-The code, protocols, stored results and supplementary tables behind a paper that evaluates the Ensembits protein-structure
+The code, protocols and stored results behind a paper that evaluates the Ensembits protein-structure
 tokenizer on protein hinges: does a token say something stable about how a protein moves, or only about the run it was given?
 
 The paper's working title is *Evaluating the Ensembits Tokenizer on Protein Hinges*. Its arXiv identifier will be added here
-once it exists.
+once it exists. The paper itself (text, LaTeX source, bibliography, figures and tables) is not in this repository, which holds
+the data and the experiments it rests on.
 
 ## Where to look
 
@@ -12,8 +13,6 @@ Files sit at the path they had in the working checkout (see `PROVENANCE.md`), so
 
 | you want | go to |
 |---|---|
-| Supplementary Tables S1–S24 | `projects/ensembits-eval/paper/arxiv-final/supplementary/` (`S<n>.tex`, `supplement.pdf`, an index in `README.md`) |
-| the paper source, bibliography and figures | `projects/ensembits-eval/paper/arxiv-final/` (see `projects/ensembits-eval/paper/README.md`) |
 | what an experiment asked, written before its numbers, and its notes | `projects/ensembits-eval/experiments/<nn>-<name>/README.md` |
 | the numbers an experiment produced, as stored files | `projects/ensembits-eval/results/<nn>-<name>/` |
 | the structure pairs that were scored | `projects/ensembits-eval/data/09-arxiv-closure/pairs/` and `.../data/14-structtokenbench-sensitivity/pairs_manifest.json` |
@@ -42,10 +41,9 @@ Only the platform's frame reader (`assay/ensembles.py`) is here, because the pro
 ## What has been run from this copy
 
 On 2026-12-30, from `projects/ensembits-eval/`: three of the project's thirteen checks passed (`check_stats`, `check_backbone`,
-`check_domains`) and one skipped because it needs the tokenizer clone. The other nine were not run here. The paper's figure
-script redrew eight of its nine figures from `results/`, with the same text as the committed ones. The ninth, `h_floor.pdf`, is a
-converted hand-drawn figure with no generator here. Nothing was re-simulated and no tokenizer was re-run; the stored results are
-as the original checkout produced them. Details are in `PROVENANCE.md`.
+`check_domains`) and one skipped because it needs the tokenizer clone. The other nine were not run here. Nothing was
+re-simulated and no tokenizer was re-run; the stored results are as the original checkout produced them. Details are in
+`PROVENANCE.md`.
 
 ## Environment
 

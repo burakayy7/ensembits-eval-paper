@@ -3,8 +3,9 @@
 This repository is a copy. Apart from the few documents listed under "Written for this repository", every file in it was
 copied byte for byte from a working checkout named `simulations` (a private repository of the same author, with a simulation
 platform and, under `projects/ensembits-eval/`, the project this paper is about). Nothing was edited on the way in, and each
-copy was compared with its source by SHA-256 straight after copying (0 differences in 827 files). `MANIFEST.sha256` has the hash of every file here
-except itself, in the format `sha256sum -c` reads.
+copy was compared with its source by SHA-256 straight after copying (0 differences in 827 files). On 2026-12-31 the paper's own
+files (118 of those 827, the LaTeX source and everything that builds it, see below) were removed again, so 709 copied files remain.
+`MANIFEST.sha256` has the hash of every file here except itself, in the format `sha256sum -c` reads.
 
 | | |
 |---|---|
@@ -12,12 +13,14 @@ except itself, in the format `sha256sum -c` reads.
 | its HEAD at copy time | `c18791d84175451a84b903f162af1e8ffbec94f5` |
 | copied on | 2026-12-30 |
 | files copied | 827 (86.0 MiB) |
+| paper removed on | 2026-12-31 (118 copied files and 1 written file) |
+| copied files now | 709 (85.1 MiB) |
 
-The source working tree was **not clean** when it was copied, and the copies are of the working tree, not of the commit:
-
-- `projects/ensembits-eval/paper/arxiv-final/` (the final paper source and the supplementary tables) was untracked.
-- `projects/ensembits-eval/paper/arxiv/` was mid-reorganisation in the working tree (generators moved under `scripts/`, uncommitted).
-- `projects/ensembits-eval/data/11-apo-2wzb-explicit-pilot/benchmark.py` is untracked (the source's `.gitignore` ignores `data/`) and is copied.
+The source working tree was **not clean** when it was copied, and the copies are of the working tree, not of the commit. Two
+parts of it were uncommitted: the final paper source (untracked) and the older manuscript build (mid-reorganisation). Both were in
+the paper tree that was removed afterwards. The one uncommitted item that remains is
+`projects/ensembits-eval/data/11-apo-2wzb-explicit-pilot/benchmark.py`, which is untracked in the source (its `.gitignore` ignores
+`data/`) and is copied.
 
 Everything else was committed.
 
@@ -34,8 +37,6 @@ and checks find `assay/` and `data/` by their position relative to the project, 
 |---|---|
 | `ensembits_eval/`, `checks/`, `env/`, `plans/`, `PROJECT.toml`, `README.md` | all |
 | `experiments/`, `results/` | all (no file over 3.5 MB) |
-| `paper/arxiv-final/` | `main.tex`, `refs.bib`, `figures/`, `scripts/make_figures.py`, `supplementary/` |
-| `paper/arxiv/` | `scripts/` (the table generators), `tables/`, `figures/README_blog_figures.md` |
 | `data/01-smoke-crambin`, `03-hinge-panel`, `10-atlas-pgk-pilot`, `11-apo-2wzb-explicit-pilot` | all (small) |
 | `data/04-single-chain-hinge` | `curated.json`, `curated_trial.json`, `geometry_details.json` |
 | `data/06-paper-closure/ckpt` | `_fetched.json`, `_fetched_2.json` (download records) |
@@ -59,24 +60,33 @@ runs started from (`1ake.pdb`, `4ake.pdb`, `1crn.pdb`, and the folders `ensembit
 | `data/12.../frames/summary/`, `dataset/run_summary.json`, `frames/final/{summary,run.log,bootstrap.log}` | these carry the cloud run's command line (the S3 staging bucket name and instance paths) |
 | `data/12.../systems/rebuild_1`, `rebuild_2`; `data/13.../systems_8.60nm_superseded`, `local/` | structures that were built but never simulated, or superseded before the run |
 | `experiments/12.../aws/last_instance_id.txt`, `experiments/13.../aws/last_instance_id.txt`, `.../last_launch.json` | machine state of the last cloud launch (instance ids), no documentary value |
-| `paper/arxiv/scripts/gen/figs_blog/` | reads the author's private blog folder |
-| the older manuscript build (`paper/arxiv/main.tex`, zips, PDF), `paper/arxiv/audit/`, `notes/`, the change logs and diffs in `arxiv-final/`, `CLAUDE.md` | working notes and superseded drafts, not part of the released result |
+| the paper: `main.tex`, `refs.bib`, the supplementary tables S1–S24 (`.tex` and PDF), the paper's figures, the scripts that draw its figures and write its tables, the build scripts and the number audit (everything that was under `projects/ensembits-eval/paper/`) | LaTeX and the paper's tooling are not part of this repository, at the author's request. They were copied first and removed on 2026-12-31 (118 files); they are in the Git history, in commit `407a73f` |
+| `notes/`, the change logs and diffs, `CLAUDE.md` | working notes and superseded drafts, never copied |
 | `.venvs/`, `__pycache__/`, `.DS_Store` | never copied |
 
 ## Written for this repository
 
-`README.md`, `DATA.md`, `DATA_MANIFEST.tsv`, `THIRD_PARTY.md`, `PROVENANCE.md`, `MANIFEST.sha256`, `.gitignore`,
-`projects/ensembits-eval/paper/README.md`. (`LICENSE` is the one the repository was created with.)
+`README.md`, `DATA.md`, `DATA_MANIFEST.tsv`, `THIRD_PARTY.md`, `PROVENANCE.md`, `MANIFEST.sha256`, `.gitignore`.
+(`LICENSE` is the one the repository was created with.)
+
+## Notes that still name the removed paper files
+
+Two copied notes, left byte for byte as they were, name files under `projects/ensembits-eval/paper/` that are no longer here:
+`experiments/13-adk-1ake-largebox/README.md` (lines 999–1000: the paper's Figure 1 and the script that drew it) and
+`data/14-structtokenbench-sensitivity/DATA_NOTES.md` (line 338: a table of the paper's tokenizer setup). Nothing in the
+repository reads, or checks the hash of, any removed file.
 
 ## What was scanned for, and what is still in the copied files
 
-Every copied text file was searched for the patterns below on 2026-12-30. "Hash-pinned" means the file's SHA-256 is written in
-another file of this repository (a freeze record or manifest), so editing it would break the pin; those files were left as they are.
+Every copied text file was searched for the patterns below on 2026-12-30, and the files that remain were searched again on
+2026-12-31 after the paper was removed (only the temporary-directory count changed, 7 to 6). The table is the 2026-12-31 result, over
+the 709 copied files. "Hash-pinned" means the file's SHA-256 is written in another file of this repository (a freeze record or
+manifest), so editing it would break the pin; those files were left as they are.
 
 | found in copied files | files | of which hash-pinned |
 |---|---|---|
 | the working checkout's absolute path (`/Users/<name>/...`) | 28 | 19 |
-| a temporary-directory path (`/private/tmp/...`) | 7 | 5 |
+| a temporary-directory path (`/private/tmp/...`) | 6 | 5 |
 | the name of the private S3 staging bucket | 7 | 4 |
 | an EC2 instance id | 2 | 0 |
 
@@ -106,6 +116,5 @@ From `projects/ensembits-eval/`, with the interpreter of the original checkout's
 | `checks/check_hingebench.py` | skipped: `vendor/Ensembits` is not cloned |
 | the other nine checks in `checks/` | not run (they need the tokenizer clone or data that is not here) |
 | `import ensembits_eval.frames` (reaches `assay/ensembles.py`) | worked |
-| `paper/arxiv-final/scripts/make_figures.py`, run in a scratch copy against this repository's `results/` | wrote eight figures; `pdftotext` of each matches the committed PDF. It writes no `h_floor.pdf` |
 
 Nothing was re-simulated, and no tokenizer was run, for this copy. Every stored result is as the original checkout produced it.
