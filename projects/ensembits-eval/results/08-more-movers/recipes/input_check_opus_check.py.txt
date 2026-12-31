@@ -1,0 +1,95 @@
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pdblib import (sha256, parse, residues_of, dist, STD3, HEAVY)
+
+ROOT = '/Users/burakayyorgun/Documents/gitclones/simulations'
+REC = os.path.join(ROOT, 'projects/ensembits-eval/experiments/08-more-movers/structures.json')
+ORIG = os.path.join(ROOT, 'projects/ensembits-eval/data/04-single-chain-hinge')
+PROTS = ['eftu', 'argk', 'pgk', 'murd']
+
+rec = json.load(open(REC))
+out = {}
+
+def p(*a):
+    print(*a)
+
+for prot in PROTS:
+    p('#' * 70)
+    p('##', prot)
+    entry_info = {}
+    for state in ('open', 'closed'):
+        s = rec[prot]['states'][state]
+        clean = os.path.join(ROOT, s['input'])
+        orig = os.path.join(ORIG, s['entry'], s['entry'] + '.pdb')
+        tag = '%s/%s(%s)' % (prot, state, s['entry'])
+
+        # ---- claim 1: hashes
+        h1 = sha256(clean); h2 = sha256(orig)
+        p('[1] %-22s clean sha %s  rec %s  %s' % (tag, h1[:12], s['sha256'][:12],
+          'OK' if h1 == s['sha256'] else 'MISMATCH'))
+        p('[1] %-22s orig  sha %s  rec %s  %s' % (tag, h2[:12], s['source_sha256'][:12],
+          'OK' if h2 == s['source_sha256'] else 'MISMATCH'))
+
+        C = parse(clean); O = parse(orig)
+        ca = C['atoms']
+        # ---- claim 2: record types & columns
+        rc = dict(C['rec_counts'])
+        bad_rt = {k: v for k, v in rc.items() if k not in ('SEQRES', 'ATOM', 'TER', 'END')}
+        probs = []
+        if bad_rt: probs.append('extra records %s' % bad_rt)
+        if rc.get('TER') != 1: probs.append('TER=%s' % rc.get('TER'))
+        if rc.get('END') != 1: probs.append('END=%s' % rc.get('END'))
+        if rc.get('HETATM'): probs.append('HETATM=%s' % rc['HETATM'])
+        nH = [a for a in ca if a.element == 'H' or a.element == 'D']
+        nHname = [a for a in ca if a.name[0] == 'H' or (a.name[0].isdigit() and 'H' in a.name)]
+        if nH: probs.append('%d element-H' % len(nH))
+        if nHname: probs.append('%d name-H (%s)' % (len(nHname), sorted({x.name for x in nHname})[:6]))
+        occ_bad = {a.occ for a in ca if a.occ != '1.00'}
+        if occ_bad: probs.append('occ %s' % occ_bad)
+        ch_bad = {a.chain for a in ca if a.chain != 'A'}
+        if ch_bad: probs.append('chain %s' % ch_bad)
+        ic_bad = {a.icode for a in ca if a.icode != ' '}
+        if ic_bad: probs.append('icode %r' % ic_bad)
+        al_bad = {a.altloc for a in ca if a.altloc != ' '}
+        if al_bad: probs.append('altloc %r' % al_bad)
+        cres = residues_of(ca)
+        if len(ca) != s['atoms']: probs.append('atoms %d != %d' % (len(ca), s['atoms']))
+        if len(cres) != s['residues']: probs.append('residues %d != %d' % (len(cres), s['residues']))
+        nsq = len(C['seqres'].get('A', {}).get('lines', []))
+        if nsq != s['seqres_lines']: probs.append('seqres_lines %d != %d' % (nsq, s['seqres_lines']))
+        p('[2] %-22s atoms=%d res=%d seqres_lines=%d  %s' % (tag, len(ca), len(cres), nsq,
+          'OK' if not probs else 'PROBLEMS: ' + '; '.join(probs)))
+        p('      record types: %s' % sorted(rc.items()))
+
+        # ---- claim 3: numbers
+        nums = [r['key'][1] for r in cres]
+        inc = all(nums[i] < nums[i + 1] for i in range(len(nums) - 1))
+        p('[3] %-22s numbers==record: %s  strictly increasing: %s  range %d-%d' % (
+            tag, nums == s['numbers'], inc, nums[0], nums[-1]))
+
+        # ---- claim 5: SEQRES vs original
+        och = s['chain']
+        o_sq = O['seqres'].get(och, {'lines': [], 'res': []})
+        c_sq = C['seqres'].get('A', {'lines': [], 'res': []})
+        # compare line for line, ignoring the chain-id column difference? report both
+        same_exact = [l for l in c_sq['lines']] == [l for l in o_sq['lines']]
+        def norm(l):
+            return l[:11] + '?' + l[12:].rstrip()
+        same_norm = [norm(l) for l in c_sq['lines']] == [norm(l) for l in o_sq['lines']]
+        same_res = c_sq['res'] == o_sq['res']
+        p('[5] %-22s SEQRES lines exact=%s chainid-blind=%s residue-list=%s (clean %d lines/%d res, orig chain %s %d lines/%d res, hdr numRes=%s)' % (
+            tag, same_exact, same_norm, same_res, len(c_sq['lines']), len(c_sq['res']),
+            och, len(o_sq['lines']), len(o_sq['res']), o_sq.get('num')))
+        if not same_norm:
+            for i, (x, y) in enumerate(zip(c_sq['lines'], o_sq['lines'])):
+                if norm(x) != norm(y):
+                    p('      first diff line %d:\n        clean %r\n        orig  %r' % (i, x, y))
+                    break
+
+        entry_info[state] = dict(s=s, C=C, O=O, cres=cres, nums=nums,
+                                 c_sq=c_sq, o_sq=o_sq, clean=clean, orig=orig, tag=tag)
+    out[prot] = entry_info
+
+import pickle
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stage1.txt'), 'w') as fh:
+    fh.write('done\n')

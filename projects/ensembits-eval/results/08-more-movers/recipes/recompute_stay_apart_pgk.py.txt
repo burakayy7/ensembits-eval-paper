@@ -1,0 +1,269 @@
+"""Independent recomputation of the 'stayed apart' test for the pgk pair.
+
+Own code only; nothing imported from the repository.
+Units: everything in Angstrom.
+"""
+import json
+import sys
+
+import numpy as np
+import mdtraj as md
+
+ROOT = "/Users/burakayyorgun/Documents/gitclones/simulations"
+RUNS = {
+    "open": ROOT + "/data/runs/run_0134_pgk_open_sample",
+    "closed": ROOT + "/data/runs/run_0135_pgk_closed_sample",
+}
+STARTS = {
+    "open": ROOT + "/data/inputs/ensembits-eval-08/pgk_open.pdb",
+    "closed": ROOT + "/data/inputs/ensembits-eval-08/pgk_closed.pdb",
+}
+REPS = ["r1", "r2", "r3"]
+DROP = 5
+PICK = [0, 11, 22, 33, 44, 55, 66, 77, 88, 99]
+
+log = []
+
+
+def say(*a):
+    s = " ".join(str(x) for x in a)
+    print(s)
+    log.append(s)
+
+
+# ---------- my own PDB ATOM parser (fixed-column) ----------
+def parse_atoms(path):
+    """Return list of dicts for ATOM records."""
+    out = []
+    with open(path) as fh:
+        for line in fh:
+            if not line.startswith("ATOM"):
+                continue
+            out.append(
+                dict(
+                    serial=line[6:11].strip(),
+                    name=line[12:16].strip(),
+                    altloc=line[16],
+                    resname=line[17:20].strip(),
+                    chain=line[21],
+                    resseq=int(line[22:26]),
+                    icode=line[26],
+                    xyz=(float(line[30:38]), float(line[38:46]), float(line[46:54])),
+                )
+            )
+    return out
+
+
+# ---------- Kabsch ----------
+def kabsch_rmsd(P, Q):
+    """C-alpha RMSD (A) after optimal rigid superposition of P onto Q."""
+    P = np.asarray(P, dtype=np.float64)
+    Q = np.asarray(Q, dtype=np.float64)
+    assert P.shape == Q.shape and P.shape[1] == 3
+    Pc = P - P.mean(axis=0)
+    Qc = Q - Q.mean(axis=0)
+    H = Pc.T @ Qc
+    U, S, Vt = np.linalg.svd(H)
+    d = np.sign(np.linalg.det(Vt.T @ U.T))
+    D = np.diag([1.0, 1.0, d])
+    R = Vt.T @ D @ U.T
+    Pr = (R @ Pc.T).T
+    diff = Pr - Qc
+    return float(np.sqrt((diff ** 2).sum() / P.shape[0]))
+
+
+def kabsch_rmsd_many(traj_xyz, ref):
+    """traj_xyz (F, N, 3) vs ref (N, 3) -> (F,) RMSDs."""
+    return np.array([kabsch_rmsd(traj_xyz[i], ref) for i in range(traj_xyz.shape[0])])
+
+
+# ---------- selection ----------
+sel = {}
+start_ca = {}
+for state in ("open", "closed"):
+    start_path = STARTS[state]
+    topo_path = RUNS[state] + "/out/topology.pdb"
+
+    sa = parse_atoms(start_path)
+    ta = parse_atoms(topo_path)
+
+    # start residues, keyed by resseq (check uniqueness / insertion codes / altloc)
+    icodes = {a["icode"] for a in sa}
+    altl = {a["altloc"] for a in sa}
+    chains_s = sorted({a["chain"] for a in sa})
+    say(f"[{state}] start file: {len(sa)} ATOM records, chains={chains_s}, "
+        f"icodes={sorted(icodes)!r}, altlocs={sorted(altl)!r}")
+
+    s_ca = [a for a in sa if a["name"] == "CA"]
+    s_nums = [a["resseq"] for a in s_ca]
+    assert len(s_nums) == len(set(s_nums)), "duplicate CA resseq in start"
+    assert s_nums == sorted(s_nums), "start CA not ascending"
+    say(f"[{state}] start CA atoms: {len(s_ca)}  resseq {s_nums[0]}..{s_nums[-1]}")
+
+    # topology residues: resseq -> CA record
+    t_ca = {}
+    for a in ta:
+        if a["name"] == "CA":
+            assert a["resseq"] not in t_ca, "duplicate CA resseq in topology"
+            t_ca[a["resseq"]] = a
+    t_res = sorted({a["resseq"] for a in ta})
+    say(f"[{state}] topology: {len(ta)} ATOM records, {len(t_res)} residues "
+        f"({t_res[0]}..{t_res[-1]}), {len(t_ca)} CA atoms")
+
+    missing = [n for n in s_nums if n not in t_ca]
+    assert not missing, f"start resseq not in topology: {missing[:10]}"
+    extra = sorted(set(t_ca) - set(s_nums))
+    say(f"[{state}] residues in topology but not start ({len(extra)}): {extra}")
+
+    # residue-name agreement
+    bad = [(n, t_ca[n]["resname"], a["resname"])
+           for n, a in zip(s_nums, s_ca) if t_ca[n]["resname"] != a["resname"]]
+    say(f"[{state}] residue-name mismatches between start and topology: {len(bad)}"
+        + (f" e.g. {bad[:5]}" if bad else ""))
+
+    # mdtraj topology must agree atom-for-atom with my parse (DCD atom order)
+    mt = md.load(topo_path)
+    assert mt.n_atoms == len(ta), (mt.n_atoms, len(ta))
+    mt_atoms = list(mt.topology.atoms)
+    mism = 0
+    for i, a in enumerate(ta):
+        at = mt_atoms[i]
+        if at.name != a["name"] or at.residue.resSeq != a["resseq"]:
+            mism += 1
+    say(f"[{state}] mdtraj/file atom-order mismatches: {mism}")
+    assert mism == 0
+
+    idx = np.array([mt_atoms.index(mt_atoms[0]) for _ in range(0)])  # placeholder
+    # map resseq -> mdtraj CA atom index
+    ca_index = {}
+    for at in mt_atoms:
+        if at.name == "CA":
+            ca_index[at.residue.resSeq] = at.index
+    idx = np.array([ca_index[n] for n in s_nums], dtype=int)
+    sel[state] = dict(idx=idx, nums=s_nums, topo=mt)
+
+    # verify the selected atoms carry the right residue numbers / are CA
+    got_nums = [mt_atoms[int(i)].residue.resSeq for i in idx]
+    got_names = {mt_atoms[int(i)].name for i in idx}
+    assert got_nums == s_nums and got_names == {"CA"}, "selection check failed"
+    say(f"[{state}] selected {len(idx)} CA atoms, residue numbers verified, "
+        f"names={got_names}")
+
+    start_ca[state] = np.array([a["xyz"] for a in s_ca], dtype=np.float64)
+
+L = len(sel["open"]["nums"])
+assert L == len(sel["closed"]["nums"]) == start_ca["open"].shape[0]
+assert sel["open"]["nums"] == sel["closed"]["nums"]
+say(f"L = {L}; fitted/measured over L-10 = {L - 2 * DROP} residues "
+    f"(dropping first {DROP} and last {DROP})")
+core = slice(DROP, L - DROP)
+say(f"core residue numbers {sel['open']['nums'][DROP]}..{sel['open']['nums'][L-DROP-1]}")
+
+# cross-check against structures.json (mapping only)
+sj = json.load(open(ROOT + "/projects/ensembits-eval/experiments/08-more-movers/structures.json"))["pgk"]
+for state in ("open", "closed"):
+    say(f"[{state}] structures.json numbers match mine: "
+        f"{list(sj['states'][state]['numbers']) == sel[state]['nums']}; "
+        f"built_ids {sj['states'][state]['built_ids']} absent from my selection: "
+        f"{not (set(sj['states'][state]['built_ids']) & set(sel[state]['nums']))}")
+
+# ---------- load trajectories ----------
+ca = {}  # (state, rep) -> (100, L, 3) Angstrom
+for state in ("open", "closed"):
+    topo = sel[state]["topo"]
+    for rep in REPS:
+        dcd = f"{RUNS[state]}/out/ensemble_{rep}.dcd"
+        t = md.load_dcd(dcd, top=topo.topology)
+        say(f"[{state} {rep}] frames={t.n_frames} atoms={t.n_atoms} "
+            f"(topology atoms={topo.n_atoms}) match={t.n_atoms == topo.n_atoms}")
+        assert t.n_frames == 100 and t.n_atoms == topo.n_atoms
+        ca[(state, rep)] = t.xyz[:, sel[state]["idx"], :].astype(np.float64) * 10.0
+
+refs = {s: start_ca[s][core] for s in ("open", "closed")}
+
+# ---------- C1 ----------
+say("")
+shares = {}
+rmsd_to = {}
+for state in ("open", "closed"):
+    other = "closed" if state == "open" else "open"
+    for rep in REPS:
+        X = ca[(state, rep)][:, core, :]
+        d_own = kabsch_rmsd_many(X, refs[state])
+        d_oth = kabsch_rmsd_many(X, refs[other])
+        rmsd_to[(state, rep)] = (d_own, d_oth)
+        share = float((d_own < d_oth).mean())
+        shares[(state, rep)] = share
+        say(f"C1 {state} {rep}: share={share:.4f}  "
+            f"median own={np.median(d_own):.4f} A  median other={np.median(d_oth):.4f} A")
+
+min_key = min(shares, key=lambda k: shares[k])
+min_share = shares[min_key]
+c1 = min_share >= 0.90
+say(f"C1 minimum share = {min_share:.4f} ({min_key[0]} {min_key[1]}) -> C1 {'HOLDS' if c1 else 'FAILS'}")
+
+d_own, d_oth = rmsd_to[min_key]
+say(f"worst replica {min_key[0]} {min_key[1]}: "
+    f"share frames 0-49 = {float((d_own[:50] < d_oth[:50]).mean()):.4f}, "
+    f"share frames 50-99 = {float((d_own[50:] < d_oth[50:]).mean()):.4f}")
+own_state = min_key[0]
+oth_state = "closed" if own_state == "open" else "open"
+say(f"worst replica median RMSD to {own_state} start = {np.median(d_own):.4f} A, "
+    f"to {oth_state} start = {np.median(d_oth):.4f} A")
+
+# ---------- C2 ----------
+sub = {k: v[PICK][:, core, :] for k, v in ca.items()}
+for k, v in sub.items():
+    assert v.shape == (10, L - 2 * DROP, 3)
+
+between = []
+for ro in REPS:
+    for rc in REPS:
+        A = sub[("open", ro)]
+        B = sub[("closed", rc)]
+        for i in range(10):
+            for j in range(10):
+                between.append(kabsch_rmsd(A[i], B[j]))
+
+within = []
+for state in ("open", "closed"):
+    for a in range(3):
+        for b in range(a + 1, 3):
+            A = sub[(state, REPS[a])]
+            B = sub[(state, REPS[b])]
+            for i in range(10):
+                for j in range(10):
+                    within.append(kabsch_rmsd(A[i], B[j]))
+
+between = np.array(between)
+within = np.array(within)
+say("")
+say(f"between: n={between.size} median={np.median(between):.4f} A "
+    f"(min {between.min():.4f}, max {between.max():.4f})")
+say(f"within : n={within.size} median={np.median(within):.4f} A "
+    f"(min {within.min():.4f}, max {within.max():.4f})")
+bm, wm = float(np.median(between)), float(np.median(within))
+ratio = bm / wm
+start_rmsd = kabsch_rmsd(refs["open"], refs["closed"])
+say(f"ratio between/within = {ratio:.4f} (need >= 1.25): {ratio >= 1.25}")
+say(f"RMSD(open start, closed start) = {start_rmsd:.4f} A")
+say(f"between median / start RMSD = {bm / start_rmsd:.4f} (need >= 0.5): "
+    f"{bm >= 0.5 * start_rmsd}")
+c2 = (ratio >= 1.25) and (bm >= 0.5 * start_rmsd)
+say(f"C2 {'HOLDS' if c2 else 'FAILS'}")
+say(f"OVERALL: C1 {'pass' if c1 else 'fail'}, C2 {'pass' if c2 else 'fail'} "
+    f"-> {'separated' if (c1 and c2) else 'NOT separated'}")
+
+json.dump(
+    dict(
+        L=L, core=f"{DROP}:{L-DROP}",
+        shares={f"{k[0]}_{k[1]}": v for k, v in shares.items()},
+        min_share=min_share, min_key=f"{min_key[0]}_{min_key[1]}",
+        between_median=bm, within_median=wm, ratio=ratio,
+        start_rmsd=start_rmsd, between_over_start=bm / start_rmsd,
+        c1=c1, c2=c2,
+    ),
+    open("/private/tmp/claude-501/s/413566201242/scratchpad/recompute08_pgk/mine.json", "w"),
+    indent=1,
+)
+open("/private/tmp/claude-501/s/413566201242/scratchpad/recompute08_pgk/mine.log", "w").write("\n".join(log) + "\n")

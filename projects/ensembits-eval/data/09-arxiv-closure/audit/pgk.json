@@ -1,0 +1,68 @@
+{
+ "cite": {
+  "open": {
+   "run": "run_0134_pgk_open_sample",
+   "label": "pgk_open",
+   "spec_hash": "d3f90c718ae8e8d3c08de611dea309142266c70dbd0c74325d483ed8aee31a25",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "53a73e5a7f823f48"
+  },
+  "closed": {
+   "run": "run_0135_pgk_closed_sample",
+   "label": "pgk_closed",
+   "spec_hash": "af7f91620c828c4401723f54916ee4bad8a80f86db5ce4cb0c50f8ee5c97e59d",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "64d5335289195649"
+  }
+ },
+ "shape": {
+  "open_r1": [
+   100,
+   403,
+   3,
+   3
+  ],
+  "open_r2": [
+   100,
+   403,
+   3,
+   3
+  ],
+  "open_r3": [
+   100,
+   403,
+   3,
+   3
+  ],
+  "closed_r1": [
+   100,
+   403,
+   3,
+   3
+  ],
+  "closed_r2": [
+   100,
+   403,
+   3,
+   3
+  ],
+  "closed_r3": [
+   100,
+   403,
+   3,
+   3
+  ]
+ }
+}

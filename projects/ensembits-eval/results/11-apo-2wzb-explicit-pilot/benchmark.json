@@ -1,0 +1,123 @@
+{
+ "what": "Throughput of the apo 2WZB system on this machine, from projects/ensembits-eval/data/11-apo-2wzb-explicit-pilot/benchmark.py (git-ignored; see the experiment README). Transcribed from that script's console output of 2026-12-26 (it writes no file); nothing here is a trajectory.",
+ "machine": "MacBook Air M4 (fanless), 10-core GPU, 16 GB; OpenMM 8.6.1, OpenCL platform, device Apple M4; pmset -g therm recorded no thermal or performance warning before the runs",
+ "input": "data/inputs/ensembits-eval-08/pgk_closed.pdb (2WZB chain A; no ligand, ion or water); PDBFixer builds the internal gap of 10 residues, terminal gaps left alone, as the platform does; 6,275 protein atoms with hydrogens",
+ "protocol_of_the_timing": "PME, constraints on hydrogen bonds, rigid water, 0.15 M NaCl plus neutralising ions, Langevin middle 310 K / 1 per ps / 2 fs, Monte Carlo barostat 1 bar every 25 steps, 200 minimisation iterations, 500 untimed steps, then windows of 4,000 steps (8 ps) timed to the end of each window",
+ "counts_one_build_each": {
+  "cube, padding 1.0 nm": {
+   "atoms": 61245,
+   "waters": 18289,
+   "box_nm3": 648.3
+  },
+  "cube, padding 1.2 nm": {
+   "atoms": 66652,
+   "waters": 20088,
+   "box_nm3": 700.7
+  },
+  "rhombic dodecahedron, padding 1.0 nm": {
+   "atoms": 41982,
+   "waters": 11880,
+   "box_nm3": 451.4
+  },
+  "rhombic dodecahedron, padding 1.2 nm": {
+   "atoms": 43163,
+   "waters": 12273,
+   "box_nm3": 464.8
+  }
+ },
+ "count_varies_between_builds": {
+  "note": "Modeller.addSolvent is not deterministic here: same input, same padding, different atom counts. Cause not investigated.",
+  "amber14 dodecahedron 1.0 nm, eight builds, atoms": [
+   41982,
+   42587,
+   45150,
+   43208,
+   43121,
+   41799,
+   42344,
+   44673
+  ],
+  "amber14 cube 1.0 nm, three builds, atoms": [
+   61245,
+   62372,
+   59989
+  ]
+ },
+ "timing": [
+  {
+   "ff": "amber14 (amber14-all.xml + amber14/tip3p.xml), cutoff 1.0 nm",
+   "shape": "cube",
+   "precision": "single",
+   "atoms": 62372,
+   "ns_per_day_by_window": [
+    44.2,
+    44.0,
+    43.6
+   ]
+  },
+  {
+   "ff": "amber14, cutoff 1.0 nm",
+   "shape": "dodecahedron",
+   "precision": "single",
+   "atoms": 42587,
+   "ns_per_day_by_window": [
+    62.1,
+    60.8,
+    60.8
+   ]
+  },
+  {
+   "ff": "amber14, cutoff 1.0 nm",
+   "shape": "dodecahedron",
+   "precision": "mixed",
+   "atoms": 45150,
+   "refused": "No compatible OpenCL platform is available"
+  },
+  {
+   "ff": "charmm36m (charmm36_2024.xml + charmm36_2024/water.xml), cutoff 1.2 nm, switch from 1.0 nm",
+   "shape": "dodecahedron",
+   "precision": "single",
+   "atoms": 45306,
+   "ns_per_day_by_window": [
+    23.3,
+    23.2,
+    23.2,
+    22.9,
+    22.5,
+    22.5,
+    22.1,
+    22.2
+   ],
+   "seconds_per_window": [
+    30,
+    30,
+    30,
+    30,
+    30,
+    31,
+    31,
+    31
+   ],
+   "setup_seconds": 57
+  }
+ ],
+ "charmm36m_system_forces": [
+  "HarmonicBondForce",
+  "PeriodicTorsionForce",
+  "CMAPTorsionForce",
+  "NonbondedForce (switching on from 1.0 nm, cutoff 1.2 nm)",
+  "CustomNonbondedForce (two tabulated functions, 74,103 exclusions)",
+  "CMMotionRemover",
+  "HarmonicAngleForce",
+  "CustomBondForce",
+  "CustomTorsionForce"
+ ],
+ "amber14_system_forces": [
+  "HarmonicBondForce",
+  "NonbondedForce (no switching, cutoff 1.0 nm)",
+  "PeriodicTorsionForce",
+  "CMMotionRemover",
+  "HarmonicAngleForce"
+ ],
+ "not_measured": "amber14/tip3pfb.xml (the platform's explicit water, same three sites as the tip3p file timed here); a run longer than 4 minutes, so whether the speed keeps falling is unknown; the platform's own speed for the same system"
+}

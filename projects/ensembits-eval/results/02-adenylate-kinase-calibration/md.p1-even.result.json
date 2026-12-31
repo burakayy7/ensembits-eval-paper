@@ -1,0 +1,977 @@
+{
+ "experiment": "02-adenylate-kinase-calibration",
+ "stage": "md",
+ "env": "f84fec3e96ab",
+ "model": {
+  "repo": "https://github.com/OliverLaboratory/Ensembits.git",
+  "commit": "99ce2047dbee8f752b50439a29ea6095c93be320",
+  "checkpoint": "bioemu_cath_misato_lam10",
+  "best_pt_sha256": "f2023eb670c8d230"
+ },
+ "device": "cpu",
+ "ensembles": [
+  {
+   "run": "run_0118_4ake_sample",
+   "label": "4ake",
+   "spec_hash": "71b4bb8fdbc783b3dd9e011a82c2d1851852c8367b4661b9fbd15cf4ff0ae7ee",
+   "code_rev": "4a25171+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "e1c7584d208eadec"
+  },
+  {
+   "run": "run_0119_1ake_sample",
+   "label": "1ake",
+   "spec_hash": "8ad6d5239a1a49371f376ae33d66e9d8cb80395e466d5440450e365bd70671cd",
+   "code_rev": "4a25171+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "493fe4d63fd3ab00"
+  }
+ ],
+ "verdicts": {
+  "open": "pass",
+  "closed": "pass"
+ },
+ "frames": {
+  "p": 1,
+  "scheme": "even",
+  "past_trained_p": false,
+  "chosen": {
+   "open_r1": [
+    50
+   ],
+   "open_r2": [
+    50
+   ],
+   "open_r3": [
+    50
+   ],
+   "closed_r1": [
+    50
+   ],
+   "closed_r2": [
+    50
+   ],
+   "closed_r3": [
+    50
+   ]
+  },
+  "per_replica_available": {
+   "open_r1": 100,
+   "open_r2": 100,
+   "open_r3": 100,
+   "closed_r1": 100,
+   "closed_r2": 100,
+   "closed_r3": 100
+  },
+  "spacing_ps": {
+   "open": [
+    2.0
+   ],
+   "closed": [
+    2.0
+   ]
+  }
+ },
+ "state_separation_in_md": {
+  "crystal_moved_tier_median_A": 11.073,
+  "md_open_vs_closed_median_A": 12.556,
+  "md_within_state_median_A": 3.276,
+  "per_pair_open_vs_closed_A": {
+   "open_r1|closed_r1": 14.437,
+   "open_r1|closed_r2": 12.268,
+   "open_r1|closed_r3": 14.762,
+   "open_r2|closed_r1": 11.358,
+   "open_r2|closed_r2": 10.452,
+   "open_r2|closed_r3": 12.556,
+   "open_r3|closed_r1": 13.459,
+   "open_r3|closed_r2": 11.413,
+   "open_r3|closed_r3": 14.29
+  },
+  "per_pair_within_A": {
+   "open_r1|open_r2": 3.594,
+   "open_r1|open_r3": 5.5,
+   "open_r2|open_r3": 3.039,
+   "closed_r1|closed_r2": 2.598,
+   "closed_r1|closed_r3": 2.542,
+   "closed_r2|closed_r3": 3.513
+  }
+ },
+ "replica_against_crystals": {
+  "open_r1": {
+   "from_open_crystal_A": {
+    "median": 3.26,
+    "first_frame": 2.03,
+    "last_frame": 4.67
+   },
+   "from_closed_crystal_A": {
+    "median": 13.55,
+    "first_frame": 11.95,
+    "last_frame": 15.03
+   }
+  },
+  "open_r2": {
+   "from_open_crystal_A": {
+    "median": 2.4,
+    "first_frame": 1.74,
+    "last_frame": 3.44
+   },
+   "from_closed_crystal_A": {
+    "median": 11.76,
+    "first_frame": 10.41,
+    "last_frame": 13.95
+   }
+  },
+  "open_r3": {
+   "from_open_crystal_A": {
+    "median": 3.68,
+    "first_frame": 3.32,
+    "last_frame": 7.65
+   },
+   "from_closed_crystal_A": {
+    "median": 13.12,
+    "first_frame": 12.09,
+    "last_frame": 15.14
+   }
+  },
+  "closed_r1": {
+   "from_open_crystal_A": {
+    "median": 11.21,
+    "first_frame": 11.58,
+    "last_frame": 11.31
+   },
+   "from_closed_crystal_A": {
+    "median": 2.14,
+    "first_frame": 1.96,
+    "last_frame": 2.55
+   }
+  },
+  "closed_r2": {
+   "from_open_crystal_A": {
+    "median": 10.09,
+    "first_frame": 9.99,
+    "last_frame": 9.8
+   },
+   "from_closed_crystal_A": {
+    "median": 2.28,
+    "first_frame": 2.27,
+    "last_frame": 2.26
+   }
+  },
+  "closed_r3": {
+   "from_open_crystal_A": {
+    "median": 11.61,
+    "first_frame": 11.71,
+    "last_frame": 10.91
+   },
+   "from_closed_crystal_A": {
+    "median": 2.48,
+    "first_frame": 1.88,
+    "last_frame": 2.35
+   }
+  }
+ },
+ "geometry": {
+  "anchor": "CORE (residues outside 30-59 and 122-159)",
+  "tier_edges_A": [
+   1.0,
+   3.0
+  ],
+  "tier_sizes": {
+   "still": 45,
+   "mid": 83,
+   "moved": 86
+  },
+  "domain_literature_spans": {
+   "NMP": [
+    [
+     30,
+     59
+    ]
+   ],
+   "LID": [
+    [
+     122,
+     159
+    ]
+   ]
+  },
+  "ca_rmsd_all_fit_A": 7.131,
+  "same_state_ca_rmsd_A": {
+   "open": 0.607,
+   "closed": 0.352
+  },
+  "displacement_A_by_domain": {
+   "CORE": 1.282880307075629,
+   "NMP": 11.35670402139003,
+   "LID": 15.993442746195983
+  },
+  "tier_per_residue": [
+   "still",
+   "still",
+   "still",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "still",
+   "still",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "still",
+   "still",
+   "mid",
+   "still",
+   "mid",
+   "mid",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "mid",
+   "moved",
+   "moved",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "still",
+   "still",
+   "still",
+   "mid",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "mid",
+   "mid",
+   "still",
+   "still",
+   "mid",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "still",
+   "mid",
+   "mid",
+   "mid",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "moved",
+   "mid",
+   "moved",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "still",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "still",
+   "mid",
+   "mid",
+   "still",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "still",
+   "still",
+   "mid",
+   "mid",
+   "mid",
+   "mid",
+   "mid"
+  ]
+ },
+ "measured": {
+  "pairs": {
+   "same_state": [
+    [
+     "open_r1",
+     "open_r2"
+    ],
+    [
+     "open_r1",
+     "open_r3"
+    ],
+    [
+     "open_r2",
+     "open_r3"
+    ],
+    [
+     "closed_r1",
+     "closed_r2"
+    ],
+    [
+     "closed_r1",
+     "closed_r3"
+    ],
+    [
+     "closed_r2",
+     "closed_r3"
+    ]
+   ],
+   "between_state": [
+    [
+     "open_r1",
+     "closed_r1"
+    ],
+    [
+     "open_r1",
+     "closed_r2"
+    ],
+    [
+     "open_r1",
+     "closed_r3"
+    ],
+    [
+     "open_r2",
+     "closed_r1"
+    ],
+    [
+     "open_r2",
+     "closed_r2"
+    ],
+    [
+     "open_r2",
+     "closed_r3"
+    ],
+    [
+     "open_r3",
+     "closed_r1"
+    ],
+    [
+     "open_r3",
+     "closed_r2"
+    ],
+    [
+     "open_r3",
+     "closed_r3"
+    ]
+   ]
+  },
+  "same_state": {
+   "flip_rate": {
+    "by_tier": {
+     "all": 0.6230529595015576,
+     "n_all": 1284,
+     "still": 0.5703703703703704,
+     "n_still": 270,
+     "mid": 0.6847389558232931,
+     "n_mid": 498,
+     "moved": 0.5910852713178295,
+     "n_moved": 516
+    },
+    "by_domain": {
+     "all": 0.6230529595015576,
+     "n_all": 1284,
+     "CORE": 0.6575342465753424,
+     "n_CORE": 876,
+     "NMP": 0.65,
+     "n_NMP": 180,
+     "LID": 0.4692982456140351,
+     "n_LID": 228
+    }
+   },
+   "latent_distance_median": {
+    "by_tier": {
+     "all": 3.721061587333679,
+     "n_all": 1284,
+     "still": 3.3067777156829834,
+     "n_still": 270,
+     "mid": 3.8514336347579956,
+     "n_mid": 498,
+     "moved": 3.8870849609375,
+     "n_moved": 516
+    },
+    "by_domain": {
+     "all": 3.721061587333679,
+     "n_all": 1284,
+     "CORE": 3.691096067428589,
+     "n_CORE": 876,
+     "NMP": 4.153895378112793,
+     "n_NMP": 180,
+     "LID": 3.5896012783050537,
+     "n_LID": 228
+    }
+   },
+   "descriptor_change_median": {
+    "by_tier": {
+     "all": 8.561160564422607,
+     "n_all": 1284,
+     "still": 8.38589859008789,
+     "n_still": 270,
+     "mid": 8.622822284698486,
+     "n_mid": 498,
+     "moved": 8.587675094604492,
+     "n_moved": 516
+    },
+    "by_domain": {
+     "all": 8.561160564422607,
+     "n_all": 1284,
+     "CORE": 8.479698657989502,
+     "n_CORE": 876,
+     "NMP": 8.552780628204346,
+     "n_NMP": 180,
+     "LID": 8.746055603027344,
+     "n_LID": 228
+    }
+   },
+   "flip_rate_per_pair": [
+    0.5888,
+    0.6075,
+    0.5841,
+    0.6682,
+    0.6636,
+    0.6262
+   ]
+  },
+  "between_state": {
+   "flip_rate": {
+    "by_tier": {
+     "all": 0.7014537902388369,
+     "n_all": 1926,
+     "still": 0.5506172839506173,
+     "n_still": 405,
+     "mid": 0.7161981258366801,
+     "n_mid": 747,
+     "moved": 0.7661498708010336,
+     "n_moved": 774
+    },
+    "by_domain": {
+     "all": 0.7014537902388369,
+     "n_all": 1926,
+     "CORE": 0.6910197869101978,
+     "n_CORE": 1314,
+     "NMP": 0.9,
+     "n_NMP": 270,
+     "LID": 0.5847953216374269,
+     "n_LID": 342
+    }
+   },
+   "latent_distance_median": {
+    "by_tier": {
+     "all": 4.315962791442871,
+     "n_all": 1926,
+     "still": 3.3391075134277344,
+     "n_still": 405,
+     "mid": 4.376893043518066,
+     "n_mid": 747,
+     "moved": 5.033586025238037,
+     "n_moved": 774
+    },
+    "by_domain": {
+     "all": 4.315962791442871,
+     "n_all": 1926,
+     "CORE": 4.03077507019043,
+     "n_CORE": 1314,
+     "NMP": 6.780262470245361,
+     "n_NMP": 270,
+     "LID": 3.961717128753662,
+     "n_LID": 342
+    }
+   },
+   "descriptor_change_median": {
+    "by_tier": {
+     "all": 8.791045188903809,
+     "n_all": 1926,
+     "still": 8.589694023132324,
+     "n_still": 405,
+     "mid": 8.82970142364502,
+     "n_mid": 747,
+     "moved": 8.849787712097168,
+     "n_moved": 774
+    },
+    "by_domain": {
+     "all": 8.791045188903809,
+     "n_all": 1926,
+     "CORE": 8.716736793518066,
+     "n_CORE": 1314,
+     "NMP": 8.811763763427734,
+     "n_NMP": 270,
+     "LID": 9.070860385894775,
+     "n_LID": 342
+    }
+   },
+   "flip_rate_per_pair": [
+    0.743,
+    0.6869,
+    0.6869,
+    0.715,
+    0.6916,
+    0.6963,
+    0.7196,
+    0.6822,
+    0.6916
+   ]
+  },
+  "latent_closer": {
+   "chance": 0.5,
+   "triples": 36,
+   "by_tier": {
+    "all": 0.6195482866043615,
+    "n_all": 214,
+    "still": 0.5549382716049382,
+    "n_still": 45,
+    "mid": 0.5947121820615797,
+    "n_mid": 83,
+    "moved": 0.6773255813953489,
+    "n_moved": 86
+   },
+   "by_domain": {
+    "all": 0.6195482866043615,
+    "n_all": 214,
+    "CORE": 0.5896118721461187,
+    "n_CORE": 146,
+    "NMP": 0.8027777777777778,
+    "n_NMP": 30,
+    "LID": 0.5899122807017544,
+    "n_LID": 38
+   },
+   "overall_range_over_triples": [
+    0.5421,
+    0.6776
+   ]
+  },
+  "decoder_closer": {
+   "chance": 0.5,
+   "triples": 36,
+   "by_tier": {
+    "all": 0.5430944963655243,
+    "n_all": 214,
+    "still": 0.5290123456790123,
+    "n_still": 45,
+    "mid": 0.5247657295850067,
+    "n_mid": 83,
+    "moved": 0.5681524547803618,
+    "n_moved": 86
+   },
+   "by_domain": {
+    "all": 0.5430944963655243,
+    "n_all": 214,
+    "CORE": 0.532724505327245,
+    "n_CORE": 146,
+    "NMP": 0.6055555555555556,
+    "n_NMP": 30,
+    "LID": 0.5336257309941521,
+    "n_LID": 38
+   },
+   "overall_range_over_triples": [
+    0.4206,
+    0.6636
+   ]
+  },
+  "decoded_loss_median": {
+   "same": {
+    "all": 7.203471779823303,
+    "n_all": 214,
+    "still": 6.958770314852397,
+    "n_still": 45,
+    "mid": 7.068290154139201,
+    "n_mid": 83,
+    "moved": 7.325952013333639,
+    "n_moved": 86
+   },
+   "other": {
+    "all": 7.324724581506517,
+    "n_all": 214,
+    "still": 7.228795210520427,
+    "n_still": 45,
+    "mid": 7.247842497295803,
+    "n_mid": 83,
+    "moved": 7.427000946468777,
+    "n_moved": 86
+   }
+  },
+  "triples": [
+   [
+    "open_r1",
+    "open_r2",
+    "closed_r1"
+   ],
+   [
+    "open_r1",
+    "open_r2",
+    "closed_r2"
+   ],
+   [
+    "open_r1",
+    "open_r2",
+    "closed_r3"
+   ],
+   [
+    "open_r1",
+    "open_r3",
+    "closed_r1"
+   ],
+   [
+    "open_r1",
+    "open_r3",
+    "closed_r2"
+   ],
+   [
+    "open_r1",
+    "open_r3",
+    "closed_r3"
+   ],
+   [
+    "open_r2",
+    "open_r1",
+    "closed_r1"
+   ],
+   [
+    "open_r2",
+    "open_r1",
+    "closed_r2"
+   ],
+   [
+    "open_r2",
+    "open_r1",
+    "closed_r3"
+   ],
+   [
+    "open_r2",
+    "open_r3",
+    "closed_r1"
+   ],
+   [
+    "open_r2",
+    "open_r3",
+    "closed_r2"
+   ],
+   [
+    "open_r2",
+    "open_r3",
+    "closed_r3"
+   ],
+   [
+    "open_r3",
+    "open_r1",
+    "closed_r1"
+   ],
+   [
+    "open_r3",
+    "open_r1",
+    "closed_r2"
+   ],
+   [
+    "open_r3",
+    "open_r1",
+    "closed_r3"
+   ],
+   [
+    "open_r3",
+    "open_r2",
+    "closed_r1"
+   ],
+   [
+    "open_r3",
+    "open_r2",
+    "closed_r2"
+   ],
+   [
+    "open_r3",
+    "open_r2",
+    "closed_r3"
+   ],
+   [
+    "closed_r1",
+    "closed_r2",
+    "open_r1"
+   ],
+   [
+    "closed_r1",
+    "closed_r2",
+    "open_r2"
+   ],
+   [
+    "closed_r1",
+    "closed_r2",
+    "open_r3"
+   ],
+   [
+    "closed_r1",
+    "closed_r3",
+    "open_r1"
+   ],
+   [
+    "closed_r1",
+    "closed_r3",
+    "open_r2"
+   ],
+   [
+    "closed_r1",
+    "closed_r3",
+    "open_r3"
+   ],
+   [
+    "closed_r2",
+    "closed_r1",
+    "open_r1"
+   ],
+   [
+    "closed_r2",
+    "closed_r1",
+    "open_r2"
+   ],
+   [
+    "closed_r2",
+    "closed_r1",
+    "open_r3"
+   ],
+   [
+    "closed_r2",
+    "closed_r3",
+    "open_r1"
+   ],
+   [
+    "closed_r2",
+    "closed_r3",
+    "open_r2"
+   ],
+   [
+    "closed_r2",
+    "closed_r3",
+    "open_r3"
+   ],
+   [
+    "closed_r3",
+    "closed_r1",
+    "open_r1"
+   ],
+   [
+    "closed_r3",
+    "closed_r1",
+    "open_r2"
+   ],
+   [
+    "closed_r3",
+    "closed_r1",
+    "open_r3"
+   ],
+   [
+    "closed_r3",
+    "closed_r2",
+    "open_r1"
+   ],
+   [
+    "closed_r3",
+    "closed_r2",
+    "open_r2"
+   ],
+   [
+    "closed_r3",
+    "closed_r2",
+    "open_r3"
+   ]
+  ],
+  "jitter_on_first_open_frame": {
+   "0.02": {
+    "rms_displacement_A": 0.035,
+    "flip_rate": {
+     "all": 0.10630841121495327,
+     "n_all": 214,
+     "still": 0.09777777777777778,
+     "n_still": 45,
+     "mid": 0.12048192771084337,
+     "n_mid": 83,
+     "moved": 0.09709302325581395,
+     "n_moved": 86
+    }
+   },
+   "0.05": {
+    "rms_displacement_A": 0.087,
+    "flip_rate": {
+     "all": 0.1985981308411215,
+     "n_all": 214,
+     "still": 0.18555555555555556,
+     "n_still": 45,
+     "mid": 0.2246987951807229,
+     "n_mid": 83,
+     "moved": 0.18023255813953487,
+     "n_moved": 86
+    }
+   },
+   "0.09": {
+    "rms_displacement_A": 0.156,
+    "flip_rate": {
+     "all": 0.30233644859813086,
+     "n_all": 214,
+     "still": 0.2688888888888889,
+     "n_still": 45,
+     "mid": 0.3481927710843374,
+     "n_mid": 83,
+     "moved": 0.27558139534883724,
+     "n_moved": 86
+    }
+   },
+   "0.15": {
+    "rms_displacement_A": 0.26,
+    "flip_rate": {
+     "all": 0.44065420560747665,
+     "n_all": 214,
+     "still": 0.36222222222222217,
+     "n_still": 45,
+     "mid": 0.49819277108433735,
+     "n_mid": 83,
+     "moved": 0.4261627906976744,
+     "n_moved": 86
+    }
+   }
+  }
+ },
+ "not_shown": [
+  "that these frames cover the open-closed transition: they do not; it is a rare event on this timescale from one structure",
+  "that the closed replicas stayed closed once the inhibitor was removed: `state_separation_in_md` says how far apart the states stayed",
+  "that implicit solvent, 310 K and a few hundred picoseconds resemble Ensembits' training data"
+ ]
+}

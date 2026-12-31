@@ -1,0 +1,39 @@
+{
+ "readme_sha256_above_the_changes_heading": "3cee142ba39f23386a25b090965c301ff5edd2104bd99cb53e50d92f31937b00",
+ "frozen_utc": "2026-12-28T00:25:51Z",
+ "code_sha256": {
+  "DATASET_SCHEMA.md": "7137a9299f7128144cfbed967a861aaa1f0bbf539d98f0bf79df39e1aae8aa30",
+  "analysis.py": "df17e3b3efa42e8c0e4a30fca0f55022daf23b6f61685c971bfb8a7de92563bb",
+  "aws/launch.sh": "2013da018e72499b5269cc165e008dd18b0945643a4ac138fe529540509adcca",
+  "aws/user_data.sh": "ee97f6956b21afff48d5d4d14dea8fe49ab51143fef15f853d810c70503d08a6",
+  "dataset_io_test.py": "04fc586bd05bac736606877bd2fe49b1f6bc33a0bd859885df2c2ef1a4b520b3",
+  "image_check.py": "346aaf73ef9483ba220223bc384d29f1936fb31c0b488ccb18c626085a984b32",
+  "md/run_explicit.py": "0200b4047951b5accaeea5a39821ec35dd6d56785f1f4041cf8aa9182cda90a3",
+  "predictions_registered.json": "52dfae005748f5369b324db79026ef67d2db7851c2235cd18d52039b154fb461",
+  "report.py": "89f126cff3911bb11662058294f26adedda74d2d174b798eedc8ad848ddde314",
+  "run.py": "ade7e2a2be01a9dcbadcc50989e943f5eaf81324fceead969240f59b9e31e86d"
+ },
+ "systems_sha256": {
+  "systems.json": "d8dcfb100cb514df771cf42201ee8bce7880d6709e61c1001829de61488d347b",
+  "1AKE_box.json": "e7b7e76329488d69e48785a4b231d8299bd1b548f46c1f273dd9cc70253bec1c",
+  "1AKE_solvated.pdb": "9dcff092000bd8f659862f9eea5e5eea811fc0406e6443b6b9a66d6db402d5f4",
+  "references.npz": "89de91f319aa25c3235a3d9b42ee4ce2e481bd5069fce023f43b04381fed0c68",
+  "start_ca.npz": "ce060a9e8328ad38a9b6f16cadcd20530a918e78c8f818194837ea17f5888858"
+ },
+ "number_producing": [
+  "analysis.py",
+  "run.py",
+  "image_check.py",
+  "predictions_registered.json"
+ ],
+ "documented_only": [
+  "report.py",
+  "md/run_explicit.py",
+  "aws/launch.sh",
+  "aws/user_data.sh",
+  "DATASET_SCHEMA.md",
+  "dataset_io_test.py"
+ ],
+ "what_the_hashes_mean": "the code and the system as they were at launch. A later change to analysis.py, run.py, image_check.py, predictions_registered.json or a system file makes `run.py check` exit non-zero and `score` refuse; a later change to report.py, md/run_explicit.py or the aws scripts is printed by `check` and is to be written down under 'Changes after this was frozen'. `freezedata` records the data and the code hashes again after the frames exist.",
+ "note": "frozen before any instance was launched and before any frame of apo 1AKE in the larger box existed"
+}

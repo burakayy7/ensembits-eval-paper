@@ -1,0 +1,50 @@
+{
+ "dplm2": {
+  "title": "DPLM-2 structure tokenizer",
+  "python": ".venvs/ensembits-eval-dplm2/bin/python",
+  "adapter": "adapter_dplm2.py",
+  "note": "dplm2.md",
+  "code": "https://github.com/bytedance/dplm",
+  "commit": "8a2e15e53416b4536f03f79ad1f6f6a9cbd5e19d",
+  "weights_sha256": "5fb76e02abdbee4188638ff79a0fa6d38df819dd0f2e0353105564a069d75192",
+  "vocabulary": 8192,
+  "levels": 1,
+  "latent_dim": 13,
+  "latent": "pre_quant (13-D, before the sign-bit quantizer)",
+  "licence": "Apache-2.0 (code and weights)",
+  "pairs_index_sha256": "e76a645a551a9a9a9739c6fdcd8c8cee5f47471c73ca9d7ee6f5a70acbc57f82",
+  "use": true
+ },
+ "aminoaseed": {
+  "title": "AminoAseed (StructTokenBench)",
+  "python": ".venvs/ensembits-eval-aminoaseed/bin/python",
+  "adapter": "adapter_aminoaseed.py",
+  "note": "aminoaseed.md",
+  "code": "https://github.com/KatarinaYuan/StructTokenBench",
+  "commit": "2681b240f6a1060291be654c743649d8bfa3985e",
+  "weights_sha256": "d64b93eeca0899f3c9a901b394e3e00ea262b5d0f9442627ade5aebbe5063e34",
+  "vocabulary": 512,
+  "levels": 1,
+  "latent_dim": 1024,
+  "latent": "pre_vq_proj output (1024-D, before the codebook lookup)",
+  "licence": "MIT",
+  "pairs_index_sha256": "e76a645a551a9a9a9739c6fdcd8c8cee5f47471c73ca9d7ee6f5a70acbc57f82",
+  "use": true
+ },
+ "esm3": {
+  "title": "ESM3 structure tokenizer (esm3-sm-open-v1)",
+  "python": ".venvs/ensembits-eval-esm3/bin/python",
+  "adapter": "adapter_esm3.py",
+  "note": "esm3.md",
+  "code": "https://github.com/evolutionaryscale/esm",
+  "commit": "1b3e08025b8fcae39e9c9fe70e1dcde97707ffcd",
+  "weights_sha256": "467acbaee703ba3ccde6e75241a912a316952e5ff071355f85c1d33c68704f40",
+  "vocabulary": 4096,
+  "levels": 1,
+  "latent_dim": 128,
+  "latent": "pre_vq_proj output (128-D, before the codebook lookup)",
+  "licence": "code: Cambrian Open at the pinned commit; weights: Cambrian Non-Commercial at that commit (the project's main branch and the model card now say MIT, Chan Zuckerberg Biohub 2026): unresolved, quote the non-commercial reading",
+  "pairs_index_sha256": "e76a645a551a9a9a9739c6fdcd8c8cee5f47471c73ca9d7ee6f5a70acbc57f82",
+  "use": true
+ }
+}

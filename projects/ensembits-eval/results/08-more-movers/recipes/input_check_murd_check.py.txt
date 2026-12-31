@@ -1,0 +1,343 @@
+import hashlib, json, math, sys
+from collections import OrderedDict, Counter
+
+REPO = '/Users/burakayyorgun/Documents/gitclones/simulations'
+REC = json.load(open(REPO + '/projects/ensembits-eval/experiments/08-more-movers/structures.json'))['murd']['states']
+
+THREE = {'ALA':'A','ARG':'R','ASN':'N','ASP':'D','CYS':'C','GLN':'Q','GLU':'E','GLY':'G','HIS':'H','ILE':'I',
+         'LEU':'L','LYS':'K','MET':'M','PHE':'F','PRO':'P','SER':'S','THR':'T','TRP':'W','TYR':'Y','VAL':'V'}
+BB = ['N','CA','C','O']
+SC = {'GLY':[], 'ALA':['CB'], 'SER':['CB','OG'], 'CYS':['CB','SG'], 'VAL':['CB','CG1','CG2'],
+ 'THR':['CB','OG1','CG2'], 'LEU':['CB','CG','CD1','CD2'], 'ILE':['CB','CG1','CG2','CD1'],
+ 'PRO':['CB','CG','CD'], 'MET':['CB','CG','SD','CE'],
+ 'PHE':['CB','CG','CD1','CD2','CE1','CE2','CZ'], 'TYR':['CB','CG','CD1','CD2','CE1','CE2','CZ','OH'],
+ 'TRP':['CB','CG','CD1','CD2','NE1','CE2','CE3','CZ2','CZ3','CH2'],
+ 'ASP':['CB','CG','OD1','OD2'], 'GLU':['CB','CG','CD','OE1','OE2'], 'ASN':['CB','CG','OD1','ND2'],
+ 'GLN':['CB','CG','CD','OE1','NE2'], 'LYS':['CB','CG','CD','CE','NZ'],
+ 'ARG':['CB','CG','CD','NE','CZ','NH1','NH2'], 'HIS':['CB','CG','ND1','CD2','CE1','NE2']}
+STD = {k: set(BB + v) for k, v in SC.items()}
+
+def sha(p):
+    return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+
+def parse_atom(l):
+    return dict(rec=l[0:6].strip(), serial=l[6:11], name=l[12:16], alt=l[16], res=l[17:20], chain=l[21],
+                num=int(l[22:26]), icode=l[26], x=float(l[30:38]), y=float(l[38:46]), z=float(l[46:54]),
+                occ=l[54:60], b=l[60:66], elem=l[76:78] if len(l) >= 78 else '', line=l)
+
+def dist(a, b):
+    return math.sqrt((a['x']-b['x'])**2 + (a['y']-b['y'])**2 + (a['z']-b['z'])**2)
+
+def dihedral(p0, p1, p2, p3):
+    def sub(a, b): return (a['x']-b['x'], a['y']-b['y'], a['z']-b['z'])
+    def cross(u, v): return (u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0])
+    def dot(u, v): return sum(i*j for i, j in zip(u, v))
+    b0 = sub(p1, p0); b1 = sub(p2, p1); b2 = sub(p3, p2)
+    n1 = cross(b0, b1); n2 = cross(b1, b2)
+    bl = math.sqrt(dot(b1, b1)); b1u = tuple(c/bl for c in b1)
+    m1 = cross(n1, b1u)
+    return math.degrees(math.atan2(dot(m1, n2), dot(n1, n2)))
+
+out = []
+def P(*a):
+    s = ' '.join(str(x) for x in a)
+    print(s); out.append(s)
+
+def read_clean(path):
+    recs = Counter(); atoms = []; seqres = []; ter = []; end = []
+    lines = open(path).read().split('\n')
+    for l in lines:
+        if not l.strip(): continue
+        r = l[0:6].strip()
+        recs[r] += 1
+        if r == 'ATOM': atoms.append(parse_atom(l))
+        elif r == 'SEQRES': seqres.append(l)
+        elif r == 'TER': ter.append(l)
+        elif r == 'END': end.append(l)
+    return recs, atoms, seqres, ter, end, lines
+
+def read_orig(path, chain):
+    atoms = []; het = []; seqres = []; recs = Counter(); models = 0
+    for l in open(path).read().split('\n'):
+        r = l[0:6].strip()
+        recs[r] += 1
+        if r == 'SEQRES' and l[11] == chain: seqres.append(l)
+        elif r == 'ATOM' and l[21] == chain: atoms.append(parse_atom(l))
+        elif r == 'HETATM' and l[21] == chain: het.append(parse_atom(l))
+    return atoms, het, seqres, recs
+
+def residues_of(atoms):
+    res = OrderedDict()
+    for a in atoms:
+        res.setdefault((a['num'], a['icode']), []).append(a)
+    return res
+
+data = {}
+for st in ('open', 'closed'):
+    R = REC[st]
+    P('=' * 20, st, R['entry'])
+    cpath = REPO + '/' + R['input']
+    opath = REPO + '/projects/ensembits-eval/data/04-single-chain-hinge/%s/%s.pdb' % (R['entry'], R['entry'])
+    # claim 1
+    h1, h2 = sha(cpath), sha(opath)
+    P('C1 clean sha256', h1, 'OK' if h1 == R['sha256'] else 'MISMATCH')
+    P('C1 orig  sha256', h2, 'OK' if h2 == R['source_sha256'] else 'MISMATCH')
+    recs, catoms, cseq, cter, cend, clines = read_clean(cpath)
+    # claim 2
+    P('C2 record types in clean:', dict(recs))
+    bad = [l for l in clines if l.strip() and l[0:6].strip() not in ('SEQRES', 'ATOM', 'TER', 'END')]
+    P('C2 non-allowed records:', len(bad), 'TER count', len(cter), 'END count', len(cend))
+    P('C2 TER line:', repr(cter[0]) if cter else None, ' END line:', repr(cend[0]) if cend else None)
+    P('C2 last nonblank line:', repr([l for l in clines if l.strip()][-1]))
+    # order: TER after last ATOM?
+    nb = [l for l in clines if l.strip()]
+    idx_ter = [i for i, l in enumerate(nb) if l.startswith('TER')]
+    idx_lastatom = max(i for i, l in enumerate(nb) if l.startswith('ATOM'))
+    P('C2 TER immediately follows last ATOM:', idx_ter == [idx_lastatom + 1], ' END last:', nb[-1].startswith('END'))
+    hyd = [a for a in catoms if a['elem'].strip() in ('H', 'D') or a['name'].strip().lstrip('0123456789')[:1] == 'H']
+    P('C2 hydrogens:', len(hyd))
+    P('C2 occupancy values:', dict(Counter(a['occ'] for a in catoms)))
+    P('C2 chain ids:', dict(Counter(a['chain'] for a in catoms)), ' TER chain col:', (cter[0][21] if len(cter[0]) > 21 else '(bare TER, no chain col)') if cter else None)
+    P('C2 icodes:', dict(Counter(a['icode'] for a in catoms)), ' altloc col:', dict(Counter(a['alt'] for a in catoms)))
+    P('C2 element col:', dict(Counter(a['elem'] for a in catoms)))
+    # element consistent with name
+    mism = [a for a in catoms if a['elem'].strip() != a['name'].strip().lstrip('0123456789')[:1]]
+    P('C2 element != first letter of atom name:', len(mism))
+    cres = residues_of(catoms)
+    P('C2 atoms', len(catoms), 'record', R['atoms'], '| residues', len(cres), 'record', R['residues'],
+      '| SEQRES lines', len(cseq), 'record', R['seqres_lines'])
+    P('C2 SEQRES chain ids in clean:', dict(Counter(l[11] for l in cseq)))
+    # lengths of lines
+    P('C2 ATOM line lengths:', dict(Counter(len(a['line']) for a in catoms)))
+    # claim 3
+    nums = [k[0] for k in cres.keys()]
+    P('C3 numbers == record:', nums == R['numbers'], ' strictly increasing:', all(b > a for a, b in zip(nums, nums[1:])),
+      ' first/last', nums[0], nums[-1], ' len', len(nums))
+    # contiguous residues' atoms in file order (no interleaving)
+    seq_keys = [(a['num'], a['icode']) for a in catoms]
+    collapsed = [k for i, k in enumerate(seq_keys) if i == 0 or k != seq_keys[i-1]]
+    P('C3 residue atoms contiguous in file:', len(collapsed) == len(set(collapsed)))
+    # claim 4
+    oatoms, ohet, oseq, orecs = read_orig(opath, R['chain'])
+    P('C4 original: chain-%s ATOM %d, HETATM %d, SEQRES lines %d; all record types %s' % (R['chain'], len(oatoms), len(ohet), len(oseq), dict(orecs)))
+    P('C4 orig chain A icodes:', dict(Counter(a['icode'] for a in oatoms)), ' altlocs:', dict(Counter(a['alt'] for a in oatoms)))
+    P('C4 orig hydrogens:', sum(1 for a in oatoms if a['elem'].strip() in ('H', 'D')))
+    # choose atom per key
+    cand = OrderedDict()
+    for a in oatoms:
+        cand.setdefault((a['num'], a['icode'], a['name']), []).append(a)
+    chosen = {}; nalt_keys = 0; nalt_extra = 0; nonA_choice = 0; resname_diff = 0
+    for k, L in cand.items():
+        if len(L) > 1 or L[0]['alt'] != ' ':
+            nalt_keys += 1
+        pick = None
+        for a in L:
+            if a['alt'] == 'A': pick = a; break
+        if pick is None:
+            pick = L[0]
+            if pick['alt'] not in (' ',): nonA_choice += 1
+        chosen[k] = pick
+        nalt_extra += len(L) - 1
+    # keys with altlocs among kept residues
+    keptset = set(cres.keys())
+    alt_kept = sum(1 for k, L in cand.items() if (len(L) > 1 or L[0]['alt'] != ' ') and (k[0], k[1]) in keptset)
+    alt_res_kept = sorted({k[0] for k, L in cand.items() if (len(L) > 1 or L[0]['alt'] != ' ') and (k[0], k[1]) in keptset})
+    P('C4 atoms with altlocs (atom names having an altloc record), all chain A: %d; in kept residues: %d; non-selected (second) altloc records: %d; picks not labelled A: %d' % (nalt_keys, alt_kept, nalt_extra, nonA_choice))
+    P('C4 residues with altlocs (kept):', alt_res_kept)
+    # altloc ids and occupancy of selected
+    P('C4 selected-altloc occupancy values among altloc atoms:', dict(Counter(chosen[k]['occ'] for k, L in cand.items() if len(L) > 1)))
+    # compare
+    ores = residues_of([chosen[k] for k in cand.keys()])  # chosen atoms by residue
+    # resname check among altloc candidates
+    diffres = 0
+    for k, L in cand.items():
+        if len({a['res'] for a in L}) > 1: diffres += 1
+    P('C4 atom keys whose altloc records disagree on resname:', diffres)
+    maxd = 0.0; ndiff = 0; missing = []; extra = []; resname_mis = []; bdiff = 0
+    ckeys = {}
+    for a in catoms:
+        ckeys[(a['num'], a['icode'], a['name'])] = a
+    P('C4 clean duplicate (res,atom) keys:', len(catoms) - len(ckeys))
+    for k, a in ckeys.items():
+        o = chosen.get(k)
+        if o is None:
+            extra.append(k); continue
+        d = dist(a, o)
+        maxd = max(maxd, d)
+        if d > 0.001: ndiff += 1
+        if a['res'] != o['res']: resname_mis.append(k)
+        if a['b'] != o['b']: bdiff += 1
+    for k, o in chosen.items():
+        if (k[0], k[1]) in keptset and k not in ckeys:
+            missing.append(k)
+    P('C4 max coordinate diff clean-vs-orig(A): %.5f A; atoms >0.001: %d; clean atoms w/o counterpart: %d; orig heavy atoms of kept residues missing in clean: %d; resname mismatches: %d; B-factor text differs: %d' % (maxd, ndiff, len(extra), len(missing), len(resname_mis), bdiff))
+    if extra: P('   extra sample', extra[:5])
+    if missing: P('   missing sample', missing[:10])
+    # coordinate text exact?
+    exact = sum(1 for k, a in ckeys.items() if k in chosen and a['line'][30:54] == chosen[k]['line'][30:54])
+    P('C4 coordinate text columns 31-54 identical for', exact, 'of', len(ckeys))
+    # original residues not kept
+    ores_all = residues_of(oatoms)
+    notkept = [(k, ores_all[k][0]['res'], len(ores_all[k])) for k in ores_all if k not in keptset]
+    P('C4 original chain A has %d residues / %d atoms (all altloc records); residues not in clean: %d (atoms %d): %s' % (len(ores_all), len(oatoms), len(notkept), sum(x[2] for x in notkept), [(k[0], r) for k, r, n in notkept]))
+    P('   record left_out residue_not_aligned atoms:', R['left_out']['residue_not_aligned'], ' altloc_second:', R['left_out']['altloc_second'], 'hetatm', R['left_out']['hetatm'], '| orig chain-A HETATM lines:', len(ohet), 'resnames', dict(Counter(a['res'] for a in ohet)))
+    # HETATM residues that are inside the numbering (e.g. KCX)
+    het_in_chain = sorted({(a['num'], a['res']) for a in ohet if a['res'] not in ('HOH',)})
+    P('   non-water HETATM (resnum,name) in chain:', het_in_chain)
+    P('   orig ATOM residues with numbers in built_ids:', sorted({k[0] for k in ores_all if k[0] in set(R['built_ids'])}))
+    # claim 5
+    P('C5 SEQRES clean == orig chain A, line for line:', cseq == oseq, ' (rstrip compare:', [l.rstrip() for l in cseq] == [l.rstrip() for l in oseq], ') nlines', len(cseq), len(oseq))
+    # build seqres list
+    seqres_names = []
+    for l in oseq:
+        seqres_names += l[19:].split()
+    # check column 14-17 total count
+    P('C5 SEQRES numRes field:', set(l[13:17].strip() for l in oseq), ' names parsed:', len(seqres_names))
+    # claim 6
+    gaps = []; ids = []
+    for a, b in zip(nums, nums[1:]):
+        if b - a > 1:
+            gaps.append((a, b)); ids += list(range(a+1, b))
+    P('C6 gaps (between kept numbers):', gaps, ' ids', ids, ' count', len(ids))
+    P('C6 built_ids == derived:', ids == R['built_ids'], ' numbers_first_last', R['numbers_first_last'], 'vs', [nums[0], nums[-1]])
+    # claim 7
+    cs = ''.join(THREE.get(r[0]['res'], 'X') for r in cres.values())
+    P('C7 one-letter seq from clean == record sequence:', cs == R['sequence'], 'len', len(cs), len(R['sequence']), ' X count', cs.count('X'))
+    # SEQRES offset
+    segs = []; cur = [nums[0]]
+    for a, b in zip(nums, nums[1:]):
+        if b - a > 1: segs.append(cur); cur = []
+        cur.append(b)
+    segs.append(cur)
+    resname = {k[0]: v[0]['res'] for k, v in cres.items()}
+    def offs(seg):
+        ok = []
+        for o in range(-5, 6):
+            if all(0 <= n + o - 1 < len(seqres_names) and seqres_names[n + o - 1] == resname[n] for n in seg):
+                ok.append(o)
+        return ok
+    segoff = [offs(s) for s in segs]
+    P('C9 segments:', [(s[0], s[-1], len(s)) for s in segs], ' consistent offsets (seqres_pos = resnum+off):', segoff)
+    # whole-sequence match to SEQRES at offset 0 for kept
+    P('C9 offsets: ', 'left/right of each gap ->', [(segoff[i], segoff[i+1]) for i in range(len(gaps))])
+    names_at = []
+    off0 = segoff[0][0] if segoff[0] else 0
+    for i, (a, b) in enumerate(gaps):
+        lo = segoff[i][0]; ro = segoff[i+1][0]
+        L = [seqres_names[n + lo - 1] for n in range(a+1, b)]
+        Rn = [seqres_names[n + ro - 1] for n in range(a+1, b)]
+        names_at.append((a+1, b-1, L, Rn))
+        P('C9 gap %d-%d  built residue names via left offset %s ; via right offset %s' % (a+1, b-1, L, Rn))
+    # terminal
+    P('C9/6 SEQRES total residues', len(seqres_names), ' first kept', nums[0], ' last kept', nums[-1],
+      ' SEQRES positions before first kept (offset %d): %d ; after last kept: %d' % (off0, nums[0] + off0 - 1, len(seqres_names) - (nums[-1] + segoff[-1][0])))
+    # all-covered check: every SEQRES pos is either kept or built
+    covered = set(n + segoff[i][0] for i, s in enumerate(segs) for n in s) | set(n + segoff[i][0] for i, (a, b) in enumerate(gaps) for n in range(a+1, b))
+    missing_pos = [p for p in range(1, len(seqres_names)+1) if p not in covered]
+    P('C9/6 SEQRES positions neither kept nor in a gap:', missing_pos)
+    P('C9/6 numbers  +built_ids span 1..%d contiguous:' % len(seqres_names), sorted(nums + R['built_ids']) == list(range(nums[0], nums[-1]+1)))
+    # claim 8
+    byk = {k[0]: v for k, v in cres.items()}
+    def get(res, name):
+        for a in byk[res]:
+            if a['name'].strip() == name: return a
+        return None
+    pep = []
+    for a, b in zip(nums, nums[1:]):
+        if b - a == 1:
+            c = get(a, 'C'); n = get(b, 'N')
+            pep.append((dist(c, n), a, b))
+    pep.sort(reverse=True)
+    P('C8 top3 C(i)-N(i+1), non-gap:', [('%.3f' % d, a, b) for d, a, b in pep[:3]], ' min %.3f' % pep[-1][0], ' n=%d; >=1.6: %d' % (len(pep), sum(1 for p in pep if p[0] >= 1.6)))
+    for a, b in gaps:
+        k = b - a - 1
+        ca = dist(get(a, 'CA'), get(b, 'CA')); cn = dist(get(a, 'C'), get(b, 'N'))
+        P('C8 gap %d->%d (k=%d built): CA-CA %.2f, C-N %.2f, limit 3.8*(k+1)=%.1f: CA-CA %s' % (a, b, k, ca, cn, 3.8*(k+1), 'ok' if ca < 3.8*(k+1) else 'EXCEEDS'))
+    data[st] = dict(cres=cres, nums=nums, names_at=names_at, cs=cs, seqnames=seqres_names, gaps=gaps)
+    # extras
+    # missing std atoms/dups
+    miss_res = []; nonstd = []; extra_atoms = []; dups = []
+    last = nums[-1]
+    for k, atoms in cres.items():
+        rn = atoms[0]['res']
+        if rn not in STD: nonstd.append((k[0], rn)); continue
+        names = [a['name'].strip() for a in atoms]
+        if len(names) != len(set(names)): dups.append(k[0])
+        s = set(names)
+        m = STD[rn] - s
+        e = s - STD[rn]
+        if k[0] == last: e.discard('OXT')
+        if m: miss_res.append((k[0], rn, sorted(m)))
+        if e: extra_atoms.append((k[0], rn, sorted(e)))
+    P('X nonstandard residue names:', nonstd, '| residues missing std heavy atoms:', miss_res[:10], len(miss_res), '| extra atoms:', extra_atoms[:10], len(extra_atoms), '| dup atom names:', dups)
+    P('X last residue atoms:', [a['name'].strip() for a in byk[last]])
+    # clashes
+    allat = [(i, a) for i, (k, atoms) in enumerate(cres.items()) for a in atoms]
+    residx = {k[0]: i for i, k in enumerate(cres.keys())}
+    cell = {}
+    for i, a in allat:
+        cell.setdefault((int(a['x']//2.0), int(a['y']//2.0), int(a['z']//2.0)), []).append((i, a))
+    gapends = set()
+    for a, b in gaps: gapends.add((a, b))
+    close = []
+    for (cx, cy, cz), L in cell.items():
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    M = cell.get((cx+dx, cy+dy, cz+dz))
+                    if not M: continue
+                    for i, a in L:
+                        for j, b in M:
+                            if (i, a['name'], a['num']) >= (j, b['name'], b['num']): continue
+                            if i == j: continue
+                            if a['num'] - b['num'] in (1, -1) and False: pass
+                            adj = abs(a['num'] - b['num']) == 1
+                            if adj: continue
+                            d = dist(a, b)
+                            if d < 2.0:
+                                if a['name'].strip() == 'SG' and b['name'].strip() == 'SG': continue
+                                close.append((round(d, 3), a['num'], a['res'], a['name'].strip(), b['num'], b['res'], b['name'].strip()))
+    close = sorted(set(close))
+    P('X heavy-atom pairs <2.0 A non-adjacent residues (excl SG-SG):', len(close), close[:10])
+    sg = [(a['num']) for i, a in allat if a['name'].strip() == 'SG']
+    P('X Cys SG count', len(sg))
+    # omega
+    cis = []; omega_dev = []
+    for a, b in zip(nums, nums[1:]):
+        if b - a != 1: continue
+        w = dihedral(get(a, 'CA'), get(a, 'C'), get(b, 'N'), get(b, 'CA'))
+        if abs(w) < 30: cis.append((a, b, resname[b], round(w, 1)))
+        elif abs(w) < 150: omega_dev.append((a, b, round(w, 1)))
+    P('X cis peptides (|omega|<30):', cis, ' omega between 30 and 150:', omega_dev)
+    # bond lengths
+    nca = []; cac = []; co = []
+    for k, atoms in cres.items():
+        g = lambda n: next((x for x in atoms if x['name'].strip() == n), None)
+        N, CA, C, O = g('N'), g('CA'), g('C'), g('O')
+        if N and CA: nca.append((dist(N, CA), k[0]))
+        if CA and C: cac.append((dist(CA, C), k[0]))
+        if C and O: co.append((dist(C, O), k[0]))
+    def mm(L): return ('%.3f' % min(L)[0], min(L)[1], '%.3f' % max(L)[0], max(L)[1])
+    P('X N-CA min/max', mm(nca), ' CA-C', mm(cac), ' C-O', mm(co))
+    P('X N-CA outside 1.38-1.55:', [(r, round(d, 3)) for d, r in nca if not 1.38 <= d <= 1.55], ' CA-C outside 1.45-1.62:', [(r, round(d, 3)) for d, r in cac if not 1.45 <= d <= 1.62])
+    # bfactor / occ sanity
+    bs = [float(a['b']) for a in catoms]
+    P('X B-factor min/max/mean %.2f %.2f %.2f' % (min(bs), max(bs), sum(bs)/len(bs)))
+    # serials
+    ser = [int(a['serial']) for a in catoms]
+    P('X serials start', ser[0], 'consecutive:', ser == list(range(ser[0], ser[0] + len(ser))))
+    P('X coordinate range x %.1f..%.1f' % (min(a['x'] for a in catoms), max(a['x'] for a in catoms)))
+    P('X first 3 clean ATOM lines:'); [P('   ' + a['line']) for a in catoms[:3]]
+    P('X first SEQRES / TER / END:', repr(cseq[0]), repr(cter[0]), repr(cend[0]))
+
+P('=' * 20, 'CROSS-STATE')
+o, c = data['open'], data['closed']
+P('C3 numbers identical:', o['nums'] == c['nums'], REC['open']['numbers'] == REC['closed']['numbers'], ' built_ids identical:', REC['open']['built_ids'] == REC['closed']['built_ids'])
+P('C7 sequences identical:', o['cs'] == c['cs'], ' equal record seq (both):', o['cs'] == REC['open']['sequence'] == REC['closed']['sequence'] == c['cs'])
+mism = [i + 1 for i, (x, y) in enumerate(zip(o['cs'], c['cs'])) if x != y]
+P('C7 position mismatches:', mism)
+P('C9 built-id names equal across states (left-offset):', [x[2] for x in o['names_at']] == [x[2] for x in c['names_at']], ' (right-offset):', [x[3] for x in o['names_at']] == [x[3] for x in c['names_at']])
+P('C9 SEQRES names identical between states:', o['seqnames'] == c['seqnames'])
+# residue-wise resname identical
+P('X residue names identical position by position:', [v[0]['res'] for v in o['cres'].values()] == [v[0]['res'] for v in c['cres'].values()])
+open('/private/tmp/claude-501/s/413566201242/scratchpad/agentcheck08_murd/output.txt', 'w').write('\n'.join(out) + '\n')

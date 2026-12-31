@@ -1,0 +1,30 @@
+pair_or_protein,entries,rule_failed,detail
+human NTSR1 inactive vs active,7UL2:R vs 6OS9:R,rule 3 (identity >= 98%),7UL2 is an NTSR1/kappa-opioid-receptor ICL3 chimera (entity maps to P30989 + P41145); global-alignment identity 0.952 over 418 aligned
+human NTCP same-state control (Nb87),7PQG:A vs 22ER:A,rule 3 (identity >= 98%),thermostabilised construct of 7PQG differs from 22ER at 14 positions; identity 0.958
+human P-gp same-state control (elacridar+UIC2),8Y6H:A vs 8Y6I:A,rule-spirit (whole protein / fusion),passes metadata rules (2.49/2.54 A) but only 610 and 646 of 1534 residues modeled: both NBDs and the mNeonGreen fusion (res 1281-1534) unobserved; TMD-only model
+human P-gp (alt mover),9CR8:A vs 9CTG:A,runner-up (rule 5),passes all checks (worst res 3.8 vs 3.4 for 7A69/6C0V); state of ATPgS-bound 9CTG not verified from metadata
+human P-gp chimera entries,6QEE / 6FN1,rule 3 (same protein),human-mouse chimeric ABCB1HM constructs (6QEE entity has no P08183 mapping); not used
+human P-gp in ATP synthase complex,21JT / 21JS,rule 2 (one copy),two P-gp copies (chains p q) inside a dimeric insect ATP synthase assembly
+human CFTR control alt,6MSM:A vs 8V7Z:A,runner-up (undocumented substitutions),passes 98% (0.9965) but 8V7Z has 5 NBD1 substitutions S492P/S495P/A534P/I539T/R555K not listed in pdbx_mutation; 6MSM vs 7SVD (identical sequence) used instead
+human CFTR 9MXL,9MXL,rule 1 (PDB-format file),2.1 A but no PDB-format file (HEAD != 200)
+bovine MRP1 (alt mover),9LGC vs 9LGF,runner-up (state unverified),better resolution (2.95/3.01) but outward/NBD-dimer state of 9LGF not verifiable from metadata; 5UJ9/6BHU used (documented)
+human ATP13A2 (alt mover),7N74:A vs 7N70:A,runner-up (rule 5),worst res 2.8 vs 2.9 for chosen 7M5V/7M5X but 7N74 carries D508N; chose WT pair
+human OCT1 (alt mover),8JU0:A vs 8JTZ:A,runner-up (rule 5),same worst res (3.27); inward-occluded vs outward-partially-occluded is a smaller change than inward-open (8SC1) vs outward
+human VMAT2 (alt mover),8JSX:A vs 8JTC:A,runner-up (rule 5),WT but worst res 3.52 vs 3.17 for 8T69/8T6A
+human VMAT2 8UCJ-8UCP,8UCJ..8UCP,rule 2 (partners),human VMAT2 co-purified with Komagataella cytochrome c oxidase (9-11 subunit complex); not used
+human OCT3,7ZH0 / 7ZH6 / 7ZHA,rule 5 (one pair per family) + rule 4,same 30% cluster as OCT1 (2202_30) and all three entries are outward-facing (no mover)
+human GAT1 as mover,7Y7V vs 7Y7W,rule 4 (motion >= 1.5 A; unverified),inward-open vs inward-occluded: expected small global change; used as control family only (7Y7Z vs 7SK2)
+human PepT1 as mover,7PMX / 7PN1,rule 4 (no second state),only outward-open EM entries <= 4 A; used as control
+rat PepT2,7NQK,rule 5 / rule 3,different species from human PepT1 and same 30% cluster (6143_30)
+MFSD2A chicken vs mouse,7MJS vs 7N98,rule 3 (same UniProt / species),F1NCD6 (Gallus) vs Q9DA75 (Mus)
+human SERT 6DZV,6DZV,rule 1 (resolution),4.2 A
+human SERT 23BE / 9VWS / 9PNS,23BE / 9VWS / 9PNS,rule 1 (PDB-format file),no PDB-format file
+human SERT same-state control,7LIA vs 7LI9,rule 6 (same state unverified),5-HT in NaCl (outward) vs 5-HT in KCl: state of 7LI9 not determinable from metadata; dropped
+human NTCP 22EQ,22EQ,rule 1 (PDB-format file),no PDB-format file
+human GLP-1R,7RG9 and 60 EM entries,rule 4 (no second state),every EM GLP-1R entry <= 4 A is G-protein bound; the 'apo' 7RG9 still has Gs + Nb35 + scFv
+bovine adenylyl cyclase 9,6R3Q vs 6R4O,rule 1 (resolution) + length,6R4O is 4.2 A; both carry Galpha-s; AC9 1637 res
+human ABCA4,7LKP vs 7E7Q,rule 1 preference (length),2273/2317-residue chain far above 150-1300 preference; not pursued (would otherwise be a strong NBD-closure mover)
+human ABCA1,5XJY,rule 1 (resolution),4.1 A
+rabbit SERCA1a EM,9Z5S / 9Z5O,rule 2 / rule 1,9Z5S has two SERCA copies in assembly 1; 9Z5O has no PDB-format file
+SpCas9 Zhu 2019,6O0X / 6O0Y / 6O0Z,rule 5 (one pair per family),same family as chosen 7Z4L/7Z4J; per-entry states not resolvable from identical titles
+human NPC1 9DZ2 / 9NPR,9DZ2 / 9NPR,rule 2 (one copy),NPC1 domain C fragment (280 res) in 2-3 copies bound to viral glycoprotein

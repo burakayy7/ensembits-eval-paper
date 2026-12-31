@@ -1,0 +1,466 @@
+"""Independent check of the cleaned exp-05 input PDBs. Standard library only.
+PDB files are treated as data; nothing from them is executed."""
+import math, sys, collections, re
+
+CLEAN = "/Users/burakayyorgun/Documents/gitclones/simulations/data/inputs/ensembits-eval-05/"
+SRC = "/Users/burakayyorgun/Documents/gitclones/simulations/projects/ensembits-eval/data/04-single-chain-hinge/"
+PAIRS = {"lao": ("2LAO", "1LST"), "mbp": ("1OMP", "1ANF"),
+         "arf6": ("1E0S", "2J5X"), "livbp": ("1Z15", "1Z16")}
+
+THREE = dict(ALA="A", ARG="R", ASN="N", ASP="D", CYS="C", GLN="Q", GLU="E", GLY="G",
+             HIS="H", ILE="I", LEU="L", LYS="K", MET="M", PHE="F", PRO="P", SER="S",
+             THR="T", TRP="W", TYR="Y", VAL="V")
+AMINOISH = set(THREE) | {"MSE", "SEC", "PYL", "HID", "HIE", "HIP", "CYX", "CSO", "SEP",
+                         "TPO", "PTR", "KCX", "LLP", "ASX", "GLX", "UNK", "ORN", "NLE"}
+BB = ["N", "CA", "C", "O"]
+SC = dict(ALA=["CB"], ARG="CB CG CD NE CZ NH1 NH2".split(), ASN="CB CG OD1 ND2".split(),
+          ASP="CB CG OD1 OD2".split(), CYS="CB SG".split(), GLN="CB CG CD OE1 NE2".split(),
+          GLU="CB CG CD OE1 OE2".split(), GLY=[], HIS="CB CG ND1 CD2 CE1 NE2".split(),
+          ILE="CB CG1 CG2 CD1".split(), LEU="CB CG CD1 CD2".split(),
+          LYS="CB CG CD CE NZ".split(), MET="CB CG SD CE".split(),
+          PHE="CB CG CD1 CD2 CE1 CE2 CZ".split(), PRO="CB CG CD".split(),
+          SER="CB OG".split(), THR="CB OG1 CG2".split(),
+          TRP="CB CG CD1 CD2 NE1 CE2 CE3 CZ2 CZ3 CH2".split(),
+          TYR="CB CG CD1 CD2 CE1 CE2 CZ OH".split(), VAL="CB CG1 CG2".split())
+
+
+def parse(path, records=("ATOM", "HETATM")):
+    out = []
+    with open(path) as fh:
+        for ln, raw in enumerate(fh, 1):
+            line = raw.rstrip("\n")
+            rec = line[0:6].strip()
+            if rec not in records:
+                continue
+            d = dict(rec=rec, ln=ln, raw=line, serial=line[6:11], name=line[12:16].strip(),
+                     name4=line[12:16], alt=line[16], resn=line[17:20].strip(), chain=line[21],
+                     resseq=line[22:26], icode=line[26], xs=line[30:38], ys=line[38:46],
+                     zs=line[46:54], occs=line[54:60], bs=line[60:66], elem=line[76:78].strip())
+            try:
+                d["x"], d["y"], d["z"] = float(d["xs"]), float(d["ys"]), float(d["zs"])
+                d["occ"] = float(d["occs"]) if d["occs"].strip() else None
+                d["resi"] = int(d["resseq"])
+            except ValueError as e:
+                d["parse_error"] = str(e)
+            out.append(d)
+    return out
+
+
+def record_types(path):
+    c = collections.Counter()
+    with open(path) as fh:
+        for raw in fh:
+            c[raw[0:6].strip()] += 1
+    return c
+
+
+def dist(a, b):
+    return math.sqrt((a["x"] - b["x"]) ** 2 + (a["y"] - b["y"]) ** 2 + (a["z"] - b["z"]) ** 2)
+
+
+def dihedral(p0, p1, p2, p3):
+    def sub(a, b): return [a[i] - b[i] for i in range(3)]
+    def cross(a, b): return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
+    def dot(a, b): return sum(a[i]*b[i] for i in range(3))
+    P = [[p["x"], p["y"], p["z"]] for p in (p0, p1, p2, p3)]
+    b0, b1, b2 = sub(P[0], P[1]), sub(P[2], P[1]), sub(P[3], P[2])
+    n = math.sqrt(dot(b1, b1)); b1n = [v/n for v in b1]
+    v = [b0[i] - dot(b0, b1n)*b1n[i] for i in range(3)]
+    w = [b2[i] - dot(b2, b1n)*b1n[i] for i in range(3)]
+    x = dot(v, w); y = dot(cross(b1n, v), w)
+    return math.degrees(math.atan2(y, x))
+
+
+def residues(atoms):
+    """Ordered list of (key, resn, [atoms]) by first appearance."""
+    order, by = [], {}
+    for a in atoms:
+        k = (a["resi"], a["icode"])
+        if k not in by:
+            by[k] = (a["resn"], [])
+            order.append(k)
+        by[k][1].append(a)
+    return [(k, by[k][0], by[k][1]) for k in order]
+
+
+def first_altloc(atoms):
+    """keep first occurrence of each (resi, icode, name); return kept, dropped-second-altlocs"""
+    seen, kept, dropped = set(), [], []
+    for a in atoms:
+        k = (a["resi"], a["icode"], a["name"])
+        if k in seen:
+            dropped.append(a)
+            continue
+        seen.add(k)
+        kept.append(a)
+    return kept, dropped
+
+
+def nw(s, t):
+    """global alignment, +1 match, -1 mismatch, -2 gap. Returns list of (i or None, j or None)."""
+    n, m = len(s), len(t)
+    G = -2
+    S = [[0]*(m+1) for _ in range(n+1)]
+    for i in range(1, n+1): S[i][0] = i*G
+    for j in range(1, m+1): S[0][j] = j*G
+    for i in range(1, n+1):
+        for j in range(1, m+1):
+            S[i][j] = max(S[i-1][j-1] + (1 if s[i-1] == t[j-1] else -1), S[i-1][j]+G, S[i][j-1]+G)
+    i, j, out = n, m, []
+    while i > 0 or j > 0:
+        if i > 0 and j > 0 and S[i][j] == S[i-1][j-1] + (1 if s[i-1] == t[j-1] else -1):
+            out.append((i-1, j-1)); i -= 1; j -= 1
+        elif i > 0 and S[i][j] == S[i-1][j]+G:
+            out.append((i-1, None)); i -= 1
+        else:
+            out.append((None, j-1)); j -= 1
+    return out[::-1]
+
+
+def elem_from_name(name4):
+    # standard PDB convention for protein atoms: element right-justified in cols 13-14
+    e = name4[0:2].strip()
+    if e and e[0].isdigit():
+        e = e[1:]
+    return e
+
+
+def column_check(a):
+    L = a["raw"]
+    probs = []
+    if len(L) < 78: probs.append("short line len=%d" % len(L))
+    if L[0:6] != "ATOM  ": probs.append("rec field %r" % L[0:6])
+    if not L[6:11].strip().isdigit(): probs.append("serial %r" % L[6:11])
+    if L[11] != " ": probs.append("col12 not blank")
+    if a["alt"] != " ": probs.append("altloc %r" % a["alt"])
+    if not re.fullmatch(r"[A-Z]{3}", L[17:20]): probs.append("resname field %r" % L[17:20])
+    if L[20] != " ": probs.append("col21 not blank")
+    if not L[21].isalpha(): probs.append("chain %r" % L[21])
+    if not L[22:26].strip().lstrip("-").isdigit(): probs.append("resseq %r" % L[22:26])
+    if L[26] != " ": probs.append("icode %r" % L[26])
+    if L[27:30] != "   ": probs.append("cols28-30 not blank")
+    for s, e in ((30, 38), (38, 46), (46, 54)):
+        f = L[s:e]
+        if not re.fullmatch(r" *-?\d+\.\d{3}", f): probs.append("coord field %r" % f)
+    if not re.fullmatch(r" *-?\d+\.\d{2}", L[54:60]): probs.append("occ field %r" % L[54:60])
+    if not re.fullmatch(r" *-?\d+\.\d{2}", L[60:66]): probs.append("b field %r" % L[60:66])
+    if L[66:76].strip(): probs.append("cols67-76 not blank %r" % L[66:76])
+    el = L[76:78].strip()
+    if not el: probs.append("no element")
+    elif el != elem_from_name(a["name4"]): probs.append("element %r vs name %r" % (el, a["name4"]))
+    if a["name4"][0] != " " and len(el) == 1 and len(a["name"]) < 4:
+        probs.append("name not aligned %r" % a["name4"])
+    return probs
+
+
+def main():
+    report = collections.OrderedDict()
+    for prot, (oid, cid) in PAIRS.items():
+        print("#" * 78)
+        print("PROTEIN", prot, "open", oid, "closed", cid)
+        cleaned = {}
+        for state, pid in (("open", oid), ("closed", cid)):
+            cf = CLEAN + "%s_%s.pdb" % (prot, state)
+            sf = SRC + "%s/%s.pdb" % (pid, pid)
+            print("=" * 78)
+            print(cf, "<-", sf)
+            # ---------- check 1 ----------
+            rt = record_types(cf)
+            catoms = parse(cf, records=("ATOM", "HETATM"))
+            errs = [a for a in catoms if "parse_error" in a]
+            chains = collections.Counter(a["chain"] for a in catoms)
+            res = residues(catoms)
+            icodes = sorted({(a["resi"], a["icode"]) for a in catoms if a["icode"] != " "})
+            dup = []
+            for k, rn, al in res:
+                c = collections.Counter(a["name"] for a in al)
+                dup += [(k, rn, n) for n, v in c.items() if v > 1]
+            hyd = [a for a in catoms if a["elem"] in ("H", "D")]
+            hyd_name = [a for a in catoms if a["name"][0] in "H" and a["elem"] == "" ]
+            colp = collections.Counter()
+            colex = {}
+            for a in catoms:
+                for p in column_check(a):
+                    key = p.split(" ")[0] + " " + p.split(" ")[1] if " " in p else p
+                    colp[p] += 1
+                    colex.setdefault(p, a["raw"])
+            occs = collections.Counter(a["occs"] for a in catoms)
+            # serials
+            serials = [int(a["serial"]) for a in catoms]
+            monotone = all(serials[i] < serials[i+1] for i in range(len(serials)-1))
+            # residues contiguous in file (no residue appearing twice in non-adjacent blocks)
+            blocks = []
+            for a in catoms:
+                k = (a["resi"], a["icode"])
+                if not blocks or blocks[-1] != k:
+                    blocks.append(k)
+            interleaved = len(blocks) != len(set(blocks))
+            print("CHECK1 record types:", dict(rt))
+            print("  chains:", dict(chains), " residues:", len(res), " atoms:", len(catoms),
+                  " parse errors:", len(errs))
+            print("  insertion codes:", icodes or "none", " duplicated names:", dup or "none")
+            print("  hydrogens (element H/D):", len(hyd), " occupancy values:", dict(occs))
+            print("  serial monotone:", monotone, " first/last serial:", serials[0], serials[-1],
+                  " residue blocks interleaved:", interleaved)
+            print("  column problems:", dict(colp) or "none")
+            for p, ex in colex.items():
+                print("    e.g.", p, "|", ex)
+            # ---------- check 2 ----------
+            satoms_all = parse(sf)
+            s_atomA = [a for a in satoms_all if a["rec"] == "ATOM" and a["chain"] == "A"]
+            # MODEL records?
+            src_rt = record_types(sf)
+            s_kept, s_alt2 = first_altloc(s_atomA)
+            altids = collections.Counter(a["alt"] for a in s_atomA if a["alt"] != " ")
+            first_alt_ids = collections.Counter(a["alt"] for a in s_kept if a["alt"] != " ")
+            # altloc residues where resname differs among altlocs (microheterogeneity)
+            resn_by_res = collections.defaultdict(set)
+            for a in s_atomA:
+                resn_by_res[(a["resi"], a["icode"])].add(a["resn"])
+            micro = {k: v for k, v in resn_by_res.items() if len(v) > 1}
+            sidx = {(a["resi"], a["icode"], a["name"]): a for a in s_kept}
+            mism_coord, mism_meta, notfound = [], [], []
+            for a in catoms:
+                k = (a["resi"], a["icode"], a["name"])
+                s = sidx.get(k)
+                if s is None:
+                    notfound.append(a); continue
+                if (a["xs"], a["ys"], a["zs"]) != (s["xs"], s["ys"], s["zs"]):
+                    mism_coord.append((a, s))
+                meta = []
+                if a["resn"] != s["resn"]: meta.append("resn %s/%s" % (a["resn"], s["resn"]))
+                if a["bs"] != s["bs"]: meta.append("B %s/%s" % (a["bs"], s["bs"]))
+                if a["elem"] != s["elem"]: meta.append("elem %s/%s" % (a["elem"], s["elem"]))
+                if a["name4"] != s["name4"]: meta.append("name4 %r/%r" % (a["name4"], s["name4"]))
+                if meta: mism_meta.append((k, meta))
+            ckeys = {(a["resi"], a["icode"], a["name"]) for a in catoms}
+            kept_res = {(a["resi"], a["icode"]) for a in catoms}
+            dropped_kept_res, dropped_other_res = [], collections.OrderedDict()
+            for s in s_kept:
+                k = (s["resi"], s["icode"], s["name"])
+                if k in ckeys: continue
+                if (s["resi"], s["icode"]) in kept_res:
+                    dropped_kept_res.append(s)
+                else:
+                    dropped_other_res.setdefault((s["resi"], s["icode"], s["resn"]), 0)
+                    dropped_other_res[(s["resi"], s["icode"], s["resn"])] += 1
+            src_occ_zero = [s for s in s_kept if (s["resi"], s["icode"], s["name"]) in ckeys
+                            and s["occ"] is not None and s["occ"] <= 0.0]
+            src_occ_part = [s for s in s_kept if (s["resi"], s["icode"], s["name"]) in ckeys
+                            and s["occ"] is not None and 0 < s["occ"] < 1.0]
+            het = [a for a in satoms_all if a["rec"] == "HETATM"]
+            hetres = collections.OrderedDict()
+            for a in het:
+                hetres.setdefault((a["chain"], a["resn"], a["resi"], a["icode"]), 0)
+                hetres[(a["chain"], a["resn"], a["resi"], a["icode"])] += 1
+            carried = {(a["resn"], a["resi"]) for a in catoms}
+            het_notcarried = collections.Counter()
+            het_aa = []
+            for (ch, rn, ri, ic), n in hetres.items():
+                if (rn, ri) not in carried:
+                    het_notcarried[(ch, rn)] += 1
+                if ch == "A" and rn in AMINOISH:
+                    het_aa.append((ch, rn, ri, ic, n))
+            print("CHECK2 source records: MODEL=%d ATOM=%d HETATM=%d; source chain-A ATOM atoms=%d"
+                  % (src_rt.get("MODEL", 0), src_rt.get("ATOM", 0), src_rt.get("HETATM", 0), len(s_atomA)))
+            print("  source altloc ids (all chain-A ATOM):", dict(altids),
+                  " first-altloc ids kept:", dict(first_alt_ids), " second altlocs dropped:", len(s_alt2))
+            if s_alt2:
+                altres = sorted({(a["resi"], a["resn"]) for a in s_alt2})
+                print("   altloc residues:", altres)
+            # what altloc did the cleaned file keep (by coordinate match) & occupancy of kept altloc
+            altdetail = []
+            for s in s_kept:
+                if s["alt"] != " " and (s["resi"], s["icode"], s["name"]) in ckeys:
+                    others = [o for o in s_alt2 if (o["resi"], o["icode"], o["name"]) == (s["resi"], s["icode"], s["name"])]
+                    if others and any(o["occ"] > s["occ"] for o in others):
+                        altdetail.append((s["resi"], s["resn"], s["name"], s["alt"], s["occ"],
+                                          [(o["alt"], o["occ"]) for o in others]))
+            if altdetail:
+                print("   kept first altloc had LOWER occupancy than another altloc at:", len(altdetail), "atoms")
+                for x in altdetail[:12]: print("    ", x)
+            print("  microheterogeneity (resname differs by altloc):", micro or "none")
+            print("  cleaned atoms not found in source chain A:", len(notfound),
+                  [(a["resi"], a["resn"], a["name"]) for a in notfound[:10]])
+            print("  coordinate mismatches:", len(mism_coord))
+            for a, s in mism_coord[:10]:
+                print("    ", a["resi"], a["resn"], a["name"], a["xs"], a["ys"], a["zs"], "| src",
+                      s["xs"], s["ys"], s["zs"], s["alt"])
+            print("  metadata mismatches (resn/B/elem/name field):", len(mism_meta), mism_meta[:5])
+            print("  source atoms dropped from KEPT residues (excluding 2nd altlocs):", len(dropped_kept_res),
+                  [(s["resi"], s["resn"], s["name"], s["alt"]) for s in dropped_kept_res[:20]])
+            print("  source residues not kept at all (chain A ATOM):",
+                  list(dropped_other_res.items()) or "none")
+            print("  kept atoms with source occupancy 0:", len(src_occ_zero),
+                  [(s["resi"], s["resn"], s["name"]) for s in src_occ_zero[:20]])
+            print("  kept atoms with source partial occupancy (0<occ<1):", len(src_occ_part))
+            print("  source HETATM residues (chain,resn,resi):",
+                  [(k[0], k[1], k[2], n) for k, n in hetres.items() if k[1] != "HOH"],
+                  " HOH count:", sum(1 for k in hetres if k[1] == "HOH"))
+            print("  HETATM residue names NOT carried over:", dict(het_notcarried))
+            print("  HETATM with amino-acid names in chain A:", het_aa or "none")
+            # other chains in source
+            other_chains = collections.Counter(a["chain"] for a in satoms_all if a["rec"] == "ATOM" and a["chain"] != "A")
+            print("  source ATOM records in other chains:", dict(other_chains) or "none")
+            cleaned[state] = dict(atoms=catoms, res=res, src_kept=s_kept, pid=pid)
+
+        # ---------- check 3 ----------
+        print("=" * 78)
+        print("CHECK3", prot)
+        seqs = {}
+        for state in ("open", "closed"):
+            res = cleaned[state]["res"]
+            seq = "".join(THREE.get(rn, "X") for k, rn, al in res)
+            seqs[state] = seq
+            nums = [k[0] for k, rn, al in res]
+            gaps = [(nums[i], nums[i+1]) for i in range(len(nums)-1) if nums[i+1] - nums[i] != 1]
+            breaks, long_pb = [], []
+            for i in range(len(res)-1):
+                a = {x["name"]: x for x in res[i][2]}; b = {x["name"]: x for x in res[i+1][2]}
+                if "C" not in a or "N" not in b:
+                    breaks.append((res[i][0][0], res[i+1][0][0], "missing C or N")); continue
+                d = dist(a["C"], b["N"])
+                if d > 2.0: breaks.append((res[i][0][0], res[i+1][0][0], round(d, 2)))
+                elif d > 1.45 or d < 1.2: long_pb.append((res[i][0][0], res[i+1][0][0], round(d, 3)))
+            print("  %s: n_res=%d first=%s%d last=%s%d numbering gaps=%s" % (
+                state, len(res), res[0][1], res[0][0][0], res[-1][1], res[-1][0][0], gaps or "none"))
+            print("     chain breaks (C-N > 2.0 A):", breaks or "none",
+                  " unusual peptide C-N (outside 1.20-1.45):", long_pb or "none")
+            # also compare source full chain sequence alignment
+        o, c = cleaned["open"], cleaned["closed"]
+        print("  sequences identical:", seqs["open"] == seqs["closed"], " len open/closed:",
+              len(seqs["open"]), len(seqs["closed"]))
+        if seqs["open"] != seqs["closed"]:
+            diffs = [(i, o["res"][i][0][0], o["res"][i][1], c["res"][i][0][0], c["res"][i][1])
+                     for i in range(min(len(o["res"]), len(c["res"]))) if seqs["open"][i] != seqs["closed"][i]]
+            print("   diffs:", diffs[:20])
+        numsame = all(o["res"][i][0] == c["res"][i][0] for i in range(min(len(o["res"]), len(c["res"]))))
+        print("  residue numbering identical position-by-position:", numsame)
+        print("  open seq:  ", seqs["open"])
+        # independent alignment of the full source chains (first altloc, ATOM chain A)
+        sres = {}
+        for state in ("open", "closed"):
+            sres[state] = residues(cleaned[state]["src_kept"])
+        so = "".join(THREE.get(rn, "X") for k, rn, al in sres["open"])
+        sc = "".join(THREE.get(rn, "X") for k, rn, al in sres["closed"])
+        aln = nw(so, sc)
+        shared = [(i, j) for i, j in aln if i is not None and j is not None]
+        mism = [(sres["open"][i][0][0], so[i], sres["closed"][j][0][0], sc[j]) for i, j in shared if so[i] != sc[j]]
+        gaps_o = [sres["open"][i][0][0] for i, j in aln if j is None]
+        gaps_c = [sres["closed"][j][0][0] for i, j in aln if i is None]
+        print("  source chain lengths open/closed: %d/%d; NW aligned pairs=%d mismatches=%s" %
+              (len(so), len(sc), len(shared), mism or "none"))
+        print("  source residues unaligned: open", gaps_o or "none", " closed", gaps_c or "none")
+        exp_o = [sres["open"][i][0] for i, j in shared if so[i] == sc[j]]
+        exp_c = [sres["closed"][j][0] for i, j in shared if so[i] == sc[j]]
+        got_o = [k for k, rn, al in o["res"]]; got_c = [k for k, rn, al in c["res"]]
+        print("  kept set == aligned identical pairs: open", exp_o == got_o, " closed", exp_c == got_c)
+
+        # ---------- check 4 ----------
+        print("=" * 78)
+        print("CHECK4", prot)
+        for state in ("open", "closed"):
+            res = cleaned[state]["res"]
+            miss, extra, nonstd = [], [], []
+            for idx, (k, rn, al) in enumerate(res):
+                names = {a["name"] for a in al}
+                if rn not in SC:
+                    nonstd.append((k[0], rn)); continue
+                want = BB + SC[rn]
+                m = [n for n in want if n not in names]
+                if m: miss.append((k[0], rn, m))
+                ok = set(want) | ({"OXT"} if idx == len(res) - 1 else set())
+                ex = sorted(names - ok)
+                if ex: extra.append((k[0], rn, ex))
+            print("  %s: residues missing heavy atoms: %d" % (state, len(miss)))
+            for x in miss: print("     ", x)
+            print("     nonstandard residue names:", nonstd or "none", " unexpected atom names:", extra or "none")
+            last = {a["name"] for a in res[-1][2]}
+            print("     terminal residues: N-term %s%d, C-term %s%d has OXT=%s" % (
+                res[0][1], res[0][0][0], res[-1][1], res[-1][0][0], "OXT" in last))
+
+        # ---------- check 5 ----------
+        print("=" * 78)
+        print("CHECK5", prot)
+        for state in ("open", "closed"):
+            res = cleaned[state]["res"]
+            atoms = cleaned[state]["atoms"]
+            # cis peptides / omega
+            cis, odd = [], []
+            for i in range(len(res)-1):
+                a = {x["name"]: x for x in res[i][2]}; b = {x["name"]: x for x in res[i+1][2]}
+                if all(n in a for n in ("CA", "C")) and all(n in b for n in ("N", "CA")):
+                    w = dihedral(a["CA"], a["C"], b["N"], b["CA"])
+                    if abs(w) < 30: cis.append((res[i][1] + str(res[i][0][0]), res[i+1][1] + str(res[i+1][0][0]), round(w, 1)))
+                    elif abs(w) < 150: odd.append((res[i][1] + str(res[i][0][0]), res[i+1][1] + str(res[i+1][0][0]), round(w, 1)))
+            # chirality: improper N-CA-C-CB; L-amino acids give ~ +34 deg for dihedral(N,C,CA,CB)? use CA-centred
+            dres = []
+            for k, rn, al in res:
+                a = {x["name"]: x for x in al}
+                if rn != "GLY" and all(n in a for n in ("N", "CA", "C", "CB")):
+                    # signed volume (N-CA) x (C-CA) . (CB-CA): negative for L in this convention? compute and report outliers
+                    def v(p): return [p["x"]-a["CA"]["x"], p["y"]-a["CA"]["y"], p["z"]-a["CA"]["z"]]
+                    n_, c_, b_ = v(a["N"]), v(a["C"]), v(a["CB"])
+                    cr = [n_[1]*c_[2]-n_[2]*c_[1], n_[2]*c_[0]-n_[0]*c_[2], n_[0]*c_[1]-n_[1]*c_[0]]
+                    vol = sum(cr[i]*b_[i] for i in range(3))
+                    dres.append((k[0], rn, vol))
+            signs = collections.Counter(1 if x[2] > 0 else -1 for x in dres)
+            major = signs.most_common(1)[0][0] if signs else 0
+            minority = [(r, n, round(v, 2)) for r, n, v in dres if (1 if v > 0 else -1) != major]
+            # close contacts via grid
+            cell = 3.0
+            grid = collections.defaultdict(list)
+            for idx, a in enumerate(atoms):
+                grid[(int(math.floor(a["x"]/cell)), int(math.floor(a["y"]/cell)), int(math.floor(a["z"]/cell)))].append(idx)
+            resindex = {}
+            for ri, (k, rn, al) in enumerate(res):
+                for a in al: resindex[id(a)] = ri
+            overlaps, clashes = [], []
+            ss = []
+            for (gx, gy, gz), lst in grid.items():
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        for dz in (-1, 0, 1):
+                            other = grid.get((gx+dx, gy+dy, gz+dz))
+                            if not other: continue
+                            for i in lst:
+                                for j in other:
+                                    if j <= i: continue
+                                    a, b = atoms[i], atoms[j]
+                                    d = dist(a, b)
+                                    if d < 0.5:
+                                        overlaps.append((a["resi"], a["resn"], a["name"], b["resi"], b["resn"], b["name"], round(d, 3)))
+                                    ri, rj = resindex[id(a)], resindex[id(b)]
+                                    if a["name"] == "SG" and b["name"] == "SG" and d < 3.0:
+                                        ss.append((a["resi"], b["resi"], round(d, 2)))
+                                        continue
+                                    if abs(ri - rj) >= 2 and d < 2.2:
+                                        clashes.append((a["resi"], a["resn"], a["name"], b["resi"], b["resn"], b["name"], round(d, 2)))
+                                    if abs(ri - rj) == 1 and d < 2.2 and not ({a["name"], b["name"]} == {"C", "N"}):
+                                        # adjacent residues: only C-N bonded
+                                        if not (a["name"] in ("C", "O", "CA") and b["name"] in ("N", "CA", "CD", "H")):
+                                            clashes.append(("adj", a["resi"], a["resn"], a["name"], b["resi"], b["resn"], b["name"], round(d, 2)))
+            # bond-length sanity within residues: backbone N-CA, CA-C, C-O
+            badbond = []
+            for k, rn, al in res:
+                a = {x["name"]: x for x in al}
+                for p, q, lo, hi in (("N", "CA", 1.35, 1.6), ("CA", "C", 1.4, 1.65), ("C", "O", 1.1, 1.35), ("CA", "CB", 1.4, 1.65)):
+                    if p in a and q in a:
+                        d = dist(a[p], a[q])
+                        if not lo <= d <= hi: badbond.append((k[0], rn, p, q, round(d, 3)))
+            his = sorted({rn for k, rn, al in res if rn.startswith("HI") or rn in ("HID", "HIE", "HIP")})
+            bvals = [float(a["bs"]) for a in atoms]
+            print("  %s: cis peptides: %s" % (state, cis or "none"))
+            print("     non-trans/non-cis omega (30-150 deg):", odd or "none")
+            print("     CA chirality signs:", dict(signs), " minority-handed residues:", minority or "none")
+            print("     atoms overlapping (<0.5 A):", overlaps or "none")
+            print("     heavy-atom close contacts <2.2 A (non-bonded):", clashes or "none")
+            print("     SG-SG < 3.0 A:", ss or "none")
+            print("     backbone bond lengths out of range:", badbond or "none")
+            print("     HIS names:", his, " B range: %.2f-%.2f" % (min(bvals), max(bvals)))
+            elems = collections.Counter(a["elem"] for a in atoms)
+            print("     elements:", dict(elems))
+
+
+if __name__ == "__main__":
+    main()

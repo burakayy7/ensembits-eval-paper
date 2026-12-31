@@ -1,0 +1,92 @@
+{
+ "all_stable": true,
+ "budget_usd": 35.0,
+ "hourly_rate_usd": 0.8048,
+ "overhead_usd": 0.5,
+ "passes": true,
+ "projected_hours_each_state_at_own_speed": 15.34,
+ "projected_hours_gate": 18.85,
+ "real_total_cost_usd_each_state_at_own_speed": 12.84,
+ "real_total_cost_usd_gate": 15.67,
+ "states": {
+  "1AKE": {
+   "atoms": 19959,
+   "delta_T_4fs_minus_2fs_K": -0.007,
+   "delta_potential_4fs_minus_2fs_kJ_mol": -162.0,
+   "equilibration_wall_s": 22.2,
+   "frame0_rmsd_1ake_A": 0.6505,
+   "frame0_rmsd_4ake_A": 7.2429,
+   "ns_per_day_4fs_timed": 859.6,
+   "platform": {
+    "CudaCompiler": "",
+    "DeviceIndex": "0",
+    "DeviceName": "NVIDIA L4",
+    "Precision": "mixed",
+    "atoms": 19959,
+    "constraints": 18269,
+    "numpy": "2.4.6",
+    "openmm": "8.6.1",
+    "platform": "CUDA",
+    "python": "3.11.18"
+   },
+   "stable_by_rule": true,
+   "timed_mean_T_K": 311.16,
+   "timed_seconds": 30.2,
+   "tolerance_potential_kJ_mol": 784.0,
+   "windows_20ps": {
+    "2fs": {
+     "mean_T_K": 311.4670030249762,
+     "mean_potential_kJ_mol": -259376.97727731094,
+     "samples": 20,
+     "sd_potential_kJ_mol": 482.39238113785933
+    },
+    "4fs": {
+     "mean_T_K": 311.459812160008,
+     "mean_potential_kJ_mol": -259538.94474640506,
+     "samples": 20,
+     "sd_potential_kJ_mol": 731.799310141799
+    }
+   }
+  },
+  "4AKE": {
+   "atoms": 37202,
+   "delta_T_4fs_minus_2fs_K": 1.219,
+   "delta_potential_4fs_minus_2fs_kJ_mol": 557.5,
+   "equilibration_wall_s": 33.8,
+   "frame0_rmsd_1ake_A": 7.1994,
+   "frame0_rmsd_4ake_A": 0.6902,
+   "ns_per_day_4fs_timed": 534.7,
+   "platform": {
+    "CudaCompiler": "",
+    "DeviceIndex": "0",
+    "DeviceName": "NVIDIA L4",
+    "Precision": "mixed",
+    "atoms": 37202,
+    "constraints": 35480,
+    "numpy": "2.4.6",
+    "openmm": "8.6.1",
+    "platform": "CUDA",
+    "python": "3.11.18"
+   },
+   "stable_by_rule": true,
+   "timed_mean_T_K": 310.86,
+   "timed_seconds": 60.6,
+   "tolerance_potential_kJ_mol": 1128.0,
+   "windows_20ps": {
+    "2fs": {
+     "mean_T_K": 309.7140414097656,
+     "mean_potential_kJ_mol": -499198.0828227123,
+     "samples": 20,
+     "sd_potential_kJ_mol": 949.2415146083728
+    },
+    "4fs": {
+     "mean_T_K": 310.93322316713454,
+     "mean_potential_kJ_mol": -498640.5674370083,
+     "samples": 20,
+     "sd_potential_kJ_mol": 830.318596283591
+    }
+   }
+  }
+ },
+ "total_ns": 420.0
+}

@@ -1,0 +1,268 @@
+"""Step 4: G0, C1, C2, the drift labels, R3, the clearance rule and the box,
+all from my own per-frame arrays. No stored result is read here."""
+import glob
+import json
+import os
+import sys
+from itertools import combinations
+
+import numpy as np
+import mdtraj
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lib13b
+
+ROOT = "<REPO_ROOT>"
+PROJ = ROOT + "/projects/ensembits-eval"
+OUT = os.path.dirname(os.path.abspath(__file__))
+
+FOLDERS = {
+    "4AKE_r1": PROJ + "/data/12-adk-explicit-validation/frames/raw/4AKE_r1.d/4AKE_r1",
+    "4AKE_r2": PROJ + "/data/12-adk-explicit-validation/frames/raw/4AKE_r2.d/4AKE_r2",
+    "4AKE_r3": PROJ + "/data/12-adk-explicit-validation/frames/raw/4AKE_r3.d/4AKE_r3",
+    "1AKE_r1": PROJ + "/data/13-adk-1ake-largebox/frames/raw/1AKE_r1.d/1AKE_r1",
+    "1AKE_r2": PROJ + "/data/13-adk-1ake-largebox/frames/raw/1AKE_r2.d/1AKE_r2",
+    "1AKE_r3": PROJ + "/data/13-adk-1ake-largebox/frames/raw/1AKE_r3.d/1AKE_r3",
+}
+NAMES = ["4AKE_r1", "4AKE_r2", "4AKE_r3", "1AKE_r1", "1AKE_r2", "1AKE_r3"]
+TRIM = 5
+STAY_OWN, STAY_GAP, STAY_START = 0.90, 1.25, 0.5
+FRAMES_BETWEEN = 10
+WINDOWS = {"H0.2": (0, 20), "H10": (0, 1000), "H25": (0, 2500), "H70": (0, 7000)}
+for k in range(1, 8):
+    WINDOWS[f"B{k}"] = (1000 * (k - 1), 1000 * k)
+
+
+def clearance_label(minimum_nm):
+    if minimum_nm is None or not np.isfinite(minimum_nm):
+        return "not_measured"
+    if minimum_nm >= 1.2:
+        return "clean"
+    if minimum_nm >= 1.0:
+        return "contact_warning"
+    return "incomplete"
+
+
+def main():
+    refs = np.load(OUT + "/my_refs.npz")
+    ca4, ca1 = refs["ca_4AKE"], refs["ca_1AKE"]
+    own_ref = {"4AKE": ca4, "1AKE": ca1}
+    other_ref = {"4AKE": ca1, "1AKE": ca4}
+    out = {"constants": {"STAY_OWN": STAY_OWN, "STAY_GAP": STAY_GAP,
+                         "STAY_START": STAY_START, "STAY_TRIM": TRIM,
+                         "frames_between": FRAMES_BETWEEN},
+           "crystal_rmsd_all214_A": lib13b.kabsch_rmsd(ca4, ca1),
+           "crystal_rmsd_trim_A": lib13b.kabsch_rmsd(ca4[TRIM:-TRIM],
+                                                     ca1[TRIM:-TRIM])}
+
+    # ---- G0, from frame0.pdb ------------------------------------------------
+    g0 = {}
+    for name in NAMES:
+        state = name.split("_")[0]
+        frame0 = mdtraj.load(FOLDERS[name] + "/frame0.pdb")
+        ca = frame0.xyz[0][frame0.topology.select("name CA")] * 10.0
+        to_own = lib13b.kabsch_rmsd(ca, own_ref[state])
+        to_other = lib13b.kabsch_rmsd(ca, other_ref[state])
+        g0[name] = {"rmsd_own_A": to_own, "rmsd_other_A": to_other,
+                    "rg_ca_A": lib13b.radius_of_gyration(ca),
+                    "nearer_own": bool(to_own < to_other),
+                    "within_2A": bool(to_own <= 2.0),
+                    "passes": bool(to_own < to_other and to_own <= 2.0),
+                    "rmsd_4ake_A": lib13b.kabsch_rmsd(ca, ca4),
+                    "rmsd_1ake_A": lib13b.kabsch_rmsd(ca, ca1)}
+    out["g0"] = g0
+    out["g0_all_pass"] = all(v["passes"] for v in g0.values())
+
+    # ---- per-frame arrays ---------------------------------------------------
+    data = {name: dict(np.load(OUT + "/frames_" + name + ".npz"))
+            for name in NAMES}
+
+    # runner table against mine
+    runner = {}
+    for name in NAMES:
+        d = data[name]
+        entry = {
+            "worst_abs_diff_rmsd_4ake_A": float(np.abs(d["rmsd4_A"] - d["runner_rmsd_4ake_A"]).max()),
+            "worst_abs_diff_rmsd_1ake_A": float(np.abs(d["rmsd1_A"] - d["runner_rmsd_1ake_A"]).max()),
+            "worst_abs_diff_rg_A": float(np.abs(d["rg_A"] - d["runner_rg_ca_A"]).max()),
+            "worst_abs_diff_volume_nm3": float(np.abs(d["volume_nm3"] - d["runner_volume_nm3"]).max()),
+            "worst_rel_diff_volume": float((np.abs(d["volume_nm3"] - d["runner_volume_nm3"])
+                                            / d["runner_volume_nm3"]).max()),
+        }
+        for key in ("rmsd_4ake_A", "rmsd_1ake_A", "rg_ca_A"):
+            entry["runner_" + key + "_decimals"] = 4
+        runner[name] = entry
+    out["runner_table_vs_mine"] = runner
+
+    # ---- R3 -----------------------------------------------------------------
+    r3 = {}
+    for name in NAMES:
+        d = data[name]
+        t_ps = d["t_ps"]
+        temperature = d["runner_T_K"]
+        volume = d["runner_volume_nm3"]
+        early_in = (t_ps >= 10000) & (t_ps <= 20000)
+        late_in = (t_ps >= 60000) & (t_ps <= 70000)
+        early_ex = (t_ps > 10000) & (t_ps <= 20000)
+        late_ex = (t_ps > 60000) & (t_ps <= 70000)
+        drift_in = abs(volume[late_in].mean() / volume[early_in].mean() - 1.0)
+        drift_ex = abs(volume[late_ex].mean() / volume[early_ex].mean() - 1.0)
+        finite = all(bool(np.isfinite(d[key]).all()) for key in
+                     ("ca_A", "rmsd4_A", "rmsd1_A", "rg_A", "clearance_nm",
+                      "edge_nm", "volume_nm3", "runner_T_K",
+                      "runner_potential_kJ_mol", "runner_volume_nm3"))
+        mean_t = float(temperature.mean())
+        r3[name] = {
+            "frames": int(len(t_ps)),
+            "completed": bool(len(t_ps) == 7000),
+            "mean_T_K": mean_t,
+            "T_within_310_pm_2": bool(abs(mean_t - 310.0) <= 2.0),
+            "T_min_K": float(temperature.min()), "T_max_K": float(temperature.max()),
+            "volume_mean_10_20ns_nm3": float(volume[early_in].mean()),
+            "volume_mean_60_70ns_nm3": float(volume[late_in].mean()),
+            "volume_drift_fraction": float(drift_in),
+            "volume_drift_fraction_exclusive_bounds": float(drift_ex),
+            "volume_drift_within_3pc": bool(drift_in <= 0.03),
+            "volume_full_range_over_mean": float((volume.max() - volume.min())
+                                                 / volume.mean()),
+            "finite": finite,
+            "mean_edge_nm": float(d["edge_nm"].mean()),
+            "edge_min_nm": float(d["edge_nm"].min()),
+            "edge_max_nm": float(d["edge_nm"].max()),
+            "passes": bool(len(t_ps) == 7000 and abs(mean_t - 310.0) <= 2.0
+                           and drift_in <= 0.03 and finite),
+        }
+    out["r3"] = r3
+    out["r3_all_pass"] = all(v["passes"] for v in r3.values())
+
+    # temperature from the extras' kinetic energy (12b only)
+    gas = 0.00831446261815324
+    dof = 100345
+    extras = {}
+    for name in NAMES:
+        files = sorted(glob.glob(FOLDERS[name] + "/extra_*.npz"))
+        if not files:
+            extras[name] = {"present": False}
+            continue
+        kinetic, times = [], []
+        for path in files:
+            with np.load(path, allow_pickle=False) as handle:
+                kinetic.append(handle["kinetic_kj_mol"])
+                times.append(handle["t_ps"])
+        kinetic = np.concatenate(kinetic)
+        times = np.concatenate(times)
+        temperature = 2.0 * kinetic / (dof * gas)
+        extras[name] = {
+            "present": True, "n": int(kinetic.size),
+            "t_matches_tsv": bool(np.array_equal(times, data[name]["t_ps"])),
+            "mean_T_from_KE_K": float(temperature.mean()),
+            "mean_T_from_tsv_K": float(data[name]["runner_T_K"].mean()),
+            "difference_K": float(temperature.mean()
+                                  - data[name]["runner_T_K"].mean()),
+            "max_abs_per_frame_difference_K":
+                float(np.abs(temperature - data[name]["runner_T_K"]).max()),
+            "dof_used": dof,
+        }
+    out["temperature_from_extras"] = extras
+
+    # ---- clearance ----------------------------------------------------------
+    clearance = {}
+    for name in NAMES:
+        d = data[name]
+        cl = d["clearance_nm"]
+        t_ps = d["t_ps"]
+        entry = {"min_nm": float(cl.min()),
+                 "argmin_frame": int(cl.argmin()),
+                 "argmin_t_ps": float(t_ps[cl.argmin()]),
+                 "argmin_t_ns": float(t_ps[cl.argmin()] / 1000.0),
+                 "n_below_1.2": int((cl < 1.2).sum()),
+                 "n_below_1.0": int((cl < 1.0).sum()),
+                 "max_nm": float(cl.max()),
+                 "mean_nm": float(cl.mean()),
+                 "label_H70": clearance_label(float(cl.min())),
+                 "windows": {}}
+        for window, (start, stop) in WINDOWS.items():
+            piece = cl[start:stop]
+            entry["windows"][window] = {
+                "min_nm": float(piece.min()),
+                "argmin_t_ns": float(t_ps[start + int(piece.argmin())] / 1000.0),
+                "n_below_1.2": int((piece < 1.2).sum()),
+                "n_below_1.0": int((piece < 1.0).sum()),
+                "n_frames": int(piece.size),
+                "label": clearance_label(float(piece.min()))}
+        clearance[name] = entry
+    out["clearance"] = clearance
+    out["clearance_window_label"] = {
+        window: {name: clearance[name]["windows"][window]["label"] for name in NAMES}
+        for window in WINDOWS}
+
+    # ---- C1, C2, labels -----------------------------------------------------
+    layer_a = {}
+    for window, (start, stop) in WINDOWS.items():
+        per_replica = {}
+        trimmed = {}
+        for name in NAMES:
+            state = name.split("_")[0]
+            d = data[name]
+            d_own = (d["rmsd4_trim_A"] if state == "4AKE" else d["rmsd1_trim_A"])[start:stop]
+            d_other = (d["rmsd1_trim_A"] if state == "4AKE" else d["rmsd4_trim_A"])[start:stop]
+            share = float((d_own < d_other).mean())
+            tail = min(1000, d_own.size)
+            share_other_tail = float((d_other[-tail:] < d_own[-tail:]).mean())
+            holds = share >= STAY_OWN
+            crosses = share_other_tail >= STAY_OWN
+            label = "holds" if holds else ("crosses" if crosses else "mixed")
+            per_replica[name] = {
+                "closer_to_own_start": share,
+                "median_from_own_start_A": float(np.median(d_own)),
+                "median_from_other_start_A": float(np.median(d_other)),
+                "first_frame_from_own_A": float(d_own[0]),
+                "last_frame_from_own_A": float(d_own[-1]),
+                "share_nearer_other_last10ns": share_other_tail,
+                "tail_frames": tail,
+                "label": label}
+            trimmed[name] = d["ca_A"][start:stop, TRIM:-TRIM].astype(np.float64)
+        pick = {name: lib13b.choose_frames_even(stop - start, FRAMES_BETWEEN)
+                for name in NAMES}
+        cross, within = [], []
+        for first in NAMES:
+            for second in NAMES:
+                if first.split("_")[0] == "1AKE" and second.split("_")[0] == "4AKE":
+                    cross += [lib13b.kabsch_rmsd(trimmed[first][i], trimmed[second][j])
+                              for i in pick[first] for j in pick[second]]
+        for first, second in combinations(NAMES, 2):
+            if first.split("_")[0] == second.split("_")[0]:
+                within += [lib13b.kabsch_rmsd(trimmed[first][i], trimmed[second][j])
+                           for i in pick[first] for j in pick[second]]
+        between_median = float(np.median(cross))
+        within_median = float(np.median(within))
+        start_rmsd = out["crystal_rmsd_trim_A"]
+        c1 = all(v["closer_to_own_start"] >= STAY_OWN for v in per_replica.values())
+        c2 = bool(between_median >= STAY_GAP * within_median
+                  and between_median >= STAY_START * start_rmsd)
+        layer_a[window] = {
+            "frames": [start, stop], "n_frames": stop - start,
+            "picked_frames_per_replica": pick[NAMES[0]],
+            "n_cross_pairs": len(cross), "n_within_pairs": len(within),
+            "between_median_A": between_median, "within_median_A": within_median,
+            "between_over_within": between_median / within_median,
+            "between_over_start": between_median / start_rmsd,
+            "start_rmsd_A": start_rmsd,
+            "c1_own_side": bool(c1), "c2_gap_kept": c2,
+            "c2_gap_clause": bool(between_median >= STAY_GAP * within_median),
+            "c2_start_clause": bool(between_median >= STAY_START * start_rmsd),
+            "replicas": per_replica,
+            "labels": {name: per_replica[name]["label"] for name in NAMES}}
+        print(window, "C1", c1, "C2", c2, "ratio",
+              round(between_median / within_median, 4),
+              {n: per_replica[n]["label"][:3] for n in NAMES}, flush=True)
+    out["layer_a"] = layer_a
+
+    with open(OUT + "/mine.json", "w") as handle:
+        json.dump(out, handle, indent=1, sort_keys=True)
+    print("written", OUT + "/mine.json")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

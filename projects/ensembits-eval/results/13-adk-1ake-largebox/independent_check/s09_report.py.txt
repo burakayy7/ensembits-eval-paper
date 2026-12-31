@@ -1,0 +1,370 @@
+"""Step 9: the full comparison table as report.md."""
+import json
+import os
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+NAMES = ["4AKE_r1", "4AKE_r2", "4AKE_r3", "1AKE_r1", "1AKE_r2", "1AKE_r3"]
+WINDOWS = ["H0.2", "H10", "H25", "H70", "B1", "B2", "B3", "B4", "B5", "B6", "B7"]
+SHORT = {"holds": "hol", "mixed": "mix", "crosses": "cro"}
+
+mine = json.load(open(OUT + "/mine.json"))
+comparison = json.load(open(OUT + "/comparison.json"))
+xtc = json.load(open(OUT + "/xtc_diagnosis.json"))
+sanity = json.load(open(OUT + "/sanity.json"))
+stored_physical = json.load(open(
+    "<REPO_ROOT>/projects/ensembits-eval/"
+    "results/13-adk-1ake-largebox/physical.result.json"))
+stored_clearance = json.load(open(
+    "<REPO_ROOT>/projects/ensembits-eval/"
+    "results/13-adk-1ake-largebox/clearance.result.json"))
+
+L = []
+A = L.append
+A("# Experiment 12b (`13-adk-1ake-largebox`): independent re-derivation of the physical statistics")
+A("")
+A("Everything below was computed by code written for this audit "
+  "(`lib13b.py`, `s01`..`s09`), from the raw per-segment DCDs and the input PDBs, "
+  "and written to `mine.json` / `mine.md` **before** any stored result was opened. "
+  "No molecular dynamics was run: numpy / scipy / mdtraj geometry only.")
+A("")
+A("* my numbers: `mine.json`, `mine.md`, `frames_<replica>.npz` (per-frame arrays), `refs.json`")
+A("* row-by-row comparison: `comparison.json` (%d comparisons, %d outside tolerance)"
+  % (comparison["n_rows"], comparison["n_disagreements"]))
+A("* the diagnosis of the 4AKE clearance rows: `xtc_diagnosis.json`")
+A("* the data's own health: `sanity.json`")
+A("")
+A("## Verdict")
+A("")
+A("**No disagreement on any registered statistic.** Every boolean, every label, "
+  "every count and every frame-choice set is identical, and every floating-point "
+  "value registered by the pre-registration agrees inside the required tolerance "
+  "(1e-3 A, 1e-3 nm, 1e-4 relative on ratios). %d of the %d row-by-row comparisons "
+  "fell outside tolerance; all of them are accounted for below and none changes a "
+  "boolean, a label, a count or a verdict."
+  % (comparison["n_disagreements"], comparison["n_rows"]))
+A("")
+A("| class | rows | largest difference | diagnosis |")
+A("|---|---|---|---|")
+A("| 4AKE window clearance minima | 11 | 0.0011 nm | the stored 4AKE half is experiment 12's measurement on the **packaged XTC** (0.001 nm coordinate grid); mine is on the raw DCD. Measuring the XTC myself reproduces all 33 stored 4AKE replica-window figures exactly. A legitimate difference of source file, registered in the README. |")
+A("| R3 volume-window means | 6 | 0.0022 nm3 | window-end ambiguity in registered reading 4. Under `t > 10 ns` / `t > 60 ns` (frames 1000..1999, 6000..6999) my means equal the stored ones **exactly** (difference 0 to all printed digits, 36 of 36 rows). My first reading included the frame at exactly 10,000 / 60,000 ps. |")
+A("| `first_frame_nearer_other_crystal_ns`, 1AKE_r3 | 1 | 10 ps | that field is computed on all 214 Ca, not the trimmed 204. On all 214 I also get 25.85 ns. Not a registered statistic. |")
+A("")
+
+A("## 1. Structure of the arrays")
+A("")
+A("| replica | frames | residues | segments dcd / tsv | t first / last (ps) | t = (i+1)x10 ps | box in every frame | box constant inside a segment |")
+A("|---|---|---|---|---|---|---|---|")
+for name in NAMES:
+    note = json.load(open(OUT + "/frames_" + name + ".json"))
+    A("| %s | %d | %d | %d / %d | %.0f / %.0f | %s | %s | %s |" % (
+        name, note["n_frames"], note["n_residues"], note["n_segments_dcd"],
+        note["n_segments_tsv"], note["frame_times_ps_first_last"][0],
+        note["frame_times_ps_first_last"][1],
+        note["frame_times_match_i_plus_1_times_10"],
+        note["box_vectors_present_every_frame"],
+        note["box_constant_within_each_segment"]))
+A("")
+A("All six: 7,000 frames of 214 residues (3,341 atoms, 1,656 heavy, 214 CA), "
+  "70 segments of 100 frames concatenated in sorted name order, frame *i* at "
+  "(*i*+1)x10 ps exactly, a triclinic box in every frame which changes frame to "
+  "frame (NPT). The crystal references I built from `data/inputs/4ake.pdb` and "
+  "`data/inputs/1ake.pdb` (chain A, ATOM records, MET1..GLY214, no insertion code, "
+  "no missing backbone atom, AP5/HOH are HETATM and never read) match the stored "
+  "`systems/references.npz` to 2.4e-6 A, and experiment 12's and 12b's "
+  "`references.npz` are byte-identical.")
+A("")
+A("| quantity | mine | stored | difference |")
+A("|---|---|---|---|")
+A("| crystal-crystal Ca RMSD, all 214 (A) | %.9f | %.9f | %.1e |" % (
+    mine["crystal_rmsd_all214_A"], stored_physical["crystal_ca_rmsd_A"],
+    abs(mine["crystal_rmsd_all214_A"] - stored_physical["crystal_ca_rmsd_A"])))
+A("| crystal-crystal Ca RMSD, trimmed 204 (A) | %.9f | %.9f | %.1e |" % (
+    mine["crystal_rmsd_trim_A"],
+    stored_physical["layer_a"]["horizons"]["H0.2"]["start_rmsd_A"],
+    abs(mine["crystal_rmsd_trim_A"]
+        - stored_physical["layer_a"]["horizons"]["H0.2"]["start_rmsd_A"])))
+refs = json.load(open(OUT + "/refs.json"))
+for tag in ("4AKE", "1AKE"):
+    A("| crystal Ca Rg %s (A) | %.9f | %.9f | %.1e |" % (
+        tag, refs[tag]["rg_ca_A"], stored_physical["crystal_rg_A"][tag],
+        abs(refs[tag]["rg_ca_A"] - stored_physical["crystal_rg_A"][tag])))
+A("")
+
+A("## 2. G0 (frame0.pdb, all 214 Ca, limit 2.0 A)")
+A("")
+A("| replica | to own crystal (A) mine / stored | to other (A) mine / stored | Rg (A) mine / stored | nearer own | within 2.0 A | G0 |")
+A("|---|---|---|---|---|---|---|")
+for name in NAMES:
+    mg, sg = mine["g0"][name], stored_physical["g0"][name]
+    own_stored = sg["own_A"]
+    other_stored = (sg["rmsd_4AKE_A"] if name.startswith("1AKE")
+                    else sg["rmsd_1AKE_A"])
+    A("| %s | %.6f / %.6f | %.6f / %.6f | %.6f / %.6f | %s / %s | %s / %s | %s / %s |" % (
+        name, mg["rmsd_own_A"], own_stored, mg["rmsd_other_A"], other_stored,
+        mg["rg_ca_A"], sg["rg_A"], mg["nearer_own"], sg["nearer_own"],
+        mg["within_2A"], sg["within_limit"], mg["passes"], sg["passes"]))
+A("")
+A("G0 passes for all six, mine and stored alike (worst difference 1.1e-7 A). "
+  "`g0.csv`'s 3-decimal copies agree with mine at that precision.")
+A("")
+
+A("## 3. The runner's `seg_*.tsv` against my own per-frame values")
+A("")
+A("| replica | worst rmsd_4ake (A) | worst rmsd_1ake (A) | worst rg_ca (A) | worst volume (nm3, relative) |")
+A("|---|---|---|---|---|")
+for name in NAMES:
+    v = mine["runner_table_vs_mine"][name]
+    A("| %s | %.3e | %.3e | %.3e | %.2e (%.1e) |" % (
+        name, v["worst_abs_diff_rmsd_4ake_A"], v["worst_abs_diff_rmsd_1ake_A"],
+        v["worst_abs_diff_rg_A"], v["worst_abs_diff_volume_nm3"],
+        v["worst_rel_diff_volume"]))
+A("")
+A("Worst over all 42,000 frames: **5.07e-5 A**, which is exactly the half-unit of "
+  "the TSV's four decimals, so the runner's table and my recomputation agree to the "
+  "last digit the file carries. Atom set and alignment: all 214 Ca, one Kabsch "
+  "superposition on those same 214 Ca (the README's "
+  "\"after superposition on all 214 Ca\"); Rg is the unweighted Ca radius of "
+  "gyration. The pipeline's own figure for the same check, "
+  "`table_vs_backbones_worst_rmsd_difference_A` = %.6e, matches mine (%.6e)."
+  % (stored_physical["table_vs_backbones_worst_rmsd_difference_A"],
+     max(max(mine["runner_table_vs_mine"][n]["worst_abs_diff_rmsd_4ake_A"],
+             mine["runner_table_vs_mine"][n]["worst_abs_diff_rmsd_1ake_A"])
+         for n in NAMES)))
+A("")
+A("`traces_1ns.csv` (420 rows): every stored per-nanosecond mean equals the mean of "
+  "my own 100 frames of that nanosecond to 5.6e-5 (its own 4-decimal rounding); "
+  "T_K to 1.1e-13.")
+A("")
+
+A("## 4. C1, C2 and the labels, per window: mine, then stored")
+A("")
+A("| window | C1 | C2 | between (A) | within (A) | ratio | between/start | labels " + " ".join(NAMES) + " |")
+A("|---|---|---|---|---|---|---|---|")
+for window in WINDOWS:
+    mw = mine["layer_a"][window]
+    sw = stored_physical["layer_a"]["horizons"][window]
+    A("| %s | %s / %s | %s / %s | %.6f / %.6f | %.6f / %.6f | %.6f / %.6f | %.6f / %.6f | %s |" % (
+        window, mw["c1_own_side"], sw["c1_own_side"], mw["c2_gap_kept"],
+        sw["c2_gap_kept"], mw["between_median_A"], sw["between_median_A"],
+        mw["within_median_A"], sw["within_median_A"], mw["between_over_within"],
+        sw["between_over_within"], mw["between_over_start"], sw["between_over_start"],
+        " ".join(SHORT[mw["labels"][n]] for n in NAMES)))
+A("")
+A("Every label is identical to the stored one in all 66 replica-windows, every "
+  "`closer_to_own_start` and `tail_closer_to_other` to 1e-9, every median to 1e-3 A "
+  "and every ratio to 1e-4 relative. The frames picked for C2 are the same in both "
+  "(at H0.2: 0, 2, 4, 6, 8, 11, 13, 15, 17, 19, the README's reading 1).")
+A("")
+A("Share of frames nearer its own crystal (trimmed 204 Ca), mine:")
+A("")
+A("| window | " + " | ".join(NAMES) + " |")
+A("|---|" + "---|" * 6)
+for window in WINDOWS:
+    mw = mine["layer_a"][window]
+    A("| %s | %s |" % (window, " | ".join(
+        "%.4f" % mw["replicas"][n]["closer_to_own_start"] for n in NAMES)))
+A("")
+
+A("## 5. Image clearance, all 7,000 saved frames of all six replicas")
+A("")
+A("Exact minimum heavy-atom distance between the protein and any periodic image of "
+  "itself, from each frame's own box vectors, with a KD-tree over all 1,656 heavy "
+  "atoms. Lattice: every non-zero n1 a + n2 b + n3 c with |ni| <= 2 (124 shifts, 62 "
+  "after the +/- symmetry, which is exact because min over (i,j) of |ri - rj - L| is "
+  "the same set of distances for L and -L). Shifts are taken shortest first and the "
+  "search stops when |L| - D <= best is impossible, D being 2 x the largest distance "
+  "from the centroid, an upper bound on the set's own diameter. In practice only the "
+  "6 shortest (|L| = d, the 12 nearest images) are ever needed: the next shell is at "
+  "|L| = d sqrt(2) (12.58 nm here, 11.44 nm for 4AKE), so |L| - D stays above 2.5 nm "
+  "everywhere. **Nothing outside |ni| <= 2 can matter either**: |L|^2 = d^2[(n1 + "
+  "n3/2)^2 + (n2 + n3/2)^2 + n3^2/2], so any shift with some |ni| >= 3 has "
+  "|L| >= 2d >= 16.1 nm, and |L| - D >= 7.5 nm. As a check the pruning was switched "
+  "off on 200 frames per replica (1,200 frames, every 35th): **identical to 1e-16**.")
+A("")
+A("| replica | min (nm) | frame | t (ns) | n < 1.2 nm | n < 1.0 nm | H0.2 | H10 | H25 | H70 | label | stored min |")
+A("|---|---|---|---|---|---|---|---|---|---|---|---|")
+for name in NAMES:
+    v = mine["clearance"][name]
+    w = v["windows"]
+    A("| %s | **%.6f** | %d | %.2f | %d | %d | %.4f | %.4f | %.4f | %.4f | %s | %.3f |" % (
+        name, v["min_nm"], v["argmin_frame"], v["argmin_t_ns"],
+        v["n_below_1.2"], v["n_below_1.0"], w["H0.2"]["min_nm"], w["H10"]["min_nm"],
+        w["H25"]["min_nm"], w["H70"]["min_nm"], v["label_H70"],
+        stored_clearance["replicas"][name]["min_nm"]))
+A("")
+A("**Zero frames below 1.2 nm and zero below 1.0 nm in every window of every "
+  "replica**, blocks B1..B7 included, so all 66 replica-windows are `clean` -- "
+  "identical to the stored labels. The three 12b replicas clear the line by more "
+  "than a nanometre (2.53, 2.73, 2.59 nm against 1.2 nm); experiment 12's small-box "
+  "1AKE replicas, which reached 0.25 nm, are not in this merge. **The 4AKE half is "
+  "still clean**: 1.357 / 1.229 / 1.454 nm, never within 1.2 nm, the tightest being "
+  "4AKE_r2 at 19.67 ns with 0.029 nm to spare.")
+A("")
+A("Per-window minima, mine (nm):")
+A("")
+A("| replica | " + " | ".join(WINDOWS) + " |")
+A("|---|" + "---|" * len(WINDOWS))
+for name in NAMES:
+    A("| %s | %s |" % (name, " | ".join(
+        "%.4f" % mine["clearance"][name]["windows"][w]["min_nm"] for w in WINDOWS)))
+A("")
+A("### The one numeric difference: the 4AKE half comes from a lossy file")
+A("")
+A("12b takes the 4AKE clearance from experiment 12's stored "
+  "`image_check.result.json`, as its README registers. That file says its atom set "
+  "was \"protein heavy atoms, **dataset XTC** (no solvent), whole molecules as "
+  "written\". The XTC format stores coordinates on a 0.001 nm grid (measured: the "
+  "coordinate spacing in those files is 0.0009999871 nm). Re-measuring the same "
+  "windows on `data/12-adk-explicit-validation/dataset/4AKE_r*.xtc` with my own code "
+  "reproduces **every one of experiment 12's 4AKE figures exactly at three decimals**, "
+  "while the raw DCD gives numbers 4e-5 to 1.1e-3 nm away:")
+A("")
+A("| replica | windows checked | all match the stored value from the XTC | worst |DCD - XTC| (nm) |")
+A("|---|---|---|---|")
+for name in sorted(xtc):
+    A("| %s | %d | %s | %.6f |" % (
+        name, len(xtc[name]["windows"]), xtc[name]["all_windows_xtc_match_stored"],
+        xtc[name]["worst_dcd_minus_xtc_nm"]))
+A("")
+A("(B1 is the same frame range as H10 and the remaining blocks hold the same minimum "
+  "as a window already in the table, so all 33 stored 4AKE replica-window figures are "
+  "covered.) Neither measurement is wrong: the stored one is the registered source, "
+  "mine is 1,000 times finer. It is worth writing down that the 4AKE half's "
+  "clearance therefore carries +/-0.001 nm of file precision, which is 3% of "
+  "4AKE_r2's 0.029 nm margin over the clean line and changes no label. 12b's own "
+  "`clearance.result.json` records `verified_against_124_shifts: false`; this audit "
+  "has now done that check (1,200 frames, exact agreement).")
+A("")
+A("The runner's live monitor is an independent third measurement of the 12b half: "
+  "its 700 production samples per replica agree with my per-frame values to "
+  "5.1e-5 nm (its own 4 decimals), and its per-replica minima (2.7755 / 2.7341 / "
+  "2.8137 nm) are above mine, as they must be -- it looks at one frame in ten.")
+A("")
+
+A("## 6. R3")
+A("")
+A("| replica | frames | mean T (K) mine / stored | T ok | vol 10-20 ns | vol 60-70 ns | change | vol ok | finite | R3 |")
+A("|---|---|---|---|---|---|---|---|---|---|")
+for name in NAMES:
+    mr = mine["r3"][name]
+    sr = stored_physical["layer_a"]["r3"][name]
+    A("| %s | %d | %.11f / %.11f | %s | %.6f | %.6f | %.3e | %s | %s | %s |" % (
+        name, mr["frames"], mr["mean_T_K"], sr["mean_T_K"], mr["T_within_310_pm_2"],
+        sr["volume_10_20ns_nm3"], sr["volume_60_70ns_nm3"], sr["volume_change"],
+        mr["volume_drift_within_3pc"], mr["finite"],
+        "PASS" if mr["passes"] else "FAIL"))
+A("")
+A("Mean temperatures are identical to the last digit (311.011 to 311.079 K, "
+  "+0.33% of 310 K, inside the registered 310 +/- 2 K and the offset the README "
+  "discloses). Volume drift is 3e-5 to 3.5e-4, three orders under the 3% limit, and "
+  "the volume columns agree **exactly** under the `t > 10 ns` / `t > 60 ns` reading "
+  "of the window ends. `volume_full_range_over_mean_10_70ns` matches to 1e-6 "
+  "(0.0154 to 0.0197). R3 passes for all six, mine and stored alike. Nothing "
+  "non-finite anywhere in 42,000 frames.")
+A("")
+A("Temperature from the extras' kinetic energy, T = 2 KE / (dof R) with dof = "
+  "100,345 and R = 0.00831446261815324 kJ/mol/K (12b only; experiment 12 saved no "
+  "`extra_*.npz`):")
+A("")
+A("| replica | mean T from KE (K) | mean T from tsv (K) | difference (K) | worst per frame (K) |")
+A("|---|---|---|---|---|")
+for name in NAMES:
+    v = mine["temperature_from_extras"][name]
+    if not v["present"]:
+        A("| %s | no `extra_*.npz` (experiment 12) | | | |" % name)
+        continue
+    A("| %s | %.6f | %.6f | %.6f | %.4f |" % (
+        name, v["mean_T_from_KE_K"], v["mean_T_from_tsv_K"], v["difference_K"],
+        v["max_abs_per_frame_difference_K"]))
+A("")
+A("The two routes differ by at most 0.005 K per frame -- the TSV's own two decimals "
+  "-- and by 4e-5 K in the mean, so the reported temperature *is* "
+  "2 KE / (dof R) on the saved half-step kinetic energy with 100,345 degrees of "
+  "freedom, and the +0.3% offset is not a reporting artefact of the TSV column.")
+A("")
+
+A("## 7. Box")
+A("")
+A("| replica | mean production edge (nm) mine / stored | min | max | inside (8.75, 9.00) |")
+A("|---|---|---|---|---|")
+for name in NAMES:
+    v = mine["r3"][name]
+    stored_edge = (stored_physical["provenance"]["1AKE_box_edge_nm"]["production_mean"][name]
+                   if name.startswith("1AKE")
+                   else stored_physical["provenance"]["4AKE_box_edge_nm"]["production_mean"])
+    A("| %s | %.9f / %s | %.6f | %.6f | %s |" % (
+        name, v["mean_edge_nm"], stored_edge, v["edge_min_nm"], v["edge_max_nm"],
+        8.75 <= v["mean_edge_nm"] <= 9.00 if name.startswith("1AKE") else "n/a (exp12)"))
+A("")
+A("The three 12b replicas equilibrated to 8.8979 / 8.8979 / 8.8981 nm, inside the "
+  "registered range (8.75, 9.00) nm and 0.0015 to 0.0018 nm (0.02%) below the "
+  "8.8963 nm the local equilibration predicted; the box gate's floor of 8.75 nm is "
+  "1.65% below what was measured. Per-frame NPT spread is 8.873 to 8.923 nm. The "
+  "4AKE half sits at 8.0905 nm, as experiment 12 recorded.")
+A("")
+
+A("## 8. The data itself")
+A("")
+A("| replica | consecutive Ca (nm) min / median / max | frames with a Ca step > 1 nm | non-finite | identical consecutive frames | RMSD step (A) median inside / at a segment join | max box step (nm) | T range (K) |")
+A("|---|---|---|---|---|---|---|---|")
+steps = {"4AKE_r1": 1.0933, "4AKE_r2": 1.1424, "4AKE_r3": 1.0702,
+         "1AKE_r1": 1.0524, "1AKE_r2": 1.0393, "1AKE_r3": 1.1297}
+for name in NAMES:
+    s = sanity[name]
+    A("| %s | %.3f / %.3f / %.3f | %d | %d | 0 | %.4f / %.4f | %.4f | %.2f - %.2f |" % (
+        name, s["consecutive_ca_nm_min"], s["consecutive_ca_nm_median"],
+        s["consecutive_ca_nm_max"], s["frames_with_a_consecutive_ca_over_1nm"],
+        s["non_finite_values"], s["rmsd_step_median_inside_segments_A"],
+        s["rmsd_step_median_at_segment_boundaries_A"], s["edge_step_max_nm"],
+        s["T_K_min"], s["T_K_max"]))
+A("")
+A("Nothing looks wrong. Consecutive Ca-Ca distances run 0.281 to 0.415 nm with a "
+  "median of 0.386 nm (the trans value; the 0.28 nm tail is the cis-peptide "
+  "residues), never above 1.0 nm, so no protein is split across a periodic boundary "
+  "and the clearance is measured on whole molecules -- the condition the runner's "
+  "own monitor refuses to measure without. No NaN or infinity in any array. The "
+  "RMSD step across a segment join is the same size as inside a segment (medians "
+  "0.065-0.116 A against 0.093-0.109 A) and no two consecutive frames are identical "
+  "(the smallest frame-to-frame change of any coordinate is 1.04 A), so the 70 "
+  "segments concatenate into one continuous 70 ns trajectory with no repeated, "
+  "missing or re-run frame. Box edges move by at most 0.039 nm between frames, "
+  "0.028 nm of that at a join, which is ordinary Monte-Carlo barostat noise and not "
+  "a restart jump. Potential energies stay in a 5,000-7,000 kJ/mol band with no "
+  "step larger than 5,800 kJ/mol (0.9% of the total), and per-frame temperatures "
+  "stay inside 303.6 to 316.9 K.")
+A("")
+A("## 9. Ambiguities in the registered definitions, and how they were settled")
+A("")
+A("1. **R3's volume windows.** Reading 4 says \"the mean volume of 60 to 70 ns "
+  "within 3% of the mean volume of 10 to 20 ns\" without saying whether the frame at "
+  "exactly 10,000 / 60,000 ps belongs to the window. Both were computed. Including "
+  "it moves the means by 1-2e-3 nm3; excluding it reproduces the stored numbers "
+  "exactly. Either way the drift is 3e-5 to 3.5e-4 against a 3% limit, so `volume_ok` "
+  "is true in both readings.")
+A("2. **How many frames C2 compares.** The README names STAY_OWN, STAY_GAP, "
+  "STAY_START and STAY_TRIM but not `frames_between`. I used experiment 05's own "
+  "default of 10 evenly spaced frames per replica (`multiframe.stay_apart`, which "
+  "the README names as the rule), giving 900 cross and 600 within distances per "
+  "window; that reproduces the stored medians to 1e-3 A, so the pipeline reads it "
+  "the same way. A different `frames_between` would move both medians.")
+A("3. **`crosses` and `holds` cannot both be true**, so their order of evaluation "
+  "does not matter: 90% of a window nearer its own crystal and 90% of its last 1,000 "
+  "frames nearer the other are arithmetically incompatible at every window here. I "
+  "checked rather than assumed.")
+A("4. **`first_frame_nearer_other_crystal_ns`** is not covered by reading 3 (which "
+  "assigns the trimmed 204 Ca to C1, C2 and the drift labels). The stored field uses "
+  "all 214 Ca; on the trimmed set 1AKE_r3's first crossing is one frame later "
+  "(25.86 against 25.85 ns). It is a descriptive field, not a gate.")
+A("")
+A("## 10. What this audit did not check")
+A("")
+A("Layer B / Ensembits scores (not asked for and not computed), the freeze hashes, "
+  "`extract_report.json`, the cost plan, anything on AWS, and the three 1AKE "
+  "replicas of experiment 12 (not part of this merge). The velocities and forces in "
+  "`extra_*.npz` were used only for the kinetic-energy temperature cross-check; "
+  "`full_*.dcd` and `full_*.npz` were not opened.")
+A("")
+
+with open(OUT + "/report.md", "w") as handle:
+    handle.write("\n".join(L) + "\n")
+print("wrote", OUT + "/report.md", len(L), "lines")

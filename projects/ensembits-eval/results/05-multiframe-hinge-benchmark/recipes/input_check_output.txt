@@ -1,0 +1,368 @@
+##############################################################################
+PROTEIN lao open 2LAO closed 1LST
+==============================================================================
+/Users/burakayyorgun/Documents/gitclones/simulations/data/inputs/ensembits-eval-05/lao_open.pdb <- /Users/burakayyorgun/Documents/gitclones/simulations/projects/ensembits-eval/data/04-single-chain-hinge/2LAO/2LAO.pdb
+CHECK1 record types: {'ATOM': 1822, 'TER': 1, 'END': 1}
+  chains: {'A': 1822}  residues: 238  atoms: 1822  parse errors: 0
+  insertion codes: none  duplicated names: none
+  hydrogens (element H/D): 0  occupancy values: {'  1.00': 1822}
+  serial monotone: True  first/last serial: 1 1822  residue blocks interleaved: False
+  column problems: none
+CHECK2 source records: MODEL=0 ATOM=1822 HETATM=89; source chain-A ATOM atoms=1822
+  source altloc ids (all chain-A ATOM): {}  first-altloc ids kept: {}  second altlocs dropped: 0
+  microheterogeneity (resname differs by altloc): none
+  cleaned atoms not found in source chain A: 0 []
+  coordinate mismatches: 0
+  metadata mismatches (resn/B/elem/name field): 0 []
+  source atoms dropped from KEPT residues (excluding 2nd altlocs): 0 []
+  source residues not kept at all (chain A ATOM): none
+  kept atoms with source occupancy 0: 0 []
+  kept atoms with source partial occupancy (0<occ<1): 0
+  source HETATM residues (chain,resn,resi): []  HOH count: 89
+  HETATM residue names NOT carried over: {('A', 'HOH'): 89}
+  HETATM with amino-acid names in chain A: none
+  source ATOM records in other chains: none
+==============================================================================
+/Users/burakayyorgun/Documents/gitclones/simulations/data/inputs/ensembits-eval-05/lao_closed.pdb <- /Users/burakayyorgun/Documents/gitclones/simulations/projects/ensembits-eval/data/04-single-chain-hinge/1LST/1LST.pdb
+CHECK1 record types: {'ATOM': 1805, 'TER': 1, 'END': 1}
+  chains: {'A': 1805}  residues: 238  atoms: 1805  parse errors: 0
+  insertion codes: none  duplicated names: none
+  hydrogens (element H/D): 0  occupancy values: {'  1.00': 1805}
+  serial monotone: True  first/last serial: 1 1805  residue blocks interleaved: False
+  column problems: none
+CHECK2 source records: MODEL=0 ATOM=1805 HETATM=209; source chain-A ATOM atoms=1805
+  source altloc ids (all chain-A ATOM): {}  first-altloc ids kept: {}  second altlocs dropped: 0
+  microheterogeneity (resname differs by altloc): none
+  cleaned atoms not found in source chain A: 0 []
+  coordinate mismatches: 0
+  metadata mismatches (resn/B/elem/name field): 0 []
+  source atoms dropped from KEPT residues (excluding 2nd altlocs): 0 []
+  source residues not kept at all (chain A ATOM): none
+  kept atoms with source occupancy 0: 0 []
+  kept atoms with source partial occupancy (0<occ<1): 0
+  source HETATM residues (chain,resn,resi): [('A', 'LYS', 240, 10)]  HOH count: 199
+  HETATM residue names NOT carried over: {('A', 'LYS'): 1, ('A', 'HOH'): 199}
+  HETATM with amino-acid names in chain A: [('A', 'LYS', 240, ' ', 10)]
+  source ATOM records in other chains: none
+==============================================================================
+CHECK3 lao
+  open: n_res=238 first=ALA1 last=ASP238 numbering gaps=none
+     chain breaks (C-N > 2.0 A): none  unusual peptide C-N (outside 1.20-1.45): none
+  closed: n_res=238 first=ALA1 last=ASP238 numbering gaps=none
+     chain breaks (C-N > 2.0 A): none  unusual peptide C-N (outside 1.20-1.45): none
+  sequences identical: True  len open/closed: 238 238
+  residue numbering identical position-by-position: True
+  open seq:   ALPQTVRIGTDTTYAPFSSKDAKGEFIGFDIDLGNEMCKRMQVKCTWVASDFDALIPSLKAKKIDAIISSLSITDKRQQEIAFSDKLYAADSRLIAAKGSPIQPTLESLKGKHVGVLQGSTQEAYANDNWRTKGVDVVAYANQDLIYSDLTAGRLDAALQDEVAASEGFLKQPAGKEYAFAGPSVKDKKYFGDGTGVGLRKDDTELKAAFDKALTELRQDGTYDKMAKKYFDFNVYGD
+  source chain lengths open/closed: 238/238; NW aligned pairs=238 mismatches=none
+  source residues unaligned: open none  closed none
+  kept set == aligned identical pairs: open True  closed True
+==============================================================================
+CHECK4 lao
+  open: residues missing heavy atoms: 3
+      (4, 'GLN', ['CG', 'CD', 'OE1', 'NE2'])
+      (44, 'LYS', ['CG', 'CD', 'CE', 'NZ'])
+      (225, 'LYS', ['CG', 'CD', 'CE', 'NZ'])
+     nonstandard residue names: none  unexpected atom names: none
+     terminal residues: N-term ALA1, C-term ASP238 has OXT=True
+  closed: residues missing heavy atoms: 7
+      (4, 'GLN', ['CG', 'CD', 'OE1', 'NE2'])
+      (110, 'LYS', ['CG', 'CD', 'CE', 'NZ'])
+      (176, 'LYS', ['CG', 'CD', 'CE', 'NZ'])
+      (177, 'GLU', ['CG', 'CD', 'OE1', 'OE2'])
+      (188, 'LYS', ['CG', 'CD', 'CE', 'NZ'])
+      (189, 'LYS', ['CG', 'CD', 'CE', 'NZ'])
+      (228, 'LYS', ['CG', 'CD', 'CE', 'NZ'])
+     nonstandard residue names: none  unexpected atom names: none
+     terminal residues: N-term ALA1, C-term ASP238 has OXT=False
+==============================================================================
+CHECK5 lao
+  open: cis peptides: [('ALA15', 'PRO16', -1.7)]
+     non-trans/non-cis omega (30-150 deg): none
+     CA chirality signs: {1: 219}  minority-handed residues: none
+     atoms overlapping (<0.5 A): none
+     heavy-atom close contacts <2.2 A (non-bonded): none
+     SG-SG < 3.0 A: [(38, 45, 2.31)]
+     backbone bond lengths out of range: none
+     HIS names: ['HIS']  B range: 13.57-78.73
+     elements: {'N': 303, 'C': 1151, 'O': 363, 'S': 5}
+  closed: cis peptides: [('ALA15', 'PRO16', 4.1)]
+     non-trans/non-cis omega (30-150 deg): none
+     CA chirality signs: {1: 219}  minority-handed residues: none
+     atoms overlapping (<0.5 A): none
+     heavy-atom close contacts <2.2 A (non-bonded): none
+     SG-SG < 3.0 A: [(38, 45, 2.01)]
+     backbone bond lengths out of range: none
+     HIS names: ['HIS']  B range: 8.73-71.87
+     elements: {'N': 300, 'C': 1140, 'O': 360, 'S': 5}
+##############################################################################
+PROTEIN mbp open 1OMP closed 1ANF
+==============================================================================
+/Users/burakayyorgun/Documents/gitclones/simulations/data/inputs/ensembits-eval-05/mbp_open.pdb <- /Users/burakayyorgun/Documents/gitclones/simulations/projects/ensembits-eval/data/04-single-chain-hinge/1OMP/1OMP.pdb
+CHECK1 record types: {'ATOM': 2862, 'TER': 1, 'END': 1}
+  chains: {'A': 2862}  residues: 370  atoms: 2862  parse errors: 0
+  insertion codes: none  duplicated names: none
+  hydrogens (element H/D): 0  occupancy values: {'  1.00': 2862}
+  serial monotone: True  first/last serial: 1 2862  residue blocks interleaved: False
+  column problems: none
+CHECK2 source records: MODEL=0 ATOM=2862 HETATM=73; source chain-A ATOM atoms=2862
+  source altloc ids (all chain-A ATOM): {}  first-altloc ids kept: {}  second altlocs dropped: 0
+  microheterogeneity (resname differs by altloc): none
+  cleaned atoms not found in source chain A: 0 []
+  coordinate mismatches: 0
+  metadata mismatches (resn/B/elem/name field): 0 []
+  source atoms dropped from KEPT residues (excluding 2nd altlocs): 0 []
+  source residues not kept at all (chain A ATOM): none
+  kept atoms with source occupancy 0: 0 []
+  kept atoms with source partial occupancy (0<occ<1): 0
+  source HETATM residues (chain,resn,resi): []  HOH count: 73
+  HETATM residue names NOT carried over: {('A', 'HOH'): 73}
+  HETATM with amino-acid names in chain A: none
+  source ATOM records in other chains: none
+==============================================================================
+/Users/burakayyorgun/Documents/gitclones/simulations/data/inputs/ensembits-eval-05/mbp_closed.pdb <- /Users/burakayyorgun/Documents/gitclones/simulations/projects/ensembits-eval/data/04-single-chain-hinge/1ANF/1ANF.pdb
+CHECK1 record types: {'ATOM': 2860, 'TER': 1, 'END': 1}
+  chains: {'A': 2860}  residues: 370  atoms: 2860  parse errors: 0
+  insertion codes: none  duplicated names: none
+  hydrogens (element H/D): 0  occupancy values: {'  1.00': 2860}
+  serial monotone: True  first/last serial: 1 2860  residue blocks interleaved: False
+  column problems: none
+CHECK2 source records: MODEL=0 ATOM=2860 HETATM=127; source chain-A ATOM atoms=2860
+  source altloc ids (all chain-A ATOM): {}  first-altloc ids kept: {}  second altlocs dropped: 0
+  microheterogeneity (resname differs by altloc): none
+  cleaned atoms not found in source chain A: 0 []
+  coordinate mismatches: 0
+  metadata mismatches (resn/B/elem/name field): 0 []
+  source atoms dropped from KEPT residues (excluding 2nd altlocs): 0 []
+  source residues not kept at all (chain A ATOM): none
+  kept atoms with source occupancy 0: 0 []
+  kept atoms with source partial occupancy (0<occ<1): 0
+  source HETATM residues (chain,resn,resi): [('B', 'GLC', 1, 12), ('B', 'GLC', 2, 11)]  HOH count: 104
+  HETATM residue names NOT carried over: {('B', 'GLC'): 2, ('A', 'HOH'): 104}
+  HETATM with amino-acid names in chain A: none
+  source ATOM records in other chains: none
+==============================================================================
+CHECK3 mbp
+  open: n_res=370 first=LYS1 last=LYS370 numbering gaps=none
+     chain breaks (C-N > 2.0 A): none  unusual peptide C-N (outside 1.20-1.45): none
+  closed: n_res=370 first=LYS1 last=LYS370 numbering gaps=none
+     chain breaks (C-N > 2.0 A): none  unusual peptide C-N (outside 1.20-1.45): none
+  sequences identical: True  len open/closed: 370 370
+  residue numbering identical position-by-position: True
+  open seq:   KIEEGKLVIWINGDKGYNGLAEVGKKFEKDTGIKVTVEHPDKLEEKFPQVAATGDGPDIIFWAHDRFGGYAQSGLLAEITPDKAFQDKLYPFTWDAVRYNGKLIAYPIAVEALSLIYNKDLLPNPPKTWEEIPALDKELKAKGKSALMFNLQEPYFTWPLIAADGGYAFKYENGKYDIKDVGVDNAGAKAGLTFLVDLIKNKHMNADTDYSIAEAAFNKGETAMTINGPWAWSNIDTSKVNYGVTVLPTFKGQPSKPFVGVLSAGINAASPNKELAKEFLENYLLTDEGLEAVNKDKPLGAVALKSYEEELAKDPRIAATMENAQKGEIMPNIPQMSAFWYAVRTAVINAASGRQTVDEALKDAQTRITK
+  source chain lengths open/closed: 370/370; NW aligned pairs=370 mismatches=none
+  source residues unaligned: open none  closed none
+  kept set == aligned identical pairs: open True  closed True
+==============================================================================
+CHECK4 mbp
+  open: residues missing heavy atoms: 5
+      (1, 'LYS', ['CG', 'CD', 'CE', 'NZ'])
+      (2, 'ILE', ['CG1', 'CG2', 'CD1'])
+      (3, 'GLU', ['CG', 'CD', 'OE1', 'OE2'])
+      (4, 'GLU', ['CG', 'CD', 'OE1', 'OE2'])
+      (270, 'SER', ['OG'])
+     nonstandard residue names: none  unexpected atom names: none
+     terminal residues: N-term LYS1, C-term LYS370 has OXT=True
+  closed: residues missing heavy atoms: 6
+      (1, 'LYS', ['CG', 'CD', 'CE', 'NZ'])
+      (2, 'ILE', ['CG1', 'CG2', 'CD1'])
+      (3, 'GLU', ['CG', 'CD', 'OE1', 'OE2'])
+      (4, 'GLU', ['CG', 'CD', 'OE1', 'OE2'])
+      (270, 'SER', ['OG'])
+      (370, 'LYS', ['O'])
+     nonstandard residue names: none  unexpected atom names: none
+     terminal residues: N-term LYS1, C-term LYS370 has OXT=False
+==============================================================================
+CHECK5 mbp
+  open: cis peptides: none
+     non-trans/non-cis omega (30-150 deg): none
+     CA chirality signs: {1: 341}  minority-handed residues: none
+     atoms overlapping (<0.5 A): none
+     heavy-atom close contacts <2.2 A (non-bonded): none
+     SG-SG < 3.0 A: none
+     backbone bond lengths out of range: none
+     HIS names: ['HIS']  B range: 5.87-58.65
+     elements: {'N': 468, 'C': 1843, 'O': 545, 'S': 6}
+  closed: cis peptides: none
+     non-trans/non-cis omega (30-150 deg): [('ALA312', 'LYS313', 99.9)]
+     CA chirality signs: {1: 341}  minority-handed residues: none
+     atoms overlapping (<0.5 A): none
+     heavy-atom close contacts <2.2 A (non-bonded): [('adj', 311, 'LEU', 'O', 312, 'ALA', 'CB', 1.98)]
+     SG-SG < 3.0 A: none
+     backbone bond lengths out of range: none
+     HIS names: ['HIS']  B range: 12.50-87.70
+     elements: {'N': 468, 'C': 1843, 'O': 543, 'S': 6}
+##############################################################################
+PROTEIN arf6 open 1E0S closed 2J5X
+==============================================================================
+/Users/burakayyorgun/Documents/gitclones/simulations/data/inputs/ensembits-eval-05/arf6_open.pdb <- /Users/burakayyorgun/Documents/gitclones/simulations/projects/ensembits-eval/data/04-single-chain-hinge/1E0S/1E0S.pdb
+CHECK1 record types: {'ATOM': 1332, 'TER': 1, 'END': 1}
+  chains: {'A': 1332}  residues: 164  atoms: 1332  parse errors: 0
+  insertion codes: none  duplicated names: none
+  hydrogens (element H/D): 0  occupancy values: {'  1.00': 1332}
+  serial monotone: True  first/last serial: 67 1398  residue blocks interleaved: False
+  column problems: none
+CHECK2 source records: MODEL=0 ATOM=1398 HETATM=124; source chain-A ATOM atoms=1398
+  source altloc ids (all chain-A ATOM): {}  first-altloc ids kept: {}  second altlocs dropped: 0
+  microheterogeneity (resname differs by altloc): none
+  cleaned atoms not found in source chain A: 0 []
+  coordinate mismatches: 0
+  metadata mismatches (resn/B/elem/name field): 0 []
+  source atoms dropped from KEPT residues (excluding 2nd altlocs): 0 []
+  source residues not kept at all (chain A ATOM): [((2, ' ', 'GLY'), 4), ((3, ' ', 'LYS'), 9), ((4, ' ', 'VAL'), 7), ((5, ' ', 'LEU'), 8), ((6, ' ', 'SER'), 6), ((7, ' ', 'LYS'), 9), ((8, ' ', 'ILE'), 8), ((9, ' ', 'PHE'), 11), ((10, ' ', 'GLY'), 4)]
+  kept atoms with source occupancy 0: 0 []
+  kept atoms with source partial occupancy (0<occ<1): 0
+  source HETATM residues (chain,resn,resi): [('A', 'GDP', 200, 28), ('A', 'BME', 201, 4), ('A', 'NH4', 202, 1)]  HOH count: 91
+  HETATM residue names NOT carried over: {('A', 'GDP'): 1, ('A', 'BME'): 1, ('A', 'NH4'): 1, ('A', 'HOH'): 91}
+  HETATM with amino-acid names in chain A: none
+  source ATOM records in other chains: none
+==============================================================================
+/Users/burakayyorgun/Documents/gitclones/simulations/data/inputs/ensembits-eval-05/arf6_closed.pdb <- /Users/burakayyorgun/Documents/gitclones/simulations/projects/ensembits-eval/data/04-single-chain-hinge/2J5X/2J5X.pdb
+CHECK1 record types: {'ATOM': 1321, 'TER': 1, 'END': 1}
+  chains: {'A': 1321}  residues: 164  atoms: 1321  parse errors: 0
+  insertion codes: none  duplicated names: none
+  hydrogens (element H/D): 0  occupancy values: {'  1.00': 1321}
+  serial monotone: True  first/last serial: 1 1321  residue blocks interleaved: False
+  column problems: none
+CHECK2 source records: MODEL=0 ATOM=2635 HETATM=98; source chain-A ATOM atoms=1321
+  source altloc ids (all chain-A ATOM): {}  first-altloc ids kept: {}  second altlocs dropped: 0
+  microheterogeneity (resname differs by altloc): none
+  cleaned atoms not found in source chain A: 0 []
+  coordinate mismatches: 0
+  metadata mismatches (resn/B/elem/name field): 0 []
+  source atoms dropped from KEPT residues (excluding 2nd altlocs): 0 []
+  source residues not kept at all (chain A ATOM): none
+  kept atoms with source occupancy 0: 0 []
+  kept atoms with source partial occupancy (0<occ<1): 0
+  source HETATM residues (chain,resn,resi): [('A', 'GSP', 190, 32), ('A', 'MG', 200, 1), ('B', 'GSP', 190, 32), ('B', 'MG', 200, 1)]  HOH count: 32
+  HETATM residue names NOT carried over: {('A', 'GSP'): 1, ('A', 'MG'): 1, ('B', 'GSP'): 1, ('B', 'MG'): 1, ('A', 'HOH'): 20, ('B', 'HOH'): 12}
+  HETATM with amino-acid names in chain A: none
+  source ATOM records in other chains: {'B': 1314}
+==============================================================================
+CHECK3 arf6
+  open: n_res=164 first=ASN11 last=LYS174 numbering gaps=none
+     chain breaks (C-N > 2.0 A): none  unusual peptide C-N (outside 1.20-1.45): none
+  closed: n_res=164 first=ASN11 last=LYS174 numbering gaps=none
+     chain breaks (C-N > 2.0 A): none  unusual peptide C-N (outside 1.20-1.45): none
+  sequences identical: True  len open/closed: 164 164
+  residue numbering identical position-by-position: True
+  open seq:   NKEMRILMLGLDAAGKTTILYKLKLGQSVTTIPTVGFNVETVTYKNVKFNVWDVGGQDKIRPLWRHYYTGTQGLIFVVDCADRDRIDEARQELHRIINDREMRDAIILIFANKQDLPDAMKPHEIQEKLGLTRIRDRNWYVQPSCATSGDGLYEGLTWLTSNYK
+  source chain lengths open/closed: 173/164; NW aligned pairs=164 mismatches=none
+  source residues unaligned: open [2, 3, 4, 5, 6, 7, 8, 9, 10]  closed none
+  kept set == aligned identical pairs: open True  closed True
+==============================================================================
+CHECK4 arf6
+  open: residues missing heavy atoms: 0
+     nonstandard residue names: none  unexpected atom names: none
+     terminal residues: N-term ASN11, C-term LYS174 has OXT=False
+  closed: residues missing heavy atoms: 3
+      (11, 'ASN', ['CG', 'OD1', 'ND2'])
+      (12, 'LYS', ['CG', 'CD', 'CE', 'NZ'])
+      (174, 'LYS', ['CG', 'CD', 'CE', 'NZ'])
+     nonstandard residue names: none  unexpected atom names: none
+     terminal residues: N-term ASN11, C-term LYS174 has OXT=False
+==============================================================================
+CHECK5 arf6
+  open: cis peptides: none
+     non-trans/non-cis omega (30-150 deg): none
+     CA chirality signs: {1: 152}  minority-handed residues: none
+     atoms overlapping (<0.5 A): none
+     heavy-atom close contacts <2.2 A (non-bonded): none
+     SG-SG < 3.0 A: none
+     backbone bond lengths out of range: none
+     HIS names: ['HIS']  B range: 2.00-58.85
+     elements: {'N': 236, 'C': 845, 'O': 245, 'S': 6}
+  closed: cis peptides: none
+     non-trans/non-cis omega (30-150 deg): none
+     CA chirality signs: {1: 152}  minority-handed residues: none
+     atoms overlapping (<0.5 A): none
+     heavy-atom close contacts <2.2 A (non-bonded): none
+     SG-SG < 3.0 A: none
+     backbone bond lengths out of range: none
+     HIS names: ['HIS']  B range: 24.44-90.19
+     elements: {'N': 233, 'C': 838, 'O': 244, 'S': 6}
+##############################################################################
+PROTEIN livbp open 1Z15 closed 1Z16
+==============================================================================
+/Users/burakayyorgun/Documents/gitclones/simulations/data/inputs/ensembits-eval-05/livbp_open.pdb <- /Users/burakayyorgun/Documents/gitclones/simulations/projects/ensembits-eval/data/04-single-chain-hinge/1Z15/1Z15.pdb
+CHECK1 record types: {'ATOM': 2591, 'TER': 1, 'END': 1}
+  chains: {'A': 2591}  residues: 344  atoms: 2591  parse errors: 0
+  insertion codes: none  duplicated names: none
+  hydrogens (element H/D): 0  occupancy values: {'  1.00': 2591}
+  serial monotone: True  first/last serial: 1 2591  residue blocks interleaved: False
+  column problems: none
+CHECK2 source records: MODEL=0 ATOM=2591 HETATM=224; source chain-A ATOM atoms=2591
+  source altloc ids (all chain-A ATOM): {}  first-altloc ids kept: {}  second altlocs dropped: 0
+  microheterogeneity (resname differs by altloc): none
+  cleaned atoms not found in source chain A: 0 []
+  coordinate mismatches: 0
+  metadata mismatches (resn/B/elem/name field): 0 []
+  source atoms dropped from KEPT residues (excluding 2nd altlocs): 0 []
+  source residues not kept at all (chain A ATOM): none
+  kept atoms with source occupancy 0: 0 []
+  kept atoms with source partial occupancy (0<occ<1): 0
+  source HETATM residues (chain,resn,resi): []  HOH count: 224
+  HETATM residue names NOT carried over: {('A', 'HOH'): 224}
+  HETATM with amino-acid names in chain A: none
+  source ATOM records in other chains: none
+==============================================================================
+/Users/burakayyorgun/Documents/gitclones/simulations/data/inputs/ensembits-eval-05/livbp_closed.pdb <- /Users/burakayyorgun/Documents/gitclones/simulations/projects/ensembits-eval/data/04-single-chain-hinge/1Z16/1Z16.pdb
+CHECK1 record types: {'ATOM': 2591, 'TER': 1, 'END': 1}
+  chains: {'A': 2591}  residues: 344  atoms: 2591  parse errors: 0
+  insertion codes: none  duplicated names: none
+  hydrogens (element H/D): 0  occupancy values: {'  1.00': 2591}
+  serial monotone: True  first/last serial: 1 2591  residue blocks interleaved: False
+  column problems: none
+CHECK2 source records: MODEL=0 ATOM=2591 HETATM=233; source chain-A ATOM atoms=2591
+  source altloc ids (all chain-A ATOM): {}  first-altloc ids kept: {}  second altlocs dropped: 0
+  microheterogeneity (resname differs by altloc): none
+  cleaned atoms not found in source chain A: 0 []
+  coordinate mismatches: 0
+  metadata mismatches (resn/B/elem/name field): 0 []
+  source atoms dropped from KEPT residues (excluding 2nd altlocs): 0 []
+  source residues not kept at all (chain A ATOM): none
+  kept atoms with source occupancy 0: 0 []
+  kept atoms with source partial occupancy (0<occ<1): 0
+  source HETATM residues (chain,resn,resi): [('A', 'CD', 800, 1), ('A', 'LEU', 400, 9)]  HOH count: 223
+  HETATM residue names NOT carried over: {('A', 'CD'): 1, ('A', 'LEU'): 1, ('A', 'HOH'): 223}
+  HETATM with amino-acid names in chain A: [('A', 'LEU', 400, ' ', 9)]
+  source ATOM records in other chains: none
+==============================================================================
+CHECK3 livbp
+  open: n_res=344 first=GLU1 last=LYS344 numbering gaps=none
+     chain breaks (C-N > 2.0 A): none  unusual peptide C-N (outside 1.20-1.45): none
+  closed: n_res=344 first=GLU1 last=LYS344 numbering gaps=none
+     chain breaks (C-N > 2.0 A): none  unusual peptide C-N (outside 1.20-1.45): [(176, 177, 1.454)]
+  sequences identical: True  len open/closed: 344 344
+  residue numbering identical position-by-position: True
+  open seq:   EDIKVAVVGAMSGPVAQYGDQEFTGAEQAVADINAKGGIKGNKLQIVKYDDACDPKQAVAVANKVVNDGIKYVIGHLCSSSTQPASDIYEDEGILMITPAATAPELTARGYQLILRTTGLDSDQGPTAAKYILEKVKPQRIAIVHDKQQYGEGLARAVQDGLKKGNANVVFFDGITAGEKDFSTLVARLKKENIDFVYYGGYHPEMGQILRQARAAGLKTQFMGPEGVANVSLSNIAGESAEGLLVTKPKNYDQVPANKPIVDAIKAKKQDPSGAFVWTTYAALQSLQAGLNQSDDPAEIAKYLKANSVDTVMGPLTWDEKGDLKGFEFGVFDWHANGTATDAK
+  source chain lengths open/closed: 344/344; NW aligned pairs=344 mismatches=none
+  source residues unaligned: open none  closed none
+  kept set == aligned identical pairs: open True  closed True
+==============================================================================
+CHECK4 livbp
+  open: residues missing heavy atoms: 0
+     nonstandard residue names: none  unexpected atom names: none
+     terminal residues: N-term GLU1, C-term LYS344 has OXT=True
+  closed: residues missing heavy atoms: 0
+     nonstandard residue names: none  unexpected atom names: none
+     terminal residues: N-term GLU1, C-term LYS344 has OXT=True
+==============================================================================
+CHECK5 livbp
+  open: cis peptides: [('GLY75', 'HIS76', -12.7)]
+     non-trans/non-cis omega (30-150 deg): none
+     CA chirality signs: {1: 310}  minority-handed residues: none
+     atoms overlapping (<0.5 A): none
+     heavy-atom close contacts <2.2 A (non-bonded): none
+     SG-SG < 3.0 A: [(53, 78, 2.19)]
+     backbone bond lengths out of range: none
+     HIS names: ['HIS']  B range: 9.36-55.74
+     elements: {'N': 439, 'C': 1635, 'O': 510, 'S': 7}
+  closed: cis peptides: [('GLY75', 'HIS76', -18.0)]
+     non-trans/non-cis omega (30-150 deg): none
+     CA chirality signs: {1: 310}  minority-handed residues: none
+     atoms overlapping (<0.5 A): none
+     heavy-atom close contacts <2.2 A (non-bonded): none
+     SG-SG < 3.0 A: [(53, 78, 2.03)]
+     backbone bond lengths out of range: none
+     HIS names: ['HIS']  B range: 5.24-46.77
+     elements: {'N': 439, 'C': 1635, 'O': 510, 'S': 7}

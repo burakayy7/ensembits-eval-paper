@@ -1,0 +1,83 @@
+{
+  "argk": {
+    "L": 347,
+    "between_median_A": 2.2349611176369724,
+    "c1": false,
+    "c1_min": 0.4,
+    "c1_shares": {
+      "closed_r1": 1.0,
+      "closed_r2": 1.0,
+      "closed_r3": 1.0,
+      "open_r1": 1.0,
+      "open_r2": 1.0,
+      "open_r3": 0.4
+    },
+    "c2": true,
+    "c2_vs_start": true,
+    "c2_vs_within": true,
+    "fitted": 337,
+    "ratio_between_start": 0.7392669224314867,
+    "ratio_between_within": 1.473843976732523,
+    "start_rmsd_A": 3.0232126581371594,
+    "within_median_A": 1.5164163594791273,
+    "worst_first_half": 0.64,
+    "worst_median_other": 1.9274575214031615,
+    "worst_median_own": 2.075668305726757,
+    "worst_replica": "open_r3",
+    "worst_second_half": 0.16
+  },
+  "eftu": {
+    "L": 372,
+    "between_median_A": 11.492310457572664,
+    "c1": true,
+    "c1_min": 1.0,
+    "c1_shares": {
+      "closed_r1": 1.0,
+      "closed_r2": 1.0,
+      "closed_r3": 1.0,
+      "open_r1": 1.0,
+      "open_r2": 1.0,
+      "open_r3": 1.0
+    },
+    "c2": true,
+    "c2_vs_start": true,
+    "c2_vs_within": true,
+    "fitted": 362,
+    "ratio_between_start": 1.0206124104573477,
+    "ratio_between_within": 5.925468596301763,
+    "start_rmsd_A": 11.260210379396456,
+    "within_median_A": 1.9394770676441202,
+    "worst_first_half": 1.0,
+    "worst_median_other": 10.89840550329334,
+    "worst_median_own": 2.092639311917992,
+    "worst_replica": "open_r1",
+    "worst_second_half": 1.0
+  },
+  "livbp": {
+    "L": 344,
+    "between_median_A": 6.213373239140145,
+    "c1": true,
+    "c1_min": 1.0,
+    "c1_shares": {
+      "closed_r1": 1.0,
+      "closed_r2": 1.0,
+      "closed_r3": 1.0,
+      "open_r1": 1.0,
+      "open_r2": 1.0,
+      "open_r3": 1.0
+    },
+    "c2": true,
+    "c2_vs_start": true,
+    "c2_vs_within": true,
+    "fitted": 334,
+    "ratio_between_start": 0.9642064402939989,
+    "ratio_between_within": 3.7521252862662653,
+    "start_rmsd_A": 6.444027937881858,
+    "within_median_A": 1.6559610261103686,
+    "worst_first_half": 1.0,
+    "worst_median_other": 7.6848886107225285,
+    "worst_median_own": 1.8410615020772587,
+    "worst_replica": "open_r1",
+    "worst_second_half": 1.0
+  }
+}

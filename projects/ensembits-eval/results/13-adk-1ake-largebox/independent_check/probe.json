@@ -1,0 +1,345 @@
+{
+ "1AKE_r1": {
+  "ca_is_atom_index_1_of_each_res": false,
+  "first_residue": "MET1",
+  "last_residue": "GLY214",
+  "n_atoms": 3341,
+  "n_ca": 214,
+  "n_chains": 1,
+  "n_heavy": 1656,
+  "n_residues": 214,
+  "res_atom0_names": [
+   "N"
+  ],
+  "res_atom1_names": [
+   "CA",
+   "H"
+  ],
+  "res_atom2_names": [
+   "CA",
+   "H2",
+   "HA"
+  ],
+  "seg1_any_nan": false,
+  "seg1_n_frames": 100,
+  "seg1_time_ps": [
+   0.0,
+   1.0,
+   99.0
+  ],
+  "seg1_unitcell_angles_first": [
+   60.0,
+   60.0,
+   90.0
+  ],
+  "seg1_unitcell_lengths_nm_first": [
+   8.892074584960938,
+   8.892074584960938,
+   8.892074584960938
+  ],
+  "seg1_vectors_first_nm": [
+   [
+    8.892074584960938,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    8.892074584960938,
+    0.0
+   ],
+   [
+    4.4460368156433105,
+    4.446037292480469,
+    6.287646770477295
+   ]
+  ]
+ },
+ "1AKE_r2": {
+  "ca_is_atom_index_1_of_each_res": false,
+  "first_residue": "MET1",
+  "last_residue": "GLY214",
+  "n_atoms": 3341,
+  "n_ca": 214,
+  "n_chains": 1,
+  "n_heavy": 1656,
+  "n_residues": 214,
+  "res_atom0_names": [
+   "N"
+  ],
+  "res_atom1_names": [
+   "CA",
+   "H"
+  ],
+  "res_atom2_names": [
+   "CA",
+   "H2",
+   "HA"
+  ],
+  "seg1_any_nan": false,
+  "seg1_n_frames": 100,
+  "seg1_time_ps": [
+   0.0,
+   1.0,
+   99.0
+  ],
+  "seg1_unitcell_angles_first": [
+   60.0,
+   60.0,
+   90.0
+  ],
+  "seg1_unitcell_lengths_nm_first": [
+   8.907115936279297,
+   8.907115936279297,
+   8.907115936279297
+  ],
+  "seg1_vectors_first_nm": [
+   [
+    8.907115936279297,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    8.907115936279297,
+    0.0
+   ],
+   [
+    4.45355749130249,
+    4.453557968139648,
+    6.298282623291016
+   ]
+  ]
+ },
+ "1AKE_r3": {
+  "ca_is_atom_index_1_of_each_res": false,
+  "first_residue": "MET1",
+  "last_residue": "GLY214",
+  "n_atoms": 3341,
+  "n_ca": 214,
+  "n_chains": 1,
+  "n_heavy": 1656,
+  "n_residues": 214,
+  "res_atom0_names": [
+   "N"
+  ],
+  "res_atom1_names": [
+   "CA",
+   "H"
+  ],
+  "res_atom2_names": [
+   "CA",
+   "H2",
+   "HA"
+  ],
+  "seg1_any_nan": false,
+  "seg1_n_frames": 100,
+  "seg1_time_ps": [
+   0.0,
+   1.0,
+   99.0
+  ],
+  "seg1_unitcell_angles_first": [
+   60.0,
+   60.0,
+   90.0
+  ],
+  "seg1_unitcell_lengths_nm_first": [
+   8.911284446716309,
+   8.911284446716309,
+   8.911284446716309
+  ],
+  "seg1_vectors_first_nm": [
+   [
+    8.911284446716309,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    8.911284446716309,
+    0.0
+   ],
+   [
+    4.455641746520996,
+    4.455642223358154,
+    6.301229953765869
+   ]
+  ]
+ },
+ "4AKE_r1": {
+  "ca_is_atom_index_1_of_each_res": false,
+  "first_residue": "MET1",
+  "last_residue": "GLY214",
+  "n_atoms": 3341,
+  "n_ca": 214,
+  "n_chains": 1,
+  "n_heavy": 1656,
+  "n_residues": 214,
+  "res_atom0_names": [
+   "N"
+  ],
+  "res_atom1_names": [
+   "CA",
+   "H"
+  ],
+  "res_atom2_names": [
+   "CA",
+   "H2",
+   "HA"
+  ],
+  "seg1_any_nan": false,
+  "seg1_n_frames": 100,
+  "seg1_time_ps": [
+   0.0,
+   1.0,
+   99.0
+  ],
+  "seg1_unitcell_angles_first": [
+   60.0,
+   60.0,
+   90.0
+  ],
+  "seg1_unitcell_lengths_nm_first": [
+   8.097881317138672,
+   8.097881317138672,
+   8.097881317138672
+  ],
+  "seg1_vectors_first_nm": [
+   [
+    8.097881317138672,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    8.097881317138672,
+    0.0
+   ],
+   [
+    4.048940181732178,
+    4.048940658569336,
+    5.726067066192627
+   ]
+  ]
+ },
+ "4AKE_r2": {
+  "ca_is_atom_index_1_of_each_res": false,
+  "first_residue": "MET1",
+  "last_residue": "GLY214",
+  "n_atoms": 3341,
+  "n_ca": 214,
+  "n_chains": 1,
+  "n_heavy": 1656,
+  "n_residues": 214,
+  "res_atom0_names": [
+   "N"
+  ],
+  "res_atom1_names": [
+   "CA",
+   "H"
+  ],
+  "res_atom2_names": [
+   "CA",
+   "H2",
+   "HA"
+  ],
+  "seg1_any_nan": false,
+  "seg1_n_frames": 100,
+  "seg1_time_ps": [
+   0.0,
+   1.0,
+   99.0
+  ],
+  "seg1_unitcell_angles_first": [
+   60.0,
+   60.0,
+   90.0
+  ],
+  "seg1_unitcell_lengths_nm_first": [
+   8.090157508850098,
+   8.090157508850098,
+   8.090157508850098
+  ],
+  "seg1_vectors_first_nm": [
+   [
+    8.090157508850098,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    8.090157508850098,
+    0.0
+   ],
+   [
+    4.045078277587891,
+    4.045078754425049,
+    5.720605373382568
+   ]
+  ]
+ },
+ "4AKE_r3": {
+  "ca_is_atom_index_1_of_each_res": false,
+  "first_residue": "MET1",
+  "last_residue": "GLY214",
+  "n_atoms": 3341,
+  "n_ca": 214,
+  "n_chains": 1,
+  "n_heavy": 1656,
+  "n_residues": 214,
+  "res_atom0_names": [
+   "N"
+  ],
+  "res_atom1_names": [
+   "CA",
+   "H"
+  ],
+  "res_atom2_names": [
+   "CA",
+   "H2",
+   "HA"
+  ],
+  "seg1_any_nan": false,
+  "seg1_n_frames": 100,
+  "seg1_time_ps": [
+   0.0,
+   1.0,
+   99.0
+  ],
+  "seg1_unitcell_angles_first": [
+   60.0,
+   60.0,
+   90.0
+  ],
+  "seg1_unitcell_lengths_nm_first": [
+   8.087668418884277,
+   8.087668418884277,
+   8.087668418884277
+  ],
+  "seg1_vectors_first_nm": [
+   [
+    8.087668418884277,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    8.087668418884277,
+    0.0
+   ],
+   [
+    4.0438337326049805,
+    4.043834209442139,
+    5.718845367431641
+   ]
+  ]
+ },
+ "reference_vs_stored": {
+  "exp12_npz_byte_equal_1ake": true,
+  "exp12_npz_byte_equal_4ake": true,
+  "max_abs_diff_ca_1ake_A": 2.365112301561112e-06,
+  "max_abs_diff_ca_4ake_A": 1.178741456442367e-06,
+  "residue_numbers_equal_1_214": true
+ }
+}

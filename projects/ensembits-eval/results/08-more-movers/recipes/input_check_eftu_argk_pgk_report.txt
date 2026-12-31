@@ -1,0 +1,219 @@
+======================================================================
+LIVBP (key livbp): sha256 / numbers / built_ids only
+  livbp open: sha256 PASS (file dd3818d588a1be40.. recorded dd3818d588a1be40..); numbers==1..344 contiguous PASS (len 344, first 1, last 344); built_ids empty PASS
+  livbp closed: sha256 PASS (file b89d1d7960006045.. recorded b89d1d7960006045..); numbers==1..344 contiguous PASS (len 344, first 1, last 344); built_ids empty PASS
+======================================================================
+eftu open (6EZE chain A)
+  1. clean sha256 PASS: file 4be355ccf9cdbaa9fa774fd4d2d4b21761117d6e867b81768fb929c0ae1807ce recorded 4be355ccf9cdbaa9fa774fd4d2d4b21761117d6e867b81768fb929c0ae1807ce
+     original sha256 PASS: file 7eba93747c65a6f6efd2a5b7c12f1bacd137c43ee0959c6685d8c0b77179e8f0 recorded 7eba93747c65a6f6efd2a5b7c12f1bacd137c43ee0959c6685d8c0b77179e8f0
+  2. PASS: record types {'SEQRES': 31, 'ATOM': 2865, 'TER': 1, 'END': 1}; HETATM 0; hydrogens 0; occupancies [1.0]; chains ['A']; insertion codes [' ']; altloc column values [' ']
+     atoms 2865 (recorded 2865), residues 372 (recorded 372); seqres_lines in file 31 (recorded 31)
+     residues with >1 resname within one number: []
+     last 3 records: ['ATOM  ', 'TER', 'END']; TER present True; END present True
+     atom serials: first 8, last 2971, strictly +1: False
+  3. PASS: clean-file residue numbers == recorded numbers (372 vs 372); strictly increasing True; first 9 last 393
+  4. PASS: max |dx|,|dy|,|dz| over 2865 atoms = 0.0000 A (atom None); clean atoms w/o original counterpart: 0 []; resname mismatches: 0 []; B-factor differing: 0
+     original heavy atoms (first altloc) of kept residues missing in clean: 0 []
+     original chain: ATOM records 2971, MODEL records 0, altloc letters seen [], HETATM in chain 224 (resnames ['GNP', 'GOL', 'HOH', 'MG', 'PEG', 'SO4']); insertion codes in original chain []; kept residues w/ >1 resname in original {}
+     matched original atoms whose altloc is neither blank nor first letter 'None': 0
+  5. PASS (exact), rstrip-equal True: original chain SEQRES lines 31, clean 31, first differing line index None
+  6. PASS: recorded built_ids 42..54 (n=13) vs computed n=13; gaps: 42..54 (len 13)
+  8. PASS: largest C(i)-N(i+1) among 370 non-gap neighbours = 1.343 A at residues (112, 113); pairs >= 1.6 A: []
+     smallest non-gap C-N = 1.318 A at residue 350
+     gap 41->55 (k=13 built): CA-CA = 25.09 A (max allowed 3.8*(k+1) = 53.2; ratio 0.47); C-N = 24.54 A
+     contiguous segments (first, last, length): [(9, 41, 33), (55, 393, 339)]
+  9. SEQRES length 394; first 12 names ['MET', 'SER', 'LYS', 'GLU', 'LYS', 'PHE', 'GLU', 'ARG', 'THR', 'LYS', 'PRO', 'HIS']
+     segment 9..41: offsets (0-based idx = number + off) fully matching all names: [0] (=> SEQRES 1-based index of residue number n is n+1)
+     segment 55..393: offsets (0-based idx = number + off) fully matching all names: [0] (=> SEQRES 1-based index of residue number n is n+1)
+     offsets common to all segments: [0]
+     SEQRES names for built ids (13): 42:ALA 43:ALA 44:ARG 45:ALA 46:PHE 47:ASP 48:GLN 49:ILE 50:ASP 51:ASN 52:ALA 53:PRO 54:GLU
+     unresolved SEQRES residues before first kept (9): 9 ['MET', 'SER', 'LYS', 'GLU', 'LYS', 'PHE', 'GLU', 'ARG', 'THR']; after last kept (393): 0 []
+     unusual resnames in clean: []; unusual resnames in SEQRES: []
+     recorded 'sequence' equals computed one-letter: True (len 372 vs 372)
+     residues with missing heavy atoms or backbone (0): []; OXT present in 0 residues
+     heavy-atom pairs < 1.0 A (different residues): 0 []
+     non-adjacent-residue heavy-atom pairs < 2.0 A (excluding SG-SG): 0 []
+     CA-CA non-gap neighbours: min 3.76 max 3.86 (cis-Pro ~2.9, trans ~3.8)
+     first kept residue 9 (LYS), last 393 (SER); gap flanks: 41 (GLY) | 55 (GLU)
+======================================================================
+eftu closed (2BVN chain A)
+  1. clean sha256 PASS: file 275eabc08fde2a3ce544d33ab45b623186a667897fd4722cd882cfc26d37b4b5 recorded 275eabc08fde2a3ce544d33ab45b623186a667897fd4722cd882cfc26d37b4b5
+     original sha256 PASS: file 964644704cc2aebbbb62f63abc0f1fed433769d60e83c2de4122f5be64f3cdd5 recorded 964644704cc2aebbbb62f63abc0f1fed433769d60e83c2de4122f5be64f3cdd5
+  2. PASS: record types {'SEQRES': 31, 'ATOM': 2866, 'TER': 1, 'END': 1}; HETATM 0; hydrogens 0; occupancies [1.0]; chains ['A']; insertion codes [' ']; altloc column values [' ']
+     atoms 2866 (recorded 2866), residues 372 (recorded 372); seqres_lines in file 31 (recorded 31)
+     residues with >1 resname within one number: []
+     last 3 records: ['ATOM  ', 'TER', 'END']; TER present True; END present True
+     atom serials: first 1, last 2866, strictly +1: True
+  3. PASS: clean-file residue numbers == recorded numbers (372 vs 372); strictly increasing True; first 9 last 393
+  4. PASS: max |dx|,|dy|,|dz| over 2866 atoms = 0.0000 A (atom None); clean atoms w/o original counterpart: 0 []; resname mismatches: 0 []; B-factor differing: 0
+     original heavy atoms (first altloc) of kept residues missing in clean: 0 []
+     original chain: ATOM records 2866, MODEL records 0, altloc letters seen [], HETATM in chain 163 (resnames ['ENX', 'GNP', 'HOH', 'MG']); insertion codes in original chain []; kept residues w/ >1 resname in original {}
+     matched original atoms whose altloc is neither blank nor first letter 'None': 0
+  5. PASS (exact), rstrip-equal True: original chain SEQRES lines 31, clean 31, first differing line index None
+  6. PASS: recorded built_ids 42..54 (n=13) vs computed n=13; gaps: 42..54 (len 13)
+  8. PASS: largest C(i)-N(i+1) among 370 non-gap neighbours = 1.350 A at residues (327, 328); pairs >= 1.6 A: []
+     smallest non-gap C-N = 1.320 A at residue 305
+     gap 41->55 (k=13 built): CA-CA = 16.47 A (max allowed 3.8*(k+1) = 53.2; ratio 0.31); C-N = 16.79 A
+     contiguous segments (first, last, length): [(9, 41, 33), (55, 393, 339)]
+  9. SEQRES length 393; first 12 names ['SER', 'LYS', 'GLU', 'LYS', 'PHE', 'GLU', 'ARG', 'THR', 'LYS', 'PRO', 'HIS', 'VAL']
+     segment 9..41: offsets (0-based idx = number + off) fully matching all names: [-1] (=> SEQRES 1-based index of residue number n is n+0)
+     segment 55..393: offsets (0-based idx = number + off) fully matching all names: [-1] (=> SEQRES 1-based index of residue number n is n+0)
+     offsets common to all segments: [-1]
+     SEQRES names for built ids (13): 42:ALA 43:ALA 44:ARG 45:ALA 46:PHE 47:ASP 48:GLN 49:ILE 50:ASP 51:ASN 52:ALA 53:PRO 54:GLU
+     unresolved SEQRES residues before first kept (9): 8 ['SER', 'LYS', 'GLU', 'LYS', 'PHE', 'GLU', 'ARG', 'THR']; after last kept (393): 0 []
+     unusual resnames in clean: []; unusual resnames in SEQRES: []
+     recorded 'sequence' equals computed one-letter: True (len 372 vs 372)
+     residues with missing heavy atoms or backbone (0): []; OXT present in 1 residues
+     heavy-atom pairs < 1.0 A (different residues): 0 []
+     non-adjacent-residue heavy-atom pairs < 2.0 A (excluding SG-SG): 0 []
+     CA-CA non-gap neighbours: min 3.75 max 3.86 (cis-Pro ~2.9, trans ~3.8)
+     first kept residue 9 (LYS), last 393 (SER); gap flanks: 41 (GLY) | 55 (GLU)
+======================================================================
+argk open (3M10 chain A)
+  1. clean sha256 PASS: file 0ea943102d18952eb439f47fef5b9fc9ed4fa6c4509a2addf0288e482d06c47d recorded 0ea943102d18952eb439f47fef5b9fc9ed4fa6c4509a2addf0288e482d06c47d
+     original sha256 PASS: file 8c05e9afdb36ed208ff37a4db144829dafffea045978ccbf7bbd3eed6ae871fa recorded 8c05e9afdb36ed208ff37a4db144829dafffea045978ccbf7bbd3eed6ae871fa
+  2. PASS: record types {'SEQRES': 28, 'ATOM': 2745, 'TER': 1, 'END': 1}; HETATM 0; hydrogens 0; occupancies [1.0]; chains ['A']; insertion codes [' ']; altloc column values [' ']
+     atoms 2745 (recorded 2745), residues 347 (recorded 347); seqres_lines in file 28 (recorded 28)
+     residues with >1 resname within one number: []
+     last 3 records: ['ATOM  ', 'TER', 'END']; TER present True; END present True
+     atom serials: first 1, last 2771, strictly +1: False
+  3. PASS: clean-file residue numbers == recorded numbers (347 vs 347); strictly increasing True; first 2 last 357
+  4. PASS: max |dx|,|dy|,|dz| over 2745 atoms = 0.0000 A (atom None); clean atoms w/o original counterpart: 0 []; resname mismatches: 0 []; B-factor differing: 0
+     original heavy atoms (first altloc) of kept residues missing in clean: 0 []
+     original chain: ATOM records 2771, MODEL records 0, altloc letters seen ['A', 'B'], HETATM in chain 466 (resnames ['HOH', 'SO4']); insertion codes in original chain []; kept residues w/ >1 resname in original {}
+     matched original atoms whose altloc is neither blank nor first letter 'A': 0
+  5. PASS (exact), rstrip-equal True: original chain SEQRES lines 28, clean 28, first differing line index None
+  6. PASS: recorded built_ids 311..319 (n=9) vs computed n=9; gaps: 311..319 (len 9)
+  8. PASS: largest C(i)-N(i+1) among 345 non-gap neighbours = 1.346 A at residues (83, 84); pairs >= 1.6 A: []
+     smallest non-gap C-N = 1.324 A at residue 92
+     gap 310->320 (k=9 built): CA-CA = 7.34 A (max allowed 3.8*(k+1) = 38.0; ratio 0.19); C-N = 8.27 A
+     contiguous segments (first, last, length): [(2, 310, 309), (320, 357, 38)]
+  9. SEQRES length 357; first 12 names ['MET', 'VAL', 'ASP', 'GLN', 'ALA', 'THR', 'LEU', 'ASP', 'LYS', 'LEU', 'GLU', 'ALA']
+     segment 2..310: offsets (0-based idx = number + off) fully matching all names: [-1] (=> SEQRES 1-based index of residue number n is n+0)
+     segment 320..357: offsets (0-based idx = number + off) fully matching all names: [-1] (=> SEQRES 1-based index of residue number n is n+0)
+     offsets common to all segments: [-1]
+     SEQRES names for built ids (9): 311:THR 312:ARG 313:GLY 314:GLU 315:HIS 316:THR 317:GLU 318:SER 319:GLU
+     unresolved SEQRES residues before first kept (2): 1 ['MET']; after last kept (357): 0 []
+     unusual resnames in clean: []; unusual resnames in SEQRES: []
+     recorded 'sequence' equals computed one-letter: True (len 347 vs 347)
+     residues with missing heavy atoms or backbone (0): []; OXT present in 1 residues
+     heavy-atom pairs < 1.0 A (different residues): 0 []
+     non-adjacent-residue heavy-atom pairs < 2.0 A (excluding SG-SG): 0 []
+     CA-CA non-gap neighbours: min 2.92 max 3.85 (cis-Pro ~2.9, trans ~3.8)
+     first kept residue 2 (VAL), last 357 (ALA); gap flanks: 310 (GLY) | 320 (GLY)
+======================================================================
+argk closed (1M15 chain A)
+  1. clean sha256 PASS: file ea6873a43402106ba820d585495797e7beece0b46db1f33e5811e158659a0706 recorded ea6873a43402106ba820d585495797e7beece0b46db1f33e5811e158659a0706
+     original sha256 PASS: file d5cdf6a902791af48035c1e134d4b8cfedede0ceca3f5ee6f361c533ec1b186c recorded d5cdf6a902791af48035c1e134d4b8cfedede0ceca3f5ee6f361c533ec1b186c
+  2. PASS: record types {'SEQRES': 28, 'ATOM': 2745, 'TER': 1, 'END': 1}; HETATM 0; hydrogens 0; occupancies [1.0]; chains ['A']; insertion codes [' ']; altloc column values [' ']
+     atoms 2745 (recorded 2745), residues 347 (recorded 347); seqres_lines in file 28 (recorded 28)
+     residues with >1 resname within one number: []
+     last 3 records: ['ATOM  ', 'TER', 'END']; TER present True; END present True
+     atom serials: first 1, last 2854, strictly +1: False
+  3. PASS: clean-file residue numbers == recorded numbers (347 vs 347); strictly increasing True; first 2 last 357
+  4. PASS: max |dx|,|dy|,|dz| over 2745 atoms = 0.0000 A (atom None); clean atoms w/o original counterpart: 0 []; resname mismatches: 0 []; B-factor differing: 0
+     original heavy atoms (first altloc) of kept residues missing in clean: 0 []
+     original chain: ATOM records 2854, MODEL records 0, altloc letters seen ['A', 'B', 'C'], HETATM in chain 605 (resnames ['ADP', 'ARG', 'HOH', 'MG', 'NO3']); insertion codes in original chain []; kept residues w/ >1 resname in original {}
+     matched original atoms whose altloc is neither blank nor first letter 'A': 0
+  5. PASS (exact), rstrip-equal True: original chain SEQRES lines 28, clean 28, first differing line index None
+  6. PASS: recorded built_ids 311..319 (n=9) vs computed n=9; gaps: 311..319 (len 9)
+  8. PASS: largest C(i)-N(i+1) among 345 non-gap neighbours = 1.354 A at residues (203, 204); pairs >= 1.6 A: []
+     smallest non-gap C-N = 1.305 A at residue 112
+     gap 310->320 (k=9 built): CA-CA = 10.34 A (max allowed 3.8*(k+1) = 38.0; ratio 0.27); C-N = 9.07 A
+     contiguous segments (first, last, length): [(2, 310, 309), (320, 357, 38)]
+  9. SEQRES length 357; first 12 names ['MET', 'VAL', 'ASP', 'GLN', 'ALA', 'THR', 'LEU', 'ASP', 'LYS', 'LEU', 'GLU', 'ALA']
+     segment 2..310: offsets (0-based idx = number + off) fully matching all names: [-1] (=> SEQRES 1-based index of residue number n is n+0)
+     segment 320..357: offsets (0-based idx = number + off) fully matching all names: [-1] (=> SEQRES 1-based index of residue number n is n+0)
+     offsets common to all segments: [-1]
+     SEQRES names for built ids (9): 311:THR 312:ARG 313:GLY 314:GLU 315:HIS 316:THR 317:GLU 318:SER 319:GLU
+     unresolved SEQRES residues before first kept (2): 1 ['MET']; after last kept (357): 0 []
+     unusual resnames in clean: []; unusual resnames in SEQRES: []
+     recorded 'sequence' equals computed one-letter: True (len 347 vs 347)
+     residues with missing heavy atoms or backbone (0): []; OXT present in 1 residues
+     heavy-atom pairs < 1.0 A (different residues): 0 []
+     non-adjacent-residue heavy-atom pairs < 2.0 A (excluding SG-SG): 0 []
+     CA-CA non-gap neighbours: min 3.01 max 3.86 (cis-Pro ~2.9, trans ~3.8)
+     first kept residue 2 (VAL), last 357 (ALA); gap flanks: 310 (GLY) | 320 (GLY)
+======================================================================
+pgk open (2XE6 chain A)
+  1. clean sha256 PASS: file 69101bb5baabec1d97a6ba064d1812d9e32f896e2dc564dce6ccc548e9782fd7 recorded 69101bb5baabec1d97a6ba064d1812d9e32f896e2dc564dce6ccc548e9782fd7
+     original sha256 PASS: file 851428c49e7b7842ac6726aa64f2e48e910109212c95aabd104cfed97c7fc486 recorded 851428c49e7b7842ac6726aa64f2e48e910109212c95aabd104cfed97c7fc486
+  2. PASS: record types {'SEQRES': 33, 'ATOM': 3026, 'TER': 1, 'END': 1}; HETATM 0; hydrogens 0; occupancies [1.0]; chains ['A']; insertion codes [' ']; altloc column values [' ']
+     atoms 3026 (recorded 3026), residues 403 (recorded 403); seqres_lines in file 33 (recorded 33)
+     residues with >1 resname within one number: []
+     last 3 records: ['ATOM  ', 'TER', 'END']; TER present True; END present True
+     atom serials: first 1, last 3127, strictly +1: False
+  3. PASS: clean-file residue numbers == recorded numbers (403 vs 403); strictly increasing True; first 4 last 416
+  4. PASS: max |dx|,|dy|,|dz| over 3026 atoms = 0.0000 A (atom None); clean atoms w/o original counterpart: 0 []; resname mismatches: 0 []; B-factor differing: 0
+     original heavy atoms (first altloc) of kept residues missing in clean: 0 []
+     original chain: ATOM records 3127, MODEL records 0, altloc letters seen ['A', 'B'], HETATM in chain 371 (resnames ['3PG', 'HOH']); insertion codes in original chain []; kept residues w/ >1 resname in original {}
+     matched original atoms whose altloc is neither blank nor first letter 'A': 0
+  5. PASS (exact), rstrip-equal True: original chain SEQRES lines 33, clean 33, first differing line index None
+  6. PASS: recorded built_ids 132..141 (n=10) vs computed n=10; gaps: 132..141 (len 10)
+  8. PASS: largest C(i)-N(i+1) among 401 non-gap neighbours = 1.339 A at residues (16, 17); pairs >= 1.6 A: []
+     smallest non-gap C-N = 1.286 A at residue 314
+     gap 131->142 (k=10 built): CA-CA = 11.50 A (max allowed 3.8*(k+1) = 41.8; ratio 0.28); C-N = 10.64 A
+     contiguous segments (first, last, length): [(4, 131, 128), (142, 416, 275)]
+  9. SEQRES length 417; first 12 names ['MET', 'SER', 'LEU', 'SER', 'ASN', 'LYS', 'LEU', 'THR', 'LEU', 'ASP', 'LYS', 'LEU']
+     segment 4..131: offsets (0-based idx = number + off) fully matching all names: [0] (=> SEQRES 1-based index of residue number n is n+1)
+     segment 142..416: offsets (0-based idx = number + off) fully matching all names: [0] (=> SEQRES 1-based index of residue number n is n+1)
+     offsets common to all segments: [0]
+     SEQRES names for built ids (10): 132:LYS 133:ASP 134:ALA 135:SER 136:GLY 137:ASN 138:LYS 139:VAL 140:LYS 141:ALA
+     unresolved SEQRES residues before first kept (4): 4 ['MET', 'SER', 'LEU', 'SER']; after last kept (416): 0 []
+     unusual resnames in clean: []; unusual resnames in SEQRES: []
+     recorded 'sequence' equals computed one-letter: True (len 403 vs 403)
+     residues with missing heavy atoms or backbone (0): []; OXT present in 0 residues
+     heavy-atom pairs < 1.0 A (different residues): 0 []
+     non-adjacent-residue heavy-atom pairs < 2.0 A (excluding SG-SG): 0 []
+     CA-CA non-gap neighbours: min 2.89 max 3.89 (cis-Pro ~2.9, trans ~3.8)
+     first kept residue 4 (ASN), last 416 (ILE); gap flanks: 131 (GLY) | 142 (GLU)
+======================================================================
+pgk closed (2WZB chain A)
+  1. clean sha256 PASS: file a81fc2877d3b3ec1e74280f7c5ab5e0d8f8d104ede9ed090efcccc727c8a57c4 recorded a81fc2877d3b3ec1e74280f7c5ab5e0d8f8d104ede9ed090efcccc727c8a57c4
+     original sha256 PASS: file 079806efcfd9af37bed5e0cab6f8a8e83fa89a130a781dcbf034384a48257451 recorded 079806efcfd9af37bed5e0cab6f8a8e83fa89a130a781dcbf034384a48257451
+  2. PASS: record types {'SEQRES': 32, 'ATOM': 3026, 'TER': 1, 'END': 1}; HETATM 0; hydrogens 0; occupancies [1.0]; chains ['A']; insertion codes [' ']; altloc column values [' ']
+     atoms 3026 (recorded 3026), residues 403 (recorded 403); seqres_lines in file 32 (recorded 32)
+     residues with >1 resname within one number: []
+     last 3 records: ['ATOM  ', 'TER', 'END']; TER present True; END present True
+     atom serials: first 15, last 3051, strictly +1: False
+  3. PASS: clean-file residue numbers == recorded numbers (403 vs 403); strictly increasing True; first 4 last 416
+  4. PASS: max |dx|,|dy|,|dz| over 3026 atoms = 0.0000 A (atom None); clean atoms w/o original counterpart: 0 []; resname mismatches: 0 []; B-factor differing: 0
+     original heavy atoms (first altloc) of kept residues missing in clean: 0 []
+     original chain: ATOM records 3051, MODEL records 0, altloc letters seen ['A', 'B'], HETATM in chain 661 (resnames ['3PG', 'ADP', 'CL', 'HOH', 'MG', 'MGF']); insertion codes in original chain []; kept residues w/ >1 resname in original {}
+     matched original atoms whose altloc is neither blank nor first letter 'A': 0
+  5. PASS (exact), rstrip-equal True: original chain SEQRES lines 32, clean 32, first differing line index None
+  6. PASS: recorded built_ids 132..141 (n=10) vs computed n=10; gaps: 132..141 (len 10)
+  8. PASS: largest C(i)-N(i+1) among 401 non-gap neighbours = 1.359 A at residues (337, 338); pairs >= 1.6 A: []
+     smallest non-gap C-N = 1.287 A at residue 101
+     gap 131->142 (k=10 built): CA-CA = 11.58 A (max allowed 3.8*(k+1) = 41.8; ratio 0.28); C-N = 12.38 A
+     contiguous segments (first, last, length): [(4, 131, 128), (142, 416, 275)]
+  9. SEQRES length 416; first 12 names ['SER', 'LEU', 'SER', 'ASN', 'LYS', 'LEU', 'THR', 'LEU', 'ASP', 'LYS', 'LEU', 'ASP']
+     segment 4..131: offsets (0-based idx = number + off) fully matching all names: [-1] (=> SEQRES 1-based index of residue number n is n+0)
+     segment 142..416: offsets (0-based idx = number + off) fully matching all names: [-1] (=> SEQRES 1-based index of residue number n is n+0)
+     offsets common to all segments: [-1]
+     SEQRES names for built ids (10): 132:LYS 133:ASP 134:ALA 135:SER 136:GLY 137:ASN 138:LYS 139:VAL 140:LYS 141:ALA
+     unresolved SEQRES residues before first kept (4): 3 ['SER', 'LEU', 'SER']; after last kept (416): 0 []
+     unusual resnames in clean: []; unusual resnames in SEQRES: []
+     recorded 'sequence' equals computed one-letter: True (len 403 vs 403)
+     residues with missing heavy atoms or backbone (0): []; OXT present in 0 residues
+     heavy-atom pairs < 1.0 A (different residues): 0 []
+     non-adjacent-residue heavy-atom pairs < 2.0 A (excluding SG-SG): 0 []
+     CA-CA non-gap neighbours: min 2.92 max 3.88 (cis-Pro ~2.9, trans ~3.8)
+     first kept residue 4 (ASN), last 416 (ILE); gap flanks: 131 (GLY) | 142 (GLU)
+======================================================================
+PAIR CHECKS
+  7. eftu: PASS: lengths open 372 closed 372; first mismatch position None
+     numbers identical between states: True; built_ids identical: True; offsets (0-based idx = num+off): open 0, closed -1
+  9. eftu: PASS: open built names 13: ALA ALA ARG ALA PHE ASP GLN ILE ASP ASN ALA PRO GLU
+     closed built names 13: ALA ALA ARG ALA PHE ASP GLN ILE ASP ASN ALA PRO GLU
+     one-letter open AARAFDQIDNAPE / closed AARAFDQIDNAPE
+  7. argk: PASS: lengths open 347 closed 347; first mismatch position None
+     numbers identical between states: True; built_ids identical: True; offsets (0-based idx = num+off): open -1, closed -1
+  9. argk: PASS: open built names 9: THR ARG GLY GLU HIS THR GLU SER GLU
+     closed built names 9: THR ARG GLY GLU HIS THR GLU SER GLU
+     one-letter open TRGEHTESE / closed TRGEHTESE
+  7. pgk: PASS: lengths open 403 closed 403; first mismatch position None
+     numbers identical between states: True; built_ids identical: True; offsets (0-based idx = num+off): open 0, closed -1
+  9. pgk: PASS: open built names 10: LYS ASP ALA SER GLY ASN LYS VAL LYS ALA
+     closed built names 10: LYS ASP ALA SER GLY ASN LYS VAL LYS ALA
+     one-letter open KDASGNKVKA / closed KDASGNKVKA

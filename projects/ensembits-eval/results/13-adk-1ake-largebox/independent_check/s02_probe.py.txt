@@ -1,0 +1,78 @@
+"""Step 2: probe the topology and one DCD segment of each replica. Geometry only."""
+import json
+import sys
+
+import numpy as np
+import mdtraj
+
+ROOT = "<REPO_ROOT>"
+PROJ = ROOT + "/projects/ensembits-eval"
+OUT = "<SCRATCH>"
+
+REPLICAS = {
+    "4AKE_r1": PROJ + "/data/12-adk-explicit-validation/frames/raw/4AKE_r1.d/4AKE_r1",
+    "4AKE_r2": PROJ + "/data/12-adk-explicit-validation/frames/raw/4AKE_r2.d/4AKE_r2",
+    "4AKE_r3": PROJ + "/data/12-adk-explicit-validation/frames/raw/4AKE_r3.d/4AKE_r3",
+    "1AKE_r1": PROJ + "/data/13-adk-1ake-largebox/frames/raw/1AKE_r1.d/1AKE_r1",
+    "1AKE_r2": PROJ + "/data/13-adk-1ake-largebox/frames/raw/1AKE_r2.d/1AKE_r2",
+    "1AKE_r3": PROJ + "/data/13-adk-1ake-largebox/frames/raw/1AKE_r3.d/1AKE_r3",
+}
+
+
+def main():
+    out = {}
+    stored = {}
+    with np.load(PROJ + "/data/13-adk-1ake-largebox/systems/references.npz",
+                 allow_pickle=False) as handle:
+        for key in handle.files:
+            stored[key] = handle[key]
+    mine = np.load(OUT + "/my_refs.npz")
+    out["reference_vs_stored"] = {
+        "max_abs_diff_ca_4ake_A": float(np.abs(stored["ca_4ake_nm"] * 10.0
+                                               - mine["ca_4AKE"]).max()),
+        "max_abs_diff_ca_1ake_A": float(np.abs(stored["ca_1ake_nm"] * 10.0
+                                               - mine["ca_1AKE"]).max()),
+        "residue_numbers_equal_1_214": bool(np.array_equal(
+            stored["residue_numbers"], np.arange(1, 215))),
+    }
+    with np.load(PROJ + "/data/12-adk-explicit-validation/systems/references.npz",
+                 allow_pickle=False) as handle:
+        out["reference_vs_stored"]["exp12_npz_byte_equal_4ake"] = bool(
+            np.array_equal(handle["ca_4ake_nm"], stored["ca_4ake_nm"]))
+        out["reference_vs_stored"]["exp12_npz_byte_equal_1ake"] = bool(
+            np.array_equal(handle["ca_1ake_nm"], stored["ca_1ake_nm"]))
+
+    for name, folder in REPLICAS.items():
+        top = mdtraj.load(folder + "/frame0.pdb").topology
+        heavy = top.select("not element H")
+        ca = top.select("name CA")
+        entry = {"n_atoms": top.n_atoms, "n_residues": top.n_residues,
+                 "n_chains": top.n_chains, "n_heavy": int(heavy.size),
+                 "n_ca": int(ca.size),
+                 "first_residue": str(top.residue(0)),
+                 "last_residue": str(top.residue(top.n_residues - 1)),
+                 "ca_is_atom_index_1_of_each_res": bool(np.array_equal(
+                     ca, np.array([r.atom(1).index for r in top.residues]))),
+                 "res_atom0_names": sorted({r.atom(0).name for r in top.residues}),
+                 "res_atom1_names": sorted({r.atom(1).name for r in top.residues}),
+                 "res_atom2_names": sorted({r.atom(2).name for r in top.residues})}
+        seg = mdtraj.load(folder + "/seg_0001.dcd", top=top)
+        entry["seg1_n_frames"] = seg.n_frames
+        entry["seg1_time_ps"] = [float(seg.time[0]), float(seg.time[1]),
+                                 float(seg.time[-1])]
+        entry["seg1_unitcell_lengths_nm_first"] = [float(v) for v in
+                                                   seg.unitcell_lengths[0]]
+        entry["seg1_unitcell_angles_first"] = [float(v) for v in
+                                               seg.unitcell_angles[0]]
+        entry["seg1_vectors_first_nm"] = [[float(x) for x in row]
+                                          for row in seg.unitcell_vectors[0]]
+        entry["seg1_any_nan"] = bool(not np.isfinite(seg.xyz).all())
+        out[name] = entry
+    with open(OUT + "/probe.json", "w") as handle:
+        json.dump(out, handle, indent=1, sort_keys=True)
+    print(json.dumps(out, indent=1, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

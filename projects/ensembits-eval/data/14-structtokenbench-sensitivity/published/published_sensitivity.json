@@ -1,0 +1,896 @@
+{
+  "_what_this_is": "Published sensitivity results of StructTokenBench (Yuan, Wang, Collins, Rangwala, 'Protein Structure Tokenization: Benchmarking and New Recipe'), transcribed from primary sources only. Nothing here is from memory or a secondary source. Every value carries the table, PDF page and document version it was read from.",
+  "_transcribed_by": "experiment 14 helper agent, ensembits-eval",
+  "_transcribed_utc": "2026-12-28T22:56:02Z",
+  "source": {
+    "url": "https://arxiv.org/pdf/2503.00089v2",
+    "version": "arXiv v2 (24 Jun 2025)",
+    "retrieved_utc": "2026-12-28T22:51:31Z",
+    "sha256": "815e87d272de726a28c8cae0a14d0e938f50007b93149cd71f79cdea06be9e07",
+    "pages": 26,
+    "note": "Primary source for every number below. Text extracted with pdftotext -layout; table values additionally cross-checked against the arXiv HTML renderings and against the PMLR camera-ready."
+  },
+  "all_sources": [
+    {
+      "id": "arxiv_v2_pdf",
+      "url": "https://arxiv.org/pdf/2503.00089v2",
+      "version": "arXiv v2",
+      "submitted": "2025-06-24T18:54:25Z (arXiv abs page 'Submission history')",
+      "retrieved_utc": "2026-12-28T22:51:31Z",
+      "sha256": "815e87d272de726a28c8cae0a14d0e938f50007b93149cd71f79cdea06be9e07",
+      "pages": 26
+    },
+    {
+      "id": "arxiv_v1_pdf",
+      "url": "https://arxiv.org/pdf/2503.00089v1",
+      "version": "arXiv v1",
+      "submitted": "2025-02-28T15:14:33Z (arXiv abs page 'Submission history')",
+      "retrieved_utc": "2026-12-28T22:51:36Z",
+      "sha256": "c43961382ab7e414e24daf34fe7566df4a9e05b216a954b8e7b34f371a1be34c",
+      "pages": 25
+    },
+    {
+      "id": "pmlr_pdf",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/yuan25i/yuan25i.pdf",
+      "landing_page": "https://proceedings.mlr.press/v267/yuan25i.html",
+      "version": "PMLR v267 camera-ready (ICML 2025), PMLR 267:73645-73670",
+      "retrieved_utc": "2026-12-28T22:51:52Z",
+      "sha256": "59a72fa1a38253ac15817e5381ab271fc7210a11bead0c2b3b4e5a4136d2e1c6",
+      "pages": 26,
+      "note": "https://proceedings.mlr.press/v267/yuan25i/yuan25i.pdf returns HTTP 404; the real PDF link on the landing page is the raw.githubusercontent.com URL above."
+    },
+    {
+      "id": "arxiv_v2_html",
+      "url": "https://arxiv.org/html/2503.00089v2",
+      "version": "arXiv v2 (LaTeXML HTML)",
+      "retrieved_utc": "2026-12-28T22:51:05Z",
+      "note": "Table values agree with the v2 PDF. Cross-references are mis-rendered in this HTML (see discrepancies: html_broken_crossrefs)."
+    },
+    {
+      "id": "arxiv_v1_html",
+      "url": "https://arxiv.org/html/2503.00089v1",
+      "version": "arXiv v1 (LaTeXML HTML)",
+      "retrieved_utc": "2026-12-28T22:51:33Z"
+    },
+    {
+      "id": "repo_readme",
+      "url": "vendored at projects/ensembits-eval/vendor/aminoaseed/src/README.md (upstream: github.com/KatarinaYuan/StructTokenBench)",
+      "version": "vendored copy as of this repo",
+      "retrieved_utc": "2026-12-28T22:50:57Z",
+      "note": "Contains no sensitivity numbers. Its one headline figure is the '12.83% in sensitivity' claim in the Overview section."
+    },
+    {
+      "id": "repo_table_image",
+      "url": "projects/ensembits-eval/vendor/aminoaseed/src/asset/main_method_structtokenbench_table.png",
+      "retrieved_utc": "2026-12-28T22:51:00Z",
+      "note": "Despite its filename, this image is Table 1 (overview of the four perspectives: task types, metrics, task names, data origin). It contains NO sensitivity result values. It was read directly and legibly; see quote id 'table1_sensitivity_row'."
+    },
+    {
+      "id": "repo_code",
+      "url": "vendored at projects/ensembits-eval/vendor/aminoaseed/src/src/ (model_module.py, dataset/conformational_switch.py, tokenizer.py, util.py, script/config/data/conformational_switch.yaml)",
+      "retrieved_utc": "2026-12-28T22:53:00Z",
+      "note": "Used ONLY to answer questions the paper text does not answer (discrete vs continuous per tokenizer, zero-shot, exact similarity definition). No result value here comes from code."
+    }
+  ],
+  "quantity_definition": {
+    "short": "Per split, over all conformer pairs in that split: rho = Spearman( representation similarity of the pair , TM-score of the pair ). PCC is the same correlation computed as Pearson. Both are printed as percentages (value x 100).",
+    "x_variable": "representation similarity = the score of a global Needleman-Wunsch (dynamic-programming) alignment of the two conformers' representations, using a substitution matrix built from cosine similarity (App. D.1). In the released code this is the RAW alignment score, not length-normalised (src/model_module.py, ZeroshotProximityModel.forward -> align_optimal(...)[0].score).",
+    "y_variable": "TM-score between the two conformers (Tab. 3 / Sec. 3.2). In the released code the target is the MEAN of the two chain-normalised TM-scores from tmtools.tm_align on C-alpha coordinates: tm_score = (res.tm_norm_chain1 + res.tm_norm_chain2) / 2 (src/dataset/conformational_switch.py and src/util.py:calculate_tm_rmsd_score). The paper text does not state this averaging.",
+    "alternative_y": "App. F.2 / Tab. 10 repeats the whole evaluation with the negative C-alpha RMSD in place of the TM-score.",
+    "discrete_representation_similarity": "Substitution matrix over the codebook alphabet: sim(i,j) = floor(100 * cos(q_i, q_j)), 1 <= i,j <= K, where {q_i} are the codebook vectors (App. D.1). Alignment via biotite align_optimal (Needleman-Wunsch).",
+    "continuous_representation_similarity": "Each residue's latent is its own alphabet symbol; the two alphabets have sizes L1 and L2 (the two chain lengths) and sim(i,j) = floor(100 * cos(z_i, z_hat_j)), 1 <= i <= L1, 1 <= j <= L2 (App. D.1). Same Needleman-Wunsch alignment."
+  },
+  "definition_quotes": [
+    {
+      "id": "sec32_definition",
+      "section": "Sec. 3.2 Sensitivity",
+      "page": "arXiv v2 PDF p. 4 (also PMLR p. 4; arXiv v1 PDF p. 4)",
+      "version": "identical in v1, v2 and PMLR",
+      "quote": "To benchmark PST sensitivity, we examine the correlation between PST-extracted structural representation similarity and the topological similarity between conformations, measured using TM-score (Zhang & Skolnick, 2005). As shown in Fig. 1(e), PSTs encode each conformation into structural representations. Given that conformations may vary in length, the representation similarity is computed via dynamic programming alignment (details in App. D.1). The correlation reflects the sensitivity of PSTs in capturing subtle differences in related protein structures."
+    },
+    {
+      "id": "sec32_motivation",
+      "section": "Sec. 3.2 Sensitivity",
+      "page": "arXiv v2 PDF p. 4",
+      "version": "identical in v1, v2 and PMLR",
+      "quote": "Proteins are inherently flexible, adopting distinct conformations influenced by their environment. While these conformations may appear globally similar, they often exhibit key local structural variations that enable diverse biological functions (Chakravarty & Porter, 2022). Thus, PST methods must be sensitive to detect subtle conformational changes."
+    },
+    {
+      "id": "sec36_metrics",
+      "section": "Sec. 3.6 Metrics",
+      "page": "arXiv v2 PDF p. 5",
+      "version": "identical in v1, v2 and PMLR",
+      "quote": "Tab. 1 outlines all metrics used in StructTokenBench: (1) Downstream Effectiveness is measured using AUROC for binary classification, Spearman's Rank Correlation Coefficient (Spearman's rho) for regression, and Macro F1 for multiclass classification; (2) Sensitivity is evaluated with Pearson Correlation Coefficient (PCC) and Spearman's rho to quantify the correlation; (3) Distinctiveness employs cosine similarity to assess codebook diversity; and (4) Codebook Utilization Efficiency uses Utilization Rate (UR) and Perplexity to assess token usage, and Marginal Utility of Vocabularization (MUV) (Xu et al., 2020) to assess the trade-off of codebook entropy gain against codebook sizes.",
+      "note": "'rho' written here for the Greek letter in the original."
+    },
+    {
+      "id": "sec35_datasets",
+      "section": "Sec. 3.5 Datasets",
+      "page": "arXiv v2 PDF p. 4-5",
+      "version": "identical in v1, v2 and PMLR",
+      "quote": "Sensitivity evaluation utilizes two datasets targeting distinct conformational behaviors: \"Fold Switching\" focuses on proteins that adopt multiple stable structures to enable different functions, while \"Apo Holo\" examines proteins undergoing conformational changes upon ligand binding to activate their biological activity."
+    },
+    {
+      "id": "appD1_discrete",
+      "section": "App. D.1 Dynamic Programming Alignment Algorithm",
+      "page": "arXiv v2 PDF p. 18-19",
+      "version": "identical in v1, v2 and PMLR",
+      "quote": "To assess the similarity of the extracted structural tokens, we utilized Biotite (Kunzmann & Hamacher, 2018)'s \"align_optimal()\" function, which implements global alignment algorithms for pairwise sequence alignments using dynamic programming. The resultant alignment similarity is then used as the similarity for the structural tokens. [...] For discrete structural tokens, both the two alphabets were derived from a learned codebook token vocabulary, and \"SubstitutionMatrix\" was defined using scaled cosine similarities between codebook vectors Q = {q_i}_{i=1}^{K}: sim(i,j) = floor(100 * cos(q_i, q_j)), 1 <= i,j <= K."
+    },
+    {
+      "id": "appD1_continuous",
+      "section": "App. D.1 Dynamic Programming Alignment Algorithm",
+      "page": "arXiv v2 PDF p. 19",
+      "version": "identical in v1, v2 and PMLR",
+      "quote": "For continuous structural tokens, each token was considered as an element in the alphabet, creating two alphabets sized according to the lengths L1 and L2 of the input protein structures. The similarity measure in the \"SubstitutionMatrix\" was computed similarly using the continuous latent representations {z_i}_{i=1}^{L1} and {z_hat_j}_{j=1}^{L2}: sim(i,j) = floor(100 * cos(z_i, z_hat_j)), 1 <= i <= L1, 1 <= j <= L2."
+    },
+    {
+      "id": "appD1_needleman",
+      "section": "App. D.1",
+      "page": "arXiv v2 PDF p. 18-19",
+      "version": "identical in v1, v2 and PMLR",
+      "quote": "This versatile function supports both global alignments using the Needleman-Wunsch algorithm (Likic, 2008) and local alignments via the Smith-Waterman algorithm (Ligowski & Rudnicki, 2009). It can align two \"Sequence\" objects with potentially different alphabets, requiring a \"SubstitutionMatrix\" object that contains two alphabets of lengths n or m, respectively, along with a similarity score matrix of shape (n,m)."
+    },
+    {
+      "id": "appC_sensitivity_metrics",
+      "section": "Appendix 'Sensitivity Metrics' paragraph (metric glossary)",
+      "page": "arXiv v2 PDF p. 17",
+      "version": "identical in v1, v2 and PMLR",
+      "quote": "Sensitivity Metrics. Given a pair of protein conformations, structural similarity is measured using TM-score or the negative value of RMSD (see App. F.2). Sensitivity performance is then assessed by examining the correlation between the cosine similarity of structural representations extracted by PSTs and the structural similarity of input protein conformations. This correlation is measured using PCC and Spearman's rho.",
+      "note": "This paragraph says 'cosine similarity of structural representations'; Sec. 3.2 and App. D.1 say the similarity is a Needleman-Wunsch ALIGNMENT SCORE whose substitution matrix is built from cosine similarities. See discrepancies: cosine_vs_alignment."
+    },
+    {
+      "id": "fold_switching_dataset",
+      "section": "App. A.1.2 Sensitivity Evaluation",
+      "page": "arXiv v2 PDF p. 13",
+      "version": "identical in v1, v2 and PMLR",
+      "quote": "Fold Switching (Chakravarty & Porter, 2022) includes 74 pairs of fold-switching proteins, which contain regions capable of adopting distinct stable secondary and tertiary structures under varying cellular conditions, or alternating between two stable folds at equilibrium. These protein pairs exhibits extremely high levels of sequence identity (mean 99%, and median 100%), yet display significantly different structures (mean TM-scores of 0.58, and median TM-scores 0.63). This provides a solid foundation for benchmarking sensitivity of PST methods to detect subtle yet critical structural variations, essential for understanding dynamic protein behaviors in varying biological contexts."
+    },
+    {
+      "id": "apo_holo_dataset",
+      "section": "App. A.1.2 Sensitivity Evaluation",
+      "page": "arXiv v2 PDF p. 13",
+      "version": "identical in v1, v2 and PMLR",
+      "quote": "Apo Holo (Saldano et al., 2022) provides a comprehensive dataset for studying ligand-induced conformational changes in proteins. It includes 90 pairs, each consisting of an apo conformer (unbound state) and its corresponding holo form (bound to a biological relevant ligand). This dataset spans a wide spectrum of conformational diversity, quantified by the pairwise global C_alpha-RMSD between their conformers, with values ranging from 0 to as much as 15. The extensive range offers a robust foundation for detailed evaluation of protein structural conformational changes."
+    },
+    {
+      "id": "sec53_headline",
+      "section": "Sec. 5.3 Sensitivity Results",
+      "page": "arXiv v2 PDF p. 6 (arXiv v1 PDF p. 6; PMLR p. 6)",
+      "version": "identical in v1, v2 and PMLR",
+      "quote": "Tab. 3 shows that: (1) AminoAseed outperforms all models in Apo Holo and Fold Switching datasets, with an average relative gain of +12.83% over ESM3 across all metrics; (2) ESM3 performs second best; (3) VanillaVQ slightly trails ESM3 by -0.82%; (4) IF-based PSTs underperform most VQ-VAE-based PSTs because their training objective biases them to predict identical sequence across varied conformational structures, reducing their differentiation capability."
+    },
+    {
+      "id": "abstract_headline",
+      "section": "Abstract",
+      "page": "arXiv v2 PDF p. 1",
+      "version": "v1, v2 and PMLR all carry the same numbers; PMLR's landing-page abstract says 'leading model ESM3' where the arXiv v2 PDF says 'leading VQ-VAE model ESM3'",
+      "quote": "Compared to the leading VQ-VAE model ESM3, our method achieves an average of 6.31% performance improvement across 24 supervised tasks, with sensitivity and utilization rates increased by 12.83% and 124.03%, respectively."
+    },
+    {
+      "id": "table3_caption",
+      "section": "Table 3 caption",
+      "page": "arXiv v2 PDF p. 8",
+      "version": "v2/PMLR print 'Table 3:'; v1 prints 'Table 3.'",
+      "quote": "Table 3: Sensitivity evaluation on conformational proteins. The relative performance difference v.s. ESM3 is included."
+    },
+    {
+      "id": "table10_caption",
+      "section": "Table 10 caption",
+      "page": "arXiv v2 PDF p. 22",
+      "version": "identical in v1 (p. 21), v2 and PMLR",
+      "quote": "Table 10: Sensitivity evaluation on conformational proteins, with conformer structural similarity measured by the negative RMSD instead of the TM-score used in Tab. 3."
+    },
+    {
+      "id": "table12_caption",
+      "section": "Table 12 caption",
+      "page": "arXiv v2 PDF p. 26",
+      "version": "v2 and PMLR only; NOT present in v1",
+      "quote": "Table 12: Sensitivity evaluation on conformational proteins for two additional baselines."
+    },
+    {
+      "id": "more_baselines",
+      "section": "App. F.6 More Baselines",
+      "page": "arXiv v2 PDF p. 25-26",
+      "version": "v2 and PMLR only; NOT present in v1",
+      "quote": "As suggested by anonymous reviewers, we add two more baselines: AIDO.st (Zhang et al., 2024d) which is a VQ-VAE-based PST, and Cheap (Lu et al., 2024) which replaces the quantization step with a tanh layer to get continuous embeddings instead of discretized embeddings used in VQ-VAE. Specifically, AIDO.st takes backbone structures as input and is thus directly comparable to all results in the main text; while Cheap models all-atom structures and protein sequences as input, placing it outside this benchmark's primary focus."
+    },
+    {
+      "id": "table1_sensitivity_row",
+      "section": "Table 1 (also the image vendor/aminoaseed/src/asset/main_method_structtokenbench_table.png)",
+      "page": "arXiv v2 PDF p. 3",
+      "version": "identical in v1, v2 and PMLR",
+      "quote": "Sensitivity | Structural Similarity Consistency | PCC, Spearman's rho | Fold Switching, Apo Holo",
+      "note": "Read both from the PDF and directly from the PNG in the vendored repo; the two agree."
+    },
+    {
+      "id": "readme_overview_claim",
+      "section": "repo README.md, 'Overview'",
+      "page": "n/a",
+      "version": "vendored repo README",
+      "quote": "We further developed AminoAseed that achieves an average of 6.31% performance improvement across 24 supervised tasks, 12.83% in sensitivity and 124.03%, compared to the leading model ESM3.",
+      "note": "Sentence is garbled in the README ('and 124.03%,' with no noun); the paper's abstract attaches 124.03% to the utilization rate."
+    }
+  ],
+  "n_pairs": {
+    "fold_switching": {
+      "value": 74,
+      "as_printed": "74",
+      "where": "App. A.1.2 (arXiv v2 PDF p. 13) and Table 6 'Data size', row 'Fold Switching', column 'No Split' (arXiv v2 PDF p. 15)",
+      "version": "identical in v1, v2 and PMLR",
+      "citation_in_paper": "Chakravarty & Porter, 2022 (CoDNaS-derived fold-switching set)",
+      "code_file": "./conformational/codnas.csv (src/dataset/conformational_switch.py: FOLD_SWITCHING_FILE)",
+      "caveat": "The released code drops one fold-switching pair unconditionally (index i == 2, comment 'special case: tm_align too slow, not sure why') and additionally drops any pair where a chain exceeds filter_length = 600 residues or whose structure fails to load. The effective N used for the published Fold Switching correlations is therefore at most 73 and is never reported in the paper.",
+      "superseded_caveat": "2026-12-28: the effective N is exactly 74 (CSV 77 rows, 3 dropped: index 2 special case, indices 18 and 61 over 600 residues), measured by the data stage and checked against the authors' released split; the 'at most 73' above was an inference and is wrong."
+    },
+    "apo_holo": {
+      "value": 90,
+      "as_printed": "90",
+      "where": "App. A.1.2 (arXiv v2 PDF p. 13) and Table 6 'Data size', row 'Apo Holo', column 'No Split' (arXiv v2 PDF p. 15)",
+      "version": "identical in v1, v2 and PMLR",
+      "citation_in_paper": "Saldano et al., 2022",
+      "code_file": "./conformational/apo.csv (src/dataset/conformational_switch.py: APO_HOLO_FILE)",
+      "caveat": "Same filter_length = 600 filter and structure-loading filter apply; effective N is not reported in the paper.",
+      "superseded_caveat": "2026-12-28: the effective N is exactly 90 (nothing dropped), measured."
+    },
+    "user_belief_check": "The user's '74 fold-switching and 90 apo-holo' matches the paper exactly (both as prose in App. A.1.2 and as the dataset-size table, Tab. 6)."
+  },
+  "representation_similarity_per_tokenizer": {
+    "_source": "Read from the released code in the vendored repo, NOT stated per-tokenizer in the paper.",
+    "_mechanism": "src/script/run_supervised_task.py line 121: codebook_embedding = None if cfg.data.use_continuous else datamodule.get_codebook_embedding(). src/model_module.py ZeroshotProximityModel: if codebook_embedding is not None -> discrete branch (codebook-cosine substitution matrix over the token alphabet); else -> continuous branch (per-residue latent cosine matrix over an L1+L2 alphabet). src/script/config/data/conformational_switch.yaml sets use_continuous: false, so every tokenizer that HAS a codebook was scored on its DISCRETE tokens.",
+    "discrete_tokens_codebook_substitution_matrix": [
+      "FoldSeek (3Di, get_codebook_embedding -> mini3di _CENTROIDS, 20 x 2)",
+      "ProTokens (512 x 32 codebook pickle)",
+      "ESM3 (4096 x 128 codebook)",
+      "VanillaVQ (512 x 1024)",
+      "AminoAseed (512 x 1024)",
+      "AIDO.st (512 x 384)"
+    ],
+    "continuous_per_residue_latents": [
+      "ProteinMPNN (get_codebook_embedding returns None; encoder output passed through as 'token_ids')",
+      "MIF (get_codebook_embedding returns None)",
+      "Cheap / CHEAP_shorten_1_dim_64 (get_codebook_embedding returns None; no codebook by construction)"
+    ],
+    "caveat": "The paper never says which of its tokenizers were scored discrete vs continuous for sensitivity; App. D.1 only describes both procedures. The assignment above is read off the code."
+  },
+  "codebook_sizes_and_dims": {
+    "_source": "Table 4 (arXiv v2 PDF p. 8) for FoldSeek/ProTokens/ESM3/VanillaVQ/AminoAseed; Table 13 (arXiv v2 PDF p. 26) for AIDO.st. Parameter counts from Table 9 (arXiv v2 PDF p. 21). d_model values from the repo README's dmodel_list.",
+    "FoldSeek": {
+      "K": 20,
+      "D": 2,
+      "params": "282",
+      "readme_d_model": 2,
+      "input": "Backbone Structure"
+    },
+    "ProTokens": {
+      "K": 512,
+      "D": 32,
+      "params": "34M",
+      "readme_d_model": 32,
+      "input": "Backbone Structure"
+    },
+    "ESM3": {
+      "K": 4096,
+      "D": 128,
+      "params": "30M",
+      "readme_d_model": 128,
+      "input": "Backbone Structure"
+    },
+    "VanillaVQ": {
+      "K": 512,
+      "D": 1024,
+      "params": "31M",
+      "readme_d_model": 1024,
+      "input": "Backbone Structure"
+    },
+    "AminoAseed": {
+      "K": 512,
+      "D": 1024,
+      "params": "31M",
+      "readme_d_model": 1024,
+      "input": "Backbone Structure"
+    },
+    "AIDO.st": {
+      "K": 512,
+      "D": 384,
+      "params": "275M",
+      "readme_d_model": 384,
+      "input": "Backbone Structure"
+    },
+    "ProteinMPNN": {
+      "K": null,
+      "D": null,
+      "params": "1.7M",
+      "readme_d_model": 128,
+      "input": "Backbone Structure",
+      "note": "IF-based, no codebook"
+    },
+    "MIF": {
+      "K": null,
+      "D": null,
+      "params": "3.4M",
+      "readme_d_model": 256,
+      "input": "Backbone Structure",
+      "note": "IF-based, no codebook"
+    },
+    "Cheap": {
+      "K": null,
+      "D": null,
+      "params": "96M",
+      "readme_d_model": 64,
+      "input": "All-atom Structure & Sequence",
+      "note": "tanh in place of quantization; no codebook (Tab. 13 note)"
+    }
+  },
+  "results": [
+    {
+      "tokenizer": "ProteinMPNN",
+      "split": "apo_holo",
+      "metric": "PCC%",
+      "value": 35.8,
+      "as_printed": "35.80",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "ProteinMPNN",
+      "split": "apo_holo",
+      "metric": "Spearman rho%",
+      "value": 45.22,
+      "as_printed": "45.22",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "ProteinMPNN",
+      "split": "fold_switching",
+      "metric": "PCC%",
+      "value": 51.46,
+      "as_printed": "51.46",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "ProteinMPNN",
+      "split": "fold_switching",
+      "metric": "Spearman rho%",
+      "value": 55.91,
+      "as_printed": "55.91",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "MIF",
+      "split": "apo_holo",
+      "metric": "PCC%",
+      "value": 35.82,
+      "as_printed": "35.82",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "MIF",
+      "split": "apo_holo",
+      "metric": "Spearman rho%",
+      "value": 43.55,
+      "as_printed": "43.55",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "MIF",
+      "split": "fold_switching",
+      "metric": "PCC%",
+      "value": 54.48,
+      "as_printed": "54.48",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "MIF",
+      "split": "fold_switching",
+      "metric": "Spearman rho%",
+      "value": 59.27,
+      "as_printed": "59.27",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "FoldSeek",
+      "split": "apo_holo",
+      "metric": "PCC%",
+      "value": 34.79,
+      "as_printed": "34.79",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "FoldSeek",
+      "split": "apo_holo",
+      "metric": "Spearman rho%",
+      "value": 43.03,
+      "as_printed": "43.03",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "FoldSeek",
+      "split": "fold_switching",
+      "metric": "PCC%",
+      "value": 51.88,
+      "as_printed": "51.88",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "FoldSeek",
+      "split": "fold_switching",
+      "metric": "Spearman rho%",
+      "value": 56.54,
+      "as_printed": "56.54",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "ProTokens",
+      "split": "apo_holo",
+      "metric": "PCC%",
+      "value": 43.32,
+      "as_printed": "43.32",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "ProTokens",
+      "split": "apo_holo",
+      "metric": "Spearman rho%",
+      "value": 54.05,
+      "as_printed": "54.05",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "ProTokens",
+      "split": "fold_switching",
+      "metric": "PCC%",
+      "value": 61.2,
+      "as_printed": "61.20",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "ProTokens",
+      "split": "fold_switching",
+      "metric": "Spearman rho%",
+      "value": 65.9,
+      "as_printed": "65.90",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "ESM3",
+      "split": "apo_holo",
+      "metric": "PCC%",
+      "value": 39.76,
+      "as_printed": "39.76",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)",
+      "role": "reference for all relative differences"
+    },
+    {
+      "tokenizer": "ESM3",
+      "split": "apo_holo",
+      "metric": "Spearman rho%",
+      "value": 50.97,
+      "as_printed": "50.97",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)",
+      "role": "reference for all relative differences"
+    },
+    {
+      "tokenizer": "ESM3",
+      "split": "fold_switching",
+      "metric": "PCC%",
+      "value": 57.12,
+      "as_printed": "57.12",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)",
+      "role": "reference for all relative differences"
+    },
+    {
+      "tokenizer": "ESM3",
+      "split": "fold_switching",
+      "metric": "Spearman rho%",
+      "value": 62.23,
+      "as_printed": "62.23",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)",
+      "role": "reference for all relative differences"
+    },
+    {
+      "tokenizer": "VanillaVQ",
+      "split": "apo_holo",
+      "metric": "PCC%",
+      "value": 39.62,
+      "as_printed": "39.62(-0.35%)",
+      "rel_vs_esm3_printed": "-0.35%",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "VanillaVQ",
+      "split": "apo_holo",
+      "metric": "Spearman rho%",
+      "value": 50.61,
+      "as_printed": "50.61(-0.71%)",
+      "rel_vs_esm3_printed": "-0.71%",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "VanillaVQ",
+      "split": "fold_switching",
+      "metric": "PCC%",
+      "value": 56.51,
+      "as_printed": "56.51(-1.07%)",
+      "rel_vs_esm3_printed": "-1.07%",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "VanillaVQ",
+      "split": "fold_switching",
+      "metric": "Spearman rho%",
+      "value": 61.51,
+      "as_printed": "61.51(-1.16%)",
+      "rel_vs_esm3_printed": "-1.16%",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "AminoAseed",
+      "split": "apo_holo",
+      "metric": "PCC%",
+      "value": 42.47,
+      "as_printed": "42.47(+6.82%)",
+      "rel_vs_esm3_printed": "+6.82%",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "AminoAseed",
+      "split": "apo_holo",
+      "metric": "Spearman rho%",
+      "value": 54.88,
+      "as_printed": "54.88(+7.67%)",
+      "rel_vs_esm3_printed": "+7.67%",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "AminoAseed",
+      "split": "fold_switching",
+      "metric": "PCC%",
+      "value": 65.61,
+      "as_printed": "65.61(+14.86%)",
+      "rel_vs_esm3_printed": "+14.86%",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "AminoAseed",
+      "split": "fold_switching",
+      "metric": "Spearman rho%",
+      "value": 75.89,
+      "as_printed": "75.89(+21.95%)",
+      "rel_vs_esm3_printed": "+21.95%",
+      "table": "Table 3",
+      "page": "v2 p.8 / v1 p.8 / PMLR p.8",
+      "version": "v1, v2, PMLR (identical)"
+    },
+    {
+      "tokenizer": "AIDO.st",
+      "split": "apo_holo",
+      "metric": "PCC%",
+      "value": 43.02,
+      "as_printed": "43.02",
+      "table": "Table 12",
+      "page": "v2 p.26 / PMLR p.26",
+      "version": "v2, PMLR only (absent from v1)"
+    },
+    {
+      "tokenizer": "AIDO.st",
+      "split": "apo_holo",
+      "metric": "Spearman rho%",
+      "value": 54.25,
+      "as_printed": "54.25",
+      "table": "Table 12",
+      "page": "v2 p.26 / PMLR p.26",
+      "version": "v2, PMLR only (absent from v1)"
+    },
+    {
+      "tokenizer": "AIDO.st",
+      "split": "fold_switching",
+      "metric": "PCC%",
+      "value": 61.59,
+      "as_printed": "61.59",
+      "table": "Table 12",
+      "page": "v2 p.26 / PMLR p.26",
+      "version": "v2, PMLR only (absent from v1)"
+    },
+    {
+      "tokenizer": "AIDO.st",
+      "split": "fold_switching",
+      "metric": "Spearman rho%",
+      "value": 66.11,
+      "as_printed": "66.11",
+      "table": "Table 12",
+      "page": "v2 p.26 / PMLR p.26",
+      "version": "v2, PMLR only (absent from v1)"
+    },
+    {
+      "tokenizer": "Cheap (CHEAP)",
+      "split": "apo_holo",
+      "metric": "PCC%",
+      "value": 33.38,
+      "as_printed": "33.38",
+      "table": "Table 12",
+      "page": "v2 p.26 / PMLR p.26",
+      "version": "v2, PMLR only (absent from v1)"
+    },
+    {
+      "tokenizer": "Cheap (CHEAP)",
+      "split": "apo_holo",
+      "metric": "Spearman rho%",
+      "value": 40.2,
+      "as_printed": "40.20",
+      "table": "Table 12",
+      "page": "v2 p.26 / PMLR p.26",
+      "version": "v2, PMLR only (absent from v1)"
+    },
+    {
+      "tokenizer": "Cheap (CHEAP)",
+      "split": "fold_switching",
+      "metric": "PCC%",
+      "value": 48.34,
+      "as_printed": "48.34",
+      "table": "Table 12",
+      "page": "v2 p.26 / PMLR p.26",
+      "version": "v2, PMLR only (absent from v1)"
+    },
+    {
+      "tokenizer": "Cheap (CHEAP)",
+      "split": "fold_switching",
+      "metric": "Spearman rho%",
+      "value": 52.51,
+      "as_printed": "52.51",
+      "table": "Table 12",
+      "page": "v2 p.26 / PMLR p.26",
+      "version": "v2, PMLR only (absent from v1)"
+    }
+  ],
+  "results_negative_rmsd_variant": {
+    "_what": "Same evaluation but with the structural-similarity variable replaced by the negative C-alpha RMSD instead of the TM-score. NOT comparable with the TM-score table; listed here only so the two are not confused.",
+    "_table": "Table 10",
+    "_page": "arXiv v2 PDF p. 22; arXiv v1 PDF p. 21; PMLR p. 22",
+    "_version": "v1, v2, PMLR (identical)",
+    "_units_warning": "Column headers read 'PCC%' and \"Spearman's rho%\" but the printed values are on a 0-1 scale (e.g. 0.0643), not percentages. The header and the values disagree; transcribed exactly as printed.",
+    "rows": [
+      {
+        "tokenizer": "ProteinMPNN",
+        "apo_holo_PCC": "-0.003",
+        "apo_holo_Spearman": "0.0643",
+        "fold_switching_PCC": "0.0057",
+        "fold_switching_Spearman": "0.0504"
+      },
+      {
+        "tokenizer": "MIF",
+        "apo_holo_PCC": "0.0033",
+        "apo_holo_Spearman": "0.0517",
+        "fold_switching_PCC": "0.0442",
+        "fold_switching_Spearman": "0.0878"
+      },
+      {
+        "tokenizer": "FoldSeek",
+        "apo_holo_PCC": "-0.0112",
+        "apo_holo_Spearman": "0.0407",
+        "fold_switching_PCC": "0.0073",
+        "fold_switching_Spearman": "0.0475"
+      },
+      {
+        "tokenizer": "ProTokens",
+        "apo_holo_PCC": "0.0807",
+        "apo_holo_Spearman": "0.1569",
+        "fold_switching_PCC": "0.1022",
+        "fold_switching_Spearman": "0.1161"
+      },
+      {
+        "tokenizer": "ESM3",
+        "apo_holo_PCC": "-0.0442",
+        "apo_holo_Spearman": "0.133",
+        "fold_switching_PCC": "0.0944",
+        "fold_switching_Spearman": "0.1252"
+      },
+      {
+        "tokenizer": "VanillaVQ",
+        "apo_holo_PCC": "0.0479",
+        "apo_holo_Spearman": "0.1247",
+        "fold_switching_PCC": "0.0715",
+        "fold_switching_Spearman": "0.1080"
+      },
+      {
+        "tokenizer": "AminoAseed",
+        "apo_holo_PCC": "0.1207",
+        "apo_holo_Spearman": "0.2076",
+        "fold_switching_PCC": "0.2737",
+        "fold_switching_Spearman": "0.3172"
+      }
+    ]
+  },
+  "headline_claim_check": {
+    "claim": "+12.83% average relative gain of AminoAseed over ESM3 in sensitivity (abstract and Sec. 5.3; also the repo README)",
+    "stated_basis": "Sec. 5.3: 'an average relative gain of +12.83% over ESM3 across all metrics'",
+    "recomputed_from_table3": "mean(+6.82, +7.67, +14.86, +21.95) = 51.30 / 4 = 12.825 -> 12.83. CONSISTENT with Table 3, taking the unweighted mean of the four printed per-cell relative differences (Apo Holo PCC, Apo Holo Spearman, Fold Switching PCC, Fold Switching Spearman).",
+    "per_cell_relative_differences_recomputed": {
+      "apo_holo_PCC": "(42.47 - 39.76) / 39.76 = +6.816% -> printed +6.82%  [consistent]",
+      "apo_holo_Spearman": "(54.88 - 50.97) / 50.97 = +7.671% -> printed +7.67%  [consistent]",
+      "fold_switching_PCC": "(65.61 - 57.12) / 57.12 = +14.864% -> printed +14.86% [consistent]",
+      "fold_switching_Spearman": "(75.89 - 62.23) / 62.23 = +21.951% -> printed +21.95% [consistent]"
+    },
+    "vanillavq_minus_0_82_check": "mean(-0.35, -0.71, -1.07, -1.16) = -3.29 / 4 = -0.8225 -> printed -0.82%. CONSISTENT.",
+    "vanillavq_per_cell_recomputed": {
+      "apo_holo_PCC": "(39.62 - 39.76) / 39.76 = -0.352% -> printed -0.35% [consistent]",
+      "apo_holo_Spearman": "(50.61 - 50.97) / 50.97 = -0.706% -> printed -0.71% [consistent]",
+      "fold_switching_PCC": "(56.51 - 57.12) / 57.12 = -1.068% -> printed -1.07% [consistent]",
+      "fold_switching_Spearman": "(61.51 - 62.23) / 62.23 = -1.157% -> printed -1.16% [consistent]"
+    },
+    "other_headline_numbers_for_context": {
+      "6.31%": "average relative improvement over ESM3 across 24 supervised task splits (downstream effectiveness; Sec. 5.2, Tab. 2). Not a sensitivity number.",
+      "124.03%": "relative improvement in codebook utilization rate over ESM3 (Sec. 5.5, Tab. 4). Not a sensitivity number."
+    }
+  },
+  "uncertainty": {
+    "confidence_intervals": "None. No CIs, standard errors, standard deviations or error bars are printed anywhere in Tables 3, 10 or 12, and none are reported in Sec. 5.3 or App. F.2.",
+    "seeds": "No seeds are reported for the sensitivity evaluation. The only seed statement in the paper is in App. F.1 and concerns the SUPERVISED tasks: 'All results reported were obtained using seed 1,234.' (arXiv v2 PDF p. 21).",
+    "repeats": "No repeated runs are reported. The sensitivity evaluation involves no training (see zero_shot), so the computation is deterministic given fixed structures and a fixed checkpoint; the only stochasticity would come from the tokenizer checkpoints themselves, which are fixed.",
+    "significance_tests": "None reported. No p-values for the correlations, and no test of the difference between two tokenizers' correlations.",
+    "n_reported_with_the_correlation": "No. The paper gives 74 and 90 as dataset sizes but does not state the N actually entering each correlation after its filters (see n_pairs caveats)."
+  },
+  "zero_shot": {
+    "paper_wording": "The paper never uses the words 'zero-shot', 'training-free' or 'no training' anywhere (grep over the full v2 PDF text returns no such phrase outside an unrelated citation title). Sec. 3.2 describes the sensitivity evaluation purely as a correlation between representation similarity and TM-score, with no probing layer and no fitted model; the probing-layer description (Sec. 3.1, App. F.1) is explicitly scoped to the supervised Downstream Effectiveness tasks.",
+    "code_evidence": "The released code is unambiguous: the sensitivity task is run with test_only=true (README, 'Sensitivity / Structural Similarity Consistency' section) and is implemented by the class ZeroshotProximityModel (src/model_module.py line 315), whose forward() returns a zero loss and only computes correlation metrics. There are no trainable parameters.",
+    "conclusion": "The sensitivity evaluation is zero-shot / training-free in substance; the paper does not use that phrase, the code names the model class 'Zeroshot...'."
+  },
+  "continuous_vs_discrete": {
+    "code_flag": "cfg.data.use_continuous (hydra). For the sensitivity task, src/script/config/data/conformational_switch.yaml sets use_continuous: false.",
+    "what_that_means_for_table_3": "Every tokenizer in Table 3 that owns a codebook (FoldSeek, ProTokens, ESM3, VanillaVQ, AminoAseed; and AIDO.st in Table 12) was evaluated on its DISCRETE tokens, with the codebook-cosine substitution matrix. No continuous-latent sensitivity number is published for any of them.",
+    "exceptions": "ProteinMPNN, MIF and Cheap have no codebook; their get_codebook_embedding() returns None, so ZeroshotProximityModel takes the continuous branch and aligns their per-residue continuous representations. Their Table 3 / Table 12 values are therefore continuous-representation numbers even though use_continuous is false.",
+    "continuous_ablation_elsewhere": "The paper's discrete-vs-continuous ablation (Sec. 5.6, Fig. 5, App. F.3, Fig. 10) is for the SUPERVISED tasks only, not for sensitivity. App. F.1: 'For VQ-VAE-based PSTs, we used their encoder output as the corresponding continuous counterparts, substituting them with the discrete structural representations as the input for supervised tasks. [...] Notably, ProTokens was excluded because its released implementation did not grant access to its encoder output.'",
+    "consequence_for_our_experiment": "There is NO published StructTokenBench sensitivity number computed on a continuous latent for ESM3, AminoAseed, VanillaVQ, ProTokens, FoldSeek or AIDO.st. A continuous-latent Ensembits number has no published continuous-latent counterpart to be compared against; only the discrete-token column is a like-for-like comparison."
+  },
+  "discrepancies": [
+    {
+      "id": "aminoaseed_not_best_everywhere",
+      "severity": "matters for how the comparison is phrased",
+      "what": "Sec. 5.3 claims 'AminoAseed outperforms all models in Apo Holo and Fold Switching datasets'. Table 3 itself shows ProTokens ahead of AminoAseed on Apo Holo PCC (43.32 vs 42.47). Including the v2-only Table 12, AIDO.st is also ahead on Apo Holo PCC (43.02 vs 42.47). AminoAseed does lead on the other three cells (Apo Holo Spearman 54.88 vs ProTokens 54.05 and AIDO.st 54.25; both Fold Switching cells by a wide margin).",
+      "sources": [
+        "Table 3 (v2 p.8)",
+        "Table 12 (v2 p.26)",
+        "Sec. 5.3 (v2 p.6)"
+      ]
+    },
+    {
+      "id": "cosine_vs_alignment",
+      "severity": "matters for reproduction",
+      "what": "The appendix metric glossary ('Sensitivity Metrics', v2 p.17) says the correlation is with 'the cosine similarity of structural representations'. Sec. 3.2 and App. D.1 say it is with a Needleman-Wunsch dynamic-programming ALIGNMENT SCORE whose substitution matrix is built from cosine similarities. The released code implements the latter (align_optimal(...)[0].score). The two are different quantities: the alignment score is an unnormalised sum over aligned positions and therefore scales with chain length, while a cosine similarity does not.",
+      "sources": [
+        "v2 p.17 glossary",
+        "v2 p.4 Sec. 3.2",
+        "v2 p.18-19 App. D.1",
+        "src/model_module.py ZeroshotProximityModel.forward"
+      ]
+    },
+    {
+      "id": "alignment_score_not_length_normalised",
+      "severity": "matters for reproduction",
+      "what": "The code correlates the RAW alignment score against the TM-score; there is no division by length and no gap-penalty argument is passed to biotite's align_optimal (so its defaults apply). The paper does not mention normalisation or gap penalties at all. Any reimplementation that normalises by length is computing a different statistic.",
+      "sources": [
+        "src/model_module.py lines 340-382"
+      ]
+    },
+    {
+      "id": "tm_score_is_an_average",
+      "severity": "matters for reproduction",
+      "what": "The paper says the target is 'TM-score'. The code's target is the MEAN of the two chain-normalised TM-scores from tmtools.tm_align on C-alpha coordinates: tm_score = (tm_norm_chain1 + tm_norm_chain2) / 2. The paper never states this.",
+      "sources": [
+        "src/dataset/conformational_switch.py load_all_structures",
+        "src/util.py calculate_tm_rmsd_score"
+      ]
+    },
+    {
+      "id": "effective_n_below_74",
+      "severity": "matters for reproduction",
+      "what": "The code unconditionally drops fold-switching pair index 2 ('special case: tm_align too slow, not sure why'), and drops any pair with a chain longer than filter_length = 600 residues or whose structure fails to load. So the published Fold Switching correlations are over at most 73 pairs, and the Apo Holo correlations over at most 90; the realised counts are not printed anywhere in the paper.",
+      "sources": [
+        "src/dataset/conformational_switch.py lines ~103-125 and sanity_check()",
+        "src/script/config/data/conformational_switch.yaml filter_length: 600"
+      ]
+    },
+    {
+      "id": "table10_units",
+      "severity": "cosmetic but confusing",
+      "what": "Table 10's column headers say 'PCC%' and \"Spearman's rho%\" but the values are printed on a 0-1 scale (-0.003 ... 0.3172). Either the headers or the values carry the wrong units. Identical in v1, v2 and PMLR.",
+      "sources": [
+        "Table 10 (v2 p.22, v1 p.21, PMLR p.22)"
+      ]
+    },
+    {
+      "id": "html_broken_crossrefs",
+      "severity": "trap for anyone reading the HTML",
+      "what": "In the arXiv LaTeXML HTML (v1 and v2) the cross-references in Sec. 5.3, Sec. 5.5, Sec. 4.1 and the Table 10 caption all render as 'Tab. 5' where the PDF correctly says 'Tab. 3' (sensitivity) or 'Tab. 4' (utilization). Also 'Tab. 5.3' appears in the HTML App. F.2 text. The PDF numbering is the correct one: Table 3 = sensitivity (TM-score), Table 4 = codebook utilization, Table 10 = sensitivity (negative RMSD), Table 12 = sensitivity for AIDO.st and Cheap.",
+      "sources": [
+        "arXiv v2 HTML vs arXiv v2 PDF"
+      ]
+    },
+    {
+      "id": "v1_vs_v2",
+      "severity": "informational",
+      "what": "No sensitivity number changed between v1, v2 and the PMLR camera-ready. Table 3 is byte-identical in content across all three (only the caption punctuation differs: 'Table 3.' in v1 vs 'Table 3:' in v2/PMLR). What v2 ADDS over v1 (25 -> 26 pages) is App. F.6 'More Baselines' with Tables 11, 12 and 13, i.e. the AIDO.st and Cheap rows. A full text diff of the v2 and PMLR PDFs shows no numeric differences at all (only two-column line-wrap differences in the title-page footnote block).",
+      "sources": [
+        "arXiv v1 PDF",
+        "arXiv v2 PDF",
+        "PMLR PDF"
+      ]
+    },
+    {
+      "id": "readme_image_mislabeled",
+      "severity": "informational",
+      "what": "vendor/aminoaseed/src/asset/main_method_structtokenbench_table.png, which the README embeds under the heading 'StructTokenBench - Benchmarking', is Table 1 (the overview of the four perspectives), not the results table. It contains no sensitivity values. The repo publishes no results table image.",
+      "sources": [
+        "the PNG itself, read directly"
+      ]
+    },
+    {
+      "id": "abstract_wording_pmlr",
+      "severity": "cosmetic",
+      "what": "The PMLR landing-page abstract reads 'Compared to the leading model ESM3'; the arXiv v2 PDF reads 'Compared to the leading VQ-VAE model ESM3'. The numbers (6.31%, 12.83%, 124.03%) are the same.",
+      "sources": [
+        "https://proceedings.mlr.press/v267/yuan25i.html",
+        "arXiv v2 PDF p.1"
+      ]
+    }
+  ],
+  "could_not_verify": [
+    "The realised number of pairs behind each published correlation (the paper prints only the dataset sizes 74 and 90; the code's filters make the effective N smaller and it is never reported).",
+    "Gap-penalty settings used by biotite's align_optimal in the published runs (not stated in the paper; the code passes no explicit gap_penalty, so biotite's default applies, but the biotite version used is not pinned in the repo's install instructions).",
+    "Whether the Fold Switching pair dropped by the code ('i == 2') was also dropped when the published numbers were produced. The comment suggests it was, but no run log is published.",
+    "Any continuous-latent sensitivity number for a codebook-owning tokenizer: none is published."
+  ]
+}

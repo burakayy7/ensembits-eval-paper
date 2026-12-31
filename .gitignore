@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venvs/
+.DS_Store
+
+# Third-party clones the project fetches at a pinned commit (see THIRD_PARTY.md). Never part of this repository.
+projects/ensembits-eval/vendor/
+
+# Large data. See DATA.md for what each is and where its hash is written down.
+data/runs/
+projects/ensembits-eval/data/*/frames/
+projects/ensembits-eval/data/*/frames_backbone.npz
+projects/ensembits-eval/data/*/weights/
+projects/ensembits-eval/data/*/raw/
+projects/ensembits-eval/data/*/tokens/
+projects/ensembits-eval/data/*/atlas/*/
+projects/ensembits-eval/data/12-adk-explicit-validation/dataset/*.xtc
+projects/ensembits-eval/data/12-adk-explicit-validation/dataset/restart/
+projects/ensembits-eval/data/06-paper-closure/ckpt/*/
+projects/ensembits-eval/data/14-structtokenbench-sensitivity/ensembits.npz
+projects/ensembits-eval/data/14-structtokenbench-sensitivity/reference/
+
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc

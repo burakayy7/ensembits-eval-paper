@@ -1,0 +1,38 @@
+import os, json, numpy as np, mdtraj as md
+ROOT="/Users/burakayyorgun/Documents/gitclones/simulations"
+S=json.load(open(os.path.join(ROOT,"projects/ensembits-eval/experiments/08-more-movers/structures.json")))
+T=json.load(open(os.path.join(ROOT,"projects/ensembits-eval/results/08-more-movers/separation.result.json")))["proteins"]
+def kab(P,Q):
+    P=np.asarray(P,float);Q=np.asarray(Q,float);Pc=P-P.mean(0);Qc=Q-Q.mean(0)
+    U,s,Vt=np.linalg.svd(Pc.T@Qc);d=np.sign(np.linalg.det(Vt.T@U.T))
+    R=Vt.T@np.diag([1.,1.,d])@U.T
+    return float(np.sqrt((((R@Pc.T).T-Qc)**2).sum()/len(P)))
+def cai(top,nums):
+    m={a.residue.resSeq:a.index for a in top.atoms if a.name=="CA" and a.element.symbol=="C"}
+    return np.array([m[n] for n in nums],int)
+RUNS={"livbp":("run_0128_livbp_open_sample","run_0129_livbp_closed_sample","ensembits-eval-05/livbp"),
+      "eftu":("run_0130_eftu_open_sample","run_0131_eftu_closed_sample","ensembits-eval-08/eftu"),
+      "argk":("run_0132_argk_open_sample","run_0133_argk_closed_sample","ensembits-eval-08/argk")}
+worst=0.0
+for p,(ro,rc,stem) in RUNS.items():
+    nums=S[p]["states"]["open"]["numbers"]; keep=slice(5,len(nums)-5)
+    st={}; ca={}
+    for state,run in (("open",ro),("closed",rc)):
+        tp=os.path.join(ROOT,"data/runs",run,"out/topology.pdb"); top=md.load_pdb(tp).topology
+        sp=md.load_pdb(os.path.join(ROOT,"data/inputs",f"{stem}_{state}.pdb"))
+        st[state]=sp.xyz[0][cai(sp.topology,nums)][keep]*10.0
+        ca[state]={r:md.load_dcd(os.path.join(ROOT,"data/runs",run,f"out/ensemble_{r}.dcd"),top=tp).xyz[:,cai(top,nums),:][:,keep,:]*10.0 for r in ("r1","r2","r3")}
+    for state in ("open","closed"):
+        oth="closed" if state=="open" else "open"
+        for r in ("r1","r2","r3"):
+            F=ca[state][r]
+            a=np.median([kab(F[i],st[state]) for i in range(100)])
+            b=np.median([kab(F[i],st[oth]) for i in range(100)])
+            t=T[p]["replicas"][f"{state}_{r}"]
+            f0=kab(F[0],st[state]); f99=kab(F[99],st[state])
+            for lab,mv,tv in (("med_own",a,t["median_from_own_start_A"]),("med_other",b,t["median_from_other_start_A"]),
+                              ("first",f0,t["first_frame_from_own_A"]),("last",f99,t["last_frame_from_own_A"])):
+                d=abs(mv-tv); worst=max(worst,d)
+                if d>1e-6: print("DIFF",p,state,r,lab,mv,tv,d)
+    print(p,"replica medians + first/last frame distances checked")
+print("worst abs diff over 72 per-replica numbers: %.3e"%worst)

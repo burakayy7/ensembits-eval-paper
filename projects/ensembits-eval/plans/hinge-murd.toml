@@ -1,0 +1,36 @@
+name = "ensembits-eval-murd"
+description = """
+Frames of MurD (UDP-N-acetylmuramoyl-L-alanine:D-glutamate ligase, E. coli), 425 aligned residues, in two states, for experiments/08-more-movers: 1EEH (open, with UMA) and 2UAG (closed, with ADP, Mg, carbamylated lysine and UMA). Run only if fewer than three of the four proteins of the frozen README stayed apart (README, "Changes after this was frozen").
+
+One chain of each, the ATOM records of the residues both states have and the chain's SEQRES records, nothing else
+(`experiments/08-more-movers/prepare.py` wrote the files): the two states are the same sequence and differ in backbone
+only. Ligands, ions and waters are not in the clean file, so each state is simulated WITHOUT its substrate, nucleotide and
+metal, as in experiment 05. The chain has three unresolved gaps (12 residues in all, numbers 198, 220-224 and 240-245); the
+SEQRES records are what lets the platform build them (PDBFixer builds internal gaps; chain ends are left alone), and the
+built residues are left out of every frame's backbone by the analysis, by residue number.
+
+Expected after PDBFixer and hydrogens (measured before launch with the adapter's own build, `expected_build.py`):
+437 residues and 6566 atoms in both states, 12 of the residues built; the sealed ensembles must say the same.
+
+The settings are those of plans/hinge-lao.toml, which made experiment 05's frames: three replicas of 0.2 ns per state after a
+50 ps backbone-restrained warm-up and 50 ps of free equilibration, implicit solvent (GBn2), 310 K, a frame every 2 ps.
+Everything not named below is the catalogue's default, as it was there.
+"""
+
+stop_on_fail = "error"
+
+[[structures]]
+path = "data/inputs/ensembits-eval-08/murd_open.pdb"
+chains = ["A"]
+
+[[structures]]
+path = "data/inputs/ensembits-eval-08/murd_closed.pdb"
+chains = ["A"]
+
+[[assays]]
+protocol = "openmm.sample"
+[assays.settings]
+nanoseconds = 0.2
+equilibrate_ns = 0.05
+report_ps = 2           # 100 frames per replica
+replicas = 3            # three same-state runs: three pairs for a noise floor

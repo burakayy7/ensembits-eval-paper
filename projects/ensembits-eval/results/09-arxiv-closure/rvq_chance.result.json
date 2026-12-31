@@ -1,0 +1,311 @@
+{
+ "experiment": "09-arxiv-closure",
+ "stage": "chance",
+ "ensembles": [],
+ "readme_sha256": "13f2bae7cae6f4f082877fad75f33a4203463b937cb3e42ed4999d3474e65830",
+ "no_frames_because": "the code usage of structures and of MD frames already scored in rvq04 and rvqmd; nothing new is measured of them",
+ "added": "after the freeze: the chance level of a deeper flip, which the README says is reported and which rvqmd did not write",
+ "experiment_04": {
+  "X-ray": {
+   "flip": {
+    "chance_flip": 0.9991437506314448,
+    "distinct_tuples": 1824,
+    "residues": 55132
+   },
+   "flip2": {
+    "chance_flip": 0.9999523223504815,
+    "distinct_tuples": 31721,
+    "residues": 55132
+   },
+   "flip3": {
+    "chance_flip": 0.999971739120788,
+    "distinct_tuples": 43315,
+    "residues": 55132
+   }
+  },
+  "cryo-EM": {
+   "flip": {
+    "chance_flip": 0.9984336751496997,
+    "distinct_tuples": 1528,
+    "residues": 38772
+   },
+   "flip2": {
+    "chance_flip": 0.9998932352702856,
+    "distinct_tuples": 21788,
+    "residues": 38772
+   },
+   "flip3": {
+    "chance_flip": 0.9999553027133451,
+    "distinct_tuples": 31675,
+    "residues": 38772
+   }
+  }
+ },
+ "md": {
+  "adk": {
+   "P1": {
+    "flip": {
+     "chance_flip": 0.9971261439621122,
+     "distinct_tuples": 540,
+     "residues": 1284
+    },
+    "flip2": {
+     "chance_flip": 0.9989409555419687,
+     "distinct_tuples": 1113,
+     "residues": 1284
+    },
+    "flip3": {
+     "chance_flip": 0.9991678069894508,
+     "distinct_tuples": 1249,
+     "residues": 1284
+    }
+   },
+   "P5": {
+    "flip": {
+     "chance_flip": 0.9968544074688717,
+     "distinct_tuples": 479,
+     "residues": 1284
+    },
+    "flip2": {
+     "chance_flip": 0.9986667928300386,
+     "distinct_tuples": 1000,
+     "residues": 1284
+    },
+    "flip3": {
+     "chance_flip": 0.9990865286633476,
+     "distinct_tuples": 1197,
+     "residues": 1284
+    }
+   },
+   "P10": {
+    "flip": {
+     "chance_flip": 0.9968131617511476,
+     "distinct_tuples": 471,
+     "residues": 1284
+    },
+    "flip2": {
+     "chance_flip": 0.9986449568618317,
+     "distinct_tuples": 986,
+     "residues": 1284
+    },
+    "flip3": {
+     "chance_flip": 0.999035578070865,
+     "distinct_tuples": 1175,
+     "residues": 1284
+    }
+   }
+  },
+  "arf6": {
+   "P1": {
+    "flip": {
+     "chance_flip": 0.996100204904488,
+     "distinct_tuples": 431,
+     "residues": 984
+    },
+    "flip2": {
+     "chance_flip": 0.9987234780884394,
+     "distinct_tuples": 876,
+     "residues": 984
+    },
+    "flip3": {
+     "chance_flip": 0.9989300350320577,
+     "distinct_tuples": 960,
+     "residues": 984
+    }
+   },
+   "P5": {
+    "flip": {
+     "chance_flip": 0.9955652224205169,
+     "distinct_tuples": 367,
+     "residues": 984
+    },
+    "flip2": {
+     "chance_flip": 0.9983537411593628,
+     "distinct_tuples": 767,
+     "residues": 984
+    },
+    "flip3": {
+     "chance_flip": 0.9988184942825038,
+     "distinct_tuples": 913,
+     "residues": 984
+    }
+   },
+   "P10": {
+    "flip": {
+     "chance_flip": 0.9954722717958887,
+     "distinct_tuples": 368,
+     "residues": 984
+    },
+    "flip2": {
+     "chance_flip": 0.9981657743406702,
+     "distinct_tuples": 716,
+     "residues": 984
+    },
+    "flip3": {
+     "chance_flip": 0.9987152158106947,
+     "distinct_tuples": 872,
+     "residues": 984
+    }
+   }
+  },
+  "livbp": {
+   "P1": {
+    "flip": {
+     "chance_flip": 0.997193490475332,
+     "distinct_tuples": 614,
+     "residues": 2064
+    },
+    "flip2": {
+     "chance_flip": 0.999261049516255,
+     "distinct_tuples": 1685,
+     "residues": 2064
+    },
+    "flip3": {
+     "chance_flip": 0.9994657397391984,
+     "distinct_tuples": 1970,
+     "residues": 2064
+    }
+   },
+   "P5": {
+    "flip": {
+     "chance_flip": 0.9968615730725316,
+     "distinct_tuples": 542,
+     "residues": 2064
+    },
+    "flip2": {
+     "chance_flip": 0.9989943888588426,
+     "distinct_tuples": 1406,
+     "residues": 2064
+    },
+    "flip3": {
+     "chance_flip": 0.999347432546121,
+     "distinct_tuples": 1804,
+     "residues": 2064
+    }
+   },
+   "P10": {
+    "flip": {
+     "chance_flip": 0.9967620447989904,
+     "distinct_tuples": 496,
+     "residues": 2064
+    },
+    "flip2": {
+     "chance_flip": 0.9988488522324379,
+     "distinct_tuples": 1292,
+     "residues": 2064
+    },
+    "flip3": {
+     "chance_flip": 0.9992464958536146,
+     "distinct_tuples": 1686,
+     "residues": 2064
+    }
+   }
+  },
+  "eftu": {
+   "P1": {
+    "flip": {
+     "chance_flip": 0.9973170469289963,
+     "distinct_tuples": 698,
+     "residues": 2232
+    },
+    "flip2": {
+     "chance_flip": 0.9993416066083426,
+     "distinct_tuples": 1857,
+     "residues": 2232
+    },
+    "flip3": {
+     "chance_flip": 0.9995033947405609,
+     "distinct_tuples": 2136,
+     "residues": 2232
+    }
+   },
+   "P5": {
+    "flip": {
+     "chance_flip": 0.9970235801184466,
+     "distinct_tuples": 611,
+     "residues": 2232
+    },
+    "flip2": {
+     "chance_flip": 0.9990991251397079,
+     "distinct_tuples": 1563,
+     "residues": 2232
+    },
+    "flip3": {
+     "chance_flip": 0.9994146722164412,
+     "distinct_tuples": 1981,
+     "residues": 2232
+    }
+   },
+   "P10": {
+    "flip": {
+     "chance_flip": 0.9970131421744325,
+     "distinct_tuples": 589,
+     "residues": 2232
+    },
+    "flip2": {
+     "chance_flip": 0.9990421179070156,
+     "distinct_tuples": 1494,
+     "residues": 2232
+    },
+    "flip3": {
+     "chance_flip": 0.9993440153646536,
+     "distinct_tuples": 1868,
+     "residues": 2232
+    }
+   }
+  },
+  "pgk": {
+   "P1": {
+    "flip": {
+     "chance_flip": 0.9975682108476474,
+     "distinct_tuples": 706,
+     "residues": 2418
+    },
+    "flip2": {
+     "chance_flip": 0.9993781132818994,
+     "distinct_tuples": 1971,
+     "residues": 2418
+    },
+    "flip3": {
+     "chance_flip": 0.9995385450040056,
+     "distinct_tuples": 2295,
+     "residues": 2418
+    }
+   },
+   "P5": {
+    "flip": {
+     "chance_flip": 0.9973612573468493,
+     "distinct_tuples": 603,
+     "residues": 2418
+    },
+    "flip2": {
+     "chance_flip": 0.9991369525908868,
+     "distinct_tuples": 1643,
+     "residues": 2418
+    },
+    "flip3": {
+     "chance_flip": 0.9994362655052641,
+     "distinct_tuples": 2097,
+     "residues": 2418
+    }
+   },
+   "P10": {
+    "flip": {
+     "chance_flip": 0.9972918167507138,
+     "distinct_tuples": 589,
+     "residues": 2418
+    },
+    "flip2": {
+     "chance_flip": 0.9990144908499187,
+     "distinct_tuples": 1496,
+     "residues": 2418
+    },
+    "flip3": {
+     "chance_flip": 0.9993637462620093,
+     "distinct_tuples": 1972,
+     "residues": 2418
+    }
+   }
+  }
+ }
+}

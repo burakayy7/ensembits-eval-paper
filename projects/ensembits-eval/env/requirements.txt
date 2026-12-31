@@ -1,0 +1,17 @@
+# Pinned packages for .venvs/ensembits-eval, as installed on 2026-12-19 on an
+# Apple M4 with python3.11 (nothing here has been tested on any other machine).
+#
+# numpy and mdtraj are imported by this project's own code; torch and scipy by
+# ensembits_eval/model.py and by the tokenizer itself (vendor/Ensembits, which is
+# not a pip package: it is cloned, pinned by commit and by the hash of its
+# checkpoint in ensembits_eval/vendor.py, and put on sys.path). Its own
+# requirements.txt lists more (esm, mini3di, biopython ...) and none of it is
+# needed for the encoder, the codebooks or the decoder: the baselines, the
+# training code and the downstream evaluations are not run here.
+numpy==2.4.6
+mdtraj==1.11.1.post2
+torch==2.16.0
+scipy==1.17.1
+# Added 2026-12-23 for experiment 06's figures only (experiments/06-paper-closure/paper_tables.py);
+# nothing in ensembits_eval/ imports it. Its own requirements (pillow, contourpy, ...) came with it.
+matplotlib==3.11.2

@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{The same windows of the merged set at $P=1$ (one frame per replica) and $P=5$, beside the implicit-solvent AdK. \M{flip} floors are given per state and as the mean of the two.}\label{tab:explicit-adk-p1p5}
+\begin{tabular}{llcrrrrrl}
+\toprule
+$P$ & window & \shortstack[c]{states\\held} & \shortstack[r]{\M{flip} floor\\open / closed / mean} & \shortstack[r]{\M{flip}\\between} & \shortstack[r]{\M{flip}\\AUC} & \shortstack[r]{\M{latent}\\floor} & \shortstack[r]{held-out\\\M{latent} / \M{flip}} & \shortstack[l]{\M{latent}\\vs \M{flip}} \\
+\midrule
+1 & implicit & both & 0.593 / 0.653 / 0.623 & 0.701 & -- & 3.973 & 0.620 / 0.539 & outperforms ($+$0.080) \\
+1 & 0.2~ns & both & 0.525 / 0.520 / 0.523 & 0.675 & 1.00 & 3.199 & 0.735 / 0.576 & outperforms ($+$0.158) \\
+1 & 10~ns & both & 0.598 / 0.645 / 0.621 & 0.670 & 0.83 & 4.010 & 0.571 / 0.524 & inconclusive ($+$0.047) \\
+1 & 25~ns & 4AKE only$^{\dagger}$ & 0.598 / 0.648 / 0.623 & 0.652 & 0.71 & 4.048 & 0.559 / 0.515 & inconclusive ($+$0.045) \\
+1 & 70~ns & 4AKE only$^{\dagger}$ & 0.656 / 0.634 / 0.645 & 0.630 & 0.40 & 4.153 & 0.494 / 0.493 & inconclusive ($+$0.002) \\
+5 & implicit & both & 0.431 / 0.522 / 0.477 & 0.644 & -- & 2.952 & 0.727 / 0.584 & outperforms ($+$0.143) \\
+5 & 0.2~ns & both & 0.442 / 0.456 / 0.449 & 0.654 & 1.00 & 2.586 & 0.811 / 0.602 & outperforms ($+$0.209) \\
+5 & 10~ns & both & 0.427 / 0.514 / 0.470 & 0.586 & 1.00 & 2.771 & 0.699 / 0.558 & inconclusive ($+$0.141) \\
+5 & 25~ns & 4AKE only$^{\dagger}$ & 0.450 / 0.495 / 0.473 & 0.538 & 0.94 & 2.861 & 0.642 / 0.533 & inconclusive ($+$0.109) \\
+5 & 70~ns & 4AKE only$^{\dagger}$ & 0.475 / 0.445 / 0.460 & 0.500 & 0.75 & 2.716 & 0.595 / 0.520 & inconclusive ($+$0.075) \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright $^{\dagger}$ 1AKE is not held in this window. Every window of the merged set is \code{clean} under the image-clearance rule; the implicit-solvent rows have no box. The chance level of the level-0 \M{flip} is 0.997 at $P=1$ and 0.996 to 0.997 at $P=5$.\par}
+\end{table}

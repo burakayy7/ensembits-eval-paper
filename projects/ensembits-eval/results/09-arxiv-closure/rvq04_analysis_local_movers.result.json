@@ -1,0 +1,1458 @@
+{
+ "experiment": "09-arxiv-closure",
+ "stage": "rvq04-analysis_local_movers",
+ "ensembles": [],
+ "no_frames_because": "static structures from the PDB, one frame each; not frames of a simulation",
+ "readme_sha256": "13f2bae7cae6f4f082877fad75f33a4203463b937cb3e42ed4999d3474e65830",
+ "codebook_scales": {
+  "nearest": 3.578027220081592,
+  "pair": 14.946057929682112,
+  "midpoint": 7.312824495727962
+ },
+ "pairs": 62,
+ "dropped": [],
+ "groups": {
+  "X-ray": {
+   "movers": 10,
+   "controls": 35,
+   "auc": {
+    "latent": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.92,
+     "interval": [
+      0.8285714285714286,
+      0.9828571428571429
+     ]
+    },
+    "flip": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.8885714285714286,
+     "interval": [
+      0.78,
+      0.9685714285714285
+     ]
+    },
+    "flip2": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.8571428571428571,
+     "interval": [
+      0.7228571428571429,
+      0.957214285714286
+     ]
+    },
+    "flip3": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.8428571428571429,
+     "interval": [
+      0.7057142857142857,
+      0.9485714285714286
+     ]
+    },
+    "codeword": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.9342857142857143,
+     "interval": [
+      0.8514285714285714,
+      0.9885714285714285
+     ]
+    },
+    "cw2": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.9285714285714286,
+     "interval": [
+      0.8428571428571429,
+      0.9885714285714285
+     ]
+    },
+    "cw3": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.9342857142857143,
+     "interval": [
+      0.8514285714285714,
+      0.9885714285714285
+     ]
+    },
+    "jaccard": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.9771428571428571,
+     "interval": [
+      0.9314285714285714,
+      1.0
+     ]
+    },
+    "descriptor": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.8942857142857142,
+     "interval": [
+      0.7828571428571428,
+      0.9714285714285714
+     ]
+    }
+   },
+   "difference": {
+    "flip": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.92,
+     "auc_other": 0.8885714285714286,
+     "difference": 0.03142857142857147,
+     "interval": [
+      0.8285714285714286,
+      0.9828571428571429
+     ],
+     "interval_other": [
+      0.78,
+      0.9685714285714285
+     ],
+     "difference_interval": [
+      -0.020000000000000018,
+      0.09714285714285709
+     ],
+     "verdict": "reflects"
+    },
+    "flip2": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.92,
+     "auc_other": 0.8571428571428571,
+     "difference": 0.06285714285714294,
+     "interval": [
+      0.8285714285714286,
+      0.9828571428571429
+     ],
+     "interval_other": [
+      0.7228571428571429,
+      0.957214285714286
+     ],
+     "difference_interval": [
+      -0.008571428571428563,
+      0.15714285714285714
+     ],
+     "verdict": "reflects"
+    },
+    "flip3": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.92,
+     "auc_other": 0.8428571428571429,
+     "difference": 0.07714285714285718,
+     "interval": [
+      0.8285714285714286,
+      0.9828571428571429
+     ],
+     "interval_other": [
+      0.7057142857142857,
+      0.9485714285714286
+     ],
+     "difference_interval": [
+      0.005714285714285672,
+      0.17150000000000032
+     ],
+     "verdict": "adds"
+    },
+    "codeword": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.92,
+     "auc_other": 0.9342857142857143,
+     "difference": -0.014285714285714235,
+     "interval": [
+      0.8285714285714286,
+      0.9828571428571429
+     ],
+     "interval_other": [
+      0.8514285714285714,
+      0.9885714285714285
+     ],
+     "difference_interval": [
+      -0.0485714285714286,
+      0.005714285714285783
+     ],
+     "verdict": "reflects"
+    },
+    "cw2": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.92,
+     "auc_other": 0.9285714285714286,
+     "difference": -0.008571428571428563,
+     "interval": [
+      0.8285714285714286,
+      0.9828571428571429
+     ],
+     "interval_other": [
+      0.8428571428571429,
+      0.9885714285714285
+     ],
+     "difference_interval": [
+      -0.04571428571428571,
+      0.02571428571428569
+     ],
+     "verdict": "reflects"
+    },
+    "cw3": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.92,
+     "auc_other": 0.9342857142857143,
+     "difference": -0.014285714285714235,
+     "interval": [
+      0.8285714285714286,
+      0.9828571428571429
+     ],
+     "interval_other": [
+      0.8514285714285714,
+      0.9885714285714285
+     ],
+     "difference_interval": [
+      -0.0485714285714286,
+      0.0
+     ],
+     "verdict": "reflects"
+    },
+    "jaccard": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.92,
+     "auc_other": 0.9771428571428571,
+     "difference": -0.05714285714285705,
+     "interval": [
+      0.8285714285714286,
+      0.9828571428571429
+     ],
+     "interval_other": [
+      0.9314285714285714,
+      1.0
+     ],
+     "difference_interval": [
+      -0.12571428571428578,
+      -0.011428571428571455
+     ],
+     "verdict": "loses"
+    },
+    "descriptor": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.92,
+     "auc_other": 0.8942857142857142,
+     "difference": 0.0257142857142858,
+     "interval": [
+      0.8285714285714286,
+      0.9828571428571429
+     ],
+     "interval_other": [
+      0.7828571428571428,
+      0.9714285714285714
+     ],
+     "difference_interval": [
+      -0.017142857142857126,
+      0.08285714285714285
+     ],
+     "verdict": "reflects"
+    }
+   },
+   "floor": {
+    "latent": {
+     "median": 1.6703941230032895,
+     "q1": 1.285755484656889,
+     "q3": 2.0015688650972367,
+     "min": 0.6712543423654456,
+     "max": 3.017595552502234,
+     "n": 35
+    },
+    "flip": {
+     "median": 0.2565789473684211,
+     "q1": 0.1761831768538034,
+     "q3": 0.33257799358913326,
+     "min": 0.0392156862745098,
+     "max": 0.50920245398773,
+     "n": 35
+    },
+    "flip2": {
+     "median": 0.5639810426540285,
+     "q1": 0.45432523811487235,
+     "q3": 0.6589524819372179,
+     "min": 0.22121212121212122,
+     "max": 0.828719723183391,
+     "n": 35
+    },
+    "flip3": {
+     "median": 0.7513513513513513,
+     "q1": 0.6658216505603194,
+     "q3": 0.8321702463442902,
+     "min": 0.3575757575757576,
+     "max": 0.9446366782006921,
+     "n": 35
+    },
+    "codeword": {
+     "median": 1.2198365973037424,
+     "q1": 0.7527271617750353,
+     "q3": 1.4515596874573262,
+     "min": 0.1537223825267717,
+     "max": 2.6875257444527985,
+     "n": 35
+    },
+    "cw2": {
+     "median": 1.858440474977771,
+     "q1": 1.3345939818054107,
+     "q3": 2.1049587882839056,
+     "min": 0.5420444121547774,
+     "max": 3.310145700270413,
+     "n": 35
+    },
+    "cw3": {
+     "median": 2.161915441428808,
+     "q1": 1.6286917208521905,
+     "q3": 2.3325843646704594,
+     "min": 0.8275287920778448,
+     "max": 3.408413291343151,
+     "n": 35
+    },
+    "jaccard": {
+     "median": 0.03973847156591169,
+     "q1": 0.031445780926749795,
+     "q3": 0.050755903367612404,
+     "min": 0.012834224598930483,
+     "max": 0.08606941240350192,
+     "n": 35
+    },
+    "descriptor": {
+     "median": 4.924487927337972,
+     "q1": 4.063424374533553,
+     "q3": 5.551976442461621,
+     "min": 2.065035805015853,
+     "max": 6.553517729493694,
+     "n": 35
+    }
+   },
+   "localisation": {
+    "movers_estimable": 10,
+    "median_auc": {
+     "latent": 0.8781078929147839,
+     "flip": 0.6982386099045276,
+     "flip2": 0.6094981583214956,
+     "flip3": 0.5390784935079502,
+     "codeword": 0.7700631926597339,
+     "cw2": 0.8084522665757556,
+     "cw3": 0.8380458631535617,
+     "jaccard": 0.769638047032229,
+     "descriptor": 0.8980074412766721
+    },
+    "difference": {
+     "flip": {
+      "estimable": true,
+      "proteins": 10,
+      "mean": 0.17056079206404293,
+      "interval": [
+       0.14609855872983576,
+       0.19204148142980024
+      ],
+      "verdict": "adds"
+     },
+     "flip2": {
+      "estimable": true,
+      "proteins": 10,
+      "mean": 0.25376372052859975,
+      "interval": [
+       0.235107018123212,
+       0.2707825337487464
+      ],
+      "verdict": "adds"
+     },
+     "flip3": {
+      "estimable": true,
+      "proteins": 10,
+      "mean": 0.3163583437127013,
+      "interval": [
+       0.2880184113386725,
+       0.3415417045575859
+      ],
+      "verdict": "adds"
+     },
+     "codeword": {
+      "estimable": true,
+      "proteins": 10,
+      "mean": 0.07763979547377338,
+      "interval": [
+       0.04998956673419556,
+       0.1082615437574861
+      ],
+      "verdict": "adds"
+     },
+     "cw2": {
+      "estimable": true,
+      "proteins": 10,
+      "mean": 0.059003608499937174,
+      "interval": [
+       0.035827334573711456,
+       0.0849495038998224
+      ],
+      "verdict": "adds"
+     },
+     "cw3": {
+      "estimable": true,
+      "proteins": 10,
+      "mean": 0.041849585021426536,
+      "interval": [
+       0.022406257053020313,
+       0.06238982306054407
+      ],
+      "verdict": "reflects"
+     },
+     "jaccard": {
+      "estimable": true,
+      "proteins": 10,
+      "mean": 0.08160025670715888,
+      "interval": [
+       0.05267336442064846,
+       0.1083153965494087
+      ],
+      "verdict": "adds"
+     },
+     "descriptor": {
+      "estimable": true,
+      "proteins": 10,
+      "mean": -0.007533938883838021,
+      "interval": [
+       -0.029993687690562418,
+       0.013622807415656697
+      ],
+      "verdict": "reflects"
+     }
+    }
+   },
+   "flip_distance": {
+    "mover": {
+     "flips": 1541,
+     "residues_compared": 3448,
+     "flip_rate": 0.4469257540603248,
+     "distance_median": 4.52296781539917,
+     "distance_mean": 5.159012794494629,
+     "distance_q1": 3.637186050415039,
+     "distance_q3": 5.958221435546875,
+     "share_rank_le_1": 0.10966904607397794,
+     "share_rank_le_3": 0.2537313432835821,
+     "share_rank_le_10": 0.4925373134328358,
+     "chance_rank_le_1": 0.0004885197850512946,
+     "chance_rank_le_3": 0.0014655593551538837,
+     "chance_rank_le_10": 0.004885197850512946,
+     "pairs": 10,
+     "pairs_with_enough_flips": 10,
+     "per_pair_median_distance": {
+      "median": 4.321178913116455,
+      "q1": 4.193844676017761,
+      "q3": 4.737950325012207
+     },
+     "median_vs_midpoint": "below"
+    },
+    "control": {
+     "flips": 3655,
+     "residues_compared": 13241,
+     "flip_rate": 0.27603655313042824,
+     "distance_median": 4.075148582458496,
+     "distance_mean": 4.382669448852539,
+     "distance_q1": 3.447669506072998,
+     "distance_q3": 4.9159040451049805,
+     "share_rank_le_1": 0.14035567715458278,
+     "share_rank_le_3": 0.3264021887824897,
+     "share_rank_le_10": 0.625718194254446,
+     "chance_rank_le_1": 0.0004885197850512946,
+     "chance_rank_le_3": 0.0014655593551538837,
+     "chance_rank_le_10": 0.004885197850512946,
+     "pairs": 35,
+     "pairs_with_enough_flips": 35,
+     "per_pair_median_distance": {
+      "median": 4.034339904785156,
+      "q1": 3.9398930072784424,
+      "q3": 4.162177085876465
+     },
+     "median_vs_midpoint": "below"
+    },
+    "mover_median_exceeds_control": {
+     "estimable": true,
+     "movers": 10,
+     "controls": 35,
+     "auc": 0.86,
+     "interval": [
+      0.7314285714285714,
+      0.9515000000000002
+     ]
+    }
+   }
+  },
+  "cryo-EM": {
+   "movers": 5,
+   "controls": 12,
+   "auc": {
+    "latent": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "interval": [
+      0.8,
+      1.0
+     ]
+    },
+    "flip": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.9166666666666666,
+     "interval": [
+      0.7666666666666667,
+      1.0
+     ]
+    },
+    "flip2": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "interval": [
+      0.8333333333333334,
+      1.0
+     ]
+    },
+    "flip3": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.9333333333333333,
+     "interval": [
+      0.8,
+      1.0
+     ]
+    },
+    "codeword": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "interval": [
+      0.8,
+      1.0
+     ]
+    },
+    "cw2": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "interval": [
+      0.8,
+      1.0
+     ]
+    },
+    "cw3": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "interval": [
+      0.8,
+      1.0
+     ]
+    },
+    "jaccard": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.9833333333333333,
+     "interval": [
+      0.9,
+      1.0
+     ]
+    },
+    "descriptor": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.9,
+     "interval": [
+      0.7,
+      1.0
+     ]
+    }
+   },
+   "difference": {
+    "flip": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "auc_other": 0.9166666666666666,
+     "difference": 0.033333333333333326,
+     "interval": [
+      0.8,
+      1.0
+     ],
+     "interval_other": [
+      0.7666666666666667,
+      1.0
+     ],
+     "difference_interval": [
+      0.0,
+      0.13333333333333341
+     ],
+     "verdict": "reflects"
+    },
+    "flip2": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "auc_other": 0.95,
+     "difference": 0.0,
+     "interval": [
+      0.8,
+      1.0
+     ],
+     "interval_other": [
+      0.8333333333333334,
+      1.0
+     ],
+     "difference_interval": [
+      -0.08333333333333326,
+      0.09999999999999998
+     ],
+     "verdict": "reflects"
+    },
+    "flip3": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "auc_other": 0.9333333333333333,
+     "difference": 0.016666666666666607,
+     "interval": [
+      0.8,
+      1.0
+     ],
+     "interval_other": [
+      0.8,
+      1.0
+     ],
+     "difference_interval": [
+      -0.11666666666666659,
+      0.16666666666666663
+     ],
+     "verdict": "reflects"
+    },
+    "codeword": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "auc_other": 0.95,
+     "difference": 0.0,
+     "interval": [
+      0.8,
+      1.0
+     ],
+     "interval_other": [
+      0.8,
+      1.0
+     ],
+     "difference_interval": [
+      0.0,
+      0.0
+     ],
+     "verdict": "reflects"
+    },
+    "cw2": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "auc_other": 0.95,
+     "difference": 0.0,
+     "interval": [
+      0.8,
+      1.0
+     ],
+     "interval_other": [
+      0.8,
+      1.0
+     ],
+     "difference_interval": [
+      0.0,
+      0.0
+     ],
+     "verdict": "reflects"
+    },
+    "cw3": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "auc_other": 0.95,
+     "difference": 0.0,
+     "interval": [
+      0.8,
+      1.0
+     ],
+     "interval_other": [
+      0.8,
+      1.0
+     ],
+     "difference_interval": [
+      0.0,
+      0.0
+     ],
+     "verdict": "reflects"
+    },
+    "jaccard": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "auc_other": 0.9833333333333333,
+     "difference": -0.033333333333333326,
+     "interval": [
+      0.8,
+      1.0
+     ],
+     "interval_other": [
+      0.9,
+      1.0
+     ],
+     "difference_interval": [
+      -0.1333333333333333,
+      0.0
+     ],
+     "verdict": "reflects"
+    },
+    "descriptor": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.95,
+     "auc_other": 0.9,
+     "difference": 0.04999999999999993,
+     "interval": [
+      0.8,
+      1.0
+     ],
+     "interval_other": [
+      0.7,
+      1.0
+     ],
+     "difference_interval": [
+      0.0,
+      0.16666666666666663
+     ],
+     "verdict": "reflects"
+    }
+   },
+   "floor": {
+    "latent": {
+     "median": 2.495257374095903,
+     "q1": 2.052676516550236,
+     "q3": 2.977659981022863,
+     "min": 1.727767213438915,
+     "max": 4.075198403506909,
+     "n": 12
+    },
+    "flip": {
+     "median": 0.482453130231001,
+     "q1": 0.40975187372246197,
+     "q3": 0.570252779561353,
+     "min": 0.3596425912137007,
+     "max": 0.720754716981132,
+     "n": 12
+    },
+    "flip2": {
+     "median": 0.7621021108051973,
+     "q1": 0.7351379741085624,
+     "q3": 0.8666624589750063,
+     "min": 0.652317880794702,
+     "max": 0.9320754716981132,
+     "n": 12
+    },
+    "flip3": {
+     "median": 0.9097255657197881,
+     "q1": 0.8781200317965023,
+     "q3": 0.9525498611461751,
+     "min": 0.8178807947019867,
+     "max": 0.9886792452830189,
+     "n": 12
+    },
+    "codeword": {
+     "median": 2.139049142753256,
+     "q1": 1.7195183539523229,
+     "q3": 2.5828368889466886,
+     "min": 1.4406273893962633,
+     "max": 3.6614815541033474,
+     "n": 12
+    },
+    "cw2": {
+     "median": 2.7216741992516744,
+     "q1": 2.4009579911621595,
+     "q3": 3.222723782606361,
+     "min": 1.9933242353777223,
+     "max": 4.166063491353449,
+     "n": 12
+    },
+    "cw3": {
+     "median": 2.8909920362099024,
+     "q1": 2.5256618920704357,
+     "q3": 3.306655230378298,
+     "min": 2.2231592338606223,
+     "max": 4.230526945276081,
+     "n": 12
+    },
+    "jaccard": {
+     "median": 0.07303508941386598,
+     "q1": 0.06333283065057185,
+     "q3": 0.08984588433950987,
+     "min": 0.05120547115093279,
+     "max": 0.1420608311725987,
+     "n": 12
+    },
+    "descriptor": {
+     "median": 6.050767085900987,
+     "q1": 5.590654654733958,
+     "q3": 6.569608757844341,
+     "min": 4.713138797820009,
+     "max": 7.702911277986923,
+     "n": 12
+    }
+   },
+   "localisation": {
+    "movers_estimable": 5,
+    "median_auc": {
+     "latent": 0.6911395582329317,
+     "flip": 0.532254016064257,
+     "flip2": 0.5088583291708292,
+     "flip3": 0.5087802822177823,
+     "codeword": 0.6540537148594378,
+     "cw2": 0.6710592369477911,
+     "cw3": 0.6684236947791165,
+     "jaccard": 0.6344043606110593,
+     "descriptor": 0.7525599400599401
+    },
+    "difference": {
+     "flip": {
+      "estimable": false,
+      "proteins": 5,
+      "verdict": "not decided"
+     },
+     "flip2": {
+      "estimable": false,
+      "proteins": 5,
+      "verdict": "not decided"
+     },
+     "flip3": {
+      "estimable": false,
+      "proteins": 5,
+      "verdict": "not decided"
+     },
+     "codeword": {
+      "estimable": false,
+      "proteins": 5,
+      "verdict": "not decided"
+     },
+     "cw2": {
+      "estimable": false,
+      "proteins": 5,
+      "verdict": "not decided"
+     },
+     "cw3": {
+      "estimable": false,
+      "proteins": 5,
+      "verdict": "not decided"
+     },
+     "jaccard": {
+      "estimable": false,
+      "proteins": 5,
+      "verdict": "not decided"
+     },
+     "descriptor": {
+      "estimable": false,
+      "proteins": 5,
+      "verdict": "not decided"
+     }
+    }
+   },
+   "flip_distance": {
+    "mover": {
+     "flips": 2006,
+     "residues_compared": 2845,
+     "flip_rate": 0.7050966608084358,
+     "distance_median": 4.683693885803223,
+     "distance_mean": 5.325159549713135,
+     "distance_q1": 3.6507930755615234,
+     "distance_q3": 6.295487403869629,
+     "share_rank_le_1": 0.06530408773678963,
+     "share_rank_le_3": 0.17996011964107678,
+     "share_rank_le_10": 0.37337986041874377,
+     "chance_rank_le_1": 0.0004885197850512946,
+     "chance_rank_le_3": 0.0014655593551538837,
+     "chance_rank_le_10": 0.004885197850512946,
+     "pairs": 5,
+     "pairs_with_enough_flips": 5,
+     "per_pair_median_distance": {
+      "median": 4.7995123863220215,
+      "q1": 4.735033988952637,
+      "q3": 4.870959281921387
+     },
+     "median_vs_midpoint": "below"
+    },
+    "control": {
+     "flips": 4324,
+     "residues_compared": 9008,
+     "flip_rate": 0.4800177619893428,
+     "distance_median": 4.106449604034424,
+     "distance_mean": 4.510517120361328,
+     "distance_q1": 3.3954665660858154,
+     "distance_q3": 5.1167378425598145,
+     "share_rank_le_1": 0.10615171137835337,
+     "share_rank_le_3": 0.25578168362627196,
+     "share_rank_le_10": 0.5157261794634598,
+     "chance_rank_le_1": 0.0004885197850512946,
+     "chance_rank_le_3": 0.0014655593551538837,
+     "chance_rank_le_10": 0.004885197850512946,
+     "pairs": 12,
+     "pairs_with_enough_flips": 12,
+     "per_pair_median_distance": {
+      "median": 4.091857671737671,
+      "q1": 3.959148645401001,
+      "q3": 4.187024116516113
+     },
+     "median_vs_midpoint": "below"
+    },
+    "mover_median_exceeds_control": {
+     "estimable": true,
+     "movers": 5,
+     "controls": 12,
+     "auc": 0.8333333333333334,
+     "interval": [
+      0.5,
+      1.0
+     ]
+    }
+   }
+  },
+  "X-ray + cryo-EM": {
+   "movers": 15,
+   "controls": 47,
+   "auc": {
+    "latent": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8879432624113475,
+     "interval": [
+      0.7957446808510639,
+      0.9574822695035463
+     ]
+    },
+    "flip": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8326241134751773,
+     "interval": [
+      0.7162765957446809,
+      0.9304964539007092
+     ]
+    },
+    "flip2": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8212765957446808,
+     "interval": [
+      0.6893617021276596,
+      0.9290780141843972
+     ]
+    },
+    "flip3": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8113475177304964,
+     "interval": [
+      0.6794326241134752,
+      0.9234042553191489
+     ]
+    },
+    "codeword": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8808510638297873,
+     "interval": [
+      0.7858156028368795,
+      0.9546099290780142
+     ]
+    },
+    "cw2": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8794326241134752,
+     "interval": [
+      0.7829787234042553,
+      0.9560283687943263
+     ]
+    },
+    "cw3": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8851063829787233,
+     "interval": [
+      0.7900354609929079,
+      0.9574468085106383
+     ]
+    },
+    "jaccard": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.9432624113475178,
+     "interval": [
+      0.8780141843971632,
+      0.9858156028368794
+     ]
+    },
+    "descriptor": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8695035460992908,
+     "interval": [
+      0.7659574468085106,
+      0.9546099290780142
+     ]
+    }
+   },
+   "difference": {
+    "flip": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8879432624113475,
+     "auc_other": 0.8326241134751773,
+     "difference": 0.05531914893617018,
+     "interval": [
+      0.7957446808510639,
+      0.9574822695035463
+     ],
+     "interval_other": [
+      0.7162765957446809,
+      0.9304964539007092
+     ],
+     "difference_interval": [
+      0.015602836879432643,
+      0.10780141843971625
+     ],
+     "verdict": "adds"
+    },
+    "flip2": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8879432624113475,
+     "auc_other": 0.8212765957446808,
+     "difference": 0.06666666666666665,
+     "interval": [
+      0.7957446808510639,
+      0.9574822695035463
+     ],
+     "interval_other": [
+      0.6893617021276596,
+      0.9290780141843972
+     ],
+     "difference_interval": [
+      0.014184397163120588,
+      0.13900709219858154
+     ],
+     "verdict": "adds"
+    },
+    "flip3": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8879432624113475,
+     "auc_other": 0.8113475177304964,
+     "difference": 0.07659574468085106,
+     "interval": [
+      0.7957446808510639,
+      0.9574822695035463
+     ],
+     "interval_other": [
+      0.6794326241134752,
+      0.9234042553191489
+     ],
+     "difference_interval": [
+      0.02269503546099294,
+      0.14893617021276595
+     ],
+     "verdict": "adds"
+    },
+    "codeword": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8879432624113475,
+     "auc_other": 0.8808510638297873,
+     "difference": 0.007092198581560183,
+     "interval": [
+      0.7957446808510639,
+      0.9574822695035463
+     ],
+     "interval_other": [
+      0.7858156028368795,
+      0.9546099290780142
+     ],
+     "difference_interval": [
+      -0.012765957446808529,
+      0.029787234042553234
+     ],
+     "verdict": "reflects"
+    },
+    "cw2": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8879432624113475,
+     "auc_other": 0.8794326241134752,
+     "difference": 0.008510638297872242,
+     "interval": [
+      0.7957446808510639,
+      0.9574822695035463
+     ],
+     "interval_other": [
+      0.7829787234042553,
+      0.9560283687943263
+     ],
+     "difference_interval": [
+      -0.014184397163120588,
+      0.038297872340425476
+     ],
+     "verdict": "reflects"
+    },
+    "cw3": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8879432624113475,
+     "auc_other": 0.8851063829787233,
+     "difference": 0.0028368794326241176,
+     "interval": [
+      0.7957446808510639,
+      0.9574822695035463
+     ],
+     "interval_other": [
+      0.7900354609929079,
+      0.9574468085106383
+     ],
+     "difference_interval": [
+      -0.017021276595744705,
+      0.025531914893616947
+     ],
+     "verdict": "reflects"
+    },
+    "jaccard": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8879432624113475,
+     "auc_other": 0.9432624113475178,
+     "difference": -0.05531914893617029,
+     "interval": [
+      0.7957446808510639,
+      0.9574822695035463
+     ],
+     "interval_other": [
+      0.8780141843971632,
+      0.9858156028368794
+     ],
+     "difference_interval": [
+      -0.11205673758865253,
+      -0.015602836879432647
+     ],
+     "verdict": "loses"
+    },
+    "descriptor": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8879432624113475,
+     "auc_other": 0.8695035460992908,
+     "difference": 0.018439716312056653,
+     "interval": [
+      0.7957446808510639,
+      0.9574822695035463
+     ],
+     "interval_other": [
+      0.7659574468085106,
+      0.9546099290780142
+     ],
+     "difference_interval": [
+      -0.022695035460992833,
+      0.0652482269503546
+     ],
+     "verdict": "reflects"
+    }
+   },
+   "floor": {
+    "latent": {
+     "median": 1.8129843206159653,
+     "q1": 1.4367772544491082,
+     "q3": 2.3995646204248238,
+     "min": 0.6712543423654456,
+     "max": 4.075198403506909,
+     "n": 47
+    },
+    "flip": {
+     "median": 0.3225806451612903,
+     "q1": 0.22217987804878048,
+     "q3": 0.421767355590885,
+     "min": 0.0392156862745098,
+     "max": 0.720754716981132,
+     "n": 47
+    },
+    "flip2": {
+     "median": 0.6209677419354839,
+     "q1": 0.5219275210084033,
+     "q3": 0.7407922628510863,
+     "min": 0.22121212121212122,
+     "max": 0.9320754716981132,
+     "n": 47
+    },
+    "flip3": {
+     "median": 0.8148148148148148,
+     "q1": 0.7319507473200466,
+     "q3": 0.8904305141191979,
+     "min": 0.3575757575757576,
+     "max": 0.9886792452830189,
+     "n": 47
+    },
+    "codeword": {
+     "median": 1.4350974524462665,
+     "q1": 0.9230588456898872,
+     "q3": 1.7460918286651335,
+     "min": 0.1537223825267717,
+     "max": 3.6614815541033474,
+     "n": 47
+    },
+    "cw2": {
+     "median": 2.0583404014187474,
+     "q1": 1.5255970260404457,
+     "q3": 2.4525364571163824,
+     "min": 0.5420444121547774,
+     "max": 4.166063491353449,
+     "n": 47
+    },
+    "cw3": {
+     "median": 2.256373756718867,
+     "q1": 1.8256895642860411,
+     "q3": 2.646017076950428,
+     "min": 0.8275287920778448,
+     "max": 4.230526945276081,
+     "n": 47
+    },
+    "jaccard": {
+     "median": 0.04599397811559081,
+     "q1": 0.03380581618029933,
+     "q3": 0.06311707739728528,
+     "min": 0.012834224598930483,
+     "max": 0.1420608311725987,
+     "n": 47
+    },
+    "descriptor": {
+     "median": 5.240279994832659,
+     "q1": 4.519738779698799,
+     "q3": 5.966071808929108,
+     "min": 2.065035805015853,
+     "max": 7.702911277986923,
+     "n": 47
+    }
+   },
+   "localisation": {
+    "movers_estimable": 15,
+    "median_auc": {
+     "latent": 0.790340909090909,
+     "flip": 0.6510703363914373,
+     "flip2": 0.5467432950191571,
+     "flip3": 0.5157068062827225,
+     "codeword": 0.7357798165137615,
+     "cw2": 0.7351681957186544,
+     "cw3": 0.7584097859327217,
+     "jaccard": 0.7255616559384072,
+     "descriptor": 0.8238532110091743
+    },
+    "difference": {
+     "flip": {
+      "estimable": true,
+      "proteins": 15,
+      "mean": 0.17142133521464173,
+      "interval": [
+       0.15283016481948689,
+       0.18859156441579988
+      ],
+      "verdict": "adds"
+     },
+     "flip2": {
+      "estimable": true,
+      "proteins": 15,
+      "mean": 0.2289641725585782,
+      "interval": [
+       0.20210167131704088,
+       0.25316022049261405
+      ],
+      "verdict": "adds"
+     },
+     "flip3": {
+      "estimable": true,
+      "proteins": 15,
+      "mean": 0.27170336202833184,
+      "interval": [
+       0.23102053150652724,
+       0.31048706958310174
+      ],
+      "verdict": "adds"
+     },
+     "codeword": {
+      "estimable": true,
+      "proteins": 15,
+      "mean": 0.0701096816871212,
+      "interval": [
+       0.04864125772123217,
+       0.09440628713960086
+      ],
+      "verdict": "adds"
+     },
+     "cw2": {
+      "estimable": true,
+      "proteins": 15,
+      "mean": 0.05204231649508176,
+      "interval": [
+       0.03470392412196576,
+       0.07250631599735236
+      ],
+      "verdict": "adds"
+     },
+     "cw3": {
+      "estimable": true,
+      "proteins": 15,
+      "mean": 0.03968280564973288,
+      "interval": [
+       0.02506298125791983,
+       0.05557479070545371
+      ],
+      "verdict": "reflects"
+     },
+     "jaccard": {
+      "estimable": true,
+      "proteins": 15,
+      "mean": 0.0711924060250314,
+      "interval": [
+       0.05106002199108835,
+       0.09149001219112228
+      ],
+      "verdict": "adds"
+     },
+     "descriptor": {
+      "estimable": true,
+      "proteins": 15,
+      "mean": -0.03471145874514676,
+      "interval": [
+       -0.06072261839044195,
+       -0.010089363453120196
+      ],
+      "verdict": "reflects"
+     }
+    }
+   },
+   "flip_distance": {
+    "mover": {
+     "flips": 3547,
+     "residues_compared": 6293,
+     "flip_rate": 0.5636421420626092,
+     "distance_median": 4.6141581535339355,
+     "distance_mean": 5.252976894378662,
+     "distance_q1": 3.6445722579956055,
+     "distance_q3": 6.13871955871582,
+     "share_rank_le_1": 0.08457851705666761,
+     "share_rank_le_3": 0.2120101494220468,
+     "share_rank_le_10": 0.4251480124048492,
+     "chance_rank_le_1": 0.0004885197850512946,
+     "chance_rank_le_3": 0.0014655593551538837,
+     "chance_rank_le_10": 0.004885197850512946,
+     "pairs": 15,
+     "pairs_with_enough_flips": 15,
+     "per_pair_median_distance": {
+      "median": 4.534701824188232,
+      "q1": 4.211130857467651,
+      "q3": 4.838329553604126
+     },
+     "median_vs_midpoint": "below"
+    },
+    "control": {
+     "flips": 7979,
+     "residues_compared": 22249,
+     "flip_rate": 0.3586228594543575,
+     "distance_median": 4.092723846435547,
+     "distance_mean": 4.451952934265137,
+     "distance_q1": 3.4224510192871094,
+     "distance_q3": 5.026244163513184,
+     "share_rank_le_1": 0.1218197769144003,
+     "share_rank_le_3": 0.28813134478004765,
+     "share_rank_le_10": 0.5661110414838952,
+     "chance_rank_le_1": 0.0004885197850512946,
+     "chance_rank_le_3": 0.0014655593551538837,
+     "chance_rank_le_10": 0.004885197850512946,
+     "pairs": 47,
+     "pairs_with_enough_flips": 47,
+     "per_pair_median_distance": {
+      "median": 4.063035488128662,
+      "q1": 3.9398930072784424,
+      "q3": 4.17967963218689
+     },
+     "median_vs_midpoint": "below"
+    },
+    "mover_median_exceeds_control": {
+     "estimable": true,
+     "movers": 15,
+     "controls": 47,
+     "auc": 0.8531914893617021,
+     "interval": [
+      0.7219858156028369,
+      0.9546099290780142
+     ]
+    }
+   }
+  }
+ }
+}

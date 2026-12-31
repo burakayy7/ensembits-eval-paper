@@ -1,0 +1,988 @@
+{
+ "experiment": "09-arxiv-closure",
+ "stage": "holm",
+ "ensembles": [],
+ "readme_sha256": "13f2bae7cae6f4f082877fad75f33a4203463b937cb3e42ed4999d3474e65830",
+ "alpha": 0.05,
+ "family_size": 15,
+ "no_frames_because": "experiment 04's pairs are static structures; the MD contrasts are read from the stored scores of experiments 05 and 08",
+ "experiment_04": [
+  {
+   "id": "E-xray-flip",
+   "contrast": "AUC latent \u2212 AUC flip, X-ray",
+   "movers": 32,
+   "controls": 35,
+   "difference": 0.05089285714285707,
+   "p": 0.032491877030742314,
+   "draws": 4000,
+   "interval": [
+    0.004464285714285698,
+    0.10446428571428579
+   ]
+  },
+  {
+   "id": "E-xray-jaccard",
+   "contrast": "AUC latent \u2212 AUC jaccard, X-ray",
+   "movers": 32,
+   "controls": 35,
+   "difference": -0.0669642857142857,
+   "p": 0.0004998750312421895,
+   "draws": 4000,
+   "interval": [
+    -0.12232142857142858,
+    -0.023214285714285743
+   ]
+  },
+  {
+   "id": "E-xray-descriptor",
+   "contrast": "AUC latent \u2212 AUC descriptor, X-ray",
+   "movers": 32,
+   "controls": 35,
+   "difference": 0.002678571428571419,
+   "p": 0.8542864283929018,
+   "draws": 4000,
+   "interval": [
+    -0.0267857142857143,
+    0.03214285714285714
+   ]
+  },
+  {
+   "id": "E-xray-codeword",
+   "contrast": "AUC latent \u2212 AUC codeword, X-ray",
+   "movers": 32,
+   "controls": 35,
+   "difference": 0.014285714285714235,
+   "p": 0.49387653086728317,
+   "draws": 4000,
+   "interval": [
+    -0.024107142857142883,
+    0.05535714285714288
+   ]
+  },
+  {
+   "id": "E-em-flip",
+   "contrast": "AUC latent \u2212 AUC flip, cryo-EM",
+   "movers": 13,
+   "controls": 12,
+   "difference": 0.07051282051282048,
+   "p": 0.07298175456135966,
+   "draws": 4000,
+   "interval": [
+    0.0,
+    0.1858974358974359
+   ]
+  },
+  {
+   "id": "E-em-jaccard",
+   "contrast": "AUC latent \u2212 AUC jaccard, cryo-EM",
+   "movers": 13,
+   "controls": 12,
+   "difference": -0.04487179487179482,
+   "p": 0.15446138465383655,
+   "draws": 4000,
+   "interval": [
+    -0.1217948717948718,
+    0.0
+   ]
+  },
+  {
+   "id": "E-em-descriptor",
+   "contrast": "AUC latent \u2212 AUC descriptor, cryo-EM",
+   "movers": 13,
+   "controls": 12,
+   "difference": 0.04487179487179482,
+   "p": 0.22694326418395402,
+   "draws": 4000,
+   "interval": [
+    -0.012820512820512886,
+    0.1346153846153847
+   ]
+  },
+  {
+   "id": "E-em-codeword",
+   "contrast": "AUC latent \u2212 AUC codeword, cryo-EM",
+   "movers": 13,
+   "controls": 12,
+   "difference": 0.019230769230769273,
+   "p": 0.47888027993001747,
+   "draws": 4000,
+   "interval": [
+    0.0,
+    0.07051282051282048
+   ]
+  }
+ ],
+ "md": [
+  {
+   "id": "M1",
+   "contrast": "latent \u2212 flip, held-out, P10",
+   "kind": "level",
+   "lead": "latent",
+   "comparator": "flip",
+   "per_protein": {
+    "adk": {
+     "mean_gap": 0.16848390446521289,
+     "reference_means": [
+      0.12811526479750782,
+      0.14797507788161993,
+      0.19353582554517132,
+      0.198208722741433,
+      0.1573208722741433,
+      0.18574766355140185
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "arf6": {
+     "mean_gap": 0.2024051490514905,
+     "reference_means": [
+      0.18191056910569103,
+      0.19359756097560976,
+      0.2149390243902439,
+      0.20223577235772358,
+      0.2235772357723577,
+      0.19817073170731705
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "livbp": {
+     "mean_gap": 0.11151485788113696,
+     "reference_means": [
+      0.124515503875969,
+      0.09762596899224807,
+      0.11942829457364341,
+      0.12766472868217058,
+      0.10440891472868213,
+      0.09544573643410852
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "eftu": {
+     "mean_gap": 0.18175029868578255,
+     "reference_means": [
+      0.21662186379928308,
+      0.17764336917562717,
+      0.18100358422939067,
+      0.18660394265232974,
+      0.15770609318996412,
+      0.17092293906810033
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "pgk": {
+     "mean_gap": 0.07823269920044112,
+     "reference_means": [
+      0.0951199338296112,
+      0.11021505376344087,
+      0.13337468982630274,
+      0.04114971050454919,
+      0.027088502894954503,
+      0.06244830438378824
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    }
+   },
+   "macro_gap_blind": 0.1434757512047128,
+   "fisher_blind": {
+    "k": 4,
+    "statistic": 27.725887222397812,
+    "p": 0.0005292762906202427
+   },
+   "across_proteins_blind": {
+    "n": 4,
+    "p": 0.125,
+    "mean": 0.1434757512047128,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.125
+   },
+   "across_proteins_all_five": {
+    "n": 5,
+    "p": 0.0625,
+    "mean": 0.1484773818568128,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.0625
+   },
+   "same_direction_blind": 4
+  },
+  {
+   "id": "M2",
+   "contrast": "latent \u2212 jaccard, held-out, P10",
+   "kind": "level",
+   "lead": "latent",
+   "comparator": "jaccard",
+   "per_protein": {
+    "adk": {
+     "mean_gap": -0.0292705088265836,
+     "reference_means": [
+      -0.07009345794392523,
+      -0.05607476635514017,
+      -0.0428348909657321,
+      -0.014797507788162004,
+      0.0027258566978192733,
+      0.00545171339563862
+     ],
+     "p": 0.125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "arf6": {
+     "mean_gap": -0.016260162601626025,
+     "reference_means": [
+      -0.010162601626016269,
+      -0.007113821138211389,
+      -0.022357723577235793,
+      -0.020833333333333353,
+      -0.01626016260162601,
+      -0.020833333333333332
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "livbp": {
+     "mean_gap": 0.006177325581395342,
+     "reference_means": [
+      0.0060562015503875894,
+      0.05087209302325583,
+      0.007994186046511606,
+      0.005329457364341095,
+      -0.01187015503875973,
+      -0.02131782945736434
+     ],
+     "p": 0.6875,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "eftu": {
+     "mean_gap": -0.000448028673835122,
+     "reference_means": [
+      0.01590501792114694,
+      0.01232078853046594,
+      -0.00784050179211467,
+      -0.007840501792114688,
+      -0.004480286738351251,
+      -0.010752688172043001
+     ],
+     "p": 1.0,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "pgk": {
+     "mean_gap": -0.017610973256134543,
+     "reference_means": [
+      -0.000620347394540958,
+      0.007237386269644337,
+      0.010545905707196082,
+      -0.02419354838709678,
+      -0.027915632754342435,
+      -0.0707196029776675
+     ],
+     "p": 0.21875,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    }
+   },
+   "macro_gap_blind": -0.007035459737550087,
+   "fisher_blind": {
+    "k": 4,
+    "statistic": 10.720510211971101,
+    "p": 0.2180438314930968
+   },
+   "across_proteins_blind": {
+    "n": 4,
+    "p": 0.375,
+    "mean": -0.007035459737550087,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.125
+   },
+   "across_proteins_all_five": {
+    "n": 5,
+    "p": 0.1875,
+    "mean": -0.011482469555356792,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.0625
+   },
+   "same_direction_blind": 3
+  },
+  {
+   "id": "M3",
+   "contrast": "latent \u2212 descriptor, held-out, P10",
+   "kind": "level",
+   "lead": "latent",
+   "comparator": "descriptor",
+   "per_protein": {
+    "adk": {
+     "mean_gap": 0.002206645898234679,
+     "reference_means": [
+      -0.020249221183800625,
+      -0.034267912772585674,
+      -0.021028037383177583,
+      0.04049844236760123,
+      0.03193146417445484,
+      0.01635514018691588
+     ],
+     "p": 0.90625,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "arf6": {
+     "mean_gap": -0.009315718157181577,
+     "reference_means": [
+      0.022357723577235773,
+      -0.005081300813008116,
+      0.012195121951219468,
+      -0.045731707317073156,
+      -0.025406504065040674,
+      -0.014227642276422758
+     ],
+     "p": 0.40625,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "livbp": {
+     "mean_gap": 0.013646640826873384,
+     "reference_means": [
+      0.046996124031007745,
+      0.037790697674418595,
+      0.013565891472868222,
+      0.0014534883720930443,
+      -0.008236434108527165,
+      -0.009689922480620136
+     ],
+     "p": 0.28125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "eftu": {
+     "mean_gap": -0.003658900836320197,
+     "reference_means": [
+      -0.002688172043010787,
+      -0.008960573476702519,
+      -0.010304659498207894,
+      0.010752688172043001,
+      -0.005824372759856626,
+      -0.004928315412186357
+     ],
+     "p": 0.3125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "pgk": {
+     "mean_gap": 0.0022746071133167953,
+     "reference_means": [
+      0.01530190239867659,
+      0.013234077750206796,
+      0.0012406947890818976,
+      0.0227460711331679,
+      -0.016542597187758478,
+      -0.022332506203473934
+     ],
+     "p": 0.8125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    }
+   },
+   "macro_gap_blind": 0.0007366572366721011,
+   "fisher_blind": {
+    "k": 4,
+    "statistic": 7.0801760907712445,
+    "p": 0.5280075346264753
+   },
+   "across_proteins_blind": {
+    "n": 4,
+    "p": 0.875,
+    "mean": 0.0007366572366721011,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.125
+   },
+   "across_proteins_all_five": {
+    "n": 5,
+    "p": 0.75,
+    "mean": 0.0010306549689846167,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.0625
+   },
+   "same_direction_blind": 2
+  },
+  {
+   "id": "M4",
+   "contrast": "\u0394(1\u219210) latent \u2212 \u0394 flip",
+   "kind": "delta",
+   "lead": "latent",
+   "comparator": "flip",
+   "per_protein": {
+    "adk": {
+     "mean_gap": 0.08813603322949118,
+     "reference_means": [
+      0.07126168224299073,
+      0.09462616822429908,
+      0.13006230529595011,
+      0.07866043613707165,
+      0.07749221183800625,
+      0.07671339563862928
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "arf6": {
+     "mean_gap": 0.07012195121951216,
+     "reference_means": [
+      0.05284552845528453,
+      0.04319105691056907,
+      0.078760162601626,
+      0.07215447154471544,
+      0.09247967479674796,
+      0.08130081300813002
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "livbp": {
+     "mean_gap": 0.048207364341085274,
+     "reference_means": [
+      0.03391472868217057,
+      0.021075581395348864,
+      0.025436046511627914,
+      0.09156976744186048,
+      0.06904069767441856,
+      0.048207364341085274
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "eftu": {
+     "mean_gap": 0.07967443249701313,
+     "reference_means": [
+      0.09968637992831536,
+      0.06160394265232966,
+      0.05645161290322579,
+      0.10371863799283156,
+      0.08176523297491035,
+      0.07482078853046598
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "pgk": {
+     "mean_gap": 0.04142542045767851,
+     "reference_means": [
+      0.06306865177832914,
+      0.08023159636062863,
+      0.08829611248966089,
+      0.020264681555004105,
+      -0.01282051282051284,
+      0.009511993382961123
+     ],
+     "p": 0.09375,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    }
+   },
+   "macro_gap_blind": 0.059857292128822265,
+   "fisher_blind": {
+    "k": 4,
+    "statistic": 25.528662645061594,
+    "p": 0.0012641140895436863
+   },
+   "across_proteins_blind": {
+    "n": 4,
+    "p": 0.125,
+    "mean": 0.059857292128822265,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.125
+   },
+   "across_proteins_all_five": {
+    "n": 5,
+    "p": 0.0625,
+    "mean": 0.06551304034895605,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.0625
+   },
+   "same_direction_blind": 4
+  },
+  {
+   "id": "M5",
+   "contrast": "\u0394(1\u219210) latent \u2212 \u0394 jaccard",
+   "kind": "delta",
+   "lead": "latent",
+   "comparator": "jaccard",
+   "per_protein": {
+    "adk": {
+     "mean_gap": 0.002076843198338535,
+     "reference_means": [
+      0.01830218068535829,
+      0.007398753894081049,
+      0.011682242990654198,
+      -0.012461059190031154,
+      0.008177570093457912,
+      -0.020638629283489085
+     ],
+     "p": 0.78125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "arf6": {
+     "mean_gap": 0.028370596205962065,
+     "reference_means": [
+      0.041158536585365856,
+      0.029471544715447162,
+      0.021341463414634148,
+      0.016260162601625994,
+      0.041666666666666706,
+      0.02032520325203252
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "livbp": {
+     "mean_gap": -0.01049741602067185,
+     "reference_means": [
+      -0.00847868217054267,
+      0.005329457364341132,
+      -0.008478682170542687,
+      0.0026647286821705196,
+      -0.03149224806201555,
+      -0.022529069767441845
+     ],
+     "p": 0.125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "eftu": {
+     "mean_gap": 0.0035468936678614005,
+     "reference_means": [
+      0.018145161290322547,
+      0.01052867383512542,
+      -0.0013440860215053567,
+      -0.003136200716845875,
+      0.004480286738351251,
+      -0.0073924731182795815
+     ],
+     "p": 0.46875,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead ahead"
+    },
+    "pgk": {
+     "mean_gap": -0.013406396470912605,
+     "reference_means": [
+      -0.006823821339950391,
+      0.014888337468982623,
+      -0.010545905707195971,
+      -0.012406947890818901,
+      -0.006823821339950391,
+      -0.058726220016542596
+     ],
+     "p": 0.21875,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    }
+   },
+   "macro_gap_blind": 0.002003419345559753,
+   "fisher_blind": {
+    "k": 4,
+    "statistic": 15.645377799842985,
+    "p": 0.047746403481981274
+   },
+   "across_proteins_blind": {
+    "n": 4,
+    "p": 0.875,
+    "mean": 0.002003419345559753,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.125
+   },
+   "across_proteins_all_five": {
+    "n": 5,
+    "p": 0.8125,
+    "mean": 0.0020181041161155093,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.0625
+   },
+   "same_direction_blind": 2
+  },
+  {
+   "id": "M6",
+   "contrast": "\u0394(1\u219210) latent \u2212 \u0394 descriptor",
+   "kind": "delta",
+   "lead": "latent",
+   "comparator": "descriptor",
+   "per_protein": {
+    "adk": {
+     "mean_gap": -0.0554257528556594,
+     "reference_means": [
+      -0.038940809968847336,
+      -0.05607476635514017,
+      -0.03971962616822433,
+      -0.06152647975077883,
+      -0.04984423676012458,
+      -0.08644859813084116
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "arf6": {
+     "mean_gap": -0.06012872628726288,
+     "reference_means": [
+      -0.028455284552845534,
+      -0.08231707317073168,
+      -0.06402439024390245,
+      -0.06504065040650407,
+      -0.06300813008130084,
+      -0.05792682926829268
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "livbp": {
+     "mean_gap": -0.011466408268733862,
+     "reference_means": [
+      -0.009689922480620191,
+      -0.014050387596899241,
+      -0.008236434108527127,
+      -0.004844961240310086,
+      -0.012112403100775234,
+      -0.019864341085271298
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "eftu": {
+     "mean_gap": -0.06571087216248506,
+     "reference_means": [
+      -0.04749103942652335,
+      -0.05510752688172046,
+      -0.051075268817204277,
+      -0.051075268817204277,
+      -0.08243727598566307,
+      -0.10707885304659494
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "pgk": {
+     "mean_gap": -0.03349875930521092,
+     "reference_means": [
+      -0.03225806451612904,
+      -0.012406947890818865,
+      -0.029776674937965226,
+      -0.029363110008271326,
+      -0.04301075268817206,
+      -0.05417700578990899
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    }
+   },
+   "macro_gap_blind": -0.042701191505923185,
+   "fisher_blind": {
+    "k": 4,
+    "statistic": 27.725887222397812,
+    "p": 0.0005292762906202427
+   },
+   "across_proteins_blind": {
+    "n": 4,
+    "p": 0.125,
+    "mean": -0.042701191505923185,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.125
+   },
+   "across_proteins_all_five": {
+    "n": 5,
+    "p": 0.0625,
+    "mean": -0.04524610377587042,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.0625
+   },
+   "same_direction_blind": 4
+  },
+  {
+   "id": "M7",
+   "contrast": "latent \u2212 z_pool, held-out, P10",
+   "kind": "level",
+   "lead": "latent",
+   "comparator": "z_pool",
+   "per_protein": {
+    "adk": {
+     "mean_gap": -0.019730010384215995,
+     "reference_means": [
+      -0.02414330218068535,
+      -0.008566978193146427,
+      -0.005451713395638639,
+      -0.017133956386292837,
+      -0.022585669781931456,
+      -0.04049844236760125
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "arf6": {
+     "mean_gap": -0.016090785907859072,
+     "reference_means": [
+      -0.026422764227642243,
+      -0.01422764227642274,
+      -0.024390243902439046,
+      -0.0060975609756097615,
+      -0.00711382113821137,
+      -0.018292682926829267
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "livbp": {
+     "mean_gap": -0.015261627906976747,
+     "reference_means": [
+      -0.027131782945736444,
+      -0.009205426356589145,
+      -0.014534883720930222,
+      -0.018895348837209298,
+      -0.012596899224806243,
+      -0.009205426356589127
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "eftu": {
+     "mean_gap": -0.012694145758661894,
+     "reference_means": [
+      -0.012096774193548413,
+      0.0040322580645161255,
+      -0.022849462365591416,
+      -0.01523297491039429,
+      -0.015232974910394251,
+      -0.014784946236559127
+     ],
+     "p": 0.0625,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    },
+    "pgk": {
+     "mean_gap": -0.012406947890818863,
+     "reference_means": [
+      -0.01488833746898264,
+      -0.01943755169561621,
+      -0.003722084367245656,
+      -0.0008271298593879409,
+      -0.009098428453267174,
+      -0.026468155500413554
+     ],
+     "p": 0.03125,
+     "smallest_possible_p": 0.03125,
+     "direction": "lead behind"
+    }
+   },
+   "macro_gap_blind": -0.014113376866079145,
+   "fisher_blind": {
+    "k": 4,
+    "statistic": 26.33959286127792,
+    "p": 0.0009185681281564451
+   },
+   "across_proteins_blind": {
+    "n": 4,
+    "p": 0.125,
+    "mean": -0.014113376866079145,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.125
+   },
+   "across_proteins_all_five": {
+    "n": 5,
+    "p": 0.0625,
+    "mean": -0.015236703569706517,
+    "exact": true,
+    "two_sided": true,
+    "smallest_possible": 0.0625
+   },
+   "same_direction_blind": 4
+  }
+ ],
+ "adjusted": [
+  {
+   "id": "E-xray-flip",
+   "contrast": "AUC latent \u2212 AUC flip, X-ray",
+   "p": 0.032491877030742314,
+   "holm_adjusted_all_15": 0.3249187703074231,
+   "rank": 6,
+   "survives_all_15": false,
+   "holm_adjusted_experiment_04_alone": 0.2274431392151962,
+   "survives_experiment_04_alone": false
+  },
+  {
+   "id": "E-xray-jaccard",
+   "contrast": "AUC latent \u2212 AUC jaccard, X-ray",
+   "p": 0.0004998750312421895,
+   "holm_adjusted_all_15": 0.007498125468632842,
+   "rank": 1,
+   "survives_all_15": true,
+   "holm_adjusted_experiment_04_alone": 0.003999000249937516,
+   "survives_experiment_04_alone": true
+  },
+  {
+   "id": "E-xray-descriptor",
+   "contrast": "AUC latent \u2212 AUC descriptor, X-ray",
+   "p": 0.8542864283929018,
+   "holm_adjusted_all_15": 1.0,
+   "rank": 15,
+   "survives_all_15": false,
+   "holm_adjusted_experiment_04_alone": 1.0,
+   "survives_experiment_04_alone": false
+  },
+  {
+   "id": "E-xray-codeword",
+   "contrast": "AUC latent \u2212 AUC codeword, X-ray",
+   "p": 0.49387653086728317,
+   "holm_adjusted_all_15": 1.0,
+   "rank": 13,
+   "survives_all_15": false,
+   "holm_adjusted_experiment_04_alone": 1.0,
+   "survives_experiment_04_alone": false
+  },
+  {
+   "id": "E-em-flip",
+   "contrast": "AUC latent \u2212 AUC flip, cryo-EM",
+   "p": 0.07298175456135966,
+   "holm_adjusted_all_15": 0.5838540364908773,
+   "rank": 8,
+   "survives_all_15": false,
+   "holm_adjusted_experiment_04_alone": 0.437890527368158,
+   "survives_experiment_04_alone": false
+  },
+  {
+   "id": "E-em-jaccard",
+   "contrast": "AUC latent \u2212 AUC jaccard, cryo-EM",
+   "p": 0.15446138465383655,
+   "holm_adjusted_all_15": 1.0,
+   "rank": 9,
+   "survives_all_15": false,
+   "holm_adjusted_experiment_04_alone": 0.7723069232691827,
+   "survives_experiment_04_alone": false
+  },
+  {
+   "id": "E-em-descriptor",
+   "contrast": "AUC latent \u2212 AUC descriptor, cryo-EM",
+   "p": 0.22694326418395402,
+   "holm_adjusted_all_15": 1.0,
+   "rank": 11,
+   "survives_all_15": false,
+   "holm_adjusted_experiment_04_alone": 0.9077730567358161,
+   "survives_experiment_04_alone": false
+  },
+  {
+   "id": "E-em-codeword",
+   "contrast": "AUC latent \u2212 AUC codeword, cryo-EM",
+   "p": 0.47888027993001747,
+   "holm_adjusted_all_15": 1.0,
+   "rank": 12,
+   "survives_all_15": false,
+   "holm_adjusted_experiment_04_alone": 1.0,
+   "survives_experiment_04_alone": false
+  },
+  {
+   "id": "M1",
+   "contrast": "latent \u2212 flip, held-out, P10",
+   "p": 0.0005292762906202427,
+   "holm_adjusted_all_15": 0.007498125468632842,
+   "rank": 2,
+   "survives_all_15": true,
+   "holm_adjusted_md_alone": 0.0037049340343416988,
+   "survives_md_alone": true
+  },
+  {
+   "id": "M2",
+   "contrast": "latent \u2212 jaccard, held-out, P10",
+   "p": 0.2180438314930968,
+   "holm_adjusted_all_15": 1.0,
+   "rank": 10,
+   "survives_all_15": false,
+   "holm_adjusted_md_alone": 0.4360876629861936,
+   "survives_md_alone": false
+  },
+  {
+   "id": "M3",
+   "contrast": "latent \u2212 descriptor, held-out, P10",
+   "p": 0.5280075346264753,
+   "holm_adjusted_all_15": 1.0,
+   "rank": 14,
+   "survives_all_15": false,
+   "holm_adjusted_md_alone": 0.5280075346264753,
+   "survives_md_alone": false
+  },
+  {
+   "id": "M4",
+   "contrast": "\u0394(1\u219210) latent \u2212 \u0394 flip",
+   "p": 0.0012641140895436863,
+   "holm_adjusted_all_15": 0.013905254984980549,
+   "rank": 5,
+   "survives_all_15": true,
+   "holm_adjusted_md_alone": 0.005056456358174745,
+   "survives_md_alone": true
+  },
+  {
+   "id": "M5",
+   "contrast": "\u0394(1\u219210) latent \u2212 \u0394 jaccard",
+   "p": 0.047746403481981274,
+   "holm_adjusted_all_15": 0.4297176313378315,
+   "rank": 7,
+   "survives_all_15": false,
+   "holm_adjusted_md_alone": 0.14323921044594382,
+   "survives_md_alone": false
+  },
+  {
+   "id": "M6",
+   "contrast": "\u0394(1\u219210) latent \u2212 \u0394 descriptor",
+   "p": 0.0005292762906202427,
+   "holm_adjusted_all_15": 0.007498125468632842,
+   "rank": 3,
+   "survives_all_15": true,
+   "holm_adjusted_md_alone": 0.0037049340343416988,
+   "survives_md_alone": true
+  },
+  {
+   "id": "M7",
+   "contrast": "latent \u2212 z_pool, held-out, P10",
+   "p": 0.0009185681281564451,
+   "holm_adjusted_all_15": 0.01102281753787734,
+   "rank": 4,
+   "survives_all_15": true,
+   "holm_adjusted_md_alone": 0.004592840640782226,
+   "survives_md_alone": true
+  }
+ ],
+ "limits": [
+  "the MD p-values treat the six reference replicas of a protein as exchangeable under the null; they share held-out replicas with each other, so the test is anti-conservative by an amount not measured here",
+  "an exact test over four proteins cannot give a two-sided p below 0.125; the across-protein column shows it and the adjusted family uses Fisher's combination of the per-protein p-values, which asks whether the effect is there in these four systems, not whether it would be in a new one",
+  "the bootstrap p of experiment 04 is a percentile-tail approximation"
+ ]
+}

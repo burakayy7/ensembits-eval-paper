@@ -1,0 +1,200 @@
+== lao {
+ "key": "lao",
+ "L": 238,
+ "checkpoint_best_pt_sha256": "f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4",
+ "union_frames": [
+  0,
+  11,
+  22,
+  25,
+  33,
+  44,
+  50,
+  55,
+  66,
+  74,
+  77,
+  88,
+  99
+ ],
+ "frames": {
+  "P1": [
+   50
+  ],
+  "P5": [
+   0,
+   25,
+   50,
+   74,
+   99
+  ],
+  "P10": [
+   0,
+   11,
+   22,
+   33,
+   44,
+   55,
+   66,
+   77,
+   88,
+   99
+  ]
+ },
+ "t_descriptors_s": 0.1,
+ "z_set_P1_equals_z_single_exact": true,
+ "own_float64_token_check": {
+  "ensembles_P_checked": 18,
+  "residue_tokens": 4284,
+  "mismatches_vs_authors": 0,
+  "smallest_gap_best_to_second_sq_dist": 0.003398615442007369,
+  "gaps_at_mismatches": []
+ },
+ "t_own_cost_matrices_s": 3.8,
+ "descriptor_cost_matrix_max_abs_diff_own_f64_vs_authors_f32": {
+  "1": 1.6550670913773047e-06,
+  "5": 2.0447468109807687e-06,
+  "10": 2.269257027620597e-06
+ },
+ "descriptor_measure_max_abs_diff_own_vs_authors": {
+  "1": 1.6550670913773047e-06,
+  "5": 7.059654585361841e-07,
+  "10": 4.929713224299803e-07
+ },
+ "z_pool_P1_equals_latent_P1_exact": true,
+ "own_descriptor_vs_authors_max_abs_diff": 1.464063949985217e-05,
+ "own_descriptor_frames_checked": 12,
+ "float16_descriptor_sensitivity": {
+  "P1": {
+   "tokens_changed_of": "0/1428",
+   "max_L2_dz": 0.010456069449535161,
+   "mean_L2_dz": 0.0017258961977443567
+  },
+  "P5": {
+   "tokens_changed_of": "0/1428",
+   "max_L2_dz": 0.007463283596303646,
+   "mean_L2_dz": 0.000872263008526299
+  },
+  "P10": {
+   "tokens_changed_of": "0/1428",
+   "max_L2_dz": 0.0026976964357279224,
+   "mean_L2_dz": 0.0006289222017753448
+  }
+ },
+ "t_total_s": 11.5
+}
+  flip       P1  floor=0.475490 between=0.502801 ratio=1.05744 pair_auc=0.7685 heldout=0.513655
+  latent     P1  floor=3.492234 between=3.664416 ratio=1.04930 pair_auc=0.9630 heldout=0.540850
+  codeword   P1  floor=2.321374 between=2.472191 ratio=1.06497 pair_auc=0.7963 heldout=0.519258
+  descriptor P1  floor=8.208133 between=8.308447 ratio=1.01222 pair_auc=0.7778 heldout=0.529412
+  z_pool     P1  floor=3.492234 between=3.664416 ratio=1.04930 pair_auc=0.9630 heldout=0.540850
+  flip       P5  floor=0.320028 between=0.352474 ratio=1.10139 pair_auc=0.7963 heldout=0.516223
+  latent     P5  floor=2.407557 between=2.733671 ratio=1.13545 pair_auc=1.0000 heldout=0.586485
+  codeword   P5  floor=1.468923 between=1.689344 ratio=1.15006 pair_auc=0.8889 heldout=0.523226
+  descriptor P5  floor=7.258479 between=7.418036 ratio=1.02198 pair_auc=1.0000 heldout=0.577965
+  z_pool     P5  floor=1.794048 between=2.071633 ratio=1.15473 pair_auc=1.0000 heldout=0.587418
+  flip       P10 floor=0.294118 between=0.332866 ratio=1.13175 pair_auc=0.8889 heldout=0.519374
+  latent     P10 floor=2.112804 between=2.533005 ratio=1.19888 pair_auc=1.0000 heldout=0.620915
+  codeword   P10 floor=1.345893 between=1.568609 ratio=1.16548 pair_auc=0.8889 heldout=0.523693
+  descriptor P10 floor=6.849661 between=7.076026 ratio=1.03305 pair_auc=1.0000 heldout=0.628735
+  z_pool     P10 floor=1.480050 between=1.831946 ratio=1.23776 pair_auc=1.0000 heldout=0.627684
+== mbp {
+ "key": "mbp",
+ "L": 370,
+ "checkpoint_best_pt_sha256": "f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4",
+ "union_frames": [
+  0,
+  11,
+  22,
+  25,
+  33,
+  44,
+  50,
+  55,
+  66,
+  74,
+  77,
+  88,
+  99
+ ],
+ "frames": {
+  "P1": [
+   50
+  ],
+  "P5": [
+   0,
+   25,
+   50,
+   74,
+   99
+  ],
+  "P10": [
+   0,
+   11,
+   22,
+   33,
+   44,
+   55,
+   66,
+   77,
+   88,
+   99
+  ]
+ },
+ "t_descriptors_s": 0.2,
+ "z_set_P1_equals_z_single_exact": true,
+ "own_float64_token_check": {
+  "ensembles_P_checked": 18,
+  "residue_tokens": 6660,
+  "mismatches_vs_authors": 0,
+  "smallest_gap_best_to_second_sq_dist": 0.0007970351726065417,
+  "gaps_at_mismatches": []
+ },
+ "t_own_cost_matrices_s": 6.2,
+ "descriptor_cost_matrix_max_abs_diff_own_f64_vs_authors_f32": {
+  "1": 1.9038586014374914e-06,
+  "5": 2.3756336560154523e-06,
+  "10": 2.5622231998312373e-06
+ },
+ "descriptor_measure_max_abs_diff_own_vs_authors": {
+  "1": 1.9038586014374914e-06,
+  "5": 7.720538208744188e-07,
+  "10": 6.274352379875836e-07
+ },
+ "z_pool_P1_equals_latent_P1_exact": true,
+ "own_descriptor_vs_authors_max_abs_diff": 7.026258320497192e-06,
+ "own_descriptor_frames_checked": 12,
+ "float16_descriptor_sensitivity": {
+  "P1": {
+   "tokens_changed_of": "0/2220",
+   "max_L2_dz": 0.010687700496565467,
+   "mean_L2_dz": 0.0016529272009925707
+  },
+  "P5": {
+   "tokens_changed_of": "0/2220",
+   "max_L2_dz": 0.007656385270034353,
+   "mean_L2_dz": 0.00085919355347821
+  },
+  "P10": {
+   "tokens_changed_of": "0/2220",
+   "max_L2_dz": 0.003153379061899726,
+   "mean_L2_dz": 0.0006263160970716968
+  }
+ },
+ "t_total_s": 18.3
+}
+  flip       P1  floor=0.568018 between=0.588288 ratio=1.03569 pair_auc=0.7407 heldout=0.510135
+  latent     P1  floor=3.710288 between=3.866706 ratio=1.04216 pair_auc=0.7778 heldout=0.541892
+  codeword   P1  floor=2.758396 between=2.920353 ratio=1.05871 pair_auc=0.8333 heldout=0.520571
+  descriptor P1  floor=8.344777 between=8.401809 ratio=1.00683 pair_auc=0.6852 heldout=0.514039
+  z_pool     P1  floor=3.710288 between=3.866706 ratio=1.04216 pair_auc=0.7778 heldout=0.541892
+  flip       P5  floor=0.414414 between=0.433333 ratio=1.04565 pair_auc=0.6852 heldout=0.509459
+  latent     P5  floor=2.621508 between=2.837308 ratio=1.08232 pair_auc=0.9259 heldout=0.559384
+  codeword   P5  floor=1.888324 between=2.034778 ratio=1.07756 pair_auc=0.7593 heldout=0.520721
+  descriptor P5  floor=7.464338 between=7.562658 ratio=1.01317 pair_auc=0.8148 heldout=0.551802
+  z_pool     P5  floor=1.971383 between=2.151584 ratio=1.09141 pair_auc=0.9074 heldout=0.561111
+  flip       P10 floor=0.367117 between=0.415616 ratio=1.13211 pair_auc=0.8426 heldout=0.524249
+  latent     P10 floor=2.399421 between=2.641552 ratio=1.10091 pair_auc=0.8148 heldout=0.570796
+  codeword   P10 floor=1.686991 between=1.972816 ratio=1.16943 pair_auc=0.9074 heldout=0.535285
+  descriptor P10 floor=7.034967 between=7.162592 ratio=1.01814 pair_auc=0.9074 heldout=0.580105
+  z_pool     P10 floor=1.689882 between=1.900010 ratio=1.12435 pair_auc=0.8889 heldout=0.581231

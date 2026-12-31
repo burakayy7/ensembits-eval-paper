@@ -1,0 +1,253 @@
+{
+ "experiment": "09-arxiv-closure",
+ "stage": "gapnote",
+ "ensembles": [
+  {
+   "run": "run_0118_4ake_sample",
+   "label": "4ake",
+   "spec_hash": "71b4bb8fdbc783b3dd9e011a82c2d1851852c8367b4661b9fbd15cf4ff0ae7ee",
+   "code_rev": "4a25171+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "e1c7584d208eadec"
+  },
+  {
+   "run": "run_0119_1ake_sample",
+   "label": "1ake",
+   "spec_hash": "8ad6d5239a1a49371f376ae33d66e9d8cb80395e466d5440450e365bd70671cd",
+   "code_rev": "4a25171+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "493fe4d63fd3ab00"
+  },
+  {
+   "run": "run_0120_arf6_open_sample",
+   "label": "arf6_open",
+   "spec_hash": "91bfc080aaedfc7662f0ecbaf850b9c73cd1e18c2aad1de0e151c92e362c749e",
+   "code_rev": "a651bc9+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "a32a89692c05d853"
+  },
+  {
+   "run": "run_0121_arf6_closed_sample",
+   "label": "arf6_closed",
+   "spec_hash": "6034407dbc75c53b2a08bfe325bfab34a751cf9a2ebe3f34936ecdbe8554175f",
+   "code_rev": "a651bc9+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "fac2e41ad1deef8a"
+  },
+  {
+   "run": "run_0128_livbp_open_sample",
+   "label": "livbp_open",
+   "spec_hash": "7f6ba2474735cdb3e770fb9f8128c20122c97d8ce4b21864b9c8da71583da367",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "9764d7de8d77530b"
+  },
+  {
+   "run": "run_0129_livbp_closed_sample",
+   "label": "livbp_closed",
+   "spec_hash": "5aa2c3a02772771af53a96ab5c4d22f2cff84232309fc9d6265ea47de25fab73",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "8046287867e7d273"
+  },
+  {
+   "run": "run_0130_eftu_open_sample",
+   "label": "eftu_open",
+   "spec_hash": "73675219d22db88869f8e8d13f39f5c5d0bc0b85220a07ad6ba6a96198863780",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "bc061473906210af"
+  },
+  {
+   "run": "run_0131_eftu_closed_sample",
+   "label": "eftu_closed",
+   "spec_hash": "87922dc2759e19c636d2aea1d8a0d35557bb43665c48341069b62999e58d93e1",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "e7a1278765bd0e06"
+  },
+  {
+   "run": "run_0134_pgk_open_sample",
+   "label": "pgk_open",
+   "spec_hash": "d3f90c718ae8e8d3c08de611dea309142266c70dbd0c74325d483ed8aee31a25",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "53a73e5a7f823f48"
+  },
+  {
+   "run": "run_0135_pgk_closed_sample",
+   "label": "pgk_closed",
+   "spec_hash": "af7f91620c828c4401723f54916ee4bad8a80f86db5ce4cb0c50f8ee5c97e59d",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "64d5335289195649"
+  }
+ ],
+ "readme_sha256": "13f2bae7cae6f4f082877fad75f33a4203463b937cb3e42ed4999d3474e65830",
+ "rows": [
+  {
+   "protein": "AdK",
+   "chain": "intact",
+   "residues_analysed": 214,
+   "loop_residues_built": 0,
+   "heldout_latent_P1": 0.6195482866043612,
+   "heldout_flip_P1": 0.5392004153686396,
+   "heldout_jaccard_P1": 0.6508956386292835,
+   "flip_floor_P1": 0.6230529595015576,
+   "heldout_latent_P10": 0.7527258566978193,
+   "heldout_flip_P10": 0.5842419522326064,
+   "heldout_jaccard_P10": 0.7819963655244029,
+   "flip_floor_P10": 0.471183800623053,
+   "Q_latent_minus_flip_P10": 0.16848390446521289,
+   "V2_delta_latent_minus_delta_flip": 0.08813603322949126
+  },
+  {
+   "protein": "ARF6",
+   "chain": "intact",
+   "residues_analysed": 164,
+   "loop_residues_built": 0,
+   "heldout_latent_P1": 0.711720867208672,
+   "heldout_flip_P1": 0.5794376693766937,
+   "heldout_jaccard_P1": 0.7563516260162602,
+   "flip_floor_P1": 0.5762195121951219,
+   "heldout_latent_P10": 0.8299457994579946,
+   "heldout_flip_P10": 0.627540650406504,
+   "heldout_jaccard_P10": 0.8462059620596205,
+   "flip_floor_P10": 0.391260162601626,
+   "Q_latent_minus_flip_P10": 0.20240514905149065,
+   "V2_delta_latent_minus_delta_flip": 0.07012195121951237
+  },
+  {
+   "protein": "LIVBP",
+   "chain": "intact",
+   "residues_analysed": 344,
+   "loop_residues_built": 0,
+   "heldout_latent_P1": 0.5755813953488372,
+   "heldout_flip_P1": 0.5122739018087855,
+   "heldout_jaccard_P1": 0.5589066537467701,
+   "flip_floor_P1": 0.5668604651162791,
+   "heldout_latent_P10": 0.6549580103359172,
+   "heldout_flip_P10": 0.5434431524547804,
+   "heldout_jaccard_P10": 0.6487806847545221,
+   "flip_floor_P10": 0.3226744186046512,
+   "Q_latent_minus_flip_P10": 0.1115148578811368,
+   "V2_delta_latent_minus_delta_flip": 0.04820736434108508
+  },
+  {
+   "protein": "EF-Tu",
+   "chain": "gapped (loop built from SEQRES, left out of the analysis)",
+   "residues_analysed": 372,
+   "loop_residues_built": 13,
+   "heldout_latent_P1": 0.6575567502986858,
+   "heldout_flip_P1": 0.5554808841099165,
+   "heldout_jaccard_P1": 0.6615516726403823,
+   "flip_floor_P1": 0.5273297491039427,
+   "heldout_latent_P10": 0.7851702508960572,
+   "heldout_flip_P10": 0.6034199522102749,
+   "heldout_jaccard_P10": 0.7856182795698925,
+   "flip_floor_P10": 0.3328853046594982,
+   "Q_latent_minus_flip_P10": 0.1817502986857823,
+   "V2_delta_latent_minus_delta_flip": 0.079674432497013
+  },
+  {
+   "protein": "PGK",
+   "chain": "gapped (loop built from SEQRES, left out of the analysis)",
+   "residues_analysed": 403,
+   "loop_residues_built": 10,
+   "heldout_latent_P1": 0.5406672180865729,
+   "heldout_flip_P1": 0.5038599393438102,
+   "heldout_jaccard_P1": 0.5448717948717947,
+   "flip_floor_P1": 0.5806451612903226,
+   "heldout_latent_P10": 0.6033912324234906,
+   "heldout_flip_P10": 0.5251585332230493,
+   "heldout_jaccard_P10": 0.6210022056796249,
+   "flip_floor_P10": 0.37344913151364767,
+   "Q_latent_minus_flip_P10": 0.07823269920044129,
+   "V2_delta_latent_minus_delta_flip": 0.04142542045767861
+  }
+ ],
+ "by_group": {
+  "intact": {
+   "Q_latent_minus_flip_P10": [
+    0.16848390446521289,
+    0.20240514905149065,
+    0.1115148578811368
+   ],
+   "V2_delta_latent_minus_delta_flip": [
+    0.08813603322949126,
+    0.07012195121951237,
+    0.04820736434108508
+   ],
+   "flip_floor_P10": [
+    0.471183800623053,
+    0.391260162601626,
+    0.3226744186046512
+   ]
+  },
+  "gapped": {
+   "Q_latent_minus_flip_P10": [
+    0.1817502986857823,
+    0.07823269920044129
+   ],
+   "V2_delta_latent_minus_delta_flip": [
+    0.079674432497013,
+    0.04142542045767861
+   ],
+   "flip_floor_P10": [
+    0.3328853046594982,
+    0.37344913151364767
+   ]
+  }
+ },
+ "no_test": "three proteins against two: a table, not a test"
+}

@@ -1,0 +1,158 @@
+COMPARISON: recomputed against stored, experiments 05 (ARF6) and 08 (LIVBP, EF-Tu, PGK)
+
+Required fields: same_mean, between_mean, ratio, pair_auc, residue_auc, held_out.score
+  = 6 fields x 7 measures x 3 choices = 126 per protein, 504 in all.
+Fields in parentheses are reported beside them and are not part of the 504.
+
+--- arf6  (L = 164, stored status "stayed apart") ---
+    frame indices derived here vs stored: 18/18 match = True
+    P1    fields  42   largest |diff| 1.268e-08   on codeword.same_mean   (stored 2.92335412439292 vs mine 2.923354137076411)
+    P5    fields  42   largest |diff| 1.745e-08   on descriptor.same_mean   (stored 7.585216099169196 vs mine 7.585216081723934)
+    P10   fields  42   largest |diff| 7.512e-09   on codeword.ratio   (stored 2.1218333540971295 vs mine 2.1218333465854093)
+    all   fields 126   largest |diff| 1.745e-08   on P5 descriptor.same_mean
+
+--- livbp  (L = 344, stored status "stayed apart") ---
+    frame indices derived here vs stored: 18/18 match = True
+    P1    fields  42   largest |diff| 7.825e-08   on latent.residue_auc   (stored 0.5567252475061595 vs mine 0.5567251692606614)
+    P5    fields  42   largest |diff| 7.825e-08   on latent.residue_auc   (stored 0.5943182970524608 vs mine 0.5943182188069627)
+    P10   fields  42   largest |diff| 7.825e-08   on descriptor.residue_auc   (stored 0.5577994017036236 vs mine 0.5577993234581256)
+    all   fields 126   largest |diff| 7.825e-08   on P1 latent.residue_auc
+
+--- eftu  (L = 372, stored status "stayed apart") ---
+    frame indices derived here vs stored: 18/18 match = True
+    P1    fields  42   largest |diff| 5.482e-09   on latent.between_mean   (stored 4.754332791395227 vs mine 4.754332785913074)
+    P5    fields  42   largest |diff| 6.691e-08   on descriptor.residue_auc   (stored 0.6439730374524136 vs mine 0.6439729705425161)
+    P10   fields  42   largest |diff| 6.691e-08   on descriptor.residue_auc   (stored 0.6635829902193788 vs mine 0.6635830571292763)
+    all   fields 126   largest |diff| 6.691e-08   on P5 descriptor.residue_auc
+
+--- pgk  (L = 403, stored status "stayed apart") ---
+    frame indices derived here vs stored: 18/18 match = True
+    P1    fields  42   largest |diff| 5.701e-08   on latent.residue_auc   (stored 0.5286401410430867 vs mine 0.528640084031103)
+    P5    fields  42   largest |diff| 1.710e-07   on descriptor.residue_auc   (stored 0.5347098648747572 vs mine 0.5347100359107083)
+    P10   fields  42   largest |diff| 1.140e-07   on z_pool.residue_auc   (stored 0.5840506011001488 vs mine 0.5840507151241162)
+    all   fields 126   largest |diff| 1.710e-07   on P5 descriptor.residue_auc
+
+ALL PROTEINS: 504 required fields, largest |diff| 1.710e-07 on pgk P5 descriptor.residue_auc (stored 0.5347098648747572, mine 0.5347100359107083)
+  required fields above 1e-6: 0;  above 1e-5: 0
+
+Reported beside: 336 comparisons (pair_margin, per-triple means, per-pair means), largest |diff| 7.211e-08 on arf6 P5 descriptor (same_pair_means)
+  above 1e-6: 0;  above 1e-5: 0
+
+--- per-measure largest required |diff| over all proteins and choices ---
+    flip        0.000e+00   on arf6 P1 same_mean
+    latent      7.825e-08   on livbp P1 residue_auc
+    codeword    5.701e-08   on pgk P1 residue_auc
+    jaccard     0.000e+00   on arf6 P1 same_mean
+    descriptor  1.710e-07   on pgk P5 residue_auc
+    angle       3.553e-15   on arf6 P5 between_mean
+    z_pool      1.140e-07   on pgk P10 residue_auc
+
+--- checks made while recomputing ---
+    arf6: checkpoint best.pt sha256 f2023eb670c8d230... verified; P1 set == single frame 50: True; z_pool == latent at P1: True
+        own float64 nearest-codeword search: 0 of 2952 tokens differ from the model's; smallest best-vs-second gap 9.458925e-05 (distance), 9.729698e-04 (squared distance)
+        tokens changed float32 -> float64 (descriptors and model): 0 of 2952
+        peptide breaks in the frames used: 0; C-N distances between 2.0 and 2.5 A: 0; residues defined in some frames only: 0
+        descriptor cost matrices, float32 vs float64: 2.293e-06 (max abs)
+    livbp: checkpoint best.pt sha256 f2023eb670c8d230... verified; P1 set == single frame 50: True; z_pool == latent at P1: True
+        own float64 nearest-codeword search: 0 of 6192 tokens differ from the model's; smallest best-vs-second gap 4.939316e-05 (distance), 4.459337e-04 (squared distance)
+        tokens changed float32 -> float64 (descriptors and model): 0 of 6192
+        peptide breaks in the frames used: 0; C-N distances between 2.0 and 2.5 A: 0; residues defined in some frames only: 0
+    eftu: checkpoint best.pt sha256 f2023eb670c8d230... verified; P1 set == single frame 50: True; z_pool == latent at P1: True
+        own float64 nearest-codeword search: 0 of 6696 tokens differ from the model's; smallest best-vs-second gap 1.371058e-04 (distance), 1.432168e-03 (squared distance)
+        tokens changed float32 -> float64 (descriptors and model): 0 of 6696
+        peptide breaks in the frames used: 96; C-N distances between 2.0 and 2.5 A: 0; residues defined in some frames only: 0
+    pgk: checkpoint best.pt sha256 f2023eb670c8d230... verified; P1 set == single frame 50: True; z_pool == latent at P1: True
+        own float64 nearest-codeword search: 1 of 7254 tokens differ from the model's; smallest best-vs-second gap 6.381862e-05 (distance), 6.786986e-04 (squared distance)
+        tokens changed float32 -> float64 (descriptors and model): 1 of 7254
+        peptide breaks in the frames used: 96; C-N distances between 2.0 and 2.5 A: 0; residues defined in some frames only: 0
+
+--- the authors' inference script against the direct use of the model ---
+    (inference/quantize_ensemble.py --coords <(P,L,3,3) npy>, one process per
+     ensemble and frame choice: 6 replicas x P in {1, 5, 10} = 18 per protein)
+    arf6   ensembles  18  tokens compared   2952  mismatches 0   smallest best-vs-second-best level-0 gap 9.458925e-05 (squared 9.729698e-04)
+    livbp  ensembles  18  tokens compared   6192  mismatches 0   smallest best-vs-second-best level-0 gap 4.939316e-05 (squared 4.459337e-04)
+    eftu   ensembles  18  tokens compared   6696  mismatches 0   smallest best-vs-second-best level-0 gap 1.371058e-04 (squared 1.432168e-03)
+    pgk    ensembles  18  tokens compared   7254  mismatches 0   smallest best-vs-second-best level-0 gap 6.381862e-05 (squared 6.786986e-04)
+
+--- near-ties: the level-0 codebook, every codeword, exact float64 (nearties.py) ---
+    arf6   smallest best-vs-second-best distance gap 9.458925e-05  at closed_r3 P10 residue 143
+    livbp  smallest best-vs-second-best distance gap 4.939316e-05  at open_r1 P10 residue 132
+    eftu   smallest best-vs-second-best distance gap 1.371058e-04  at closed_r1 P5 residue 282
+    pgk    smallest best-vs-second-best distance gap 6.381862e-05  at closed_r1 P10 residue 126
+        float32 quantizer vs exact float64 search: {"ensemble": "closed_r1", "P": 10, "residue_0based": 126, "token_float32_model": 814, "token_float64_search": 1343, "rank_of_float32_token_in_float64": 1, "squared_distances_float64": [28.274429511854894, 28.275108210439683], "gap_squared_distance": 0.0006786985847888616, "gap_distance": 6.381862108728598e-05}
+
+--- how this recomputation was derived, and what was changed against the 06 audit ---
+    Read first: experiments/06-paper-closure/c1_recompute/README.md and its three
+    .py.txt files (neural06b, mine05, compare06b).  Every definition was then
+    re-derived from the texts named at the head of recompute.py, and the
+    following are deliberately not what those files do:
+    1. `circular_mean` here is NaN-aware (nanmean of the sines and cosines), from
+       multiframe.circular_mean's "NaN where none is defined"; mine05.py.txt's
+       `circ_mean` propagates a NaN from any one frame.  They can only differ at a
+       residue whose phi or psi is defined in some of the P frames and not others;
+       recompute.py counts those and found 0 in all four proteins, so the two
+       readings give the same numbers here.
+    2. The `descriptor` measure is taken straight from the authors'
+       `ensembits.losses.pairwise_recon_cost` (the per-pair loss l of the paper:
+       clamped FAPE over 16 reference frames x 48 pseudo atoms, plus 3 x the mean
+       square difference of the 64 sin/cos values), with scipy's
+       `linear_sum_assignment` per residue and the mean of the matched costs.
+       neural06b.py.txt re-implemented that loss in float64 and used the authors'
+       function only as a cross-check.  Here the authors' function is the primary
+       path (the task asks which function it is) and the float64 cross-check is
+       the same function with float64 descriptors and weights, on ARF6 only
+       (largest difference on a cost-matrix entry 2.29e-06, which is the size of
+       the float32 rounding of a ~8 A loss).
+    3. `jaccard` neighbour counts come from the authors' `ensembits.geometry.
+       knn_edges` with the mask of `ensembits.geometry.backbone_frames`, k = 16,
+       not from an own float32 kNN search; the assertion that slot 0 is the
+       residue itself and that every row sums to 16 x P holds everywhere.
+    4. The pair, triple and AUC arithmetic was rewritten (exact integer counting
+       with bisect for the AUC, ties a half, NaN dropped; pair means rounded to
+       10 decimals before ranking, per README item 11; residue-level AUCs and
+       held-out scores not rounded).  Exact-fraction Jaccard arithmetic was not
+       repeated: the counts are integers and `jaccard` matched the stored numbers
+       to 0.0e+00 on every one of its 72 required fields, pair AUC included.
+    5. `angle` uses the 2.0 A C(i-1)-N(i) break cutoff of pairs.PEPTIDE_BOND_MAX,
+       not the 2.5 A of the descriptor.  No C-N distance in any frame used falls
+       between the two, so the choice changes nothing here.
+    6. The descriptor measure is computed once per unordered pair and used for
+       both orders.  `baselines.between` keeps an order; the loss is exactly
+       symmetric here (the cost matrix of (b, a) is the transpose of (a, b) and a
+       minimum-cost assignment of a transpose has the same total), and the
+       agreement above shows the pipeline's order did not matter.
+
+--- not covered by this audit ---
+    * localisation, localisation_untrimmed, rigid and rigid_untrimmed (asked to
+      be left out), and the residue classes they rest on.
+    * the frame choices P10fps, P1d0..P1d9 and R<P>s<seed>: only P1, P5 and P10.
+    * AdK, LAO and MBP (experiment 05's other three proteins) and the whole of
+      experiments 01-04, 06, 07 and 09.
+    * the `decoder` block, `reproduces_experiment_05`, `stay_apart` / `status`,
+      `classes`, `nn_changed_fraction`, `ca_rmsd_between_starts_A`, and every
+      verdict, sweep, CSV and figure derived from these numbers.
+    * the step that produced data/09-arxiv-closure/audit/<key>.npz from the
+      sealed ensembles: it was treated as given, so nothing here checks the DCD
+      to N/CA/C selection, the chain, the residue numbering or the removal of the
+      platform's built loops in EF-Tu and PGK.  The only cross-checks on it are
+      that each array is (100, L, 3, 3) float32 and finite, that L equals the
+      stored `residues`, and that EF-Tu and PGK show exactly one peptide break
+      per frame (96 = 6 ensembles x 16 frames) where the built loops were removed.
+    * levels 1 and 2 of the RVQ, the latents' absolute meaning, and anything
+      about what the measures mean.
+
+--- what was read, by hash (2026-12-25) ---
+    stored numbers compared against
+      a04d09daeafda0752aefb23f311b948220bf9839b659584fc47afdfe30e1d988
+        results/05-multiframe-hinge-benchmark/scores.result.json   (arf6)
+      4963a4bdd5a9f43aeca889cc4fa8502eefb9d04279169185643939e0658c9384
+        results/08-more-movers/scores.result.json                  (livbp, eftu, pgk)
+    inputs (taken as given)
+      18a3f630a2746b6fca54d2b84634fb1c193802fc29aef589fdc69cabd4eb2445  arf6.npz
+      75571465c6a6244966122d9314d6f84cd36997cde37898e8371b481eb1558555  livbp.npz
+      b4a91de3e5e00a1bf5e43bb6f7eb5e99905b3e79d3926f861dc7513e13a01101  eftu.npz
+      eff1ea6b29cd0d5c1db7bb110bffefc0426e832b7af04ab8031e5eb650a3b9e2  pgk.npz
+    tokenizer
+      f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4
+        vendor/Ensembits/ckpt/bioemu_cath_misato_lam10/best.pt  (the hash the task
+        names; recompute.py asserts it before loading anything)

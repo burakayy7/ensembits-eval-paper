@@ -1,0 +1,16 @@
+id,contrast,p,holm_adjusted_all_15,rank,survives_all_15,holm_adjusted_experiment_04_alone,survives_experiment_04_alone,holm_adjusted_md_alone,survives_md_alone
+E-xray-flip,"AUC latent − AUC flip, X-ray",0.032491877,0.32491877,6,False,0.22744314,False,,
+E-xray-jaccard,"AUC latent − AUC jaccard, X-ray",0.00049987503,0.0074981255,1,True,0.0039990002,True,,
+E-xray-descriptor,"AUC latent − AUC descriptor, X-ray",0.85428643,1,15,False,1,False,,
+E-xray-codeword,"AUC latent − AUC codeword, X-ray",0.49387653,1,13,False,1,False,,
+E-em-flip,"AUC latent − AUC flip, cryo-EM",0.072981755,0.58385404,8,False,0.43789053,False,,
+E-em-jaccard,"AUC latent − AUC jaccard, cryo-EM",0.15446138,1,9,False,0.77230692,False,,
+E-em-descriptor,"AUC latent − AUC descriptor, cryo-EM",0.22694326,1,11,False,0.90777306,False,,
+E-em-codeword,"AUC latent − AUC codeword, cryo-EM",0.47888028,1,12,False,1,False,,
+M1,"latent − flip, held-out, P10",0.00052927629,0.0074981255,2,True,,,0.003704934,True
+M2,"latent − jaccard, held-out, P10",0.21804383,1,10,False,,,0.43608766,False
+M3,"latent − descriptor, held-out, P10",0.52800753,1,14,False,,,0.52800753,False
+M4,Δ(1→10) latent − Δ flip,0.0012641141,0.013905255,5,True,,,0.0050564564,True
+M5,Δ(1→10) latent − Δ jaccard,0.047746403,0.42971763,7,False,,,0.14323921,False
+M6,Δ(1→10) latent − Δ descriptor,0.00052927629,0.0074981255,3,True,,,0.003704934,True
+M7,"latent − z_pool, held-out, P10",0.00091856813,0.011022818,4,True,,,0.0045928406,True

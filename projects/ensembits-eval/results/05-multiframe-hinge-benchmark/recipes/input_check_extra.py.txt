@@ -1,0 +1,47 @@
+import math, sys, collections
+sys.path.insert(0, "/private/tmp/claude-501/s/413566201242/scratchpad/verify05")
+from verify import parse, dist, dihedral, residues, CLEAN, SRC
+
+def angle(a, b, c):
+    v1 = [a[k]-b[k] for k in "xyz"]; v2 = [c[k]-b[k] for k in "xyz"]
+    d = sum(v1[i]*v2[i] for i in range(3))
+    n = math.sqrt(sum(x*x for x in v1))*math.sqrt(sum(x*x for x in v2))
+    return math.degrees(math.acos(max(-1, min(1, d/n))))
+
+# 1. mbp_closed 310-314 geometry vs mbp_open
+for f in ("mbp_closed", "mbp_open"):
+    at = parse(CLEAN + f + ".pdb")
+    R = {k[0]: {a["name"]: a for a in al} for k, rn, al in residues(at)}
+    print(f)
+    for r in (311, 312, 313):
+        p, c, n = R[r-1], R[r], R[r+1]
+        phi = dihedral(p["C"], c["N"], c["CA"], c["C"])
+        psi = dihedral(c["N"], c["CA"], c["C"], n["N"])
+        om = dihedral(c["CA"], c["C"], n["N"], n["CA"])
+        print("  res", r, "phi %.1f psi %.1f omega(r->r+1) %.1f" % (phi, psi, om),
+              "C-N-CA %.1f N-CA-C %.1f CA-C-N %.1f O-C-N %.1f" % (
+                  angle(p["C"], c["N"], c["CA"]), angle(c["N"], c["CA"], c["C"]),
+                  angle(c["CA"], c["C"], n["N"]), angle(c["O"], c["C"], n["N"])),
+              "C-N %.3f" % dist(c["C"], n["N"]))
+    print("  O311-CB312 %.2f  O311-N312 %.2f O311-CA312 %.2f" % (dist(R[311]["O"], R[312]["CB"]), dist(R[311]["O"], R[312]["N"]), dist(R[311]["O"], R[312]["CA"])))
+
+# 2. arf6: contacts of 1E0S residues 2-10 with residues >= 11
+src = [a for a in parse(SRC + "1E0S/1E0S.pdb") if a["rec"] == "ATOM" and a["chain"] == "A"]
+nt = [a for a in src if a["resi"] <= 10]
+rest = [a for a in src if a["resi"] >= 12]
+cont = set(); ncon = 0
+for a in nt:
+    for b in rest:
+        if dist(a, b) < 4.0:
+            ncon += 1; cont.add(b["resi"])
+print("1E0S res 2-10: heavy-atom pairs <4.0 A with res>=12:", ncon, "distinct partner residues:", len(cont))
+print("  partner residues:", sorted(cont))
+# compare to the same partners in 2J5X: anything occupying that region?
+# 3. HETATM ligand distances
+for pid, rn, ri in (("1LST", "LYS", 240), ("1Z16", "LEU", 400), ("1E0S", "GDP", 200), ("1E0S", "BME", 201), ("2J5X", "GSP", 190), ("1ANF", "GLC", 1)):
+    allat = parse(SRC + "%s/%s.pdb" % (pid, pid))
+    prot = [a for a in allat if a["rec"] == "ATOM" and a["chain"] == "A"]
+    lig = [a for a in allat if a["rec"] == "HETATM" and a["resn"] == rn and a["resi"] == ri and (a["chain"] == "A" or rn == "GLC")]
+    best = min(((dist(l, p), l["name"], p["resi"], p["resn"], p["name"]) for l in lig for p in prot))
+    nres = {p["resi"] for l in lig for p in prot if dist(l, p) < 4.0}
+    print("%s %s%d (%d atoms): closest protein atom %.2f A %s ; protein residues within 4 A: %d" % (pid, rn, ri, len(lig), best[0], best[1:], len(nres)))

@@ -1,0 +1,289 @@
+"""Independent re-derivation of experiment 05's five NEURAL measures (flip, latent, codeword, descriptor, z_pool)
+for LAO, MBP and ARF6, at P = 1, 5, 10 (even frame choice), plugged into the already-verified pair / triple / AUC /
+class machinery of verify05d/mine05.py (copied here as mine05.py).
+
+Uses the authors' library (vendor/Ensembits, `ensembits.featurize.load_model`, `ensembits.descriptor._descriptor`,
+the encoder and the quantizer, CPU float32) exactly as inference/quantize_ensemble.py does, and NOTHING from
+projects/ensembits-eval/ensembits_eval.  The descriptor measure (the checkpoint's FAPE + 3 x dihedral loss,
+Hungarian-matched) is re-implemented here in float64 from the loss's docstring; the authors' own
+`pairwise_recon_cost` is run as a cross-check.  Extra checks: own float64 nearest-codeword search, own numpy
+256-D descriptor on a few frames, and a float16-descriptor sensitivity test.
+
+usage: python -I neural06b.py lao|mbp|arf6 [...]
+writes neural_<key>.json (statistics) and neural_<key>_values.npz (per-residue values) next to this file.
+"""
+import sys, json, time, hashlib
+REPO = '<repo>/'
+HERE = '<scratch>/'
+VENDOR = REPO + 'projects/ensembits-eval/vendor/Ensembits'
+sys.path.insert(0, VENDOR)
+sys.path.insert(0, HERE)
+import numpy as np
+import torch
+from itertools import combinations
+from scipy.optimize import linear_sum_assignment
+torch.set_num_threads(4)
+
+from ensembits.featurize import load_model                    # the authors' loader
+from ensembits.descriptor import _descriptor                  # the authors' 256-D descriptor
+from ensembits.losses import pairwise_recon_cost              # the authors' pair loss (cross-check only)
+import mine05                                                 # verified pair/triple/AUC/class machinery (own numpy)
+from mine05 import Protein, FRAMES
+
+CKPT = VENDOR + '/ckpt/bioemu_cath_misato_lam10'
+ens = load_model(CKPT, device='cpu')
+model = ens.model
+assert not model.training
+assert ens.dihedral_convention == 'iupac' and ens.chain_break_cutoff == 2.5, (ens.dihedral_convention, ens.chain_break_cutoff)
+assert ens.config['input_dim'] == 256 and ens.config['latent_dim'] == 128
+MU = torch.as_tensor(ens.mean, dtype=torch.float32); SD = torch.as_tensor(ens.std, dtype=torch.float32)
+assert float(MU.abs().max()) == 0.0 and float((SD - 1).abs().max()) == 0.0, 'descriptor standardisation is not the identity'
+CB0 = model.vq_levels[0].codebook.weight.detach().double().numpy()          # (2048, 128) level-0 codebook
+CB0_F32 = model.vq_levels[0].codebook.weight.detach().numpy()
+assert CB0.shape == (2048, 128)
+BEST_SHA = hashlib.sha256(open(CKPT + '/best.pt', 'rb').read()).hexdigest()
+
+MEASURES = ['flip', 'latent', 'codeword', 'descriptor', 'z_pool']
+
+
+# ============================================================ authors' model, called as the inference script does
+def encode_set(x32):
+    """x32: (P, L, 256) float32 descriptors of one ensemble -> z (L,128) float32, token (L,) int64 [level 0]."""
+    xs = ((x32 - MU) / SD).transpose(0, 1).contiguous()          # (L, P, 256): residues are the batch, frames the set
+    with torch.no_grad():
+        z = model.encoder(xs)
+        _, toks, _ = model._quantize(z)
+        t_chk = model.encode(xs)
+    assert torch.equal(toks[0], t_chk), 'encode() and encoder+_quantize disagree'
+    return z.numpy().copy(), toks[0].numpy().astype(np.int64)
+
+
+def own_tokens(z32):
+    """my own nearest level-0 codeword, float64 (the quantizer's definition: argmin_i ||z - C_i||)."""
+    z = z32.astype(np.float64)
+    d2 = (z * z).sum(1)[:, None] - 2.0 * z @ CB0.T + (CB0 * CB0).sum(1)[None, :]
+    # exact differences for the best two, to avoid the expansion's cancellation
+    top = np.argsort(d2, axis=1)[:, :3]
+    ex = np.stack([((z - CB0[top[:, k]]) ** 2).sum(1) for k in range(3)], 1)
+    order = np.argsort(ex, axis=1, kind='stable')
+    best = np.take_along_axis(top, order, 1)
+    exs = np.take_along_axis(ex, order, 1)
+    return best[:, 0], exs[:, 1] - exs[:, 0]                     # token, gap of squared distance best -> second
+
+
+# ============================================================ the descriptor loss, own float64 implementation
+N_OFF = np.array([1.458, 0.0, 0.0]); C_OFF = np.array([-0.545, 1.421, 0.0])
+
+
+def local_points(desc):
+    """desc (..., 256) -> loc (..., 16, 48, 3): every pseudo atom of the descriptor expressed in each of its 16
+    neighbour frames; dih (..., 64): the sin/cos values.  From the docstring of ensembits/losses.py."""
+    d = np.asarray(desc, np.float64)
+    lead = d.shape[:-1]
+    xm = d.reshape(*lead, 16, 16)
+    Rm = xm[..., :9].reshape(*lead, 16, 3, 3)
+    t = xm[..., 9:12]
+    dih = xm[..., 12:16].reshape(*lead, 64)
+    v0, v1 = Rm[..., :, 0], Rm[..., :, 1]                        # first two COLUMNS of the row-major 3x3
+    e0 = v0 / np.maximum(np.linalg.norm(v0, axis=-1, keepdims=True), 1e-6)
+    v1 = v1 - (e0 * v1).sum(-1, keepdims=True) * e0
+    e1 = v1 / np.maximum(np.linalg.norm(v1, axis=-1, keepdims=True), 1e-6)
+    e2 = np.cross(e0, e1)
+    R = np.stack([e0, e1, e2], axis=-1)                          # columns e0, e1, e2
+    n = t + np.einsum('...ij,j->...i', R, N_OFF)
+    c = t + np.einsum('...ij,j->...i', R, C_OFF)
+    pts = np.stack([n, t, c], axis=-2).reshape(*lead, 48, 3)     # (..., 48, 3)  (N, CA, C pseudo atoms of each frame)
+    diff = pts[..., None, :, :] - t[..., :, None, :]             # (..., 16 refs, 48, 3)
+    loc = np.einsum('...kba,...kpb->...kpa', R, diff)            # R_k^T (x - t_k)
+    return loc, dih
+
+
+def pair_cost(locA, dA, locB, dB):
+    """per-pair loss l = FAPE (clamped at 10 A, mean over 16 refs x 48 points) + 3 x mean sq. diff of the 64 sin/cos values."""
+    f = np.minimum(np.sqrt(((locA - locB) ** 2).sum(-1)), 10.0).mean(axis=(-1, -2))
+    return f + 3.0 * ((dA - dB) ** 2).mean(-1)
+
+
+def hungarian_mean(C):
+    """C (L, P, P) -> per-residue mean over the min-cost one-to-one matching of the P x P costs."""
+    out = np.empty(C.shape[0])
+    for r in range(C.shape[0]):
+        ri, ci = linear_sum_assignment(C[r])
+        out[r] = C[r][ri, ci].mean()
+    return out
+
+
+# ============================================================ own numpy 256-D descriptor, for a few frames
+def own_descriptor(x):
+    """x (L,3,3) N,CA,C float32 of one frame -> (L,256) float64, from the descriptor.py docstring."""
+    x = np.asarray(x, np.float64)
+    N, CA, C = x[:, 0], x[:, 1], x[:, 2]
+    L = len(x)
+    ax = CA - C; ax /= np.linalg.norm(ax, axis=1, keepdims=True)
+    e1 = N - CA; e1 = e1 - ax * (ax * e1).sum(1, keepdims=True); e1 /= np.linalg.norm(e1, axis=1, keepdims=True)
+    e2 = np.cross(ax, e1)
+    R = np.stack([ax, e1, e2], axis=-1)                           # (L,3,3) columns = axes
+    ca32 = x.astype(np.float32)[:, 1].astype(np.float64)
+    d = np.linalg.norm(ca32[:, None] - ca32[None], axis=-1)
+    nb = np.argsort(d, axis=1, kind='stable')[:, :16]
+    assert (nb[:, 0] == np.arange(L)).all()
+    # dihedrals (IUPAC), sin/cos, undefined at chain ends and across C-N > 2.5 A
+    def dih(a, b, c, dd):
+        b1, b2, b3 = b - a, c - b, dd - c
+        n1, n2 = np.cross(b1, b2), np.cross(b2, b3)
+        return np.arctan2(np.linalg.norm(b2, axis=-1) * (b1 * n2).sum(-1), (n1 * n2).sum(-1))
+    phi = np.zeros(L); psi = np.zeros(L)
+    phi[1:] = dih(C[:-1], N[1:], CA[1:], C[1:]); psi[:-1] = dih(N[:-1], CA[:-1], C[:-1], N[1:])
+    sc = np.stack([np.sin(phi), np.cos(phi), np.sin(psi), np.cos(psi)], 1)
+    sc[0, 0:2] = 0; sc[-1, 2:4] = 0
+    brk = np.linalg.norm(N[1:] - C[:-1], axis=1) > 2.5
+    sc[1:][brk, 0:2] = 0; sc[:-1][brk, 2:4] = 0
+    out = np.zeros((L, 16, 16))
+    for r in range(L):
+        j = nb[r]
+        Rrel = np.einsum('ba,jbc->jac', R[r], R[j])               # R_r^T R_j
+        trel = (R[r].T @ (CA[j] - CA[r]).T).T                     # R_r^T (t_j - t_r)
+        out[r, :, :9] = Rrel.reshape(16, 9); out[r, :, 9:12] = trel; out[r, :, 12:] = sc[j]
+    return out.reshape(L, 256), nb
+
+
+# ============================================================ per protein
+def run(key):
+    t0 = time.time()
+    p = Protein(key)
+    L = p.L
+    names = p.names
+    union = sorted(set(FRAMES[1].tolist()) | set(FRAMES[5].tolist()) | set(FRAMES[10].tolist()))
+    pos = {P: [union.index(int(f)) for f in FRAMES[P]] for P in (1, 5, 10)}
+    log = {'key': key, 'L': L, 'checkpoint_best_pt_sha256': BEST_SHA, 'union_frames': union, 'frames': {f'P{P}': FRAMES[P].tolist() for P in FRAMES}}
+
+    # -- descriptors of the union of frames, every ensemble (authors' _descriptor, as the inference script calls it)
+    DS = {}
+    for n in names:
+        with torch.no_grad():
+            DS[n] = _descriptor(torch.from_numpy(p.E[n][union]), 'cpu', convention=ens.dihedral_convention,
+                                chain_break_cutoff=ens.chain_break_cutoff).float()   # (U, L, 256)
+        assert DS[n].shape == (len(union), L, 256) and DS[n].dtype == torch.float32 and torch.isfinite(DS[n]).all()
+    log['t_descriptors_s'] = round(time.time() - t0, 1)
+
+    # -- encoder outputs: sets of P frames, and single frames
+    Z, T, Z1 = {}, {}, {}
+    for n in names:
+        for P in (1, 5, 10):
+            Z[(n, P)], T[(n, P)] = encode_set(DS[n][pos[P]])
+        for u, f in enumerate(union):
+            Z1[(n, f)], _ = encode_set(DS[n][u:u + 1])
+    # P=1 consistency: a single-frame set == the single frame encoded alone
+    log['z_set_P1_equals_z_single_exact'] = bool(all(np.array_equal(Z[(n, 1)], Z1[(n, 50)]) for n in names))
+
+    # -- own float64 nearest-codeword check of the authors' level-0 tokens
+    mism, mingap, gaps_at_mism = 0, np.inf, []
+    for k, zz in Z.items():
+        tok, gap = own_tokens(zz)
+        bad = tok != T[k]
+        mism += int(bad.sum()); mingap = min(mingap, float(gap.min()))
+        gaps_at_mism += gap[bad].tolist()
+    log['own_float64_token_check'] = {'ensembles_P_checked': len(Z), 'residue_tokens': len(Z) * L, 'mismatches_vs_authors': mism,
+                                      'smallest_gap_best_to_second_sq_dist': mingap, 'gaps_at_mismatches': gaps_at_mism}
+
+    # -- per-measure per-residue pair values, float64 from the float32 outputs
+    cw = {k: CB0_F32[T[k]].astype(np.float64) for k in T}
+    D = {P: {m: {} for m in MEASURES} for P in (1, 5, 10)}
+    zpool = {}
+    for P in (1, 5, 10):
+        for n in names:
+            zpool[(n, P)] = np.mean([Z1[(n, int(f))].astype(np.float64) for f in FRAMES[P]], axis=0)
+    # own descriptor-loss cost matrices on the union of frames, float64
+    loc, dih = {}, {}
+    for n in names:
+        loc[n], dih[n] = local_points(DS[n].numpy())               # (U,L,16,48,3), (U,L,64)
+    cost_diffs = {P: 0.0 for P in (1, 5, 10)}; meas_diff_auth = {P: 0.0 for P in (1, 5, 10)}
+    desc_l2match = {P: {} for P in (1, 5, 10)}
+    tpair = time.time()
+    U = len(union)
+    CU = {}
+    for a, b in combinations(names, 2):
+        C = np.empty((U, U, L))
+        for i in range(U):
+            for j in range(U):
+                C[i, j] = pair_cost(loc[a][i], dih[a][i], loc[b][j], dih[b][j])
+        CU[(a, b)] = C
+    log['t_own_cost_matrices_s'] = round(time.time() - tpair, 1)
+    for a, b in combinations(names, 2):
+        for P in (1, 5, 10):
+            za, zb = Z[(a, P)].astype(np.float64), Z[(b, P)].astype(np.float64)
+            v_flip = (T[(a, P)] != T[(b, P)]).astype(np.float64)
+            v_lat = np.linalg.norm(za - zb, axis=1)
+            v_cw = np.linalg.norm(cw[(a, P)] - cw[(b, P)], axis=1)
+            v_zp = np.linalg.norm(zpool[(a, P)] - zpool[(b, P)], axis=1)
+            Csub = CU[(a, b)][np.ix_(pos[P], pos[P])].transpose(2, 0, 1)        # (L,P,P)
+            v_desc = hungarian_mean(Csub)
+            # cross-check against the authors' pairwise_recon_cost (float32, torch), same Hungarian step
+            xa = ((DS[a][pos[P]] - MU) / SD).transpose(0, 1).contiguous(); xb = ((DS[b][pos[P]] - MU) / SD).transpose(0, 1).contiguous()
+            with torch.no_grad():
+                Cauth = pairwise_recon_cost(xa, xb).numpy().astype(np.float64)   # (L,P,P)
+            cost_diffs[P] = max(cost_diffs[P], float(np.abs(Cauth - Csub).max()))
+            v_desc_auth = hungarian_mean(Cauth)
+            meas_diff_auth[P] = max(meas_diff_auth[P], float(np.abs(v_desc_auth - v_desc).max()))
+            # sensitivity: matching on squared L2 of the raw descriptors instead of the loss (the legacy matching)
+            with torch.no_grad():
+                cl2 = torch.cdist(xa, xb).pow(2).numpy().astype(np.float64)
+            out = np.empty(L)
+            for r in range(L):
+                ri, ci = linear_sum_assignment(cl2[r]); out[r] = Csub[r][ri, ci].mean()
+            desc_l2match[P][(a, b)] = out
+            for m, v in (('flip', v_flip), ('latent', v_lat), ('codeword', v_cw), ('descriptor', v_desc), ('z_pool', v_zp)):
+                D[P][m][(a, b)] = D[P][m][(b, a)] = v
+    log['descriptor_cost_matrix_max_abs_diff_own_f64_vs_authors_f32'] = cost_diffs
+    log['descriptor_measure_max_abs_diff_own_vs_authors'] = meas_diff_auth
+    log['z_pool_P1_equals_latent_P1_exact'] = bool(all(np.array_equal(D[1]['z_pool'][pr], D[1]['latent'][pr]) for pr in D[1]['z_pool']))
+
+    # -- statistics through the verified machinery
+    res = {}
+    for P in (1, 5, 10):
+        for m in MEASURES:
+            res[f'{m}_P{P}'] = p.analyse(D[P][m])
+    # sensitivity: the descriptor measure with the l2 matching
+    for P in (1, 5, 10):
+        Dl2 = {}
+        for (a, b), v in desc_l2match[P].items():
+            Dl2[(a, b)] = Dl2[(b, a)] = v
+        res[f'descriptor_l2match_P{P}'] = p.analyse(Dl2)
+
+    # -- own numpy descriptor vs the authors' on a few frames (all 6 ensembles x 2 frames)
+    dd, nbdiff, nres = 0.0, 0, 0
+    for n in names:
+        for f in (0, 50):
+            mine, nb = own_descriptor(p.E[n][f])
+            auth = DS[n][union.index(f)].numpy().astype(np.float64)
+            dd = max(dd, float(np.abs(mine - auth).max()))
+            nres += L
+    log['own_descriptor_vs_authors_max_abs_diff'] = dd; log['own_descriptor_frames_checked'] = len(names) * 2
+
+    # -- float16 descriptor sensitivity (config says desc_dtype float16 at training; the inference script feeds float32)
+    s16 = {}
+    for P in (1, 5, 10):
+        nt, dzmax, dzmean, nz = 0, 0.0, 0.0, 0
+        for n in names:
+            x16 = DS[n][pos[P]].half().float()
+            z16, t16 = encode_set(x16)
+            nt += int((t16 != T[(n, P)]).sum()); dz = np.linalg.norm(z16.astype(np.float64) - Z[(n, P)].astype(np.float64), axis=1)
+            dzmax = max(dzmax, float(dz.max())); dzmean += float(dz.mean())
+        s16[f'P{P}'] = {'tokens_changed_of': f'{nt}/{len(names) * L}', 'max_L2_dz': dzmax, 'mean_L2_dz': dzmean / len(names)}
+    log['float16_descriptor_sensitivity'] = s16
+    log['t_total_s'] = round(time.time() - t0, 1)
+    return log, res, D
+
+
+if __name__ == '__main__':
+    for key in sys.argv[1:]:
+        log, res, D = run(key)
+        json.dump({'log': log, 'results': res}, open(HERE + f'neural_{key}.json', 'w'), indent=1)
+        arrs = {f'{m}_P{P}_{a}__{b}': v for P in D for m in D[P] for (a, b), v in D[P][m].items() if a < b}
+        np.savez(HERE + f'neural_{key}_values.npz', **arrs)
+        print('==', key, json.dumps(log, indent=1))
+        for P in (1, 5, 10):
+            for m in MEASURES:
+                r = res[f'{m}_P{P}']
+                print(f'  {m:10s} P{P:<2d} floor={r["floor"]:.6f} between={r["between"]:.6f} ratio={r["ratio"]:.5f} pair_auc={r["pair_auc"]:.4f} '
+                      f'heldout={r["heldout_mean"]:.6f}')

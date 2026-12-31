@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Level-0 flip distances in the five MD proteins at $P=10$, even frames, pooled over the pairs of ensembles: between replicas of one state, between the two states over all residues, and between the two states at hinge and at backbone-unchanged residues. Distances are in codebook units (nearest-code 3.58, cut 7.31, median pair 14.95); the chance of landing in the 3 and 10 nearest codes is 0.0015 and 0.0049. The same quantities at $P=1$ and $P=5$ are in the stored report.}\label{tab:flipjump-md}
+\begin{tabular}{llrrrrr}
+\toprule
+protein & pairs of ensembles & flips & flip rate & median distance & rank $\le 3$ & rank $\le 10$ \\
+\midrule
+AdK & replicas of one state & 605 & 0.47 & 4.23 & 0.32 & 0.58 \\
+AdK & between states, all residues & 1,232 & 0.64 & 4.70 & 0.28 & 0.50 \\
+AdK & between states, hinge residues & 143 & 0.66 & 5.57 & 0.37 & 0.49 \\
+AdK & between states, unchanged residues & 457 & 0.63 & 4.31 & 0.31 & 0.53 \\
+ARF6 & replicas of one state & 385 & 0.39 & 4.50 & 0.25 & 0.55 \\
+ARF6 & between states, all residues & 954 & 0.65 & 5.27 & 0.25 & 0.41 \\
+ARF6 & between states, hinge residues & 319 & 0.89 & 6.74 & 0.18 & 0.25 \\
+ARF6 & between states, unchanged residues & 246 & 0.48 & 4.14 & 0.29 & 0.59 \\
+LIVBP & replicas of one state & 666 & 0.32 & 3.93 & 0.35 & 0.67 \\
+LIVBP & between states, all residues & 1,268 & 0.41 & 4.05 & 0.25 & 0.58 \\
+LIVBP & between states, hinge residues & 30 & 0.56 & 3.86 & 0.43 & 0.83 \\
+LIVBP & between states, unchanged residues & 915 & 0.39 & 3.92 & 0.26 & 0.61 \\
+EF-Tu & replicas of one state & 743 & 0.33 & 4.29 & 0.33 & 0.63 \\
+EF-Tu & between states, all residues & 1,807 & 0.54 & 5.18 & 0.24 & 0.47 \\
+EF-Tu & between states, hinge residues & 343 & 0.81 & 7.26 & 0.13 & 0.24 \\
+EF-Tu & between states, unchanged residues & 803 & 0.47 & 4.29 & 0.27 & 0.56 \\
+PGK & replicas of one state & 903 & 0.37 & 4.08 & 0.31 & 0.61 \\
+PGK & between states, all residues & 1,537 & 0.42 & 4.20 & 0.28 & 0.54 \\
+PGK & between states, hinge residues & 113 & 0.70 & 5.57 & 0.07 & 0.22 \\
+PGK & between states, unchanged residues & 1,176 & 0.43 & 4.06 & 0.29 & 0.57 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Source: \code{rvq_md_scores.result.json}.}
+\end{table}

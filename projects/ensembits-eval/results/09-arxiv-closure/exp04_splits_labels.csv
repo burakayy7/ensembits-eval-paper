@@ -1,0 +1,73 @@
+subset,group,latent_minus,label_all,label_part,changed,difference_all,difference_part
+without the pairs that share an entry with a training cache,X-ray,flip,adds,reflects,True,0.050892857,0.034562212
+without the pairs that share an entry with a training cache,X-ray,flip2,reflects,reflects,False,0.033928571,0.031105991
+without the pairs that share an entry with a training cache,X-ray,flip3,reflects,reflects,False,0.047321429,0.035714286
+without the pairs that share an entry with a training cache,X-ray,codeword,reflects,reflects,False,0.014285714,0.0011520737
+without the pairs that share an entry with a training cache,X-ray,cw2,reflects,reflects,False,0.00625,0.0011520737
+without the pairs that share an entry with a training cache,X-ray,cw3,reflects,reflects,False,0.0017857143,-0.0034562212
+without the pairs that share an entry with a training cache,X-ray,jaccard,loses,loses,False,-0.066964286,-0.059907834
+without the pairs that share an entry with a training cache,X-ray,descriptor,reflects,reflects,False,0.0026785714,0
+without the pairs that share an entry with a training cache,cryo-EM,flip,reflects,reflects,False,0.070512821,0.070512821
+without the pairs that share an entry with a training cache,cryo-EM,flip2,reflects,reflects,False,0.070512821,0.070512821
+without the pairs that share an entry with a training cache,cryo-EM,flip3,reflects,reflects,False,0.064102564,0.064102564
+without the pairs that share an entry with a training cache,cryo-EM,codeword,reflects,reflects,False,0.019230769,0.019230769
+without the pairs that share an entry with a training cache,cryo-EM,cw2,reflects,reflects,False,0.012820513,0.012820513
+without the pairs that share an entry with a training cache,cryo-EM,cw3,reflects,reflects,False,0.0064102564,0.0064102564
+without the pairs that share an entry with a training cache,cryo-EM,jaccard,reflects,reflects,False,-0.044871795,-0.044871795
+without the pairs that share an entry with a training cache,cryo-EM,descriptor,reflects,reflects,False,0.044871795,0.044871795
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,flip,adds,adds,False,0.075177305,0.062960862
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,flip2,adds,reflects,True,0.053900709,0.049914918
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,flip3,adds,adds,False,0.0643026,0.055587067
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,codeword,reflects,reflects,False,0.031678487,0.022688599
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,cw2,reflects,reflects,False,0.020330969,0.016449234
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,cw3,reflects,reflects,False,0.012765957,0.0079410096
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,jaccard,loses,loses,False,-0.06855792,-0.065229722
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,descriptor,reflects,reflects,False,-0.0047281324,-0.0034032898
+rigid-domain movers against all controls,X-ray,flip,adds,adds,False,0.050892857,0.05974026
+rigid-domain movers against all controls,X-ray,flip2,reflects,reflects,False,0.033928571,0.020779221
+rigid-domain movers against all controls,X-ray,flip3,reflects,reflects,False,0.047321429,0.033766234
+rigid-domain movers against all controls,X-ray,codeword,reflects,reflects,False,0.014285714,0.027272727
+rigid-domain movers against all controls,X-ray,cw2,reflects,reflects,False,0.00625,0.012987013
+rigid-domain movers against all controls,X-ray,cw3,reflects,reflects,False,0.0017857143,0.0090909091
+rigid-domain movers against all controls,X-ray,jaccard,loses,loses,False,-0.066964286,-0.071428571
+rigid-domain movers against all controls,X-ray,descriptor,reflects,reflects,False,0.0026785714,-0.0077922078
+rigid-domain movers against all controls,cryo-EM,flip,reflects,reflects,False,0.070512821,0.09375
+rigid-domain movers against all controls,cryo-EM,flip2,reflects,adds,True,0.070512821,0.11458333
+rigid-domain movers against all controls,cryo-EM,flip3,reflects,reflects,False,0.064102564,0.09375
+rigid-domain movers against all controls,cryo-EM,codeword,reflects,reflects,False,0.019230769,0.03125
+rigid-domain movers against all controls,cryo-EM,cw2,reflects,reflects,False,0.012820513,0.020833333
+rigid-domain movers against all controls,cryo-EM,cw3,reflects,reflects,False,0.0064102564,0.010416667
+rigid-domain movers against all controls,cryo-EM,jaccard,reflects,reflects,False,-0.044871795,-0.052083333
+rigid-domain movers against all controls,cryo-EM,descriptor,reflects,reflects,False,0.044871795,0.041666667
+rigid-domain movers against all controls,X-ray + cryo-EM,flip,adds,adds,False,0.075177305,0.085106383
+rigid-domain movers against all controls,X-ray + cryo-EM,flip2,adds,reflects,True,0.053900709,0.04751773
+rigid-domain movers against all controls,X-ray + cryo-EM,flip3,adds,adds,False,0.0643026,0.058156028
+rigid-domain movers against all controls,X-ray + cryo-EM,codeword,reflects,reflects,False,0.031678487,0.043971631
+rigid-domain movers against all controls,X-ray + cryo-EM,cw2,reflects,reflects,False,0.020330969,0.026241135
+rigid-domain movers against all controls,X-ray + cryo-EM,cw3,reflects,reflects,False,0.012765957,0.017730496
+rigid-domain movers against all controls,X-ray + cryo-EM,jaccard,loses,loses,False,-0.06855792,-0.075177305
+rigid-domain movers against all controls,X-ray + cryo-EM,descriptor,reflects,reflects,False,-0.0047281324,-0.016312057
+local movers against all controls,X-ray,flip,adds,reflects,True,0.050892857,0.031428571
+local movers against all controls,X-ray,flip2,reflects,reflects,False,0.033928571,0.062857143
+local movers against all controls,X-ray,flip3,reflects,adds,True,0.047321429,0.077142857
+local movers against all controls,X-ray,codeword,reflects,reflects,False,0.014285714,-0.014285714
+local movers against all controls,X-ray,cw2,reflects,reflects,False,0.00625,-0.0085714286
+local movers against all controls,X-ray,cw3,reflects,reflects,False,0.0017857143,-0.014285714
+local movers against all controls,X-ray,jaccard,loses,loses,False,-0.066964286,-0.057142857
+local movers against all controls,X-ray,descriptor,reflects,reflects,False,0.0026785714,0.025714286
+local movers against all controls,cryo-EM,flip,reflects,reflects,False,0.070512821,0.033333333
+local movers against all controls,cryo-EM,flip2,reflects,reflects,False,0.070512821,0
+local movers against all controls,cryo-EM,flip3,reflects,reflects,False,0.064102564,0.016666667
+local movers against all controls,cryo-EM,codeword,reflects,reflects,False,0.019230769,0
+local movers against all controls,cryo-EM,cw2,reflects,reflects,False,0.012820513,0
+local movers against all controls,cryo-EM,cw3,reflects,reflects,False,0.0064102564,0
+local movers against all controls,cryo-EM,jaccard,reflects,reflects,False,-0.044871795,-0.033333333
+local movers against all controls,cryo-EM,descriptor,reflects,reflects,False,0.044871795,0.05
+local movers against all controls,X-ray + cryo-EM,flip,adds,adds,False,0.075177305,0.055319149
+local movers against all controls,X-ray + cryo-EM,flip2,adds,adds,False,0.053900709,0.066666667
+local movers against all controls,X-ray + cryo-EM,flip3,adds,adds,False,0.0643026,0.076595745
+local movers against all controls,X-ray + cryo-EM,codeword,reflects,reflects,False,0.031678487,0.0070921986
+local movers against all controls,X-ray + cryo-EM,cw2,reflects,reflects,False,0.020330969,0.0085106383
+local movers against all controls,X-ray + cryo-EM,cw3,reflects,reflects,False,0.012765957,0.0028368794
+local movers against all controls,X-ray + cryo-EM,jaccard,loses,loses,False,-0.06855792,-0.055319149
+local movers against all controls,X-ray + cryo-EM,descriptor,reflects,reflects,False,-0.0047281324,0.018439716

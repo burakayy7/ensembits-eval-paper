@@ -1,0 +1,1414 @@
+{
+ "experiment": "13-adk-1ake-largebox",
+ "stage": "clearance",
+ "ensembles": [],
+ "test_only": false,
+ "no_frames_because": "the frames came from a GPU instance on AWS, not from the platform's openmm.sample; their hashes are in extract_report.json",
+ "readme_sha256_above_the_changes_heading": "3cee142ba39f23386a25b090965c301ff5edd2104bd99cb53e50d92f31937b00",
+ "provenance": {
+  "merged": "4AKE_r1..r3 are experiment 12's frames (rhombic dodecahedron, 8.237 nm as built); 1AKE_r1..r3 are experiment 12b's, in a box sized for the OPEN state instead of the closed one (the edges actually measured are in `provenance`), with identical settings: amber14 ff14SB + TIP3P, 150 mM NaCl, 310 K LangevinMiddle 1/ps, PME, HBonds, 4 fs with hydrogen mass repartitioning, 160 ps restrained equilibration, 10 ps stride, 3 x 70 ns, OpenMM 8.6.1 CUDA mixed on one g6.xlarge",
+  "source_of_replica": {
+   "4AKE_r1": "exp12",
+   "4AKE_r2": "exp12",
+   "4AKE_r3": "exp12",
+   "1AKE_r1": "12b",
+   "1AKE_r2": "12b",
+   "1AKE_r3": "12b"
+  },
+  "test_only": false,
+  "exp12_frames_backbone_npz_sha256": "28e6aa3fb367e5cea6e36927ff07ac801bcee41e6c9c2f7b2b31e2647ca238bb",
+  "4AKE_box_edge_nm": {
+   "built": 8.2373,
+   "production_mean": 8.09
+  },
+  "1AKE_box_edge_nm": {
+   "built": 9.0,
+   "production_mean": {
+    "1AKE_r1": 8.897948265075684,
+    "1AKE_r2": 8.897856712341309,
+    "1AKE_r3": 8.898089408874512
+   },
+   "registered_production_range": [
+    8.75,
+    9.0
+   ]
+  },
+  "note": "every simulation setting is experiment 12's; only the 1AKE box is larger, and 1AKE's own small-box replicas of experiment 12 are not part of this merge"
+ },
+ "rule": "The registered rule, per replica and per window, on the MINIMUM heavy-atom image clearance over ALL saved frames of that window (not only\n    the frames a frame choice gives the tokenizer):\n\n        >= 1.2 nm                     clean\n        >= 1.0 nm and < 1.2 nm        contact_warning -- scored, and labelled wherever the number appears\n        <  1.0 nm (the cutoff)        incomplete      -- that replica's window is not scored for Layer B, and is not a zero either\n\n    A window whose clearance has not been measured is `not_measured`, which is also not a pass.",
+ "clean_at_or_above_nm": 1.2,
+ "incomplete_below_nm": 1.0,
+ "verified_against_124_shifts": false,
+ "replicas": {
+  "4AKE_r1": {
+   "replica": "4AKE_r1",
+   "source": "exp12",
+   "read_from": "results/12-adk-explicit-validation/image_check.result.json",
+   "frames_checked": 7000,
+   "lattice_vector_mean_nm": 8.09,
+   "min_nm": 1.357,
+   "min_at_ns": 10.3,
+   "first_frame_within_cutoff_ns": null,
+   "first_frame_below_1.2_nm_ns": null,
+   "first_frame_nearer_other_crystal_ns": null,
+   "windows": {
+    "H0.2": {
+     "frames": 20,
+     "frames_measured": 20,
+     "min_nm": 2.225,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "H10": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.361,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "H25": {
+     "frames": 2500,
+     "frames_measured": 2500,
+     "min_nm": 1.357,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "H70": {
+     "frames": 7000,
+     "frames_measured": 7000,
+     "min_nm": 1.357,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B1": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.361,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B2": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.357,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B3": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.62,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B4": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.56,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B5": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.62,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B6": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.757,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B7": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.89,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    }
+   },
+   "frames_given_to_the_tokenizer": {
+    "H0.2": {
+     "P1": {
+      "frames": [
+       10
+      ],
+      "min_nm": 2.409
+     },
+     "P5": {
+      "frames": [
+       0,
+       5,
+       10,
+       14,
+       19
+      ],
+      "min_nm": 2.409
+     },
+     "P10": {
+      "frames": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       11,
+       13,
+       15,
+       17,
+       19
+      ],
+      "min_nm": 2.225
+     }
+    },
+    "H10": {
+     "P1": {
+      "frames": [
+       500
+      ],
+      "min_nm": 1.905
+     },
+     "P5": {
+      "frames": [
+       0,
+       250,
+       500,
+       749,
+       999
+      ],
+      "min_nm": 1.597
+     },
+     "P10": {
+      "frames": [
+       0,
+       111,
+       222,
+       333,
+       444,
+       555,
+       666,
+       777,
+       888,
+       999
+      ],
+      "min_nm": 1.527
+     }
+    }
+   }
+  },
+  "4AKE_r2": {
+   "replica": "4AKE_r2",
+   "source": "exp12",
+   "read_from": "results/12-adk-explicit-validation/image_check.result.json",
+   "frames_checked": 7000,
+   "lattice_vector_mean_nm": 8.091,
+   "min_nm": 1.229,
+   "min_at_ns": 19.67,
+   "first_frame_within_cutoff_ns": null,
+   "first_frame_below_1.2_nm_ns": null,
+   "first_frame_nearer_other_crystal_ns": 47.43,
+   "windows": {
+    "H0.2": {
+     "frames": 20,
+     "frames_measured": 20,
+     "min_nm": 2.433,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "H10": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.578,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "H25": {
+     "frames": 2500,
+     "frames_measured": 2500,
+     "min_nm": 1.229,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "H70": {
+     "frames": 7000,
+     "frames_measured": 7000,
+     "min_nm": 1.229,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B1": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.578,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B2": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.229,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B3": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.475,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B4": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.418,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B5": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.645,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B6": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.327,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B7": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.397,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    }
+   },
+   "frames_given_to_the_tokenizer": {
+    "H0.2": {
+     "P1": {
+      "frames": [
+       10
+      ],
+      "min_nm": 2.595
+     },
+     "P5": {
+      "frames": [
+       0,
+       5,
+       10,
+       14,
+       19
+      ],
+      "min_nm": 2.447
+     },
+     "P10": {
+      "frames": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       11,
+       13,
+       15,
+       17,
+       19
+      ],
+      "min_nm": 2.433
+     }
+    },
+    "H10": {
+     "P1": {
+      "frames": [
+       500
+      ],
+      "min_nm": 1.857
+     },
+     "P5": {
+      "frames": [
+       0,
+       250,
+       500,
+       749,
+       999
+      ],
+      "min_nm": 1.857
+     },
+     "P10": {
+      "frames": [
+       0,
+       111,
+       222,
+       333,
+       444,
+       555,
+       666,
+       777,
+       888,
+       999
+      ],
+      "min_nm": 1.674
+     }
+    }
+   }
+  },
+  "4AKE_r3": {
+   "replica": "4AKE_r3",
+   "source": "exp12",
+   "read_from": "results/12-adk-explicit-validation/image_check.result.json",
+   "frames_checked": 7000,
+   "lattice_vector_mean_nm": 8.091,
+   "min_nm": 1.453,
+   "min_at_ns": 59.19,
+   "first_frame_within_cutoff_ns": null,
+   "first_frame_below_1.2_nm_ns": null,
+   "first_frame_nearer_other_crystal_ns": null,
+   "windows": {
+    "H0.2": {
+     "frames": 20,
+     "frames_measured": 20,
+     "min_nm": 2.156,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "H10": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.571,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "H25": {
+     "frames": 2500,
+     "frames_measured": 2500,
+     "min_nm": 1.468,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "H70": {
+     "frames": 7000,
+     "frames_measured": 7000,
+     "min_nm": 1.453,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B1": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.571,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B2": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.58,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B3": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.468,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B4": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.684,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B5": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.628,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B6": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.453,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    },
+    "B7": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 1.547,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "first_below_1.0_nm_ns": null
+    }
+   },
+   "frames_given_to_the_tokenizer": {
+    "H0.2": {
+     "P1": {
+      "frames": [
+       10
+      ],
+      "min_nm": 2.21
+     },
+     "P5": {
+      "frames": [
+       0,
+       5,
+       10,
+       14,
+       19
+      ],
+      "min_nm": 2.156
+     },
+     "P10": {
+      "frames": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       11,
+       13,
+       15,
+       17,
+       19
+      ],
+      "min_nm": 2.181
+     }
+    },
+    "H10": {
+     "P1": {
+      "frames": [
+       500
+      ],
+      "min_nm": 1.969
+     },
+     "P5": {
+      "frames": [
+       0,
+       250,
+       500,
+       749,
+       999
+      ],
+      "min_nm": 1.969
+     },
+     "P10": {
+      "frames": [
+       0,
+       111,
+       222,
+       333,
+       444,
+       555,
+       666,
+       777,
+       888,
+       999
+      ],
+      "min_nm": 1.864
+     }
+    }
+   }
+  },
+  "1AKE_r1": {
+   "replica": "1AKE_r1",
+   "source": "12b",
+   "read_from": "raw DCD segments (lossless float32)",
+   "frames_checked": 7000,
+   "every_nth_frame": 1,
+   "lattice_vector_mean_nm": 8.898,
+   "min_nm": 2.532,
+   "min_at_ns": 38.45,
+   "first_frame_within_cutoff_ns": null,
+   "first_frame_below_1.2_nm_ns": null,
+   "first_frame_nearer_other_crystal_ns": 10.26,
+   "share_within_cutoff_in_frames_nearer_other_crystal": 0.0,
+   "windows": {
+    "H0.2": {
+     "frames": 20,
+     "frames_measured": 20,
+     "min_nm": 3.725,
+     "min_at_ns": 0.02,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "H10": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.469,
+     "min_at_ns": 3.05,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "H25": {
+     "frames": 2500,
+     "frames_measured": 2500,
+     "min_nm": 2.998,
+     "min_at_ns": 24.5,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "H70": {
+     "frames": 7000,
+     "frames_measured": 7000,
+     "min_nm": 2.532,
+     "min_at_ns": 38.45,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B1": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.469,
+     "min_at_ns": 3.05,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B2": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.092,
+     "min_at_ns": 10.53,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B3": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 2.798,
+     "min_at_ns": 29.41,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B4": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 2.532,
+     "min_at_ns": 38.45,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B5": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 2.636,
+     "min_at_ns": 40.45,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B6": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.046,
+     "min_at_ns": 50.81,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B7": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.175,
+     "min_at_ns": 60.64,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    }
+   },
+   "frames_given_to_the_tokenizer": {
+    "H0.2": {
+     "P1": {
+      "frames": [
+       10
+      ],
+      "min_nm": 3.966
+     },
+     "P5": {
+      "frames": [
+       0,
+       5,
+       10,
+       14,
+       19
+      ],
+      "min_nm": 3.757
+     },
+     "P10": {
+      "frames": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       11,
+       13,
+       15,
+       17,
+       19
+      ],
+      "min_nm": 3.757
+     }
+    },
+    "H10": {
+     "P1": {
+      "frames": [
+       500
+      ],
+      "min_nm": 3.797
+     },
+     "P5": {
+      "frames": [
+       0,
+       250,
+       500,
+       749,
+       999
+      ],
+      "min_nm": 3.757
+     },
+     "P10": {
+      "frames": [
+       0,
+       111,
+       222,
+       333,
+       444,
+       555,
+       666,
+       777,
+       888,
+       999
+      ],
+      "min_nm": 3.517
+     }
+    }
+   }
+  },
+  "1AKE_r2": {
+   "replica": "1AKE_r2",
+   "source": "12b",
+   "read_from": "raw DCD segments (lossless float32)",
+   "frames_checked": 7000,
+   "every_nth_frame": 1,
+   "lattice_vector_mean_nm": 8.898,
+   "min_nm": 2.734,
+   "min_at_ns": 55.6,
+   "first_frame_within_cutoff_ns": null,
+   "first_frame_below_1.2_nm_ns": null,
+   "first_frame_nearer_other_crystal_ns": 5.02,
+   "share_within_cutoff_in_frames_nearer_other_crystal": 0.0,
+   "windows": {
+    "H0.2": {
+     "frames": 20,
+     "frames_measured": 20,
+     "min_nm": 3.59,
+     "min_at_ns": 0.17,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "H10": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.178,
+     "min_at_ns": 4.14,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "H25": {
+     "frames": 2500,
+     "frames_measured": 2500,
+     "min_nm": 3.091,
+     "min_at_ns": 18.33,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "H70": {
+     "frames": 7000,
+     "frames_measured": 7000,
+     "min_nm": 2.734,
+     "min_at_ns": 55.6,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B1": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.178,
+     "min_at_ns": 4.14,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B2": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.091,
+     "min_at_ns": 18.33,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B3": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.402,
+     "min_at_ns": 24.7,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B4": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.172,
+     "min_at_ns": 39.91,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B5": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 2.817,
+     "min_at_ns": 45.56,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B6": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 2.734,
+     "min_at_ns": 55.6,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B7": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 2.828,
+     "min_at_ns": 66.79,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    }
+   },
+   "frames_given_to_the_tokenizer": {
+    "H0.2": {
+     "P1": {
+      "frames": [
+       10
+      ],
+      "min_nm": 3.86
+     },
+     "P5": {
+      "frames": [
+       0,
+       5,
+       10,
+       14,
+       19
+      ],
+      "min_nm": 3.757
+     },
+     "P10": {
+      "frames": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       11,
+       13,
+       15,
+       17,
+       19
+      ],
+      "min_nm": 3.627
+     }
+    },
+    "H10": {
+     "P1": {
+      "frames": [
+       500
+      ],
+      "min_nm": 3.528
+     },
+     "P5": {
+      "frames": [
+       0,
+       250,
+       500,
+       749,
+       999
+      ],
+      "min_nm": 3.411
+     },
+     "P10": {
+      "frames": [
+       0,
+       111,
+       222,
+       333,
+       444,
+       555,
+       666,
+       777,
+       888,
+       999
+      ],
+      "min_nm": 3.345
+     }
+    }
+   }
+  },
+  "1AKE_r3": {
+   "replica": "1AKE_r3",
+   "source": "12b",
+   "read_from": "raw DCD segments (lossless float32)",
+   "frames_checked": 7000,
+   "every_nth_frame": 1,
+   "lattice_vector_mean_nm": 8.898,
+   "min_nm": 2.595,
+   "min_at_ns": 58.95,
+   "first_frame_within_cutoff_ns": null,
+   "first_frame_below_1.2_nm_ns": null,
+   "first_frame_nearer_other_crystal_ns": 25.85,
+   "share_within_cutoff_in_frames_nearer_other_crystal": 0.0,
+   "windows": {
+    "H0.2": {
+     "frames": 20,
+     "frames_measured": 20,
+     "min_nm": 3.595,
+     "min_at_ns": 0.1,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "H10": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.121,
+     "min_at_ns": 9.31,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "H25": {
+     "frames": 2500,
+     "frames_measured": 2500,
+     "min_nm": 3.121,
+     "min_at_ns": 9.31,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "H70": {
+     "frames": 7000,
+     "frames_measured": 7000,
+     "min_nm": 2.595,
+     "min_at_ns": 58.95,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B1": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.121,
+     "min_at_ns": 9.31,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B2": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.169,
+     "min_at_ns": 11.45,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B3": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.372,
+     "min_at_ns": 27.47,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B4": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 2.984,
+     "min_at_ns": 33.13,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B5": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.075,
+     "min_at_ns": 48.31,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B6": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 2.595,
+     "min_at_ns": 58.95,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    },
+    "B7": {
+     "frames": 1000,
+     "frames_measured": 1000,
+     "min_nm": 3.04,
+     "min_at_ns": 64.9,
+     "frames_below_1.0_nm": 0,
+     "share_below_1.0_nm": 0.0,
+     "first_below_1.0_nm_ns": null,
+     "frames_below_1.2_nm": 0,
+     "share_below_1.2_nm": 0.0,
+     "first_below_1.2_nm_ns": null,
+     "saturated_at_cap": false
+    }
+   },
+   "frames_given_to_the_tokenizer": {
+    "H0.2": {
+     "P1": {
+      "frames": [
+       10
+      ],
+      "min_nm": 3.742
+     },
+     "P5": {
+      "frames": [
+       0,
+       5,
+       10,
+       14,
+       19
+      ],
+      "min_nm": 3.684
+     },
+     "P10": {
+      "frames": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       11,
+       13,
+       15,
+       17,
+       19
+      ],
+      "min_nm": 3.637
+     }
+    },
+    "H10": {
+     "P1": {
+      "frames": [
+       500
+      ],
+      "min_nm": 3.589
+     },
+     "P5": {
+      "frames": [
+       0,
+       250,
+       500,
+       749,
+       999
+      ],
+      "min_nm": 3.589
+     },
+     "P10": {
+      "frames": [
+       0,
+       111,
+       222,
+       333,
+       444,
+       555,
+       666,
+       777,
+       888,
+       999
+      ],
+      "min_nm": 3.377
+     }
+    }
+   }
+  }
+ },
+ "labels": {
+  "4AKE_r1": {
+   "H0.2": "clean",
+   "H10": "clean",
+   "H25": "clean",
+   "H70": "clean",
+   "B1": "clean",
+   "B2": "clean",
+   "B3": "clean",
+   "B4": "clean",
+   "B5": "clean",
+   "B6": "clean",
+   "B7": "clean"
+  },
+  "4AKE_r2": {
+   "H0.2": "clean",
+   "H10": "clean",
+   "H25": "clean",
+   "H70": "clean",
+   "B1": "clean",
+   "B2": "clean",
+   "B3": "clean",
+   "B4": "clean",
+   "B5": "clean",
+   "B6": "clean",
+   "B7": "clean"
+  },
+  "4AKE_r3": {
+   "H0.2": "clean",
+   "H10": "clean",
+   "H25": "clean",
+   "H70": "clean",
+   "B1": "clean",
+   "B2": "clean",
+   "B3": "clean",
+   "B4": "clean",
+   "B5": "clean",
+   "B6": "clean",
+   "B7": "clean"
+  },
+  "1AKE_r1": {
+   "H0.2": "clean",
+   "H10": "clean",
+   "H25": "clean",
+   "H70": "clean",
+   "B1": "clean",
+   "B2": "clean",
+   "B3": "clean",
+   "B4": "clean",
+   "B5": "clean",
+   "B6": "clean",
+   "B7": "clean"
+  },
+  "1AKE_r2": {
+   "H0.2": "clean",
+   "H10": "clean",
+   "H25": "clean",
+   "H70": "clean",
+   "B1": "clean",
+   "B2": "clean",
+   "B3": "clean",
+   "B4": "clean",
+   "B5": "clean",
+   "B6": "clean",
+   "B7": "clean"
+  },
+  "1AKE_r3": {
+   "H0.2": "clean",
+   "H10": "clean",
+   "H25": "clean",
+   "H70": "clean",
+   "B1": "clean",
+   "B2": "clean",
+   "B3": "clean",
+   "B4": "clean",
+   "B5": "clean",
+   "B6": "clean",
+   "B7": "clean"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+seconds 569
+returncode 0
+--- stdout
+Restored from "<repo>/projects/ensembits-eval/data/09-arxiv-closure/weights/dplm2" with 0 missing and 0 unexpected keys
+184/184 structures tokenized -> <repo>/projects/ensembits-eval/data/09-arxiv-closure/tokens/dplm2.npz
+
+--- stderr
+<repo>/projects/ensembits-eval/vendor/dplm2/repo/src/byprot/tasks/lm/dplm_invfold.py:336: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+<repo>/.venvs/ensembits-eval-dplm2/lib/python3.10/site-packages/esm/pretrained.py:215: UserWarning: Regression weights not found, predicting contacts will not produce correct results.
+  warnings.warn(
+model loaded in 3.9 s
+

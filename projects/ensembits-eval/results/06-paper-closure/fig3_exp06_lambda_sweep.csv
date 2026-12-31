@@ -1,0 +1,97 @@
+panel,protein,checkpoint,lambda,value
+Q_latent_minus_flip,adk,lam0,0,0.15407580477673938
+Q_latent_minus_flip,adk,lam0p05,0.05,0.1453790238836968
+Q_latent_minus_flip,adk,e0,0.1,0.1555036344755971
+Q_latent_minus_flip,adk,lam0p25,0.25,0.15602284527518176
+Q_latent_minus_flip,adk,lam0p5,0.5,0.15186915887850472
+Q_latent_minus_flip,adk,lam1,1,0.14953271028037388
+Q_latent_minus_flip,adk,lam5,5,0.16952232606438214
+Q_latent_minus_flip,adk,lam10,10,0.16848390446521289
+Q_latent_minus_flip,adk,lam50,50,0.14330218068535827
+Q_latent_minus_flip,adk,lam100,100,0.14979231568016615
+Q_latent_minus_flip,adk,lam500,500,0.06801661474558669
+Q_latent_minus_flip,adk,nosftd,no SFTD,0.14680685358255452
+Q_latent_minus_flip,arf6,lam0,0,0.18140243902439024
+Q_latent_minus_flip,arf6,lam0p05,0.05,0.18224932249322495
+Q_latent_minus_flip,arf6,e0,0.1,0.18987127371273715
+Q_latent_minus_flip,arf6,lam0p25,0.25,0.1995257452574526
+Q_latent_minus_flip,arf6,lam0p5,0.5,0.20105013550135506
+Q_latent_minus_flip,arf6,lam1,1,0.20037262872628725
+Q_latent_minus_flip,arf6,lam5,5,0.2193428184281843
+Q_latent_minus_flip,arf6,lam10,10,0.2024051490514905
+Q_latent_minus_flip,arf6,lam50,50,0.17784552845528456
+Q_latent_minus_flip,arf6,lam100,100,0.18546747967479676
+Q_latent_minus_flip,arf6,lam500,500,0.10653794037940378
+Q_latent_minus_flip,arf6,nosftd,no SFTD,0.2142615176151762
+W_zpool_minus_latent,adk,lam0,0,0.008696780893042563
+W_zpool_minus_latent,adk,lam0p05,0.05,0.019989615784008315
+W_zpool_minus_latent,adk,e0,0.1,0.013239875389408108
+W_zpool_minus_latent,adk,lam0p25,0.25,0.025051921079958468
+W_zpool_minus_latent,adk,lam0p5,0.5,0.024922118380062315
+W_zpool_minus_latent,adk,lam1,1,0.032450674974039466
+W_zpool_minus_latent,adk,lam5,5,0.025700934579439266
+W_zpool_minus_latent,adk,lam10,10,0.019730010384215995
+W_zpool_minus_latent,adk,lam50,50,0.0062305295950155866
+W_zpool_minus_latent,adk,lam100,100,0.003374870197300104
+W_zpool_minus_latent,adk,lam500,500,0.030244029075804788
+W_zpool_minus_latent,adk,nosftd,no SFTD,-0.05140186915887852
+W_zpool_minus_latent,arf6,lam0,0,0.011686991869918697
+W_zpool_minus_latent,arf6,lam0p05,0.05,0.015074525745257457
+W_zpool_minus_latent,arf6,e0,0.1,0.022018970189701895
+W_zpool_minus_latent,arf6,lam0p25,0.25,0.0193089430894309
+W_zpool_minus_latent,arf6,lam0p5,0.5,0.01846205962059621
+W_zpool_minus_latent,arf6,lam1,1,0.017445799457994578
+W_zpool_minus_latent,arf6,lam5,5,0.014397018970189693
+W_zpool_minus_latent,arf6,lam10,10,0.016090785907859072
+W_zpool_minus_latent,arf6,lam50,50,-0.0011856368563685647
+W_zpool_minus_latent,arf6,lam100,100,-0.0018631436314363221
+W_zpool_minus_latent,arf6,lam500,500,0.01041666666666667
+W_zpool_minus_latent,arf6,nosftd,no SFTD,-0.04911924119241193
+F_flip_floor_P10,adk,lam0,0,0.5755451713395638
+F_flip_floor_P10,adk,lam0p05,0.05,0.5817757009345794
+F_flip_floor_P10,adk,e0,0.1,0.5700934579439252
+F_flip_floor_P10,adk,lam0p25,0.25,0.5778816199376947
+F_flip_floor_P10,adk,lam0p5,0.5,0.5264797507788161
+F_flip_floor_P10,adk,lam1,1,0.5389408099688473
+F_flip_floor_P10,adk,lam5,5,0.48364485981308414
+F_flip_floor_P10,adk,lam10,10,0.471183800623053
+F_flip_floor_P10,adk,lam50,50,0.3855140186915888
+F_flip_floor_P10,adk,lam100,100,0.29205607476635514
+F_flip_floor_P10,adk,lam500,500,0.0
+F_flip_floor_P10,adk,nosftd,no SFTD,0.5677570093457944
+F_flip_floor_P10,arf6,lam0,0,0.491869918699187
+F_flip_floor_P10,arf6,lam0p05,0.05,0.5172764227642277
+F_flip_floor_P10,arf6,e0,0.1,0.5416666666666666
+F_flip_floor_P10,arf6,lam0p25,0.25,0.5101626016260162
+F_flip_floor_P10,arf6,lam0p5,0.5,0.4898373983739837
+F_flip_floor_P10,arf6,lam1,1,0.4634146341463415
+F_flip_floor_P10,arf6,lam5,5,0.4176829268292683
+F_flip_floor_P10,arf6,lam10,10,0.391260162601626
+F_flip_floor_P10,arf6,lam50,50,0.3445121951219512
+F_flip_floor_P10,arf6,lam100,100,0.3099593495934959
+F_flip_floor_P10,arf6,lam500,500,0.0
+F_flip_floor_P10,arf6,nosftd,no SFTD,0.5294715447154471
+G_latent_gain_P1_to_P10,adk,lam0,0,0.14304257528556596
+G_latent_gain_P1_to_P10,adk,lam0p05,0.05,0.13707165109034258
+G_latent_gain_P1_to_P10,adk,e0,0.1,0.13499480789200402
+G_latent_gain_P1_to_P10,adk,lam0p25,0.25,0.13473520249221171
+G_latent_gain_P1_to_P10,adk,lam0p5,0.5,0.13823987538940807
+G_latent_gain_P1_to_P10,adk,lam1,1,0.1298026998961579
+G_latent_gain_P1_to_P10,adk,lam5,5,0.12564901349948088
+G_latent_gain_P1_to_P10,adk,lam10,10,0.1331775700934581
+G_latent_gain_P1_to_P10,adk,lam50,50,0.11409657320872268
+G_latent_gain_P1_to_P10,adk,lam100,100,0.12357217030114243
+G_latent_gain_P1_to_P10,adk,lam500,500,0.03647455867082017
+G_latent_gain_P1_to_P10,adk,nosftd,no SFTD,0.16692627206645894
+G_latent_gain_P1_to_P10,arf6,lam0,0,0.15938346883468835
+G_latent_gain_P1_to_P10,arf6,lam0p05,0.05,0.16006097560975618
+G_latent_gain_P1_to_P10,arf6,e0,0.1,0.14888211382113836
+G_latent_gain_P1_to_P10,arf6,lam0p25,0.25,0.1429539295392953
+G_latent_gain_P1_to_P10,arf6,lam0p5,0.5,0.15667344173441722
+G_latent_gain_P1_to_P10,arf6,lam1,1,0.1475271002710028
+G_latent_gain_P1_to_P10,arf6,lam5,5,0.13211382113821146
+G_latent_gain_P1_to_P10,arf6,lam10,10,0.11822493224932262
+G_latent_gain_P1_to_P10,arf6,lam50,50,0.11280487804878059
+G_latent_gain_P1_to_P10,arf6,lam100,100,0.1165311653116532
+G_latent_gain_P1_to_P10,arf6,lam500,500,0.06808943089430886
+G_latent_gain_P1_to_P10,arf6,nosftd,no SFTD,0.20765582655826575

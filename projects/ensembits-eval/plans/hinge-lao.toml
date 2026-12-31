@@ -1,0 +1,38 @@
+name = "ensembits-eval-lao"
+description = """
+Frames of lysine/arginine/ornithine-binding protein (LAO, Salmonella typhimurium), 238 residues, in two states, for
+experiments/05-multiframe-hinge-benchmark: 2LAO (open, apo) and 1LST (closed, with lysine bound).
+
+One chain of each, with nothing but the ATOM records of the residues that both states
+have (`experiments/05-multiframe-hinge-benchmark/prepare.py` wrote the files): the two
+states are the same sequence, the same residues in the same order, and differ in
+backbone only. The lysine in 1LST is a HETATM residue named LYS; it is not in the clean file, so the closed state here is a closed backbone WITHOUT the ligand that holds it closed.
+
+The chain is named on the structure, below, and the clean file holds one chain, so the
+silent dimer of experiment 02 cannot happen here. Expected: 3649 atoms and 238
+residues once PDBFixer has rebuilt missing side-chain atoms and added hydrogens
+(measured before launch with `expected_atoms.py`); the sealed ensembles must say the same.
+
+The settings are those of plans/adk.toml, which made the frames of experiments 02 and 03:
+three replicas of 0.2 ns per state after a 50 ps backbone-restrained warm-up and 50 ps of
+free equilibration, implicit solvent (GBn2), 310 K, a frame every 2 ps. Everything not
+named below is the catalogue's default, as it was there.
+"""
+
+stop_on_fail = "error"
+
+[[structures]]
+path = "data/inputs/ensembits-eval-05/lao_open.pdb"
+chains = ["A"]
+
+[[structures]]
+path = "data/inputs/ensembits-eval-05/lao_closed.pdb"
+chains = ["A"]
+
+[[assays]]
+protocol = "openmm.sample"
+[assays.settings]
+nanoseconds = 0.2
+equilibrate_ns = 0.05
+report_ps = 2           # 100 frames per replica
+replicas = 3            # three same-state runs: three pairs for a noise floor

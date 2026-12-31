@@ -1,0 +1,12 @@
+{
+ "readme_sha256_above_the_changes_heading": "13f2bae7cae6f4f082877fad75f33a4203463b937cb3e42ed4999d3474e65830",
+ "files": {
+  "experiments/09-arxiv-closure/part2.py": "f70a82ce002510115a05facd2994792c9cccc2a0e6035afe308eef4a678970ab",
+  "experiments/09-arxiv-closure/tokenizers/adapter_aminoaseed.py": "912741c86701ce7b57aede3428a3f1c22d2faf8753663cb4a0dbb5ccd3dcd0d5",
+  "experiments/09-arxiv-closure/tokenizers/adapter_dplm2.py": "03b5f92a51b9be677c6e11e5e97c1cd815a53fc2dcdb1bb80787a2ef1dbad8cf",
+  "experiments/09-arxiv-closure/tokenizers/adapter_esm3.py": "7ccdd443fb96322d09f3d31248aad5cc6c39d2be519c88d0b08d9bc8f4e4665f",
+  "experiments/09-arxiv-closure/tokenizers/tokenizers.json": "b139a9028e90a0760e5f20f44dd4f4b74d90f2bae658405e191b6042c149a88f"
+ },
+ "frozen_utc": "2026-12-25T21:11:25Z",
+ "note": "the tokenizers inputs, frozen after the README and before any score that reads them"
+}

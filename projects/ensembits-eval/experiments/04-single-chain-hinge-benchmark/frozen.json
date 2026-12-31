@@ -1,0 +1,6 @@
+{
+ "manifest": "results/04-single-chain-hinge-benchmark/pairs_manifest.csv",
+ "sha256": "4e428666b42750b724efcef6b5527309bd2c1b83cc1ab32b8b248b9192b05de3",
+ "included_pairs": 92,
+ "frozen_on": "2026-12-22"
+}

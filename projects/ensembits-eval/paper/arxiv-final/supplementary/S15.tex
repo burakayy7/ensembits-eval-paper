@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{The start and run checks for the explicit-solvent AdK replicas, with each replica's box. Start check: frame~0 of production must be nearer its own crystal than the other and within 2.0~\AA{} of it (all 214 C$\alpha$, one Kabsch superposition). Run check: the run completed, its mean temperature is within $310 \pm 2$~K, nothing is non-finite, and the mean box volume over 60--70~ns is within 3\% of the one over 10--20~ns. Both pass for all six replicas. Edges are the edge of the rhombic dodecahedron.}\label{tab:explicit-gates}
+\begin{tabular}{lrrrcrrrrrc}
+\toprule
+replica & \shortstack[r]{RMSD to\\4AKE (\AA)} & \shortstack[r]{RMSD to\\1AKE (\AA)} & \shortstack[r]{$R_g$\\(\AA)} & \shortstack[c]{start\\check} & \shortstack[r]{built\\edge (nm)} & \shortstack[r]{equilibrated\\edge (nm)} & \shortstack[r]{production\\edge (nm)} & \shortstack[r]{mean $T$\\(K)} & \shortstack[r]{$V$\\change} & \shortstack[c]{run\\check}  \\
+\midrule
+\code{4AKE_r1} & 0.663 & 7.153 & 19.413 & \textbf{pass} & 8.2373 & -- & 8.090 & 311.01 & $+$0.008\% & \textbf{pass}  \\
+\code{4AKE_r2} & 0.630 & 7.172 & 19.539 & \textbf{pass} & 8.2373 & -- & 8.091 & 311.04 & $-$0.017\% & \textbf{pass}  \\
+\code{4AKE_r3} & 0.714 & 7.152 & 19.515 & \textbf{pass} & 8.2373 & -- & 8.091 & 311.03 & $+$0.003\% & \textbf{pass}  \\
+\code{1AKE_r1} & 7.145 & 0.617 & 16.391 & \textbf{pass} & 9.0000 & 8.9057 & 8.8979 & 311.08 & $-$0.003\% & \textbf{pass}  \\
+\code{1AKE_r2} & 7.208 & 0.561 & 16.408 & \textbf{pass} & 9.0000 & 8.8944 & 8.8979 & 311.04 & $+$0.035\% & \textbf{pass}  \\
+\code{1AKE_r3} & 7.184 & 0.586 & 16.380 & \textbf{pass} & 9.0000 & 8.9014 & 8.8981 & 311.08 & $+$0.023\% & \textbf{pass}  \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright The two crystals are 7.13~\AA{} apart over all 214 C$\alpha$ (and 7.25~\AA{} over the 204 that C1, C2 and the drift labels use, five residues dropped at each end, as in the implicit-solvent runs); their C$\alpha$ radii of gyration are 19.46 and 16.37~\AA. The six mean temperatures run from 311.01 to 311.08~K, on average $+1.05$~K from the 310~K target and inside the $\pm 2$~K band. $V$ change is the mean box volume over 60--70~ns against the one over 10--20~ns. For the three 4AKE replicas one production edge was recorded and no per-replica equilibrated edge; for 1AKE the production edge is each replica's own mean over its 7,000 frames.\par}
+\end{table}

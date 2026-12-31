@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{StructTokenBench's sensitivity metric: the Spearman $\rho$ of an alignment score of two chains' per-residue representations against their TM-score, on 74 fold-switching and 90 apo--holo pairs (chance: $\rho = 0$). Brackets are 95\,\% bootstrap intervals over pairs (10,000 resamples, the same draws for every row of a split); published values come without intervals. RVQ depths 2 and 3 (not shown) differ from the latent by less than 0.001 raw and 0.008 centred. The centred rows subtract one global mean of the vectors.}\label{tab:stb-main}
+\begin{tabular}{lrr}
+\toprule
+ & fold switching & apo--holo \\
+\midrule
+\textit{published, not re-run (no interval)} &  &  \\
+AminoAseed & 0.759 & 0.549 \\
+ProTokens & 0.659 & 0.541 \\
+ESM3 & 0.622 & 0.510 \\
+FoldSeek & 0.565 & 0.430 \\
+CHEAP (the lowest published) & 0.525 & 0.402 \\
+\textit{re-run here, the authors' pipeline} &  &  \\
+AminoAseed tokens & 0.759 [0.609, 0.865] & 0.548 [0.375, 0.689] \\
+ESM3 tokens & 0.623 [0.416, 0.781] & 0.510 [0.332, 0.655] \\
+\textit{no representation} &  &  \\
+chain lengths alone & 0.496 [0.274, 0.674] & 0.399 [0.210, 0.564] \\
+\textit{Ensembits, the benchmark's raw score (one frame per chain)} &  &  \\
+latent $z$ (continuous) & 0.523 [0.301, 0.698] & 0.402 [0.213, 0.566] \\
+level-0 token (discrete) & 0.523 [0.302, 0.698] & 0.405 [0.215, 0.568] \\
+\textit{Ensembits, mean-centred (secondary row, not the published metric)} &  &  \\
+latent $z$ (continuous) & 0.627 [0.415, 0.793] & 0.486 [0.308, 0.635] \\
+level-0 token (discrete) & 0.619 [0.406, 0.788] & 0.481 [0.303, 0.631] \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Sources: \texttt{results/14-structtokenbench-sensitivity/rho\_table.csv} and \texttt{published\_table.csv} (the benchmark's Table 3, and its Table 12 for CHEAP).}
+\end{table}

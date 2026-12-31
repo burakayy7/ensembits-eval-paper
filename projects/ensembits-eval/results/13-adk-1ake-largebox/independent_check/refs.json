@@ -1,0 +1,130 @@
+{
+ "1AKE": {
+  "ca_shape": [
+   214,
+   3
+  ],
+  "first": [
+   [
+    1,
+    " "
+   ],
+   "MET"
+  ],
+  "hetero_resnames": [],
+  "icodes": [
+   " "
+  ],
+  "last": [
+   [
+    214,
+    " "
+   ],
+   "GLY"
+  ],
+  "missing_backbone": [],
+  "n_kept": 214,
+  "n_residues_chainA_protein": 214,
+  "resseq_max": 214,
+  "resseq_min": 1,
+  "rg_ca_A": 16.372704476648384
+ },
+ "4AKE": {
+  "ca_shape": [
+   214,
+   3
+  ],
+  "first": [
+   [
+    1,
+    " "
+   ],
+   "MET"
+  ],
+  "hetero_resnames": [],
+  "icodes": [
+   " "
+  ],
+  "last": [
+   [
+    214,
+    " "
+   ],
+   "GLY"
+  ],
+  "missing_backbone": [],
+  "n_kept": 214,
+  "n_residues_chainA_protein": 214,
+  "resseq_max": 214,
+  "resseq_min": 1,
+  "rg_ca_A": 19.45661482554466
+ },
+ "crystal_to_crystal_rmsd_all214_A": 7.130700152775838,
+ "crystal_to_crystal_rmsd_trim5_204_A": 7.249823579361306,
+ "stored_npz": {
+  "12b": {
+   "ca_1ake_nm": {
+    "dtype": "float64",
+    "rg_A": 1.637270444127905,
+    "shape": [
+     214,
+     3
+    ]
+   },
+   "ca_4ake_nm": {
+    "dtype": "float64",
+    "rg_A": 1.945661480695329,
+    "shape": [
+     214,
+     3
+    ]
+   },
+   "residue_numbers": {
+    "dtype": "int64",
+    "shape": [
+     214
+    ]
+   }
+  },
+  "exp12": {
+   "ca_1ake_nm": {
+    "dtype": "float64",
+    "rg_A": 1.637270444127905,
+    "shape": [
+     214,
+     3
+    ]
+   },
+   "ca_4ake_nm": {
+    "dtype": "float64",
+    "rg_A": 1.945661480695329,
+    "shape": [
+     214,
+     3
+    ]
+   },
+   "residue_numbers": {
+    "dtype": "int64",
+    "shape": [
+     214
+    ]
+   }
+  },
+  "start_ca_12b": {
+   "ca_1ake_start_nm": {
+    "dtype": "float64",
+    "rg_A": 1.637270444127905,
+    "shape": [
+     214,
+     3
+    ]
+   },
+   "residue_numbers": {
+    "dtype": "int64",
+    "shape": [
+     214
+    ]
+   }
+  }
+ }
+}

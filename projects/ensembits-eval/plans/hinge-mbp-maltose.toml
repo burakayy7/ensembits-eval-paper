@@ -1,0 +1,47 @@
+name = "ensembits-eval-mbp-maltose"
+description = """
+Frames of maltodextrin-binding protein (MBP, E. coli) in two states, for
+experiments/07-liganded-hinges: 1OMP (open, apo) and 1ANF (closed) **with its maltose**.
+
+This is experiment 05's MBP plan with one difference in the closed state: the maltose that
+1ANF holds is in the file and is simulated (`keep_hetero = true`). Experiment 05 left it out,
+and its closed copies opened (the worst spent 89% of its frames closer to the open start;
+between-state 1.73 A against within-state 1.70 A). The maltose is written with the residue
+and atom names of the GLYCAM_06j force field that OpenMM ships (ROH, 4GA, 0GA), because
+amber14 has no template for a sugar; `experiments/07-liganded-hinges/prepare.py` wrote the
+file and checked that no coordinate differs from 1ANF's.
+
+The open state is experiment 05's input, byte for byte, simulated again: its first ensemble sat
+one percentage point under the pre-registered own-side rule (0.89 against 0.90), so carrying it
+forward would decide the protein on a draw already seen. The seed is left at 0, which picks a
+fresh one for every replica and records it.
+
+One chain of protein in each (the chain is named on the structure, below; the maltose is filed
+under the same chain id and follows it after a TER). Expected once PDBFixer has rebuilt missing
+side-chain atoms and the hydrogens are added (measured before launch with the adapter's own
+`prepare` and `solvate`): open 5737 atoms and 370 residues; closed 5782 atoms and 373 residues
+(370 protein and the three maltose residues). The sealed ensembles must say the same.
+
+Everything else is experiment 05's: three replicas of 0.2 ns per state after a 50 ps
+backbone-restrained warm-up and 50 ps of free equilibration, implicit solvent (GBn2), amber14,
+310 K, a frame every 2 ps.
+"""
+
+stop_on_fail = "error"
+
+[[structures]]
+path = "data/inputs/ensembits-eval-07/mbp_open_b.pdb"
+chains = ["A"]
+
+[[structures]]
+path = "data/inputs/ensembits-eval-07/mbp_closed_maltose.pdb"
+chains = ["A"]
+
+[[assays]]
+protocol = "openmm.sample"
+[assays.settings]
+nanoseconds = 0.2
+equilibrate_ns = 0.05
+report_ps = 2           # 100 frames per replica
+replicas = 3            # three same-state runs: three pairs for a noise floor
+keep_hetero = true      # keeps the maltose; the open state has nothing to keep

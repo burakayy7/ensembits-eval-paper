@@ -1,0 +1,15 @@
+{
+ "readme_sha256_above_the_changes_heading": "480fe341b7f6e64a06e78826ef61e23805d6e30a82809a5f77b0be56370173ba",
+ "frozen_utc": "2026-12-26T03:50:08Z",
+ "zip_sha256_as_downloaded": "b3c2127e23cc16cd34adef9f16917bd239a4094edf19a0ccf4f9e77816ac7422",
+ "files": {
+  "data/09-arxiv-closure/atlas/2wzb_A/frames.npz": "767b8f395450ce63b8c20fe1b96706b7f31418174bfae2e060c79f86d68af311",
+  "data/09-arxiv-closure/atlas/2wzb_A/frames_nostart.npz": "fe404b85e003d6d80b5461429a8ec1cebba6bc40e3f119e3df7534bc19915926",
+  "data/09-arxiv-closure/atlas/atlas_download_manifest.json": "6449d0c6ce220149f7425b879214b15b3a125e369a23decd8d3656eaa1305040",
+  "experiments/09-arxiv-closure/atlas_prep/extract_frames.py": "e454bc95d03a38ce3c4bc893e2dbf3e1fbfb64338d0932e8502a2e7a62c68fff",
+  "experiments/09-arxiv-closure/atlas_prep/hash_downloads.py": "65bc8360420a0877ba7d22e53c4fc0f75dfa92483da635f95dc59679b9153dac",
+  "experiments/09-arxiv-closure/part3.py": "adf80efaa59b8cfd98afbc468c67e4595951c188c7cd566feb1d42c4d6457493",
+  "experiments/10-atlas-pgk-pilot/run.py": "55e5715557b79fadb54ab06586df907acebe7870fc733873124fe6ed79cf2091"
+ },
+ "note": "frames.npz and the code, frozen after the README and after the independent recomputation of frames.npz, before any score that reads them"
+}

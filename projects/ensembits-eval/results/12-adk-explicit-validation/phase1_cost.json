@@ -1,0 +1,95 @@
+{
+ "anchor": {
+  "L4_mixed_master_dhfr_23558": 1002.4,
+  "L4_mixed_master_factorix_90906": 289.2,
+  "slope": -0.9205,
+  "factor": 0.76
+ },
+ "atoms": {
+  "4AKE": 37202,
+  "1AKE": 19959,
+  "LIVBP_open_1Z15": 47348,
+  "LIVBP_closed_1Z16": 38410
+ },
+ "on_demand_usd_h": {
+  "g6.xlarge": 0.8048,
+  "g5.xlarge": 1.006,
+  "g6e.xlarge": 1.861,
+  "g6e.2xlarge": 2.24208
+ },
+ "break_even_speed_vs_g6xlarge": {
+  "g6.xlarge": 1.0,
+  "g5.xlarge": 1.25,
+  "g6e.xlarge": 2.31,
+  "g6e.2xlarge": 2.79
+ },
+ "adk": {
+  "speed x1.3": {
+   "ns_per_day": {
+    "4AKE": 650,
+    "1AKE": 1154
+   },
+   "hours": 12.5,
+   "compute_usd": 10.07,
+   "all_in_usd": 10.28
+  },
+  "speed x1.0": {
+   "ns_per_day": {
+    "4AKE": 500,
+    "1AKE": 887
+   },
+   "hours": 16.2,
+   "compute_usd": 13.0,
+   "all_in_usd": 13.27
+  },
+  "speed x0.7": {
+   "ns_per_day": {
+    "4AKE": 350,
+    "1AKE": 621
+   },
+   "hours": 22.9,
+   "compute_usd": 18.43,
+   "all_in_usd": 18.81
+  },
+  "speed x0.5": {
+   "ns_per_day": {
+    "4AKE": 250,
+    "1AKE": 444
+   },
+   "hours": 31.9,
+   "compute_usd": 25.68,
+   "all_in_usd": 26.21
+  }
+ },
+ "livbp": {
+  "speed x1.3": {
+   "ns_per_day": {
+    "LIVBP_open_1Z15": 521,
+    "LIVBP_closed_1Z16": 631
+   },
+   "hours": 18.1,
+   "compute_usd": 14.53,
+   "all_in_usd": 14.83
+  },
+  "speed x1.0": {
+   "ns_per_day": {
+    "LIVBP_open_1Z15": 401,
+    "LIVBP_closed_1Z16": 486
+   },
+   "hours": 23.4,
+   "compute_usd": 18.8,
+   "all_in_usd": 19.18
+  },
+  "speed x0.7": {
+   "ns_per_day": {
+    "LIVBP_open_1Z15": 280,
+    "LIVBP_closed_1Z16": 340
+   },
+   "hours": 33.2,
+   "compute_usd": 26.71,
+   "all_in_usd": 27.26
+  }
+ },
+ "gate_formula_adk_central": 16.72,
+ "slowest_4AKE_speed_that_still_passes_the_35_gate": 235.1
+}

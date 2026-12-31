@@ -1,0 +1,104 @@
+group	name_in_a_deposit	location_in_the_working_checkout	bytes	sha256	sha256_is_of
+adk-explicit-md	exp12/1AKE_r1.tar	projects/ensembits-eval/data/12-adk-explicit-validation/frames/final/1AKE_r1.tar	288890880	92badd6d122d691dba83b19eeffe2bd32232ca0bc0bcc4a83df8b21ebae98d03	the file
+adk-explicit-md	exp12/1AKE_r2.tar	projects/ensembits-eval/data/12-adk-explicit-validation/frames/final/1AKE_r2.tar	288890880	4a24c957714966c99ab82f6eca8ed0254e45533a132a9c039c8962a55c0229b1	the file
+adk-explicit-md	exp12/1AKE_r3.tar	projects/ensembits-eval/data/12-adk-explicit-validation/frames/final/1AKE_r3.tar	288890880	a72563c057608f75247a072f186191f97f9f0e3712553978aa7012115758a440	the file
+adk-explicit-md	exp12/4AKE_r1.tar	projects/ensembits-eval/data/12-adk-explicit-validation/frames/final/4AKE_r1.tar	293990400	4f672ced9e45bb3e7f591bbd980b4986e915a9d9c905144c29e827ca40a0d687	the file
+adk-explicit-md	exp12/4AKE_r2.tar	projects/ensembits-eval/data/12-adk-explicit-validation/frames/final/4AKE_r2.tar	293990400	512ddb56c414d72ff70eac341f5deddd39469de74de47f3b6321867d3b464243	the file
+adk-explicit-md	exp12/4AKE_r3.tar	projects/ensembits-eval/data/12-adk-explicit-validation/frames/final/4AKE_r3.tar	293990400	f26bdc4ce0b1ef335882661cec8df1932495cfc01e89900f42b465b4dab42a63	the file
+adk-explicit-md	exp12b/1AKE_r1.tar	projects/ensembits-eval/data/13-adk-1ake-largebox/frames/final/1AKE_r1.tar	2644029440	490ceb5bb73694afc0e41a675c549b1ff8feafc193070fa491a41f7f20926f2b	the file
+adk-explicit-md	exp12b/1AKE_r2.tar	projects/ensembits-eval/data/13-adk-1ake-largebox/frames/final/1AKE_r2.tar	2644029440	4dff0ae95bfe819691a934640fe6f6c313ab753239e29c4775a2709b8174659b	the file
+adk-explicit-md	exp12b/1AKE_r3.tar	projects/ensembits-eval/data/13-adk-1ake-largebox/frames/final/1AKE_r3.tar	2644029440	f9d75d713fb82ba2015878c46008b0e1459fe3d9eba8b0ff8d8034945d63f5bc	the file
+adk-explicit-md	exp12/dataset/1AKE_r1.pdb	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/1AKE_r1.pdb	270773	f57ee304a2cdd6256c13ec6a6edaeee11cf2c1da181886dfb8a9edcda44d2c3b	the file
+adk-explicit-md	exp12/dataset/1AKE_r1.xtc	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/1AKE_r1.xtc	89622120	a452a690cb8c4ddf23d809aa2a7a06b12fde912f71ced3e49d4164e973bac4cc	the file
+adk-explicit-md	exp12/dataset/1AKE_r1_equilibration.tsv	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/1AKE_r1_equilibration.tsv	10958	17ac9b6c5c18601445077d93029ccee6be66382fd1e508a2e8fd2efff06aaaff	the file
+adk-explicit-md	exp12/dataset/1AKE_r1_frames.tsv	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/1AKE_r1_frames.tsv	421378	afbe4de4db54731e6a86d03e9f5375c7697782f79b16d8a22dca0662157c3fdd	the file
+adk-explicit-md	exp12/dataset/1AKE_r2.pdb	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/1AKE_r2.pdb	270773	5b28534dcaf5e7d57fa3e970dc25f4889217f2cf583cc1835cb11fc8bc22ad17	the file
+adk-explicit-md	exp12/dataset/1AKE_r2.xtc	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/1AKE_r2.xtc	89628512	87a7538eec5ef6c7b28f74980809eda2cbfb5db9851e483a3f6e8dce83ce18d1	the file
+adk-explicit-md	exp12/dataset/1AKE_r2_equilibration.tsv	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/1AKE_r2_equilibration.tsv	10965	dab2201b1b24bceaeba28d87ec50687a8a4755b09bf446a3854c682c3dc72803	the file
+adk-explicit-md	exp12/dataset/1AKE_r2_frames.tsv	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/1AKE_r2_frames.tsv	421121	da3c11d5bf98b40686891a751c46131c403daa96f974258ac579c22b7c3c556f	the file
+adk-explicit-md	exp12/dataset/1AKE_r3.pdb	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/1AKE_r3.pdb	270773	3e9051c60a7ec394f4fa5fc3591d6b453a6c4f08aa2556d2e917adcd774c6c8d	the file
+adk-explicit-md	exp12/dataset/1AKE_r3.xtc	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/1AKE_r3.xtc	89656988	901611281c6679950d0692ca43a8f2ad247d57bf2dc31a8b36d30b51699b766c	the file
+adk-explicit-md	exp12/dataset/1AKE_r3_equilibration.tsv	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/1AKE_r3_equilibration.tsv	10974	4d6258980ce0d7191895e1d4c6bbfa28f98c1ae70330f4a2a6677d38a0c804bf	the file
+adk-explicit-md	exp12/dataset/1AKE_r3_frames.tsv	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/1AKE_r3_frames.tsv	421150	0af4e57642e5aeafed388061196844aa809c1359e1a0229783b21a242dcfea6e	the file
+adk-explicit-md	exp12/dataset/4AKE_r1.pdb	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/4AKE_r1.pdb	270773	1ba1ba486c696a5bff77f7a6ac272f77694d861aff9c5357d9ae0e80e76fd43d	the file
+adk-explicit-md	exp12/dataset/4AKE_r1.xtc	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/4AKE_r1.xtc	89758620	617431633787afa37a467e84794ae2ccd32fb996959af844bd35b8f273947016	the file
+adk-explicit-md	exp12/dataset/4AKE_r1_equilibration.tsv	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/4AKE_r1_equilibration.tsv	10968	ec02d925c6eeec0ddbe3512bedd6876cc2e8614fcdb7b82e21dfe1c89f404b0d	the file
+adk-explicit-md	exp12/dataset/4AKE_r1_frames.tsv	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/4AKE_r1_frames.tsv	421071	7cae955f843eca2e113edeb19f4a4bfa1cdcd7f3e4b596dbf6d82831c7bbace4	the file
+adk-explicit-md	exp12/dataset/4AKE_r2.pdb	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/4AKE_r2.pdb	270773	3f99634b8cffa7b6ed7034a9c5c60b249b4bcab3a35cbd48b778d919e1e75cf4	the file
+adk-explicit-md	exp12/dataset/4AKE_r2.xtc	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/4AKE_r2.xtc	89770456	1b1c67dc8cefeb091d38a175b4e5d565564129f48a63fba28aa0cb42fcb42273	the file
+adk-explicit-md	exp12/dataset/4AKE_r2_equilibration.tsv	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/4AKE_r2_equilibration.tsv	10945	efcf9a4b0f7770c6f9dabfe105162c082c12d66249ea809b10c53fd4efb27e48	the file
+adk-explicit-md	exp12/dataset/4AKE_r2_frames.tsv	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/4AKE_r2_frames.tsv	421086	2a1e78fdb02f2dd32050636de6fcc2d1bcdb4c134dc23149aeae2ef79abda696	the file
+adk-explicit-md	exp12/dataset/4AKE_r3.pdb	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/4AKE_r3.pdb	270773	9568820c086aa9e9a32fc2697e480093bbeb48ef325c79d34f955304a61ec4d6	the file
+adk-explicit-md	exp12/dataset/4AKE_r3.xtc	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/4AKE_r3.xtc	89715376	37cbd32ac688a5dc18004c3d422bbc4be75360b035fca60a8b437f04a017548b	the file
+adk-explicit-md	exp12/dataset/4AKE_r3_equilibration.tsv	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/4AKE_r3_equilibration.tsv	10964	853205fa4977e3cc7d5202e6512dec6431d79d0c09fce6bc044a70c2bb7204c5	the file
+adk-explicit-md	exp12/dataset/4AKE_r3_frames.tsv	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/4AKE_r3_frames.tsv	421058	dd2936b07d3172248ad91195616ff60e044ffe088a7a339a94f70c629aa7188f	the file
+adk-explicit-md	exp12/dataset/restart/1AKE_r1_final.chk	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/restart/1AKE_r1_final.chk	3314366	ddb99f0ea4f63d48538620128b217a6d5992577d58dadaeafbe30a795b41f459	the file
+adk-explicit-md	exp12/dataset/restart/1AKE_r2_final.chk	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/restart/1AKE_r2_final.chk	3314366	0a038307fc45d9e7bc580ec4db605cf46471fd86c802c741bc2679423d85b473	the file
+adk-explicit-md	exp12/dataset/restart/1AKE_r3_final.chk	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/restart/1AKE_r3_final.chk	3314366	1ce8332584922298bcdb02f04fd690bc5bf82b7add09436d689477fca989e17c	the file
+adk-explicit-md	exp12/dataset/restart/4AKE_r1_final.chk	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/restart/4AKE_r1_final.chk	5867070	f5ac75a63447a30135d316e3f3e92660b551d2055fd8271032f4d0011f5dbe96	the file
+adk-explicit-md	exp12/dataset/restart/4AKE_r2_final.chk	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/restart/4AKE_r2_final.chk	5867070	f37257bfb9ef27b0249c7f1e52294e8eaa03a1bdda00750836365ad76835f976	the file
+adk-explicit-md	exp12/dataset/restart/4AKE_r3_final.chk	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/restart/4AKE_r3_final.chk	5867070	9aea11120dded26d6e912b1b4d691326b884b446fe893588ec2e7d15fe3f4c49	the file
+adk-explicit-md	exp12/frames_backbone.npz	projects/ensembits-eval/data/12-adk-explicit-validation/frames_backbone.npz	323634306	28e6aa3fb367e5cea6e36927ff07ac801bcee41e6c9c2f7b2b31e2647ca238bb	the file
+adk-explicit-md	exp12b/frames_backbone.npz	projects/ensembits-eval/data/13-adk-1ake-largebox/frames_backbone.npz	161825676	ecf7fe29a3d8b98c293d0c16241aaa0cc1c078986b43dff07bde661900398cdc	the file
+adk-explicit-md	exp12/dataset/systems/1AKE_box.json	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/systems/1AKE_box.json	194	0eba0b3e09592284479302f77bed9a8b9de2f7a11afeda80cc17cbfd70839603	the file
+adk-explicit-md	exp12/dataset/systems/1AKE_solvated.pdb	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/systems/1AKE_solvated.pdb	1616885	eda8e89e6b5c29124ab167ed5c2f6d996b47b98ca967187b0a51a3a0c78da58a	the file
+adk-explicit-md	exp12/dataset/systems/4AKE_box.json	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/systems/4AKE_box.json	192	0157682695a8f7b570609fba93bddb49bd5a6857982869a9f2752c6d3e0bb644	the file
+adk-explicit-md	exp12/dataset/systems/4AKE_solvated.pdb	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/systems/4AKE_solvated.pdb	3013568	db83034ef038459a72a90646b6f006b91bb294b38fcee557cf1f1a8469361def	the file
+adk-explicit-md	exp12/dataset/systems/systems.json	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/systems/systems.json	3133	75416243447c68381dd522cf87fa1dc77af5ad820854dc334eede057af8b750d	the file
+adk-explicit-md	exp12/systems/1AKE_box.json	projects/ensembits-eval/data/12-adk-explicit-validation/systems/1AKE_box.json	194	0eba0b3e09592284479302f77bed9a8b9de2f7a11afeda80cc17cbfd70839603	the file
+adk-explicit-md	exp12/systems/1AKE_solvated.pdb	projects/ensembits-eval/data/12-adk-explicit-validation/systems/1AKE_solvated.pdb	1616885	eda8e89e6b5c29124ab167ed5c2f6d996b47b98ca967187b0a51a3a0c78da58a	the file
+adk-explicit-md	exp12/systems/4AKE_box.json	projects/ensembits-eval/data/12-adk-explicit-validation/systems/4AKE_box.json	192	0157682695a8f7b570609fba93bddb49bd5a6857982869a9f2752c6d3e0bb644	the file
+adk-explicit-md	exp12/systems/4AKE_solvated.pdb	projects/ensembits-eval/data/12-adk-explicit-validation/systems/4AKE_solvated.pdb	3013568	db83034ef038459a72a90646b6f006b91bb294b38fcee557cf1f1a8469361def	the file
+adk-explicit-md	exp12/systems/references.npz	projects/ensembits-eval/data/12-adk-explicit-validation/systems/references.npz	12772	89de91f319aa25c3235a3d9b42ee4ce2e481bd5069fce023f43b04381fed0c68	the file
+adk-explicit-md	exp12/systems/systems.json	projects/ensembits-eval/data/12-adk-explicit-validation/systems/systems.json	3133	75416243447c68381dd522cf87fa1dc77af5ad820854dc334eede057af8b750d	the file
+adk-explicit-md	exp12b/systems/1AKE_box.json	projects/ensembits-eval/data/13-adk-1ake-largebox/systems/1AKE_box.json	137	e7b7e76329488d69e48785a4b231d8299bd1b548f46c1f273dd9cc70253bec1c	the file
+adk-explicit-md	exp12b/systems/1AKE_solvated.pdb	projects/ensembits-eval/data/13-adk-1ake-largebox/systems/1AKE_solvated.pdb	3993668	9dcff092000bd8f659862f9eea5e5eea811fc0406e6443b6b9a66d6db402d5f4	the file
+adk-explicit-md	exp12b/systems/candidates.json	projects/ensembits-eval/data/13-adk-1ake-largebox/systems/candidates.json	751	534d6d45b9bd184b2b393879127d75130ec2cee26ce32ebb029693d186f0a8e8	the file
+adk-explicit-md	exp12b/systems/references.npz	projects/ensembits-eval/data/13-adk-1ake-largebox/systems/references.npz	12772	89de91f319aa25c3235a3d9b42ee4ce2e481bd5069fce023f43b04381fed0c68	the file
+adk-explicit-md	exp12b/systems/start_ca.npz	projects/ensembits-eval/data/13-adk-1ake-largebox/systems/start_ca.npz	7396	ce060a9e8328ad38a9b6f16cadcd20530a918e78c8f818194837ea17f5888858	the file
+adk-explicit-md	exp12b/systems/systems.json	projects/ensembits-eval/data/13-adk-1ake-largebox/systems/systems.json	2836	d8dcfb100cb514df771cf42201ee8bce7880d6709e61c1001829de61488d347b	the file
+adk-explicit-md	exp12/bench.json	projects/ensembits-eval/data/12-adk-explicit-validation/frames/final/bench.json	2353	62fae03d2d0d0c489c94685c2ef49714fa14ba18fa67abe0861b10535142ec3b	the file
+adk-explicit-md	exp12/dataset/DATACARD.md	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/DATACARD.md	3470	35a98af536667a2a15bc47b46bc9bdb10defbd4c942076058fa6a46890778473	the file
+adk-explicit-md	exp12/dataset/bench.json	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/bench.json	2353	62fae03d2d0d0c489c94685c2ef49714fa14ba18fa67abe0861b10535142ec3b	the file
+adk-explicit-md	exp12/dataset/manifest.json	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/manifest.json	7583	8aeba715da0498904340a20501b5ad259d3edda6b54a1401fe7fe4efa95fbb85	the file
+adk-explicit-md	exp12/dataset/run_explicit.py	projects/ensembits-eval/data/12-adk-explicit-validation/dataset/run_explicit.py	37495	7f1f4c97d98fcc4f589a8edfbf7896450324ad55a093ecebce674267de4aedc1	the file
+adk-explicit-md	exp12/extract_report.json	projects/ensembits-eval/data/12-adk-explicit-validation/extract_report.json	4443	b50f509fb9f7de246a72ea7fe021f92a10683691e26bd90f017a7966990be902	the file
+adk-explicit-md	exp12b/bench.json	projects/ensembits-eval/data/13-adk-1ake-largebox/frames/final/bench.json	3267	b3c54dd988f29b9ba883ceeff709aa8404f524dc146d6203cc4065da49ee3146	the file
+adk-explicit-md	exp12b/clearance_1AKE_r1.tsv	projects/ensembits-eval/data/13-adk-1ake-largebox/frames/final/clearance_1AKE_r1.tsv	27313	ff9c17cd4156d0c2f4f7065bed3c8f530e66eb8b0771c730d2569b85159b2dc3	the file
+adk-explicit-md	exp12b/clearance_1AKE_r2.tsv	projects/ensembits-eval/data/13-adk-1ake-largebox/frames/final/clearance_1AKE_r2.tsv	27313	8861ff42e06e4588094e6224cd59ecafd606da8aab7b58c38f69d2159b400a5f	the file
+adk-explicit-md	exp12b/clearance_1AKE_r3.tsv	projects/ensembits-eval/data/13-adk-1ake-largebox/frames/final/clearance_1AKE_r3.tsv	27313	04b2dd1efd96b1dccc0b21dde475fafce6ace69ef955a42701502631840f10b6	the file
+adk-explicit-md	exp12b/extract_report.json	projects/ensembits-eval/data/13-adk-1ake-largebox/extract_report.json	2791	1d5b4e6ae8b81dfe2237c060d82323916f4890096469d1fa745b508b707b4e26	the file
+derived-arrays		projects/ensembits-eval/data/09-arxiv-closure/tokens/aminoaseed.input.npz	3452802	bb4fe408faebe47a5909238251a5a53ea42e07356b1f2d29975ff4c583fef9dd	the file
+derived-arrays		projects/ensembits-eval/data/09-arxiv-closure/tokens/aminoaseed.npz	774426122	853be0debf1b5f7fec016e40e4b997750a0fd5a5190b15852b26155550fe88a1	the file
+derived-arrays		projects/ensembits-eval/data/09-arxiv-closure/tokens/dplm2.input.npz	3452802	bb4fe408faebe47a5909238251a5a53ea42e07356b1f2d29975ff4c583fef9dd	the file
+derived-arrays		projects/ensembits-eval/data/09-arxiv-closure/tokens/dplm2.npz	5268301	dbe6b5588c0edbfbb026d8237e87c81993d6fcba4bf4d1d7e072cc26e1c79772	the file
+derived-arrays		projects/ensembits-eval/data/09-arxiv-closure/tokens/esm3.input.npz	3452802	bb4fe408faebe47a5909238251a5a53ea42e07356b1f2d29975ff4c583fef9dd	the file
+derived-arrays		projects/ensembits-eval/data/09-arxiv-closure/tokens/esm3.npz	97624381	9c2c01b8d41fb75f89cc909a159339af91ca28b2631b259ffbac512a4da28bd6	the file
+sensitivity-arrays		projects/ensembits-eval/data/14-structtokenbench-sensitivity/ensembits.npz	137613306	cc7ef829a47dd77da6c8b29a680b633fe38ebc2c803bc68b2730d897aa405e36	the file
+sensitivity-arrays		projects/ensembits-eval/data/14-structtokenbench-sensitivity/reference/aminoaseed.npz	302759434	eb681a96bd8a09240a66d83aa6e31b74ebda6150e91aa653f8fbfa0537cf6c32	the file
+sensitivity-arrays		projects/ensembits-eval/data/14-structtokenbench-sensitivity/reference/chains.npz	2724094	c19c4587228c5d79b940108bd65437b7dc7b4fe1f3a032954adc675106a1f8f0	the file
+sensitivity-arrays		projects/ensembits-eval/data/14-structtokenbench-sensitivity/reference/esm3.npz	40361330	afea7757751b65993d7050935c5580bcd4f6e7df2e851ddfe61d5c4689cfc675	the file
+sensitivity-arrays		projects/ensembits-eval/data/14-structtokenbench-sensitivity/reference/reference_scores.json	20424	36c6febbbd8cf6ceae11a0aa1d2701d17f1b5d27d3f7db661fce1f8a8dbf14f1	the file
+sensitivity-arrays		projects/ensembits-eval/data/14-structtokenbench-sensitivity/reference/targets.json	73873	bd9a07b53fdddb2ac1f5d9033c1759a33de65b5effd6a4731fd00dd5afc4349c	the file
+sealed-platform-runs		data/runs/run_0022_1crn_sample	1831903	93889a716af30cdbec522dcee0bded8a3cb98cc34288f3c01ac8eb2f46beb3ec	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0023_1crn_sample	1820087	af4b1d777ff8cada40d60b1de4f1e4751d76f7df779c75fbc6eded7b27f4732d	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0101_4ake_sample	26624471	15331f3d274e12dffb9c9a675a1f9ab9d70514164d035d93bff2262c932d45c4	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0117_1ake_sample	26673896	9e104a01c7129fe34a1b6e067dfb5c191806f1562391f0ff908e2f2553645d08	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0118_4ake_sample	13514905	9523d1d5f4dad9381aeb4b6a025ba38f017b570177151bc26ffaf27ffd697581	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0119_1ake_sample	13563243	19e879d12af5ba87da2e2aeb5d7bbf5c032f1d01774eb6f5e0aaa412a98e2e07	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0120_arf6_open_sample	10706939	e63dee374af49493635058722788e8fd8b27e310447a3344ce0da79c92998078	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0121_arf6_closed_sample	10706856	13152eaf6860086660a1de3c037f9eb25c582f20557eaaec85404c74ed686f86	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0122_lao_open_sample	14572607	e24a16416509c3d66f1b9cf37631355d4f86b569a42d11e6efb995a125b2d4db	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0123_lao_closed_sample	14571250	f4b3d706656f5dd4ac1b1ddb721057fdfeb1f30841f3f30f9a64b0be3f903fd7	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0124_mbp_open_sample	22855838	d173c6187d173d48b74fa3a067837102c0d4f70d86df81c2554ece3e6b3e5cc8	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0125_mbp_closed_sample	22856443	a83bdbdb864850652b30281b67fdbc7a4b4c6a510b996038acb5e2faf6cab450	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0126_mbp_open_b_sample	22856919	e70272778052c1475b7e659e544c2c9fa1ff610068eb8e5ea92b2d8b0bf5928a	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0127_mbp_closed_maltose_sample	23041249	f2e59ebf673c8aafb8bd33ab67f245e90ba565436eff8f97453b82ed6e4e4bca	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0128_livbp_open_sample	20580054	99ac4f45e26fd50342d5e7d2166b4f7457b4915236050e43ec1c6e104f4173ae	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0129_livbp_closed_sample	20580189	886c4146d8a23ef6d3aac5bde3314a6dce2ef13ce60ea9f2740d20a118395981	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0130_eftu_open_sample	23675900	4dcc40780762f3b841722f2b8d45153522843db8a893edf7cc4c2b9ecc96e384	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0131_eftu_closed_sample	23675904	03d0f28ef775f7c9fb242dd1d5fb83ad333e9e7ba7a83c165227edec997f4685	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0132_argk_open_sample	22378070	601db61d0f112f4274f87924999513708f34ef3158e5b2db2410c741dcded7d2	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0133_argk_closed_sample	22378037	14ac6178ac2328f050e0a8417a551cb1261321b2504130dc8e7e9d3687b02a7a	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0134_pgk_open_sample	24984442	9baa75ff68a66b1929ec1257687106eb827390caf3b7e946c652d5c521a93946	out/ensemble.json of the run (bytes are the whole run directory)
+sealed-platform-runs		data/runs/run_0135_pgk_closed_sample	24984331	614b7a9b4adada1313dc3630bbdd8c5ddf3269a83e4e609381b5c68f989b8392	out/ensemble.json of the run (bytes are the whole run directory)

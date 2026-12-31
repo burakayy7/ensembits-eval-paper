@@ -1,0 +1,38 @@
+\FloatBarrier
+{\scriptsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.072\textwidth}>{\raggedright\arraybackslash}p{0.385\textwidth}>{\raggedright\arraybackslash}p{0.458\textwidth}}
+\caption{Every registered prediction that came out wrong, in the words of the ledger that scored it. The left column gives the experiment and the prediction's number in that experiment's pre-registration; the confidence, where one was registered, is quoted inside the row.}\label{tab:wrong}\\
+\toprule
+\# & what was registered & what happened \\
+\midrule
+\endfirsthead
+\toprule
+\# & what was registered & what happened \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+04, 1 & z, descriptor and Jaccard all have AUC above 0.8 and none is clearly ahead; flip and codeword are lower than z & partly wrong. All three are above 0.8, but Jaccard is clearly ahead of z (loses, X-ray). Flip is below z; the codeword is not clearly below \\
+04, 5 & z and flip correlate positively with C$\alpha$ RMSD ($\rho$ above 0.5) and with the NN-changed fraction & NN-changed fraction held (z +0.97, flip +0.93 across the movers). C$\alpha$ RMSD held only when controls are included (+0.77, +0.64), which mostly reflects the mover/control split; across the 45 movers alone it is +0.22 and +0.10 \\
+05, 4 & (a) \texttt{latent} does not add over \texttt{jaccard} or \texttt{descriptor} in two of three non-AdK proteins, and does add over \texttt{flip} in V2 in a majority & first half not scoreable as written (only ARF6 of the three stayed apart); in ARF6 and AdK it holds, \texttt{reflects} against both. Second half wrong: V2 \texttt{latent} $-$ \texttt{flip} is \texttt{reflects} in both AdK (+0.088, unstable) and ARF6 (+0.070); both gaps are over 0.05 but not in every one of the 36 triples \\
+05, 7 & (b) \texttt{latent}'s pair-level AUC is below 0.9 at P = 1 in both LAO and MBP and at least 0.9 at P = 10 in one; \texttt{jaccard} and \texttt{descriptor} reach 1.0 at P = 10 in every protein that stayed apart & first half wrong (LAO 0.96, MBP 0.78), second half true (LAO \texttt{rescued}, 1.00; MBP \texttt{not}, 0.81), third held (AdK, ARF6). Both halves are on proteins that did not stay apart \\
+05, 9 & \texttt{latent}'s rigid-core AUC is at least 0.10 above \texttt{jaccard}'s at P = 1 in two of four & wrong: AdK 0.54 / 0.53, ARF6 0.53 / 0.54, LAO 0.51 / 0.51, MBP 0.52 / 0.51 \\
+05, 11 & LAO and MBP stay apart; ARF6 is the one likely to fail (about 40\%) & wrong: LAO and MBP failed, ARF6 stayed apart \\
+06, 4 & Q does not depend on $\lambda$: the quantization gap stays above +0.10 at every $\lambda$ in both proteins, 65\%. & Held for ten of the eleven $\lambda$ and by the rule's label; wrong as worded ("above +0.10 at every $\lambda$ in both proteins"): AdK at $\lambda$ = 500 is +0.068. \\
+06, 5 & F does not depend on $\lambda$: the flip floor at P10 stays between 0.30 and 0.55 at every checkpoint in both proteins, 70\%. & Wrong. The floor depends strongly on $\lambda$ and sits outside 0.30-0.55 in both proteins at several checkpoints. \\
+06, 7 & Slot 0: the \texttt{jaccard} held-out scores move by less than 0.02 and no V2 label changes, 70\%; the rigid class changes size by more than 10\% in at least one Experiment 05 protein, 80\% & First half held (no \texttt{jaccard} held-out score moved by 0.02 under either reading, no V2 label changed). Second half wrong as pre-registered: the rigid class did not change size under the 15-others reading, for the structural reason given above; it changed under the post hoc reading. [see \cref{app:supp-b}] \\
+07, 1 & all three closed replicas stay closed ($\ge$ 0.90) & wrong: 1.00, 1.00, 0.52 (registered 80\%) \\
+07, 4 & MBP stays apart & wrong (registered 30\%) \\
+08, 3 & ArgK stays apart, 30\% & no: one open replica drifted to the closed side \\
+08, 7 & in every new protein that stays apart, V1 \texttt{latent} $-$ \texttt{flip} at P = 10 is \texttt{adds}, 65\% & no: LIVBP (+0.112) and EF-Tu (+0.182) are \texttt{adds}, PGK is \texttt{reflects} on the even choice (+0.078; \texttt{adds} on fps, +0.083) \\
+09, 1 & \texttt{cw3} is not \texttt{adds} against \texttt{latent} in the blind macro at P = 10, robust label (65\%); \texttt{cw2} is not (50\%) & wrong: \texttt{cw3} is \texttt{adds} (+0.058, share 0.52); \texttt{cw2} is \texttt{adds} (+0.078). Right at P = 1 and P = 5 for \texttt{cw3} \\
+09, 3 & Experiment 04, X-ray: \texttt{latent $-$ cw3} not \texttt{adds} (70\%); \texttt{latent $-$ flip3} \texttt{adds} or the AUC of \texttt{flip3} at most 0.80 (65\%) & first right (\texttt{reflects}, +0.002); second wrong (\texttt{reflects} and an AUC of 0.868) \\
+09, 7 & every across-protein test over four proteins at least 0.125 (certain); M1 survives (75\%); neither M5 nor M6 survives (85\%); at least five of the eight experiment-04 contrasts survive (60\%) & first right (certain); M1 right (adjusted 0.0075); M5 does not survive but M6 does (adjusted 0.0075, in the direction of \texttt{descriptor}), so wrong; wrong: 1 of the eight survived, and it is \texttt{jaccard} beating \texttt{latent} \\
+09, 8 & experiment 04 without the 8 pairs: no AUC moves by 0.02 or more (55\%); no label changes (75\%) & the largest AUC change is 0.022 (X-ray \texttt{flip}), so the first is wrong; one label changed (\texttt{latent $-$ flip}, X-ray), so the second is wrong \\
+10, 1 & flip P = 10: above 50\%, overlapping 40\%, below 10\% & below; wrong (registered at 10\%) \\
+10, 2 & latent P = 10: above 55\%, overlapping 35\%, below 10\% & below; wrong (10\%) \\
+10, 4 & at least three of five RMSF correlations at P = 10 reach +0.3: 50\% & none does; wrong \\
+12b, 3a & All three 1AKE replicas are labelled \texttt{holds} at H70 in the larger box. & false (registered at 25\%): r1 mixed (0.23 of its frames nearer the closed crystal, last 10 ns 0.88 nearer the open one), r2 crosses (0.49 of its frames nearer the closed crystal, last 10 ns 1.00 nearer the open one), r3 crosses (0.42 of its frames nearer the closed crystal, last 10 ns 1.00 nearer the open one) \\
+\end{longtable}
+\par\nopagebreak[4]\smallskip{\footnotesize Sources: the prediction table of each experiment's stored report (\texttt{results/NN-*/report.md}); for experiment 06, which scores its predictions in prose, the two numbered lists of its README; for experiment 12b, \texttt{predictions.json} with the drift labels of \texttt{layer\_a.csv}. Experiment 12's own prediction 3a (all three closed-state replicas hold for 70\,ns, registered at 35\%) also came out false and is not listed: that run's closed-state box was too small, so the prediction no longer tests the model and was withdrawn (\cref{sec:explicit,app:explicit}). Experiment 12b's full nine-row ledger, including the rows that came out right and the one that is not evaluable, is in \cref{app:explicit}.}
+}

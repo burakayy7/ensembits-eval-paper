@@ -1,0 +1,231 @@
+"""Step 6: compare my numbers (mine.json, frames_*.npz) with the stored results."""
+import csv
+import json
+import os
+import sys
+
+import numpy as np
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+RES = ("<REPO_ROOT>/projects/"
+       "ensembits-eval/results/13-adk-1ake-largebox")
+NAMES = ["4AKE_r1", "4AKE_r2", "4AKE_r3", "1AKE_r1", "1AKE_r2", "1AKE_r3"]
+WINDOWS = ["H0.2", "H10", "H25", "H70", "B1", "B2", "B3", "B4", "B5", "B6", "B7"]
+
+mine = json.load(open(OUT + "/mine.json"))
+physical = json.load(open(RES + "/physical.result.json"))
+clearance = json.load(open(RES + "/clearance.result.json"))
+data = {name: dict(np.load(OUT + "/frames_" + name + ".npz")) for name in NAMES}
+
+rows = []            # (what, mine, stored, difference, tolerance, verdict)
+
+
+def put(what, mine_value, stored_value, tolerance, relative=False):
+    if isinstance(mine_value, bool) or isinstance(stored_value, bool) \
+            or isinstance(mine_value, str) or isinstance(stored_value, str) \
+            or isinstance(mine_value, int) and isinstance(stored_value, int):
+        same = mine_value == stored_value
+        rows.append((what, mine_value, stored_value, "-", "identical",
+                     "OK" if same else "DISAGREE"))
+        return same
+    difference = abs(float(mine_value) - float(stored_value))
+    if relative:
+        difference = difference / abs(float(stored_value))
+    same = difference <= tolerance
+    rows.append((what, "%.10g" % mine_value, "%.10g" % stored_value,
+                 "%.3g" % difference, "%.0e%s" % (tolerance, " rel" if relative else ""),
+                 "OK" if same else "DISAGREE"))
+    return same
+
+
+# ---- crystals ---------------------------------------------------------------
+put("crystal Ca RMSD all 214 (A)", mine["crystal_rmsd_all214_A"],
+    physical["crystal_ca_rmsd_A"], 1e-3)
+put("crystal Ca RMSD trimmed 204 (A)", mine["crystal_rmsd_trim_A"],
+    physical["layer_a"]["horizons"]["H0.2"]["start_rmsd_A"], 1e-3)
+put("crystal Rg 4AKE (A)", json.load(open(OUT + "/refs.json"))["4AKE"]["rg_ca_A"],
+    physical["crystal_rg_A"]["4AKE"], 1e-3)
+put("crystal Rg 1AKE (A)", json.load(open(OUT + "/refs.json"))["1AKE"]["rg_ca_A"],
+    physical["crystal_rg_A"]["1AKE"], 1e-3)
+
+# ---- G0 ---------------------------------------------------------------------
+g0_csv = list(csv.DictReader(open(RES + "/g0.csv")))
+for name in NAMES:
+    mg = mine["g0"][name]
+    sg = physical["g0"][name]
+    put(f"G0 {name} rmsd_4AKE (A)", mg["rmsd_4ake_A"], sg["rmsd_4AKE_A"], 1e-3)
+    put(f"G0 {name} rmsd_1AKE (A)", mg["rmsd_1ake_A"], sg["rmsd_1AKE_A"], 1e-3)
+    put(f"G0 {name} Rg (A)", mg["rg_ca_A"], sg["rg_A"], 1e-3)
+    put(f"G0 {name} nearer_own", mg["nearer_own"], sg["nearer_own"], 0)
+    put(f"G0 {name} within 2.0 A", mg["within_2A"], sg["within_limit"], 0)
+    put(f"G0 {name} passes", mg["passes"], sg["passes"], 0)
+    row = [r for r in g0_csv if r["replica"] == name][0]
+    put(f"G0 {name} g0.csv rmsd_4AKE", round(mg["rmsd_4ake_A"], 3),
+        float(row["rmsd_4AKE_A"]), 1e-3)
+    put(f"G0 {name} g0.csv rmsd_1AKE", round(mg["rmsd_1ake_A"], 3),
+        float(row["rmsd_1AKE_A"]), 1e-3)
+    put(f"G0 {name} g0.csv rg", round(mg["rg_ca_A"], 3), float(row["rg_A"]), 1e-3)
+    put(f"G0 {name} g0.csv G0", "True" if mg["passes"] else "False", row["G0"], 0)
+
+# ---- Layer A ----------------------------------------------------------------
+layer_csv = list(csv.DictReader(open(RES + "/layer_a.csv")))
+for window in WINDOWS:
+    mw = mine["layer_a"][window]
+    sw = physical["layer_a"]["horizons"][window]
+    put(f"{window} C1", mw["c1_own_side"], sw["c1_own_side"], 0)
+    put(f"{window} C2", mw["c2_gap_kept"], sw["c2_gap_kept"], 0)
+    put(f"{window} between median (A)", mw["between_median_A"],
+        sw["between_median_A"], 1e-3)
+    put(f"{window} within median (A)", mw["within_median_A"],
+        sw["within_median_A"], 1e-3)
+    put(f"{window} between_over_within", mw["between_over_within"],
+        sw["between_over_within"], 1e-4, relative=True)
+    put(f"{window} between_over_start", mw["between_over_start"],
+        sw["between_over_start"], 1e-4, relative=True)
+    for name in NAMES:
+        mr = mw["replicas"][name]
+        sr = sw["replicas"][name]
+        put(f"{window} {name} label", mr["label"], sr["label"], 0)
+        put(f"{window} {name} closer_to_own_start", mr["closer_to_own_start"],
+            sr["closer_to_own_start"], 1e-9)
+        put(f"{window} {name} tail_closer_to_other",
+            mr["share_nearer_other_last10ns"], sr["tail_closer_to_other"], 1e-9)
+        put(f"{window} {name} median_own (A)", mr["median_from_own_start_A"],
+            sr["median_own_A"], 1e-3)
+        put(f"{window} {name} median_other (A)", mr["median_from_other_start_A"],
+            sr["median_other_A"], 1e-3)
+        put(f"{window} {name} first_own (A)", mr["first_frame_from_own_A"],
+            sr["first_own_A"], 1e-3)
+        put(f"{window} {name} last_own (A)", mr["last_frame_from_own_A"],
+            sr["last_own_A"], 1e-3)
+        put(f"{window} {name} clearance in layer A (nm)",
+            round(mine["clearance"][name]["windows"][window]["min_nm"], 3),
+            sr["clearance_min_nm"], 1e-3)
+        put(f"{window} {name} clearance label in layer A",
+            mine["clearance"][name]["windows"][window]["label"], sr["clearance"], 0)
+        row = [r for r in layer_csv
+               if r["horizon"] == window and r["replica"] == name][0]
+        put(f"{window} {name} layer_a.csv label", mr["label"], row["label"], 0)
+        put(f"{window} {name} layer_a.csv closer_to_own",
+            "%.4f" % mr["closer_to_own_start"], row["closer_to_own_start"], 0)
+        put(f"{window} {name} layer_a.csv median_own",
+            "%.3f" % mr["median_from_own_start_A"], row["median_own_A"], 0)
+    # state_held / both_states_held, re-derived from my labels
+    held = {state: all(mw["labels"][n] == "holds" for n in NAMES
+                       if n.startswith(state)) for state in ("4AKE", "1AKE")}
+    put(f"{window} state_held 4AKE", held["4AKE"], sw["state_held"]["4AKE"], 0)
+    put(f"{window} state_held 1AKE", held["1AKE"], sw["state_held"]["1AKE"], 0)
+    put(f"{window} both_states_held", held["4AKE"] and held["1AKE"],
+        sw["both_states_held"], 0)
+
+# ---- R3 ---------------------------------------------------------------------
+for name in NAMES:
+    mr = mine["r3"][name]
+    sr = physical["layer_a"]["r3"][name]
+    t_ps = data[name]["t_ps"]
+    volume = data[name]["runner_volume_nm3"]
+    put(f"R3 {name} completed", mr["completed"], sr["completed"], 0)
+    put(f"R3 {name} mean_T_K", mr["mean_T_K"], sr["mean_T_K"], 1e-6)
+    put(f"R3 {name} T_ok", mr["T_within_310_pm_2"], sr["T_ok"], 0)
+    put(f"R3 {name} finite", mr["finite"], sr["finite"], 0)
+    put(f"R3 {name} volume 10-20 ns (inclusive ends)",
+        mr["volume_mean_10_20ns_nm3"], sr["volume_10_20ns_nm3"], 1e-3)
+    put(f"R3 {name} volume 60-70 ns (inclusive ends)",
+        mr["volume_mean_60_70ns_nm3"], sr["volume_60_70ns_nm3"], 1e-3)
+    # the other reading of the window ends
+    early = (t_ps > 10000) & (t_ps <= 20000)
+    late = (t_ps > 60000) & (t_ps <= 70000)
+    put(f"R3 {name} volume 10-20 ns (t>10 ns reading)",
+        float(volume[early].mean()), sr["volume_10_20ns_nm3"], 1e-3)
+    put(f"R3 {name} volume 60-70 ns (t>60 ns reading)",
+        float(volume[late].mean()), sr["volume_60_70ns_nm3"], 1e-3)
+    put(f"R3 {name} volume_change (signed, t>10/60 ns reading)",
+        float(volume[late].mean() / volume[early].mean() - 1.0),
+        sr["volume_change"], 1e-6)
+    put(f"R3 {name} volume_ok", mr["volume_drift_within_3pc"], sr["volume_ok"], 0)
+    window = (t_ps >= 10000) & (t_ps <= 70000)
+    span = volume[window]
+    put(f"R3 {name} full range over mean 10-70 ns",
+        float((span.max() - span.min()) / span.mean()),
+        sr["volume_full_range_over_mean_10_70ns"], 1e-6)
+    put(f"R3 {name} passes", mr["passes"], sr["passes"], 0)
+
+# ---- clearance --------------------------------------------------------------
+clearance_csv = list(csv.DictReader(open(RES + "/clearance.csv")))
+for name in NAMES:
+    mc = mine["clearance"][name]
+    sc = clearance["replicas"][name]
+    put(f"clearance {name} frames_checked", 7000, sc["frames_checked"], 0)
+    put(f"clearance {name} every_nth_frame", 1, sc.get("every_nth_frame", 1), 0)
+    state = name.split("_")[0]
+    own = data[name]["rmsd4_trim_A"] if state == "4AKE" else data[name]["rmsd1_trim_A"]
+    other = data[name]["rmsd1_trim_A"] if state == "4AKE" else data[name]["rmsd4_trim_A"]
+    nearer = np.flatnonzero(other < own)
+    first_other = (float(data[name]["t_ps"][nearer[0]] / 1000.0)
+                   if nearer.size else None)
+    put(f"clearance {name} first frame nearer the other crystal (ns)",
+        "none" if first_other is None else "%.2f" % first_other,
+        "none" if sc["first_frame_nearer_other_crystal_ns"] is None
+        else "%.2f" % sc["first_frame_nearer_other_crystal_ns"], 0)
+    put(f"clearance {name} min (nm)", round(mc["min_nm"], 3), sc["min_nm"], 1e-3)
+    put(f"clearance {name} min_at_ns", mc["argmin_t_ns"], sc["min_at_ns"], 1e-9)
+    put(f"clearance {name} mean lattice edge (nm)",
+        round(mine["r3"][name]["mean_edge_nm"], 3), sc["lattice_vector_mean_nm"], 1e-3)
+    for window in WINDOWS:
+        mw = mc["windows"][window]
+        sww = sc["windows"][window]
+        put(f"clearance {name} {window} min (nm)", round(mw["min_nm"], 3),
+            sww["min_nm"], 1e-3)
+        put(f"clearance {name} {window} frames", mw["n_frames"], sww["frames"], 0)
+        put(f"clearance {name} {window} n<1.2", mw["n_below_1.2"],
+            sww["frames_below_1.2_nm"], 0)
+        put(f"clearance {name} {window} n<1.0", mw["n_below_1.0"],
+            sww["frames_below_1.0_nm"], 0)
+        put(f"clearance {name} {window} label", mw["label"],
+            clearance["labels"][name][window], 0)
+    row = [r for r in clearance_csv if r["replica"] == name][0]
+    put(f"clearance {name} clearance.csv min", "%.3f" % mc["min_nm"].__round__(3),
+        "%.3f" % float(row["min_nm"]), 0)
+    put(f"clearance {name} clearance.csv share<1.2", 0.0,
+        float(row["share_below_1.2_nm"]), 0.0)
+    put(f"clearance {name} clearance.csv share<1.0", 0.0,
+        float(row["share_below_1.0_nm"]), 0.0)
+
+# ---- traces -----------------------------------------------------------------
+traces = list(csv.DictReader(open(RES + "/traces_1ns.csv")))
+worst = {"rmsd_4AKE_A": 0.0, "rmsd_1AKE_A": 0.0, "rg_A": 0.0, "T_K": 0.0,
+         "volume_nm3": 0.0}
+for row in traces:
+    name = row["replica"]
+    block = int(row["block_end_ns"])
+    piece = slice((block - 1) * 100, block * 100)
+    d = data[name]
+    for column, series in (("rmsd_4AKE_A", d["rmsd4_A"]), ("rmsd_1AKE_A", d["rmsd1_A"]),
+                           ("rg_A", d["rg_A"]), ("T_K", d["runner_T_K"]),
+                           ("volume_nm3", d["runner_volume_nm3"])):
+        worst[column] = max(worst[column],
+                            abs(float(series[piece].mean()) - float(row[column])))
+put("traces_1ns rows", len(traces), 420, 0)
+for column, value in worst.items():
+    put(f"traces_1ns worst |mean of the ns block - stored| {column}", value, 0.0,
+        1e-3 if column != "volume_nm3" else 1e-2)
+
+# ---- worst-difference fields the pipeline recorded itself -------------------
+put("table_vs_backbones_worst_rmsd_difference_A (mine over all six)",
+    max(max(mine["runner_table_vs_mine"][n]["worst_abs_diff_rmsd_4ake_A"],
+            mine["runner_table_vs_mine"][n]["worst_abs_diff_rmsd_1ake_A"])
+        for n in NAMES),
+    physical["table_vs_backbones_worst_rmsd_difference_A"], 1e-5)
+put("table_vs_backbones_worst_rg_difference_A (mine over all six)",
+    max(mine["runner_table_vs_mine"][n]["worst_abs_diff_rg_A"] for n in NAMES),
+    physical["table_vs_backbones_worst_rg_difference_A"], 1e-5)
+
+disagreements = [r for r in rows if r[5] != "OK"]
+with open(OUT + "/comparison.json", "w") as handle:
+    json.dump({"rows": rows, "n_rows": len(rows),
+               "n_disagreements": len(disagreements),
+               "disagreements": disagreements}, handle, indent=1)
+print("rows", len(rows), "disagreements", len(disagreements))
+for row in disagreements:
+    print("  DISAGREE", row)
+sys.exit(0)

@@ -1,0 +1,149 @@
+{
+ "experiment": "07-liganded-hinges",
+ "stage": "separation",
+ "ensembles": [
+  {
+   "run": "run_0126_mbp_open_b_sample",
+   "label": "mbp_open_b",
+   "spec_hash": "9cc8b771e79ddd3c7390f7ac8cca273efe3e92949ecc7e61436144ae89b22515",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "8f69e38789459a54"
+  },
+  {
+   "run": "run_0127_mbp_closed_maltose_sample",
+   "label": "mbp_closed_maltose",
+   "spec_hash": "08620ab09006fad9c143ecd9e61a580e3caf7cc17bd6fbfb540fb372c791a8e3",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "9fd90a747e1a4bb6"
+  }
+ ],
+ "definition": "README, 'Did the two states stay two states?': experiment 05's rule unchanged (multiframe.stay_apart): Ca RMSD without the first and last 5 residues; C1 own side >= 90% of every replica's frames, C2 between >= 1.25 x within and >= 0.5 x the start RMSD (all 10 x 10 frame pairs of each replica pair), C3 platform verdict pass",
+ "thresholds": {
+  "own": 0.9,
+  "gap": 1.25,
+  "start": 0.5,
+  "trim_residues_each_end": 5
+ },
+ "protein": {
+  "status": "incomplete \u2014 did not stay apart",
+  "c1_own_side": false,
+  "c2_gap_kept": true,
+  "c3_platform_pass": true,
+  "between_median_A": 2.7561554991637696,
+  "within_median_A": 1.6089206335891617,
+  "between_over_within": 1.7130462756359643,
+  "start_rmsd_A": 3.7368452399774235,
+  "between_over_start": 0.7375621204961705,
+  "replicas": {
+   "open_r1": {
+    "closer_to_own_start": 0.99,
+    "median_from_own_start_A": 1.8911519702095272,
+    "median_from_other_start_A": 2.860432631371653,
+    "first_frame_from_own_A": 1.9088161725568265,
+    "last_frame_from_own_A": 2.023280095869373
+   },
+   "open_r2": {
+    "closer_to_own_start": 1.0,
+    "median_from_own_start_A": 1.494956264499335,
+    "median_from_other_start_A": 3.229132278600909,
+    "first_frame_from_own_A": 1.4098821909499586,
+    "last_frame_from_own_A": 1.8883033261354725
+   },
+   "open_r3": {
+    "closer_to_own_start": 1.0,
+    "median_from_own_start_A": 1.7103164395847814,
+    "median_from_other_start_A": 3.396265637271954,
+    "first_frame_from_own_A": 1.0923375270098556,
+    "last_frame_from_own_A": 2.1282583085178497
+   },
+   "closed_r1": {
+    "closer_to_own_start": 1.0,
+    "median_from_own_start_A": 1.3866510209523994,
+    "median_from_other_start_A": 3.631038010778642,
+    "first_frame_from_own_A": 1.418781651102236,
+    "last_frame_from_own_A": 1.2438705226560554
+   },
+   "closed_r2": {
+    "closer_to_own_start": 1.0,
+    "median_from_own_start_A": 1.3377288252976238,
+    "median_from_other_start_A": 3.778717195627958,
+    "first_frame_from_own_A": 1.1189607367933052,
+    "last_frame_from_own_A": 1.417014126811051
+   },
+   "closed_r3": {
+    "closer_to_own_start": 0.52,
+    "median_from_own_start_A": 2.1163939817107176,
+    "median_from_other_start_A": 2.3903110673228776,
+    "first_frame_from_own_A": 1.364076696600274,
+    "last_frame_from_own_A": 2.7852732235768016
+   }
+  },
+  "verdicts": {
+   "open": "pass",
+   "closed": "pass"
+  },
+  "thresholds": {
+   "own": 0.9,
+   "gap": 1.25,
+   "start": 0.5,
+   "trim_residues_each_end": 5
+  },
+  "omega_312_313_deg": {
+   "open": {
+    "start": 174.8092041015625,
+    "frames_median": 169.83932495117188,
+    "frames_min": -179.38694763183594,
+    "frames_max": 179.95913696289062
+   },
+   "closed": {
+    "start": 99.94346618652344,
+    "frames_median": -8.88753890991211,
+    "frames_min": -34.07627868652344,
+    "frames_max": 20.776411056518555
+   }
+  },
+  "maltose_site": {
+   "site_residues": 16,
+   "site_cutoff_A": 4.5,
+   "start_distance_A": 1.0679040500816095,
+   "replicas": {
+    "r1": {
+     "median_A": 1.2099624501467328,
+     "max_A": 2.0373143531145628,
+     "min_A": 0.4865769805499939,
+     "median_minus_start_A": 0.14205840006512327
+    },
+    "r2": {
+     "median_A": 1.1593669132840803,
+     "max_A": 2.257845983379176,
+     "min_A": 0.5084599875323194,
+     "median_minus_start_A": 0.09146286320247077
+    },
+    "r3": {
+     "median_A": 1.8455464693153583,
+     "max_A": 2.815507003515725,
+     "min_A": 0.7088749980026767,
+     "median_minus_start_A": 0.7776424192337488
+    }
+   },
+   "within_2A_of_start_in_every_replica": true
+  }
+ },
+ "not_shown": [
+  "that a state that stayed apart for 0.2 ns would for longer",
+  "anything about the open-closed transition",
+  "that the maltose pose or its binding is right"
+ ]
+}

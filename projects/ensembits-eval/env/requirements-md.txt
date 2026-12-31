@@ -1,0 +1,12 @@
+# Experiments 12 and 12b (folders 12-adk-explicit-validation and 13-adk-1ake-largebox): what the MD scripts import. The two experiments share
+# one set of pins on purpose -- 12b's frames are merged with experiment 12's, so a different OpenMM would be a settings change. Two places use
+# them, with the same openmm pin.
+#   * here, on a CPU: experiments/12-adk-explicit-validation/build_systems.py and experiments/13-adk-1ake-largebox/build_systems.py,
+#     physics_parity.py, local_benchmark.py and clearance_monitor_test.py, run with the platform's interpreter .venvs/openmm
+#     (openmm 8.6.1, pdbfixer 1.11.0, numpy 2.4.6 as installed there on 2026-12-26; nothing is installed from this file into any local environment).
+#   * on the rented GPU: experiments/12-adk-explicit-validation/aws/user_data.sh and experiments/13-adk-1ake-largebox/aws/user_data.sh build
+#     /opt/md from the two lines marked (instance).
+# The CUDA wheel is OpenMM-CUDA-12 8.6.1, which `openmm[cuda12]` pulls in with the nvidia-* runtime packages it needs (PyPI, checked 2026-12-26).
+openmm==8.6.1            # (instance: openmm[cuda12]==8.6.1)
+numpy==2.4.6             # (instance)
+pdbfixer==1.11.0         # local only

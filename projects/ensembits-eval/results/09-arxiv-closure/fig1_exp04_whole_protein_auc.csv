@@ -1,0 +1,13 @@
+group,measure,n_movers,n_controls,auc,ci_low,ci_high
+X-ray,flip,32,35,0.86429,0.76607,0.94109
+X-ray,latent,32,35,0.91518,0.84105,0.97232
+X-ray,codeword,32,35,0.90089,0.81605,0.96607
+X-ray,descriptor,32,35,0.9125,0.83929,0.96696
+X-ray,jaccard,32,35,0.98214,0.95179,1.0
+X-ray,rmsd,32,35,0.99375,0.97857,1.0
+cryo-EM,flip,13,12,0.86538,0.67949,1.0
+cryo-EM,latent,13,12,0.9359,0.82051,1.0
+cryo-EM,codeword,13,12,0.91667,0.78205,1.0
+cryo-EM,descriptor,13,12,0.89103,0.73718,0.99359
+cryo-EM,jaccard,13,12,0.98077,0.92308,1.0
+cryo-EM,rmsd,13,12,0.98718,0.94231,1.0

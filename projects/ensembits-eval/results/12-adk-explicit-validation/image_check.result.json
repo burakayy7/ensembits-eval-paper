@@ -1,0 +1,888 @@
+{
+ "experiment": "12-adk-explicit-validation",
+ "stage": "image_check (not registered; run after the scores)",
+ "ensembles": [],
+ "no_frames_because": "the frames came from a GPU instance on AWS, not from the platform's openmm.sample; their hashes are in data_frozen.json and results/12-adk-explicit-validation/extract_report.json",
+ "cutoff_nm": 1.0,
+ "atoms": "protein heavy atoms, dataset XTC (no solvent), whole molecules as written",
+ "images": "26 first-neighbour lattice shifts of each frame's own box",
+ "verified_against_124_shifts": true,
+ "replicas": {
+  "4AKE_r1": {
+   "replica": "4AKE_r1",
+   "frames_checked": 7000,
+   "lattice_vector_mean_nm": 8.09,
+   "min_nm": 1.357,
+   "min_at_ns": 10.3,
+   "first_frame_within_cutoff_ns": null,
+   "first_frame_nearer_other_crystal_ns": null,
+   "share_within_cutoff_in_frames_nearer_other_crystal": null,
+   "windows": {
+    "H0.2": {
+     "frames": 20,
+     "min_nm": 2.225,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H10": {
+     "frames": 1000,
+     "min_nm": 1.361,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H25": {
+     "frames": 2500,
+     "min_nm": 1.357,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H70": {
+     "frames": 7000,
+     "min_nm": 1.357,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B1": {
+     "frames": 1000,
+     "min_nm": 1.361,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B2": {
+     "frames": 1000,
+     "min_nm": 1.357,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B3": {
+     "frames": 1000,
+     "min_nm": 1.62,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B4": {
+     "frames": 1000,
+     "min_nm": 1.56,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B5": {
+     "frames": 1000,
+     "min_nm": 1.62,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B6": {
+     "frames": 1000,
+     "min_nm": 1.757,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B7": {
+     "frames": 1000,
+     "min_nm": 1.89,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    }
+   },
+   "frames_given_to_the_tokenizer": {
+    "H0.2": {
+     "P1": {
+      "frames": [
+       10
+      ],
+      "min_nm": 2.409
+     },
+     "P5": {
+      "frames": [
+       0,
+       5,
+       10,
+       14,
+       19
+      ],
+      "min_nm": 2.409
+     },
+     "P10": {
+      "frames": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       11,
+       13,
+       15,
+       17,
+       19
+      ],
+      "min_nm": 2.225
+     }
+    },
+    "H10": {
+     "P1": {
+      "frames": [
+       500
+      ],
+      "min_nm": 1.905
+     },
+     "P5": {
+      "frames": [
+       0,
+       250,
+       500,
+       749,
+       999
+      ],
+      "min_nm": 1.597
+     },
+     "P10": {
+      "frames": [
+       0,
+       111,
+       222,
+       333,
+       444,
+       555,
+       666,
+       777,
+       888,
+       999
+      ],
+      "min_nm": 1.527
+     }
+    }
+   }
+  },
+  "4AKE_r2": {
+   "replica": "4AKE_r2",
+   "frames_checked": 7000,
+   "lattice_vector_mean_nm": 8.091,
+   "min_nm": 1.229,
+   "min_at_ns": 19.67,
+   "first_frame_within_cutoff_ns": null,
+   "first_frame_nearer_other_crystal_ns": 47.43,
+   "share_within_cutoff_in_frames_nearer_other_crystal": 0.0,
+   "windows": {
+    "H0.2": {
+     "frames": 20,
+     "min_nm": 2.433,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H10": {
+     "frames": 1000,
+     "min_nm": 1.578,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H25": {
+     "frames": 2500,
+     "min_nm": 1.229,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H70": {
+     "frames": 7000,
+     "min_nm": 1.229,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B1": {
+     "frames": 1000,
+     "min_nm": 1.578,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B2": {
+     "frames": 1000,
+     "min_nm": 1.229,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B3": {
+     "frames": 1000,
+     "min_nm": 1.475,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B4": {
+     "frames": 1000,
+     "min_nm": 1.418,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B5": {
+     "frames": 1000,
+     "min_nm": 1.645,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B6": {
+     "frames": 1000,
+     "min_nm": 1.327,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B7": {
+     "frames": 1000,
+     "min_nm": 1.397,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    }
+   },
+   "frames_given_to_the_tokenizer": {
+    "H0.2": {
+     "P1": {
+      "frames": [
+       10
+      ],
+      "min_nm": 2.595
+     },
+     "P5": {
+      "frames": [
+       0,
+       5,
+       10,
+       14,
+       19
+      ],
+      "min_nm": 2.447
+     },
+     "P10": {
+      "frames": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       11,
+       13,
+       15,
+       17,
+       19
+      ],
+      "min_nm": 2.433
+     }
+    },
+    "H10": {
+     "P1": {
+      "frames": [
+       500
+      ],
+      "min_nm": 1.857
+     },
+     "P5": {
+      "frames": [
+       0,
+       250,
+       500,
+       749,
+       999
+      ],
+      "min_nm": 1.857
+     },
+     "P10": {
+      "frames": [
+       0,
+       111,
+       222,
+       333,
+       444,
+       555,
+       666,
+       777,
+       888,
+       999
+      ],
+      "min_nm": 1.674
+     }
+    }
+   }
+  },
+  "4AKE_r3": {
+   "replica": "4AKE_r3",
+   "frames_checked": 7000,
+   "lattice_vector_mean_nm": 8.091,
+   "min_nm": 1.453,
+   "min_at_ns": 59.19,
+   "first_frame_within_cutoff_ns": null,
+   "first_frame_nearer_other_crystal_ns": null,
+   "share_within_cutoff_in_frames_nearer_other_crystal": null,
+   "windows": {
+    "H0.2": {
+     "frames": 20,
+     "min_nm": 2.156,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H10": {
+     "frames": 1000,
+     "min_nm": 1.571,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H25": {
+     "frames": 2500,
+     "min_nm": 1.468,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H70": {
+     "frames": 7000,
+     "min_nm": 1.453,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B1": {
+     "frames": 1000,
+     "min_nm": 1.571,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B2": {
+     "frames": 1000,
+     "min_nm": 1.58,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B3": {
+     "frames": 1000,
+     "min_nm": 1.468,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B4": {
+     "frames": 1000,
+     "min_nm": 1.684,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B5": {
+     "frames": 1000,
+     "min_nm": 1.628,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B6": {
+     "frames": 1000,
+     "min_nm": 1.453,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B7": {
+     "frames": 1000,
+     "min_nm": 1.547,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    }
+   },
+   "frames_given_to_the_tokenizer": {
+    "H0.2": {
+     "P1": {
+      "frames": [
+       10
+      ],
+      "min_nm": 2.21
+     },
+     "P5": {
+      "frames": [
+       0,
+       5,
+       10,
+       14,
+       19
+      ],
+      "min_nm": 2.156
+     },
+     "P10": {
+      "frames": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       11,
+       13,
+       15,
+       17,
+       19
+      ],
+      "min_nm": 2.181
+     }
+    },
+    "H10": {
+     "P1": {
+      "frames": [
+       500
+      ],
+      "min_nm": 1.969
+     },
+     "P5": {
+      "frames": [
+       0,
+       250,
+       500,
+       749,
+       999
+      ],
+      "min_nm": 1.969
+     },
+     "P10": {
+      "frames": [
+       0,
+       111,
+       222,
+       333,
+       444,
+       555,
+       666,
+       777,
+       888,
+       999
+      ],
+      "min_nm": 1.864
+     }
+    }
+   }
+  },
+  "1AKE_r1": {
+   "replica": "1AKE_r1",
+   "frames_checked": 7000,
+   "lattice_vector_mean_nm": 6.546,
+   "min_nm": 0.253,
+   "min_at_ns": 56.4,
+   "first_frame_within_cutoff_ns": 4.97,
+   "first_frame_nearer_other_crystal_ns": 8.91,
+   "share_within_cutoff_in_frames_nearer_other_crystal": 0.617,
+   "windows": {
+    "H0.2": {
+     "frames": 20,
+     "min_nm": 1.24,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H10": {
+     "frames": 1000,
+     "min_nm": 0.718,
+     "frames_within_cutoff": 82,
+     "share_within_cutoff": 0.082
+    },
+    "H25": {
+     "frames": 2500,
+     "min_nm": 0.552,
+     "frames_within_cutoff": 573,
+     "share_within_cutoff": 0.229
+    },
+    "H70": {
+     "frames": 7000,
+     "min_nm": 0.253,
+     "frames_within_cutoff": 2956,
+     "share_within_cutoff": 0.422
+    },
+    "B1": {
+     "frames": 1000,
+     "min_nm": 0.718,
+     "frames_within_cutoff": 82,
+     "share_within_cutoff": 0.082
+    },
+    "B2": {
+     "frames": 1000,
+     "min_nm": 0.552,
+     "frames_within_cutoff": 374,
+     "share_within_cutoff": 0.374
+    },
+    "B3": {
+     "frames": 1000,
+     "min_nm": 0.588,
+     "frames_within_cutoff": 118,
+     "share_within_cutoff": 0.118
+    },
+    "B4": {
+     "frames": 1000,
+     "min_nm": 0.571,
+     "frames_within_cutoff": 160,
+     "share_within_cutoff": 0.16
+    },
+    "B5": {
+     "frames": 1000,
+     "min_nm": 0.257,
+     "frames_within_cutoff": 989,
+     "share_within_cutoff": 0.989
+    },
+    "B6": {
+     "frames": 1000,
+     "min_nm": 0.253,
+     "frames_within_cutoff": 891,
+     "share_within_cutoff": 0.891
+    },
+    "B7": {
+     "frames": 1000,
+     "min_nm": 0.315,
+     "frames_within_cutoff": 342,
+     "share_within_cutoff": 0.342
+    }
+   },
+   "frames_given_to_the_tokenizer": {
+    "H0.2": {
+     "P1": {
+      "frames": [
+       10
+      ],
+      "min_nm": 1.406
+     },
+     "P5": {
+      "frames": [
+       0,
+       5,
+       10,
+       14,
+       19
+      ],
+      "min_nm": 1.358
+     },
+     "P10": {
+      "frames": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       11,
+       13,
+       15,
+       17,
+       19
+      ],
+      "min_nm": 1.24
+     }
+    },
+    "H10": {
+     "P1": {
+      "frames": [
+       500
+      ],
+      "min_nm": 1.06
+     },
+     "P5": {
+      "frames": [
+       0,
+       250,
+       500,
+       749,
+       999
+      ],
+      "min_nm": 1.06
+     },
+     "P10": {
+      "frames": [
+       0,
+       111,
+       222,
+       333,
+       444,
+       555,
+       666,
+       777,
+       888,
+       999
+      ],
+      "min_nm": 0.976
+     }
+    }
+   }
+  },
+  "1AKE_r2": {
+   "replica": "1AKE_r2",
+   "frames_checked": 7000,
+   "lattice_vector_mean_nm": 6.545,
+   "min_nm": 0.633,
+   "min_at_ns": 48.72,
+   "first_frame_within_cutoff_ns": 15.13,
+   "first_frame_nearer_other_crystal_ns": 35.97,
+   "share_within_cutoff_in_frames_nearer_other_crystal": 0.026,
+   "windows": {
+    "H0.2": {
+     "frames": 20,
+     "min_nm": 1.284,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H10": {
+     "frames": 1000,
+     "min_nm": 1.051,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H25": {
+     "frames": 2500,
+     "min_nm": 0.805,
+     "frames_within_cutoff": 14,
+     "share_within_cutoff": 0.006
+    },
+    "H70": {
+     "frames": 7000,
+     "min_nm": 0.633,
+     "frames_within_cutoff": 125,
+     "share_within_cutoff": 0.018
+    },
+    "B1": {
+     "frames": 1000,
+     "min_nm": 1.051,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B2": {
+     "frames": 1000,
+     "min_nm": 0.805,
+     "frames_within_cutoff": 11,
+     "share_within_cutoff": 0.011
+    },
+    "B3": {
+     "frames": 1000,
+     "min_nm": 0.715,
+     "frames_within_cutoff": 11,
+     "share_within_cutoff": 0.011
+    },
+    "B4": {
+     "frames": 1000,
+     "min_nm": 0.8,
+     "frames_within_cutoff": 30,
+     "share_within_cutoff": 0.03
+    },
+    "B5": {
+     "frames": 1000,
+     "min_nm": 0.633,
+     "frames_within_cutoff": 61,
+     "share_within_cutoff": 0.061
+    },
+    "B6": {
+     "frames": 1000,
+     "min_nm": 0.882,
+     "frames_within_cutoff": 6,
+     "share_within_cutoff": 0.006
+    },
+    "B7": {
+     "frames": 1000,
+     "min_nm": 0.916,
+     "frames_within_cutoff": 6,
+     "share_within_cutoff": 0.006
+    }
+   },
+   "frames_given_to_the_tokenizer": {
+    "H0.2": {
+     "P1": {
+      "frames": [
+       10
+      ],
+      "min_nm": 1.455
+     },
+     "P5": {
+      "frames": [
+       0,
+       5,
+       10,
+       14,
+       19
+      ],
+      "min_nm": 1.284
+     },
+     "P10": {
+      "frames": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       11,
+       13,
+       15,
+       17,
+       19
+      ],
+      "min_nm": 1.284
+     }
+    },
+    "H10": {
+     "P1": {
+      "frames": [
+       500
+      ],
+      "min_nm": 1.685
+     },
+     "P5": {
+      "frames": [
+       0,
+       250,
+       500,
+       749,
+       999
+      ],
+      "min_nm": 1.284
+     },
+     "P10": {
+      "frames": [
+       0,
+       111,
+       222,
+       333,
+       444,
+       555,
+       666,
+       777,
+       888,
+       999
+      ],
+      "min_nm": 1.284
+     }
+    }
+   }
+  },
+  "1AKE_r3": {
+   "replica": "1AKE_r3",
+   "frames_checked": 7000,
+   "lattice_vector_mean_nm": 6.546,
+   "min_nm": 0.264,
+   "min_at_ns": 33.4,
+   "first_frame_within_cutoff_ns": 13.37,
+   "first_frame_nearer_other_crystal_ns": 15.3,
+   "share_within_cutoff_in_frames_nearer_other_crystal": 0.356,
+   "windows": {
+    "H0.2": {
+     "frames": 20,
+     "min_nm": 1.296,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H10": {
+     "frames": 1000,
+     "min_nm": 1.147,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "H25": {
+     "frames": 2500,
+     "min_nm": 0.399,
+     "frames_within_cutoff": 351,
+     "share_within_cutoff": 0.14
+    },
+    "H70": {
+     "frames": 7000,
+     "min_nm": 0.264,
+     "frames_within_cutoff": 1909,
+     "share_within_cutoff": 0.273
+    },
+    "B1": {
+     "frames": 1000,
+     "min_nm": 1.147,
+     "frames_within_cutoff": 0,
+     "share_within_cutoff": 0.0
+    },
+    "B2": {
+     "frames": 1000,
+     "min_nm": 0.573,
+     "frames_within_cutoff": 124,
+     "share_within_cutoff": 0.124
+    },
+    "B3": {
+     "frames": 1000,
+     "min_nm": 0.399,
+     "frames_within_cutoff": 542,
+     "share_within_cutoff": 0.542
+    },
+    "B4": {
+     "frames": 1000,
+     "min_nm": 0.264,
+     "frames_within_cutoff": 637,
+     "share_within_cutoff": 0.637
+    },
+    "B5": {
+     "frames": 1000,
+     "min_nm": 0.408,
+     "frames_within_cutoff": 294,
+     "share_within_cutoff": 0.294
+    },
+    "B6": {
+     "frames": 1000,
+     "min_nm": 0.68,
+     "frames_within_cutoff": 179,
+     "share_within_cutoff": 0.179
+    },
+    "B7": {
+     "frames": 1000,
+     "min_nm": 0.646,
+     "frames_within_cutoff": 133,
+     "share_within_cutoff": 0.133
+    }
+   },
+   "frames_given_to_the_tokenizer": {
+    "H0.2": {
+     "P1": {
+      "frames": [
+       10
+      ],
+      "min_nm": 1.471
+     },
+     "P5": {
+      "frames": [
+       0,
+       5,
+       10,
+       14,
+       19
+      ],
+      "min_nm": 1.388
+     },
+     "P10": {
+      "frames": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       11,
+       13,
+       15,
+       17,
+       19
+      ],
+      "min_nm": 1.388
+     }
+    },
+    "H10": {
+     "P1": {
+      "frames": [
+       500
+      ],
+      "min_nm": 1.709
+     },
+     "P5": {
+      "frames": [
+       0,
+       250,
+       500,
+       749,
+       999
+      ],
+      "min_nm": 1.388
+     },
+     "P10": {
+      "frames": [
+       0,
+       111,
+       222,
+       333,
+       444,
+       555,
+       666,
+       777,
+       888,
+       999
+      ],
+      "min_nm": 1.265
+     }
+    }
+   }
+  }
+ }
+}

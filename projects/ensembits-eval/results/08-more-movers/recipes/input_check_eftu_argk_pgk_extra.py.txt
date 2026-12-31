@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+import json, math, os
+ROOT = "/Users/burakayyorgun/Documents/gitclones/simulations"
+rec = json.load(open(ROOT + "/projects/ensembits-eval/experiments/08-more-movers/structures.json"))
+ORIG = ROOT + "/projects/ensembits-eval/data/04-single-chain-hinge/{e}/{e}.pdb"
+
+
+def rd(p):
+    return [l.rstrip("\n") for l in open(p)]
+
+
+def xyz(l):
+    return (float(l[30:38]), float(l[38:46]), float(l[46:54]))
+
+
+def dist(a, b):
+    return math.sqrt(sum((p - q) ** 2 for p, q in zip(a, b)))
+
+
+clean_atoms = {}
+for key in ("eftu", "argk", "pgk"):
+    for st in ("open", "closed"):
+        s = rec[key]["states"][st]
+        cl = rd(os.path.join(ROOT, s["input"]))
+        ol = rd(ORIG.format(e=s["entry"]))
+        print(f"== {key} {st} {s['entry']}")
+        catoms = [l for l in cl if l.startswith("ATOM")]
+        clean_atoms[(key, st)] = catoms
+        # line widths
+        widths = sorted(set(len(l) for l in catoms))
+        print(f"  ATOM line widths {widths}; TER line {[l for l in cl if l.startswith('TER')]}; END line {[l for l in cl if l.startswith('END')]}")
+        # original atoms of chain, by first occurrence per (num, name)
+        oat = [l for l in ol if l.startswith("ATOM") and l[21] == s["chain"]]
+        first = {}
+        allalt = {}
+        for l in oat:
+            k = (int(l[22:26]), l[26], l[12:16])
+            first.setdefault(k, l)
+            allalt.setdefault(k, []).append(l)
+        # strict textual comparison: clean line vs original line, ignoring altloc (col16), chain (col21), occupancy (54:60)
+        ndiff_text = 0
+        ndiff_serial = 0
+        ex = []
+        for l in catoms:
+            k = (int(l[22:26]), l[26], l[12:16])
+            o = first.get(k)
+            if o is None:
+                ndiff_text += 1
+                continue
+            a = l[:16] + l[17:21] + l[22:54] + l[60:]
+            b = o[:16] + o[17:21] + o[22:54] + o[60:]
+            if a.rstrip() != b.rstrip():
+                ndiff_text += 1
+                if len(ex) < 3:
+                    ex.append((l, o))
+            if l[6:11] != o[6:11]:
+                ndiff_serial += 1
+        print(f"  clean ATOM lines differing from the original's first-altloc line other than altloc/chain/occupancy columns: {ndiff_text}; serial differs from original: {ndiff_serial}; examples {ex}")
+        # altloc analysis for kept residues
+        kept_nums = set(int(l[22:26]) for l in catoms)
+        nalt_atoms = 0
+        first_is_A = 0
+        notA = []
+        used_other = 0
+        for k, ls in allalt.items():
+            if k[0] not in kept_nums:
+                continue
+            alts = [x[16] for x in ls]
+            if any(a != " " for a in alts):
+                nalt_atoms += 1
+                if alts[0] == "A":
+                    first_is_A += 1
+                else:
+                    notA.append((k, alts))
+        # for atoms with several altlocs: check clean coords = A coords and differ from B/C coords
+        alt_same_as_B = 0
+        alt_atoms_checked = 0
+        cmap = {(int(l[22:26]), l[26], l[12:16]): l for l in catoms}
+        for k, ls in allalt.items():
+            if k in cmap and len(ls) > 1:
+                alt_atoms_checked += 1
+                cxyz = xyz(cmap[k])
+                ax = [l for l in ls if l[16] == "A"]
+                if not ax or dist(cxyz, xyz(ax[0])) > 0.001:
+                    print("   !! clean coords != altloc A for", k)
+                for l in ls[1:]:
+                    if dist(cxyz, xyz(l)) < 0.001:
+                        alt_same_as_B += 1
+        print(f"  kept-residue atoms with altloc records in original: {nalt_atoms} (first record is 'A' in {first_is_A}; others: {notA[:3]}); atoms with >1 altloc record checked against clean: {alt_atoms_checked}; clean coords coinciding with a later-altloc record: {alt_same_as_B}")
+        # residues with altloc in original (count) and residue numbers
+        altres = sorted(set(k[0] for k, ls in allalt.items() if k[0] in kept_nums and any(x[16] != ' ' for x in ls)))
+        print(f"  kept residues having any altloc atom in original: {len(altres)}: {altres[:40]}")
+        # occupancy of the A conformers in the original (what was set to 1.00)
+        lowocc = sorted(set(int(first[k][22:26]) for k in first if k[0] in kept_nums and float(first[k][54:60]) < 0.99))
+        print(f"  kept residues whose first-altloc atoms have original occupancy < 0.99: {len(lowocc)}; min original occ among kept first-altloc atoms: {min(float(first[k][54:60]) for k in first if k[0] in kept_nums):.2f}")
+        # SEQRES header numRes
+        sq = [l for l in cl if l.startswith("SEQRES")]
+        numres = set(l[13:17].strip() for l in sq)
+        names = [n for l in sq for n in l[19:70].split()]
+        sernums = [int(l[7:10]) for l in sq]
+        print(f"  SEQRES numRes field {numres}, names counted {len(names)}, line numbers 1..{len(sq)} sequential {sernums == list(range(1, len(sq)+1))}, chain ids {set(l[11] for l in sq)}")
+        # intra-residue and cis peptide listing
+        res = {}
+        order = []
+        for l in catoms:
+            n = int(l[22:26])
+            if n not in res:
+                res[n] = {}
+                order.append(n)
+            res[n][l[12:16].strip()] = xyz(l)
+        names_r = {int(l[22:26]): l[17:20] for l in catoms}
+        cis = []
+        import itertools
+        for i in range(len(order) - 1):
+            a, b = order[i], order[i + 1]
+            if b == a + 1:
+                d = dist(res[a]["CA"], res[b]["CA"])
+                if d < 3.3:
+                    cis.append((a, names_r[a], b, names_r[b], round(d, 2)))
+        print(f"  non-gap neighbour pairs with CA-CA < 3.3 A (cis peptides): {cis}")
+        # intra-residue bond sanity
+        bad = []
+        for n in order:
+            r = res[n]
+            for p, q, lo, hi in (("N", "CA", 1.40, 1.55), ("CA", "C", 1.47, 1.60), ("C", "O", 1.17, 1.30)):
+                d = dist(r[p], r[q])
+                if not (lo <= d <= hi):
+                    bad.append((n, names_r[n], p, q, round(d, 3)))
+        print(f"  backbone N-CA / CA-C / C-O lengths outside ({'1.40-1.55, 1.47-1.60, 1.17-1.30'}): {bad}")
+        # intra-residue atom pairs < 1.0
+        intra = []
+        for n in order:
+            items = list(res[n].items())
+            for i in range(len(items)):
+                for j in range(i + 1, len(items)):
+                    if dist(items[i][1], items[j][1]) < 1.0:
+                        intra.append((n, items[i][0], items[j][0]))
+        print(f"  intra-residue heavy-atom pairs < 1.0 A: {intra}")
+        # OXT residue
+        print(f"  OXT residues: {[n for n in order if 'OXT' in res[n]]}")
+        # last atoms
+        print(f"  first ATOM line: {catoms[0]}")
+        print(f"  last ATOM line:  {catoms[-1]}")
+
+# per-residue atom-name set difference between states
+print("== atom-name differences between open and closed, by residue index")
+for key in ("eftu", "argk", "pgk"):
+    def table(st):
+        t = []
+        for l in clean_atoms[(key, st)]:
+            n = int(l[22:26])
+            if not t or t[-1][0] != n:
+                t.append([n, l[17:20], []])
+            t[-1][2].append(l[12:16].strip())
+        return t
+    to, tc = table("open"), table("closed")
+    diffs = []
+    for i, (a, b) in enumerate(zip(to, tc)):
+        if a[1] != b[1] or sorted(a[2]) != sorted(b[2]):
+            diffs.append((i, a[0], a[1], b[0], b[1], sorted(set(a[2]) ^ set(b[2]))))
+    print(f"  {key}: residues {len(to)} vs {len(tc)}; residues with differing atom-name sets: {diffs}")

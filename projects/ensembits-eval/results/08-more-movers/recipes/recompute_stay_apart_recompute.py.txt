@@ -1,0 +1,232 @@
+"""Independent recomputation of the 'stayed apart' criteria C1/C2.
+
+Nothing is imported from the simulations repository. mdtraj is used only to
+read PDB/DCD coordinates; all superposition and RMSD arithmetic is local.
+"""
+import itertools
+import json
+import os
+import sys
+
+import numpy as np
+import mdtraj as md
+
+ROOT = "/Users/burakayyorgun/Documents/gitclones/simulations"
+STRUCTURES = os.path.join(
+    ROOT, "projects/ensembits-eval/experiments/08-more-movers/structures.json"
+)
+
+PROTEINS = {
+    "livbp": {
+        "open": ("data/runs/run_0128_livbp_open_sample",
+                 "data/inputs/ensembits-eval-05/livbp_open.pdb"),
+        "closed": ("data/runs/run_0129_livbp_closed_sample",
+                   "data/inputs/ensembits-eval-05/livbp_closed.pdb"),
+    },
+    "eftu": {
+        "open": ("data/runs/run_0130_eftu_open_sample",
+                 "data/inputs/ensembits-eval-08/eftu_open.pdb"),
+        "closed": ("data/runs/run_0131_eftu_closed_sample",
+                   "data/inputs/ensembits-eval-08/eftu_closed.pdb"),
+    },
+    "argk": {
+        "open": ("data/runs/run_0132_argk_open_sample",
+                 "data/inputs/ensembits-eval-08/argk_open.pdb"),
+        "closed": ("data/runs/run_0133_argk_closed_sample",
+                   "data/inputs/ensembits-eval-08/argk_closed.pdb"),
+    },
+}
+
+REPLICAS = ["r1", "r2", "r3"]
+C2_IDX = list(range(0, 100, 11))  # 0, 11, ..., 99
+DROP = 5
+NM_TO_A = 10.0
+
+log_lines = []
+
+
+def log(msg):
+    print(msg)
+    log_lines.append(str(msg))
+
+
+def ca_indices(top, numbers, label):
+    """CA atom indices for the given resSeq numbers, in the given order."""
+    by_resseq = {}
+    for atom in top.atoms:
+        if atom.name == "CA" and atom.element.symbol == "C":
+            key = atom.residue.resSeq
+            if key in by_resseq:
+                raise SystemExit(
+                    f"{label}: duplicate CA for resSeq {key} "
+                    f"(chains={[a.residue.chain.index for a in top.atoms if a.name=='CA' and a.residue.resSeq==key]})"
+                )
+            by_resseq[key] = atom.index
+    missing = [n for n in numbers if n not in by_resseq]
+    if missing:
+        raise SystemExit(f"{label}: missing CA for resSeq {missing[:10]} ({len(missing)} total)")
+    idx = np.array([by_resseq[n] for n in numbers], dtype=int)
+    # verify the selection really carries the requested residue numbers, in order
+    got = [top.atom(int(i)).residue.resSeq for i in idx]
+    assert got == list(numbers), f"{label}: resSeq order mismatch"
+    return idx
+
+
+def kabsch_rmsd(P, Q):
+    """RMSD of P onto Q after one optimal rigid superposition (no reflection)."""
+    P = np.asarray(P, dtype=np.float64)
+    Q = np.asarray(Q, dtype=np.float64)
+    Pc = P - P.mean(axis=0)
+    Qc = Q - Q.mean(axis=0)
+    H = Pc.T @ Qc
+    U, S, Vt = np.linalg.svd(H)
+    d = np.sign(np.linalg.det(Vt.T @ U.T))
+    D = np.diag([1.0, 1.0, d])
+    R = Vt.T @ D @ U.T
+    Prot = (R @ Pc.T).T
+    diff = Prot - Qc
+    return float(np.sqrt((diff ** 2).sum() / P.shape[0]))
+
+
+def rmsd_to_ref(frames, ref):
+    """frames: (n, L-10, 3); ref: (L-10, 3). Returns (n,) RMSDs."""
+    return np.array([kabsch_rmsd(frames[i], ref) for i in range(frames.shape[0])])
+
+
+def main():
+    structures = json.load(open(STRUCTURES))
+    out = {}
+
+    for prot, states in PROTEINS.items():
+        log(f"\n{'='*70}\n== {prot}")
+        numbers_open = structures[prot]["states"]["open"]["numbers"]
+        numbers_closed = structures[prot]["states"]["closed"]["numbers"]
+        assert numbers_open == numbers_closed, f"{prot}: state residue numbers differ"
+        numbers = list(numbers_open)
+        L = len(numbers)
+        keep = slice(DROP, L - DROP)
+        log(f"   L = {L} kept residues; fitted/measured on {L - 2*DROP} "
+            f"(resSeq {numbers[DROP]}..{numbers[L-DROP-1]})")
+
+        ca = {}        # state -> (frames, L-10, 3) per replica, in Angstrom
+        starts = {}    # state -> (L-10, 3)
+        for state, (rundir, startpdb) in states.items():
+            top_path = os.path.join(ROOT, rundir, "out", "topology.pdb")
+            top_pdb = md.load_pdb(top_path)
+            top = top_pdb.topology
+            start = md.load_pdb(os.path.join(ROOT, startpdb))
+
+            # residue numbers present in the start file
+            start_nums = sorted({r.resSeq for r in start.topology.residues})
+            assert start_nums == sorted(numbers), (
+                f"{prot}/{state}: start-file resSeq set != structures.json numbers "
+                f"({len(start_nums)} vs {len(numbers)})"
+            )
+            top_nums = sorted({r.resSeq for r in top.residues})
+            built = sorted(set(top_nums) - set(numbers))
+            log(f"   {state}: topology {top.n_atoms} atoms, {top.n_residues} residues; "
+                f"start {start.n_atoms} atoms, {start.topology.n_residues} residues; "
+                f"topology-only resSeq: {len(built)}")
+
+            idx_top = ca_indices(top, numbers, f"{prot}/{state}/topology")
+            idx_start = ca_indices(start.topology, numbers, f"{prot}/{state}/start")
+            starts[state] = start.xyz[0][idx_start][keep] * NM_TO_A
+
+            ca[state] = {}
+            for rep in REPLICAS:
+                dcd = os.path.join(ROOT, rundir, "out", f"ensemble_{rep}.dcd")
+                traj = md.load_dcd(dcd, top=top_path)
+                assert traj.n_frames == 100, f"{prot}/{state}/{rep}: {traj.n_frames} frames"
+                assert traj.n_atoms == top.n_atoms, (
+                    f"{prot}/{state}/{rep}: {traj.n_atoms} atoms != topology {top.n_atoms}"
+                )
+                ca[state][rep] = traj.xyz[:, idx_top, :][:, keep, :] * NM_TO_A
+                log(f"      {rep}: {traj.n_frames} frames, {traj.n_atoms} atoms OK")
+
+        start_rmsd = kabsch_rmsd(starts["open"], starts["closed"])
+        log(f"   RMSD(open start, closed start) = {start_rmsd:.4f} A")
+
+        # ---- C1 ----
+        shares = {}
+        detail = {}
+        for state in ("open", "closed"):
+            other = "closed" if state == "open" else "open"
+            for rep in REPLICAS:
+                F = ca[state][rep]
+                d_own = rmsd_to_ref(F, starts[state])
+                d_other = rmsd_to_ref(F, starts[other])
+                share = float((d_own < d_other).mean())
+                shares[f"{state}_{rep}"] = share
+                detail[f"{state}_{rep}"] = (d_own, d_other)
+                log(f"   C1 {state}/{rep}: closer_to_own = {share:.3f}  "
+                    f"median d_own={np.median(d_own):.3f} d_other={np.median(d_other):.3f}")
+        c1_min = min(shares.values())
+        c1 = c1_min >= 0.90
+        log(f"   C1 min = {c1_min:.3f} -> C1 {'HOLDS' if c1 else 'FAILS'}")
+
+        # ---- C2 ----
+        sub = {s: {r: ca[s][r][C2_IDX] for r in REPLICAS} for s in ("open", "closed")}
+        between = []
+        for ro in REPLICAS:
+            for rc in REPLICAS:
+                A, B = sub["open"][ro], sub["closed"][rc]
+                for i in range(len(C2_IDX)):
+                    for j in range(len(C2_IDX)):
+                        between.append(kabsch_rmsd(A[i], B[j]))
+        within = []
+        for state in ("open", "closed"):
+            for ra, rb in itertools.combinations(REPLICAS, 2):
+                A, B = sub[state][ra], sub[state][rb]
+                for i in range(len(C2_IDX)):
+                    for j in range(len(C2_IDX)):
+                        within.append(kabsch_rmsd(A[i], B[j]))
+        between = np.array(between)
+        within = np.array(within)
+        assert between.size == 900, between.size
+        assert within.size == 600, within.size
+        mb, mw = float(np.median(between)), float(np.median(within))
+        ratio = mb / mw
+        ratio_start = mb / start_rmsd
+        c2a = mb >= 1.25 * mw
+        c2b = mb >= 0.5 * start_rmsd
+        c2 = c2a and c2b
+        log(f"   C2: between n={between.size} median={mb:.4f}; within n={within.size} median={mw:.4f}")
+        log(f"   C2: ratio between/within = {ratio:.4f} (need >= 1.25) -> {c2a}")
+        log(f"   C2: between/start_rmsd   = {ratio_start:.4f} (need >= 0.5) -> {c2b}")
+        log(f"   C2 {'HOLDS' if c2 else 'FAILS'}")
+        log(f"   VERDICT {prot}: C1={'hold' if c1 else 'FAIL'} C2={'hold' if c2 else 'FAIL'}")
+
+        # ---- worst replica halves ----
+        worst = min(shares, key=lambda k: shares[k])
+        d_own, d_other = detail[worst]
+        first = float((d_own[:50] < d_other[:50]).mean())
+        second = float((d_own[50:] < d_other[50:]).mean())
+        log(f"   worst replica = {worst}: share {shares[worst]:.3f}; "
+            f"frames 0-49 = {first:.3f}; frames 50-99 = {second:.3f}; "
+            f"median RMSD to own start = {np.median(d_own):.3f} A, "
+            f"to other start = {np.median(d_other):.3f} A")
+
+        out[prot] = {
+            "L": L, "fitted": L - 2 * DROP,
+            "c1_shares": shares, "c1_min": c1_min, "c1": c1,
+            "between_median_A": mb, "within_median_A": mw,
+            "ratio_between_within": ratio,
+            "start_rmsd_A": start_rmsd,
+            "ratio_between_start": ratio_start,
+            "c2_vs_within": c2a, "c2_vs_start": c2b, "c2": c2,
+            "worst_replica": worst,
+            "worst_first_half": first, "worst_second_half": second,
+            "worst_median_own": float(np.median(d_own)),
+            "worst_median_other": float(np.median(d_other)),
+        }
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, "my_numbers.json"), "w") as fh:
+        json.dump(out, fh, indent=2, sort_keys=True)
+    with open(os.path.join(here, "run.log"), "w") as fh:
+        fh.write("\n".join(log_lines) + "\n")
+    log("\nwrote my_numbers.json")
+
+
+if __name__ == "__main__":
+    main()

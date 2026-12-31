@@ -1,0 +1,33 @@
+"""Explain the 26 differences in (1e-7, 1e-6]: are they single half-comparisons (a float32 tie in the pipeline vs a float64
+near-tie of mine) in residue-level AUCs?  Finds the near-tied (between, same) value pairs and their gaps."""
+import sys, json
+HERE = '<scratch>/'
+sys.path.insert(0, HERE)
+import numpy as np
+from itertools import combinations
+import mine05
+rows = json.load(open(HERE + 'comparison06b.json'))
+res_auc = [r for r in rows if r['field'] in ('floors.residue_auc', 'rigid.auc', 'rigid_untrimmed.auc') and r['absdiff'] > 1e-7]
+print('residue-level AUC fields with diff > 1e-7:', len(res_auc))
+for key in ('lao',):
+    p = mine05.Protein(key)
+    z = np.load(HERE + f'neural_{key}_values.npz')
+    nb = {f: None for f in ()}
+    for r in res_auc:
+        if r['protein'] != key: continue
+        m, P = r['measure'], r['P']
+        get = lambda a, b: z[f'{m}_P{P}_{a}__{b}'] if f'{m}_P{P}_{a}__{b}' in z else z[f'{m}_P{P}_{b}__{a}']
+        Vb = np.array([get(a, b) for a, b in p.between_pairs]); Vs = np.array([get(a, b) for a, b in p.same_pairs])
+        if r['field'] == 'floors.residue_auc': xb, xs = Vb.ravel(), Vs.ravel()
+        elif r['field'] == 'rigid.auc': xb, xs = Vb[:, p.cls_t['rigid']].ravel(), Vs[:, p.cls_t['rigid']].ravel()
+        else: xb, xs = Vb[:, p.cls_u['rigid']].ravel(), Vs[:, p.cls_u['rigid']].ravel()
+        a64 = mine05.auc(xb, xs)
+        a32 = mine05.auc(xb.astype(np.float32).astype(np.float64), xs.astype(np.float32).astype(np.float64))
+        # nearest cross-group value pairs
+        ys = np.sort(xs); i = np.searchsorted(ys, xb); lo = ys[np.clip(i - 1, 0, len(ys) - 1)]; hi = ys[np.clip(i, 0, len(ys) - 1)]
+        gap = np.minimum(np.abs(xb - lo), np.abs(xb - hi))
+        k = np.argsort(gap)[:3]
+        n_pairs = len(xb) * len(xs)
+        print(f'{key} {m} P{P} {r["field"]}: mine {r["mine"]:.10f} pipeline {r["theirs"]:.10f} diff {r["absdiff"]:.3e} '
+              f'= {r["absdiff"] * n_pairs:.2f} comparisons of {n_pairs};  my AUC after float32-casting values {a32:.10f}; '
+              f'smallest cross-group gaps {gap[k].tolist()} at values {xb[k].tolist()}')

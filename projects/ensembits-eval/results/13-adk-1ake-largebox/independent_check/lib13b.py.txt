@@ -1,0 +1,96 @@
+"""My own geometry for the 12b audit. No MD, no OpenMM: numpy / scipy / mdtraj."""
+import itertools
+
+import numpy as np
+from scipy.spatial import cKDTree
+
+
+def kabsch_rmsd(first, second):
+    """RMSD after least-squares superposition; both (L, 3). Explicit rotation."""
+    first = np.asarray(first, float)
+    second = np.asarray(second, float)
+    c1 = first - first.mean(0)
+    c2 = second - second.mean(0)
+    u, _, vt = np.linalg.svd(c1.T @ c2)
+    d = np.sign(np.linalg.det(vt.T @ u.T))
+    rot = vt.T @ np.diag([1.0, 1.0, d]) @ u.T
+    return float(np.sqrt(((c1 @ rot.T - c2) ** 2).sum(1).mean()))
+
+
+def kabsch_rmsd_many(frames, reference):
+    """RMSD of every frame (N, L, 3) to `reference` (L, 3), batched closed form."""
+    frames = np.asarray(frames, float)
+    reference = np.asarray(reference, float)
+    c1 = frames - frames.mean(1, keepdims=True)
+    c2 = reference - reference.mean(0)
+    n = c2.shape[0]
+    cov = np.einsum("nli,lj->nij", c1, c2)
+    u, s, vt = np.linalg.svd(cov)
+    sign = np.sign(np.linalg.det(u) * np.linalg.det(vt))
+    lagrange = s[:, 0] + s[:, 1] + sign * s[:, 2]
+    sq = ((c1 ** 2).sum((1, 2)) + (c2 ** 2).sum() - 2.0 * lagrange) / n
+    return np.sqrt(np.maximum(sq, 0.0))
+
+
+def radius_of_gyration(points):
+    """Unweighted radius of gyration of (N, L, 3) or (L, 3)."""
+    points = np.asarray(points, float)
+    if points.ndim == 2:
+        return float(np.sqrt(((points - points.mean(0)) ** 2).sum(1).mean()))
+    centred = points - points.mean(1, keepdims=True)
+    return np.sqrt((centred ** 2).sum(2).mean(1))
+
+
+def lattice_shifts(vectors, order=2):
+    """Every non-zero lattice vector n1 a + n2 b + n3 c with |ni| <= order, one of
+    each +/- pair, sorted by length. Returns (shifts, lengths, combos)."""
+    rows = []
+    for combo in itertools.product(range(-order, order + 1), repeat=3):
+        if combo == (0, 0, 0):
+            continue
+        if combo > tuple(-x for x in combo):      # keep one of each +/- pair
+            continue
+        shift = combo[0] * vectors[0] + combo[1] * vectors[1] + combo[2] * vectors[2]
+        rows.append((float(np.linalg.norm(shift)), shift, combo))
+    rows.sort(key=lambda item: item[0])
+    return (np.array([r[1] for r in rows]), np.array([r[0] for r in rows]),
+            [r[2] for r in rows])
+
+
+def image_clearance(points, vectors, order=2, exhaustive=False):
+    """Shortest distance between `points` (M, 3, nm) and any periodic image of
+    itself under the lattice of `vectors` (3, 3, rows a/b/c).
+
+    Exact.  Shifts are taken in order of length and the search stops when
+    |L| - D <= best is no longer possible, where D is an upper bound on the
+    point set's own diameter (2 x the largest distance from its centroid):
+    |r_i - r_j - L| >= |L| - |r_i - r_j| >= |L| - D, so no longer shift can
+    beat the best already found.  With exhaustive=True no shift is skipped.
+
+    Returns (clearance_nm, n_shifts_evaluated, n_shifts_available, diameter_bound).
+    """
+    points = np.asarray(points, float)
+    shifts, lengths, _ = lattice_shifts(np.asarray(vectors, float), order)
+    radius = float(np.linalg.norm(points - points.mean(0), axis=1).max())
+    diameter_bound = 2.0 * radius
+    tree = cKDTree(points)
+    best = np.inf
+    used = 0
+    for shift, length in zip(shifts, lengths):
+        if not exhaustive and length - diameter_bound >= best:
+            break
+        distance, _ = tree.query(points + shift, k=1, workers=1)
+        used += 1
+        best = min(best, float(distance.min()))
+    return best, used, len(lengths), diameter_bound
+
+
+def choose_frames_even(available, count):
+    """`backbone.choose_frames(available, count, "even")`, re-implemented."""
+    if available < 1 or count < 1:
+        raise ValueError("bad frame count")
+    count = min(count, available)
+    if count == 1:
+        return [available // 2]
+    return sorted({int(round(value)) for value in
+                   np.linspace(0, available - 1, count)})

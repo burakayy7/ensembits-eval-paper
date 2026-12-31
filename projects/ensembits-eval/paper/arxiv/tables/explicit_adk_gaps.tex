@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{Why two sets with almost the same mean gap get different verdicts. The held-out level-0 \M{flip} and \M{latent} scores at $P=10$, and the 36 per-triple \M{latent}-minus-\M{flip} gaps, for experiment 12 (its own 1AKE runs, withdrawn) and for the merged set of experiment 12b. \textsc{adds} needs every one of the 36 gaps above 0 and a mean of at least $+0.05$, so a single near-zero triple changes the verdict while the mean and the median do not move.}\label{tab:explicit-adk-gaps}
+\begin{tabular}{llrrrrrrlrrr}
+\toprule
+window & set & \M{flip} & \M{latent} & \shortstack[r]{mean\\gap} & \shortstack[r]{median\\gap} & \shortstack[r]{minimum\\gap} & \shortstack[r]{triples\\$\le 0$} & verdict & floor & \shortstack[r]{AUC\\\M{flip}} & \shortstack[r]{AUC\\\M{latent}} \\
+\midrule
+exp.\ 05 & implicit & 0.584 & 0.753 & $+$0.168 & $+$0.172 & $+$0.079 & 0 of 36 & \textsc{adds} & 0.471 & 1.00 & 1.00 \\
+H0.2 & exp.\ 12 & 0.607 & 0.820 & $+$0.212 & $+$0.214 & $+$0.1308 & 0 of 36 & \textsc{adds} & 0.421 & 1.00 & 1.00 \\
+H0.2 & 12b (merged) & 0.629 & 0.822 & $+$0.192 & $+$0.192 & $+$0.1075 & 0 of 36 & \textsc{adds} & 0.381 & 1.00 & 1.00 \\
+H10 & exp.\ 12 & 0.580 & 0.729 & $+$0.149 & $+$0.160 & $+$0.0467 & 0 of 36 & \textsc{adds} & 0.428 & 1.00 & 1.00 \\
+H10 & 12b (merged) & 0.569 & 0.723 & $+$0.154 & $+$0.169 & $-$0.0023 & 1 of 36 & \textsc{reflects} & 0.431 & 0.98 & 1.00 \\
+H25 & exp.\ 12 & 0.560 & 0.704 & $+$0.144 & $+$0.145 & $+$0.0257 & 0 of 36 & \textsc{adds} & 0.444 & 0.94 & 0.96 \\
+H25 & 12b (merged) & 0.550 & 0.684 & $+$0.134 & $+$0.137 & $-$0.0140 & 1 of 36 & \textsc{reflects} & 0.431 & 0.96 & 0.96 \\
+H70 & exp.\ 12 & 0.501 & 0.552 & $+$0.051 & $+$0.063 & $-$0.0678 & 8 of 36 & \textsc{reflects} & 0.469 & 0.51 & 0.61 \\
+H70 & 12b (merged) & 0.520 & 0.611 & $+$0.091 & $+$0.102 & $-$0.0537 & 2 of 36 & \textsc{reflects} & 0.428 & 0.81 & 0.83 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize The floor is the level-0 \M{flip} same-state floor, the mean of the two states. The AUC columns are the pair AUCs of the same two measures. Experiment 12's 1AKE replicas are shown here only to explain the verdict rule; they are not part of the merged set and every claim that rested on them is withdrawn.}
+\end{table}

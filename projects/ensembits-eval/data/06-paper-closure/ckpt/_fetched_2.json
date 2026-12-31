@@ -1,0 +1,42 @@
+{
+ "ensembits_bm_e0_rv": {
+  "best.pt": {
+   "bytes": 16754233,
+   "sha256": "8b7711a9c32e4f0b60cfb6b5b419b31c06db180b9b07f0e1ac8af13b2a785a90",
+   "zip_crc32": "1c691651",
+   "zip_offset": 18887919969
+  },
+  "config.json": {
+   "bytes": 7725,
+   "sha256": "37bea536597c834a6358e2087fefe969b1ac439a597fb16381b2787e900bb4a1",
+   "zip_crc32": "6d84f9e2",
+   "zip_offset": 18904674265
+  },
+  "stats.npz": {
+   "bytes": 2548,
+   "sha256": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f",
+   "zip_crc32": "d1eb7573",
+   "zip_offset": 18904684685
+  }
+ },
+ "ensembits_bm_nosftd_rv": {
+  "best.pt": {
+   "bytes": 16754233,
+   "sha256": "22d3d3c568df11ca9a9cc7d72123d6b08272e6132cb51f98ecedc7d204a18993",
+   "zip_crc32": "f1545545",
+   "zip_offset": 19072391181
+  },
+  "config.json": {
+   "bytes": 7655,
+   "sha256": "47db75090f502c1889a793d315a308268817d19b9030d9e3fdeadefde6183d1c",
+   "zip_crc32": "c032c3df",
+   "zip_offset": 19089145481
+  },
+  "stats.npz": {
+   "bytes": 2548,
+   "sha256": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f",
+   "zip_crc32": "d1eb7573",
+   "zip_offset": 19089154704
+  }
+ }
+}

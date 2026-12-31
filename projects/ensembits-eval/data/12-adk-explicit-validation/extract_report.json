@@ -1,0 +1,158 @@
+{
+ "experiment": "12-adk-explicit-validation",
+ "created_utc": "2026-12-27T16:00:31Z",
+ "sequence": "MRIILLGAPGAGKGTQAQFIMEKYGIPQISTGDMLRAAVKSGSELGKQAKDIMDAGKLVTDELVIALVKERIAQEDCRNGFLLDGFPRTIPQADAMKEAGINVDYVLEFDVPDELIVDRIVGRRVHAPSGRVYHVKFNPPKVEGKDDVTGEELTTRKDDQEETVRKRLVEYHQMTAPLIGYYSKEAEAGNTKYAKVDGTKPVAEVRADLEKILG",
+ "replicas": {
+  "4AKE_r1": {
+   "frames": 7000,
+   "residues": 214,
+   "tar_sha256": "4f672ced9e45bb3e7f591bbd980b4986e915a9d9c905144c29e827ca40a0d687",
+   "dcd_segments_sha256": "667c6f42d457683d204c6f1e69626aa810806efc68b8b9da720e9de3ea246faa",
+   "frame0_pdb_sha256": "1ba1ba486c696a5bff77f7a6ac272f77694d861aff9c5357d9ae0e80e76fd43d",
+   "backbone_bond_ranges": {
+    "N_CA_A": [
+     1.322353720664978,
+     1.624477744102478
+    ],
+    "CA_C_A": [
+     1.3616766929626465,
+     1.6989123821258545
+    ],
+    "consecutive_CA_A": [
+     2.8271684646606445,
+     4.128566741943359
+    ]
+   },
+   "box_edge_nm_first_last": [
+    8.097881317138672,
+    8.078987121582031
+   ]
+  },
+  "4AKE_r2": {
+   "frames": 7000,
+   "residues": 214,
+   "tar_sha256": "512ddb56c414d72ff70eac341f5deddd39469de74de47f3b6321867d3b464243",
+   "dcd_segments_sha256": "9a452552ecc378902daa333ac826c2345b12c2120ab1bf40586afce05531f68b",
+   "frame0_pdb_sha256": "3f99634b8cffa7b6ed7034a9c5c60b249b4bcab3a35cbd48b778d919e1e75cf4",
+   "backbone_bond_ranges": {
+    "N_CA_A": [
+     1.3128963708877563,
+     1.6151741743087769
+    ],
+    "CA_C_A": [
+     1.3890432119369507,
+     1.703514575958252
+    ],
+    "consecutive_CA_A": [
+     2.8117551803588867,
+     4.1313886642456055
+    ]
+   },
+   "box_edge_nm_first_last": [
+    8.090157508850098,
+    8.085841178894043
+   ]
+  },
+  "4AKE_r3": {
+   "frames": 7000,
+   "residues": 214,
+   "tar_sha256": "f26bdc4ce0b1ef335882661cec8df1932495cfc01e89900f42b465b4dab42a63",
+   "dcd_segments_sha256": "cc937b5a1c72ee180a2d7421e78c743e4236fb0385a72e606c5f7d345f5a8ce1",
+   "frame0_pdb_sha256": "9568820c086aa9e9a32fc2697e480093bbeb48ef325c79d34f955304a61ec4d6",
+   "backbone_bond_ranges": {
+    "N_CA_A": [
+     1.333386778831482,
+     1.6333155632019043
+    ],
+    "CA_C_A": [
+     1.3954627513885498,
+     1.6885218620300293
+    ],
+    "consecutive_CA_A": [
+     2.7857890129089355,
+     4.126059055328369
+    ]
+   },
+   "box_edge_nm_first_last": [
+    8.087668418884277,
+    8.08674430847168
+   ]
+  },
+  "1AKE_r1": {
+   "frames": 7000,
+   "residues": 214,
+   "tar_sha256": "92badd6d122d691dba83b19eeffe2bd32232ca0bc0bcc4a83df8b21ebae98d03",
+   "dcd_segments_sha256": "56f4a29008d706c7d03c902dcef5c0b707751d230067ab7998191f66178f9c40",
+   "frame0_pdb_sha256": "f57ee304a2cdd6256c13ec6a6edaeee11cf2c1da181886dfb8a9edcda44d2c3b",
+   "backbone_bond_ranges": {
+    "N_CA_A": [
+     1.3251327276229858,
+     1.6191545724868774
+    ],
+    "CA_C_A": [
+     1.3892818689346313,
+     1.6926641464233398
+    ],
+    "consecutive_CA_A": [
+     2.8361029624938965,
+     4.115204334259033
+    ]
+   },
+   "box_edge_nm_first_last": [
+    6.536092281341553,
+    6.543487071990967
+   ]
+  },
+  "1AKE_r2": {
+   "frames": 7000,
+   "residues": 214,
+   "tar_sha256": "4a24c957714966c99ab82f6eca8ed0254e45533a132a9c039c8962a55c0229b1",
+   "dcd_segments_sha256": "834251ef260c34c06257297208d59b95b727ea77d9c8769b3e83aa3ade396b17",
+   "frame0_pdb_sha256": "5b28534dcaf5e7d57fa3e970dc25f4889217f2cf583cc1835cb11fc8bc22ad17",
+   "backbone_bond_ranges": {
+    "N_CA_A": [
+     1.3193081617355347,
+     1.6213383674621582
+    ],
+    "CA_C_A": [
+     1.3872381448745728,
+     1.6839691400527954
+    ],
+    "consecutive_CA_A": [
+     2.781890630722046,
+     4.14241361618042
+    ]
+   },
+   "box_edge_nm_first_last": [
+    6.550469398498535,
+    6.538163185119629
+   ]
+  },
+  "1AKE_r3": {
+   "frames": 7000,
+   "residues": 214,
+   "tar_sha256": "a72563c057608f75247a072f186191f97f9f0e3712553978aa7012115758a440",
+   "dcd_segments_sha256": "beb7922d1f15da12e340081dbddbc926373355c616e3f14d79b6cc7ed278da05",
+   "frame0_pdb_sha256": "3e9051c60a7ec394f4fa5fc3591d6b453a6c4f08aa2556d2e917adcd774c6c8d",
+   "backbone_bond_ranges": {
+    "N_CA_A": [
+     1.3161982297897339,
+     1.6190228462219238
+    ],
+    "CA_C_A": [
+     1.3889007568359375,
+     1.7005330324172974
+    ],
+    "consecutive_CA_A": [
+     2.796696662902832,
+     4.130875587463379
+    ]
+   },
+   "box_edge_nm_first_last": [
+    6.544471740722656,
+    6.527993679046631
+   ]
+  }
+ },
+ "backbones_npz_sha256": "28e6aa3fb367e5cea6e36927ff07ac801bcee41e6c9c2f7b2b31e2647ca238bb"
+}

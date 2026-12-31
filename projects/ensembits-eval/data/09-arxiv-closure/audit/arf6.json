@@ -1,0 +1,68 @@
+{
+ "cite": {
+  "open": {
+   "run": "run_0120_arf6_open_sample",
+   "label": "arf6_open",
+   "spec_hash": "91bfc080aaedfc7662f0ecbaf850b9c73cd1e18c2aad1de0e151c92e362c749e",
+   "code_rev": "a651bc9+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "a32a89692c05d853"
+  },
+  "closed": {
+   "run": "run_0121_arf6_closed_sample",
+   "label": "arf6_closed",
+   "spec_hash": "6034407dbc75c53b2a08bfe325bfab34a751cf9a2ebe3f34936ecdbe8554175f",
+   "code_rev": "a651bc9+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "fac2e41ad1deef8a"
+  }
+ },
+ "shape": {
+  "open_r1": [
+   100,
+   164,
+   3,
+   3
+  ],
+  "open_r2": [
+   100,
+   164,
+   3,
+   3
+  ],
+  "open_r3": [
+   100,
+   164,
+   3,
+   3
+  ],
+  "closed_r1": [
+   100,
+   164,
+   3,
+   3
+  ],
+  "closed_r2": [
+   100,
+   164,
+   3,
+   3
+  ],
+  "closed_r3": [
+   100,
+   164,
+   3,
+   3
+  ]
+ }
+}

@@ -1,0 +1,733 @@
+\documentclass[11pt]{article}
+% ---------------------------------------------------------------- preamble
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage[section]{placeins}   % no float crosses a \section; \FloatBarrier is also used before the appendix I subsections and after \S4.6
+% Float parameters: the defaults allow two floats at the top of a page, which with the barriers of placeins sends three consecutive tables
+% to a page of their own and leaves the page before it nearly empty.
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.75}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.7}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\textfloatsep}{10pt plus 2pt minus 4pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=4pt}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.08}
+% measure / code names in typewriter, underscores and plus signs safe
+\newcommand{\M}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\lam}{\ensuremath{\lambda}}
+\newcommand{\bs}{\textbackslash}
+\newcommand{\repourl}{\url{https://github.com/REPLACE-ME/REPLACE-ME}}   % set to the public code repository before submitting
+\newcommand{\sref}[1]{Supplementary Table~S#1}   % tables that are in the code repository, not in the paper
+% numbers quoted from the StructTokenBench analysis
+\providecommand{\stbNFS}{74}
+\providecommand{\stbAminoFS}{0.759}
+\providecommand{\stbEsmFS}{0.623}
+\providecommand{\stbAminoPubFS}{0.759}
+\providecommand{\stbEsmPubFS}{0.622}
+\providecommand{\stbCheapFS}{0.525}
+\providecommand{\stbLengthFS}{0.496}
+\providecommand{\stbRawFS}{0.523}
+\providecommand{\stbCentredFS}{0.619--0.627}
+\providecommand{\stbRawShortFS}{0.52}
+\providecommand{\stbLengthShortFS}{0.50}
+\providecommand{\stbCentredShortFS}{0.62--0.63}
+\providecommand{\stbLatentFS}{0.523}
+\providecommand{\stbLatentCentredFS}{0.627}
+\providecommand{\stbTokenFS}{0.523}
+\providecommand{\stbTokenCentredFS}{0.619}
+\providecommand{\stbNAH}{90}
+\providecommand{\stbAminoAH}{0.548}
+\providecommand{\stbEsmAH}{0.510}
+\providecommand{\stbAminoPubAH}{0.549}
+\providecommand{\stbEsmPubAH}{0.510}
+\providecommand{\stbCheapAH}{0.402}
+\providecommand{\stbLengthAH}{0.399}
+\providecommand{\stbRawAH}{0.402--0.405}
+\providecommand{\stbCentredAH}{0.481--0.486}
+\providecommand{\stbRawShortAH}{0.40}
+\providecommand{\stbLengthShortAH}{0.40}
+\providecommand{\stbCentredShortAH}{0.48--0.49}
+\providecommand{\stbLatentAH}{0.402}
+\providecommand{\stbLatentCentredAH}{0.486}
+\providecommand{\stbTokenAH}{0.405}
+\providecommand{\stbTokenCentredAH}{0.481}
+\providecommand{\stbReproduction}{0.0005}
+\providecommand{\stbSampled}{20{,}000}
+\providecommand{\stbCosMean}{94}
+\providecommand{\stbCosSd}{3}
+\providecommand{\stbLengthCorr}{0.993}
+\providecommand{\stbContrasts}{16}
+\providecommand{\stbCentredContrasts}{16}
+\providecommand{\stbCentredSignificant}{9}
+\providecommand{\stbOverlapFS}{3}
+\providecommand{\stbOverlapAH}{15}
+\providecommand{\stbOverlapBoth}{1}
+\providecommand{\stbSharedFourAH}{5}
+\providecommand{\stbSharedFourFS}{0}
+\providecommand{\stbGfourDiffer}{322}
+\providecommand{\stbGfourOf}{1{,}640}
+\providecommand{\stbGfourRel}{$8.1\times 10^{-4}$}
+\providecommand{\stbPartialLatentSum}{$+$0.31}
+\providecommand{\stbPartialLatentMin}{$+$0.20}
+\providecommand{\stbAHCorr}{0.9998}
+\providecommand{\stbAHRoot}{0.021}
+\providecommand{\stbPartialAHLow}{0.15}
+\providecommand{\stbPartialAHHigh}{0.23}
+\providecommand{\stbPartialCentredNot}{7}
+\providecommand{\stbPartialCentredOf}{16}
+\providecommand{\stbResamples}{10{,}000}
+\providecommand{\stbSpreadRaw}{0.0026}
+\providecommand{\stbRvqRaw}{0.001}
+\providecommand{\stbRvqCentred}{0.008}
+\providecommand{\stbWithoutFS}{71}
+\providecommand{\stbWithoutAH}{75}
+\providecommand{\stbWithLengthAH}{0.006}
+\providecommand{\stbLenGap}{0.03}
+\providecommand{\stbCentringGain}{0.08--0.10}
+\providecommand{\stbCentredNearEsm}{0.03}
+\providecommand{\stbDeltaRange}{0.10--0.24}
+\providecommand{\stbRerunLengthCorr}{0.87}
+\providecommand{\stbAminoSubMean}{0.5}
+\providecommand{\stbAminoSubSd}{7}
+\providecommand{\stbGapPenalty}{10}
+\providecommand{\stbLenDeltaFS}{$+$0.026}
+\providecommand{\stbLenLoFS}{$+$0.003}
+\providecommand{\stbLenHiFS}{$+$0.052}
+\providecommand{\stbLenTokenDeltaFS}{$+$0.0263}
+\providecommand{\stbLenTokenLoFS}{$+$0.0037}
+\providecommand{\stbLenTokenHiFS}{$+$0.0526}
+\providecommand{\stbLenDeltaAH}{$+$0.003}
+\providecommand{\stbLenLoAH}{$-$0.002}
+\providecommand{\stbLenHiAH}{$+$0.008}
+\providecommand{\stbLenTokenDeltaAH}{$+$0.0052}
+\providecommand{\stbLenTokenLoAH}{$-$0.0003}
+\providecommand{\stbLenTokenHiAH}{$+$0.0127}
+\providecommand{\stbAHRootToken}{0.025}
+\providecommand{\stbAHCorrToken}{0.9997}
+\providecommand{\stbRerunMove}{0.06}
+
+\title{Evaluating the Ensembits Tokenizer on Protein Hinges}
+\author{Burak Ayyorgun\thanks{Code, pair manifests and supplementary tables: \repourl.}\\ University of Pennsylvania}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For improved multi-conformational protein design, AI models (especially PLMs) need a way to understand conformational shifts in proteins. Recently, protein backbone tokenizers, like Ensembits, were made to incorporate conformational changes.  In this paper, we evaluate and initially benchmark Ensembits on protein hinges. We first evaluated the same-state sensitivity of the continuous latent vector, discrete tokens, and 16-NN Jaccard distance (as a geometric baseline) by using 92 pairs of PDB entries and 0.2 ns implicit-solvent molecular dynamics of five proteins. From our experiments, which consisted of new molecular dynamics simulations, we found a median of 26\% of level-0 tokens were flipped in same-conformation proteins and that the Jaccard baseline identifies X-ray protein hinges the best (AUC 0.98; chance 0.5), then the continuous latent (0.92),
+then the level-0 token (0.86). We also tested on ten frames of molecular dynamics simulations and saw the latent vector is better at representing hinges than the quantized vector by $+0.143$ on a held-out score (chance 0.5). The latent vector also performed similarly to 16-NN Jaccard, and the noise floor moved with changes of the distillation weight $\lambda$ used in training. So even though structure
+tokenizers can be sensitive to real conformational shifts, they are also sensitive to noise in same-conformation proteins, and
+the discrete quantized vector can discard information from its continuous latent. Finally, we tested Ensembits on StructTokenBench's sensitivity metric, and saw the raw score lands within 0.03 of what chain length shows. The dynamics are short and local to two crystal structures; explicit solvent was checked on one protein (AdK) and one ATLAS chain.
+\end{abstract}
+%% ================================================================ Introduction
+\section{Introduction}\label{sec:intro}
+
+Designing proteins that predictably undergo conformational shifts needs models that can read and reason about conformational
+change. Ensembits \citep{shi2026ensembits} aims to give protein language models a way to understand proteins' conformational switches: it was trained by feeding in a set of backbone frames of a protein (given by molecular dynamics simulations) and by assigning every residue a short list of token IDs meant to
+summarize how that residue moves between frames. In this paper, we evaluated how sensitive tokenizers like Ensembits are when proteins change conformations. If a hinge shows up in
+the tokens, they are a cheap per-residue readout of motion that a language model could use. If the tokens already change by a large amount
+when nothing changed, or if the continuous vector they are rounded from carries the hinge and the token does not, then a model trained on
+them is reading something that is partly noise, which matters for any model that is meant to learn precise mechanical motion.
+
+The three main aspects observed in this paper are the \textbf{latent}, the continuous 128-number vector $z$, the quantized \textbf{token}, and
+\textbf{16-Nearest-Neighbors Jaccard distance}. We chose the 16-NN as a geometric baseline to compare the tokenizer to (which measures the Jaccard distance between the 16-NN of each residue in the two states). To do these experiments we ran our own Molecular Dynamics (MD) simulations both locally (for implicit solvents) and on the cloud (explicit solvents).  
+
+We ask three questions. How much do the tokens and the latent change between two structures of one protein in one state? Given ten frames of dynamics, does the quantized token keep the hinge signal that the continuous latent carries, and does that depend on the distillation weight $\lambda$? And does an existing sensitivity benchmark control for chain length and for simple geometry?
+
+\textbf{What we found}:
+\begin{enumerate}
+\item \textbf{Same-state sensitivity is large.} Two separate PDB entries of one protein in one state already differ in a median 26\% of
+  level-0 tokens (X-ray; 48\% for cryo-EM), the floor rises with the worse resolution of the two entries, and three other public structure tokenizers
+  show the same pattern (\cref{sec:floors}).
+\item \textbf{On single structures, geometry descriptors separate hinges from controls best.} On the 67 X-ray pairs of the 92 the
+  16-neighbor Jaccard reaches an AUC of 0.98, the latent 0.92 and the level-0 token 0.86 (chance 0.5), so the token is last of the measures that did not choose the pairs; C$\alpha$ RMSD (0.99) chose them
+  (\cref{sec:floors}).
+\item \textbf{On ten frames of dynamics, the tokens lose information from the latent vector.} Across the four blind proteins whose two states stayed apart, the latent leads the level-0 token by $+0.143$ on a held-out score (chance 0.5), which survives a correction over the
+  fifteen contrasts we headline, while we could not tell it from the Jaccard ($-0.007$) or the raw descriptor ($+0.001$). On ten frames, reading all three quantizer levels does not close the gap (an exact match widens it and a distance between summed codewords roughly halves it; on single frames the two readings disagree), and the weight $\lambda$ of the authors'
+  single-frame distillation term sets how much a same-state token jitters but not the gap
+  (\cref{sec:multiframe,sec:deeper,sec:lambda,sec:multiple}).
+\item \textbf{A published benchmark needs the same controls.} On the sensitivity metric of StructTokenBench \citep{yuan2025structtok} the raw
+  Ensembits score lands within \stbLenGap{} of what the chain lengths of the two proteins give with no representation at all
+  (\cref{sec:stb}).
+
+\end{enumerate}
+
+This is an initial benchmark and covers hinges only; it asks the multi-frame questions of one tokenizer (the other three were run on one frame each), and its dynamics are short (\cref{sec:notshown}). It is a diagnostic study: we train no downstream probes or language models, and what it adds are controls (same-state noise floors, a resolution check, blind proteins, explicit-solvent checks, a sweep of the distillation weight, and a chain-length baseline).
+
+
+%% ================================================================ Related work
+\section{Related work}\label{sec:related}
+
+\paragraph{Structure tokenizers.} A structure tokenizer turns backbone coordinates into a per-residue alphabet that a language model can read. Foldseek's 3Di alphabet describes each residue by its nearest neighbor in space
+\citep{vankempen2024foldseek}, ESM3 and DPLM-2 quantize a learned per-residue latent \citep{hayes2025esm3,wang2025dplm2}, ProTokens learns
+a discrete vocabulary of its own and CHEAP compresses embeddings into tokens and into continuous vectors \citep{lin2023protokens,lu2025cheap},
+and ProstT5 is a language model that reads and writes Foldseek's tokens \citep{heinzinger2024prostt5}. Ensembits takes a set of frames, up to
+ten, where these take one \citep{shi2026ensembits}, which is why we compare two states of one protein: it is what a set of frames could help with.
+
+\paragraph{How they are evaluated.} StructTokenBench scores nine
+representations on four axes; one of them, sensitivity, correlates an alignment score between the representations of two chains with their
+TM-score, over 74 fold-switching and 90 apo--holo pairs \citep{yuan2025structtok,chakravarty2022foldswitch,saldano2022apoholo}. Concurrent work finds that neither codebook
+size nor reconstruction ceiling explains how well a language model can write a tokenizer's tokens, and measures a noise floor of its own, from
+re-running one training recipe \citep{liu2026writability}. In the text of StructTokenBench we found no
+same-state or replicate control, no chain-length baseline, no baseline that uses no encoder/network, and no input of more than one frame per chain; its
+one robustness study masks representations on the supervised tasks and does not perturb coordinates \citep{yuan2025structtok}. We supply
+those controls, and we measure Ensembits on frame sets, which is the regime it was trained for.
+
+\paragraph{Why the controls matter.} Entries of one protein are catalogued by how they
+differ \citep{hrabe2016pdbflex}, near-identical sequences can have different structures \citep{kosloff2008seqsim}, coordinate precision
+depends on resolution \citep{cruickshank1999precision}, and one diffraction dataset supports an ensemble of models
+\citep{burnley2012ensemble}. A structural score has to be read against chain length and a chance level \citep{xu2010tmscore}. 
+
+
+%% ================================================================ What Ensembits does
+\section{What Ensembits does}\label{sec:ensembits}
+
+Ensembits takes the backbone of one chain, either as one structure or as a set of at most ten frames, and gives
+every residue a short list of token IDs; we write the number of frames as $P$, so $P = 1$ is a single structure. A
+residue's \textbf{descriptor} is the geometry of its $K = 16$ nearest C$\alpha$ neighbors, the residue itself filling
+the first slot \citep{shi2026ensembits}: for each neighbor, 12 frame numbers and 4 dihedral numbers, so
+$16 \times 16 = 256$ in all. An \textbf{encoder} turns the descriptor into a vector of 128 numbers, $z$, the
+\textbf{latent}, and a \textbf{residual quantizer} snaps $z$ to token IDs in three steps: a first codebook of 2{,}048
+vectors picks the nearest one (the \textbf{level-0 token}), a second of 128 quantizes the residual, and a third of 128
+does the same again. A residue's token is therefore a tuple of up to
+three IDs, and the decoder, which rebuilds the descriptor, reads the \emph{sum} of the three codebook vectors. For
+$P > 1$ a \textbf{set encoder} takes all the frames' descriptors of a residue at once and produces one latent; it was
+trained with a distillation term (SFTD, the authors' single-frame-to-token distillation, \cref{sec:lambda}) that pulls
+the latent made from a few frames toward the one made from all ten.
+%% ================================================================ Evaluation setup and baselines
+\section{Evaluation setup and baselines}\label{sec:setup}
+
+
+\subsection{Datasets and simulation protocol}\label{sec:data}
+
+\textbf{Single-frame PDB pairs (92 pairs).} Each pair consists of two separate PDB entries for the same protein, using a single chain from each. The manifest holds 92 pairs: 32 hinge pairs and 35 same-state controls from X-ray entries, 13 and 12 from cryo-EM, which are kept as separate groups throughout because they differ in resolution, in size and in membrane against soluble protein.
+Pairs drawn from two chains within the same crystal are excluded from the control set (roughly 31\% of level-0 tokens already flip between two chains in the same adenylate kinase crystal). A \textbf{mover} (hinge pair) consists of two documented conformational states differing by at least 1.5~\AA{} C$\alpha$ RMSD. A \textbf{control} consists of two entries of the same single-chain protein in the same ligand state (six of the twelve cryo-EM controls differ in bound ligand), within 2.5~\AA{} C$\alpha$ RMSD, and with no domain rotation of $10^\circ$ or more. Resolution cutoffs, sequence-cluster deduplication, and alignment-based residue matching are detailed in \cref{app:setup-pairs}. Candidate pairs were compiled from the PDB and verified programmatically against RCSB PDB metadata and coordinate criteria; 92 pairs passed all filters.
+
+\textbf{Molecular dynamics.} To test whether multi-frame pooling suppresses local thermal noise, each starting crystal structure was simulated in three independent implicit-solvent replicas (0.2~ns each, GBn2; settings in \cref{tab:setup-fixed}). These short trajectories are intended to sample local fluctuations around each crystal basin rather than open--closed transitions. Waters and ligands were removed prior to simulation, except in one maltose-binding protein control run that retained maltose. Implicit-solvent evaluation covers five proteins (four blind systems plus the AdK calibration system); explicit-solvent checks on two systems are reported separately (\cref{sec:explicit}). Before scoring frames from any new protein, we required its two states to remain separated under three criteria: every replica stays closer to its own starting structure than to the alternate state (\textbf{C1}), inter-state ensemble distances exceed intra-state replica distances (\textbf{C2}), and trajectory quality checks pass for both runs (\textbf{C3}; thresholds in \cref{app:terms}). Proteins failing any criterion are reported separately and excluded from pooled averages. Missing internal residues in EF-Tu (13) and PGK (10) were modeled from SEQRES records for simulation and excluded before computing structural metrics.
+
+\textbf{Held-out replica score.} Across the $6 \times 2 \times 3 = 36$ ordered triples consisting of a reference replica, a second replica from the same state, and a replica from the alternate state, the \textbf{held-out score} is the fraction of residues for which the same-state replica is closer under a given measure (chance $= 0.5$; \cref{app:terms}). Because the 36 triples reuse six ensembles and are not independent, we report the range across triples alongside the mean.
+
+\subsection{Baselines and metrics}\label{sec:baselines}
+
+All evaluated measures are defined in \cref{tab:measures} (\cref{app:terms}), comparing Ensembits' continuous \textbf{latent} and quantized token outputs against three network-free geometric baselines (including 16-neighbor Jaccard distance and the raw encoder input descriptor). On single structures, we also report C$\alpha$ RMSD as a sanity check since pair selection partly depended on it. A \textbf{same-state floor} is the mean distance over control pairs or same-state MD replicas; a \textbf{between-state} value is the mean over mover pairs or opposite-state replicas. Tokens from our pipeline matched the authors' own inference script exactly on the stored frames of the four blind proteins ($P = 1$, 5, 10). Our StructTokenBench scorer reproduced the published AminoAseed and ESM3 scores to within \stbReproduction{} (\cref{sec:stb}).
+
+\subsection{Calibration versus blind evaluation}\label{sec:adk-cal}
+
+Adenylate kinase (AdK; open 4AKE \citep{mueller1996ake}, closed 1AKE \citep{mueller1992ake} with the Ap5A inhibitor removed) served as our calibration protein during early protocol development. Its results are shown for reference and excluded from blind averages throughout, including in \cref{sec:explicit}. All primary multi-frame claims are evaluated using the macro average over four blind proteins whose evaluation criteria were fixed prior to scoring: \textbf{ARF6, LIVBP, EF-Tu, and PGK} (ARF6 is a nucleotide switch rather than a hinge). Five-protein averages including AdK are reported alongside.
+
+\section{Results}\label{sec:results}
+\subsection{Same-state noise floors and single-frame pairs}\label{sec:floors}
+
+\paragraph{Same-state floors.} Across separate X-ray entries of the same protein in the same state, a median 0.257 of level-0 tokens flip (range 0.039--0.509) and the latent shifts by a median 1.670 (range 0.671--3.018). Between cryo-EM control entries, medians are 0.482 and 2.495 (\sref{1}); among the five cryo-EM controls drawn from separate studies (the other seven come from the same study), the median latent shift is 3.36 and token flip is 0.65. Mover pairs score higher than controls on average, but the distributions overlap substantially: only 9 of 32 X-ray movers exceed the largest X-ray control in latent shift (3.02), and only 8 exceed it in token flips (0.509). AdK shows similar behavior, with token flips of 0.306 between crystal copies and 0.623 between same-state implicit-solvent frames at $P = 1$ (middle frame per replica), dropping to 0.471 at $P = 10$ (\sref{2}, \cref{fig:floor}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/h_floor.pdf}
+\caption{Same-state noise floor on adenylate kinase (214 residues, calibration protein): fraction of residues with differing level-0 tokens between same-state copies (blue) and open versus closed states (orange) for crystal copies ($P=1$) and implicit-solvent MD replicas ($P=1$ and $P=10$). Values beneath each bar pair indicate the between-state minus same-state gap (full table in \sref{2}; chance level-0 flip between unrelated residues is 0.999, \cref{tab:single-frame}).}
+\label{fig:floor}
+\end{figure}
+
+\paragraph{Resolution confounding.} Same-state floors correlate with the poorer resolution of the two structures across the 35 X-ray controls (Spearman $\rho = +0.62$ for the latent, $+0.53$ for token flips; C$\alpha$ RMSD shows no correlation). Because movers have slightly poorer resolution on average, post hoc resolution matching (23 pairs) lowers latent AUC from 0.92 to 0.85 and 16-neighbor Jaccard AUC from 0.98 to 0.96, while preserving their relative ranking (\sref{3}; additional cryo-EM confounds are analyzed in \cref{app:supp-b}).
+
+\paragraph{Mover versus control separation.} On the 92 single-frame pairs (\cref{fig:auc,tab:single-frame}), C$\alpha$ RMSD reaches an AUC of 0.994 (reflecting its role in pair selection), followed by the network-free 16-neighbor Jaccard at 0.982 (X-ray) and 0.981 (cryo-EM). The Ensembits latent ranks third (0.915 X-ray, 0.936 cryo-EM), close to the raw input descriptor and level-0 codeword distance, while the discrete level-0 token ranks last (0.864 X-ray, 0.865 cryo-EM). On X-ray pairs, the latent underperforms the 16-neighbor Jaccard by $-0.067$ (Holm-adjusted $p = 0.0075$), shows no clear separation from the raw descriptor or codeword distance, and leads the level-0 token by $+0.051$. We treat that single-frame latent-over-token lead cautiously: its 95\% bootstrap interval starts at $+0.004$, its Holm-adjusted $p$-value across our fifteen primary contrasts is 0.325 (\cref{sec:multiple}), and removing 8 pairs that overlap Ensembits' training caches \citep{lewis2025bioemu,siebenmorgen2024misato} reduces the gap to $+0.035$ (\sref{4}). On cryo-EM (13 movers, 12 controls), all pairwise contrasts are inconclusive. Pairwise distributions, residue-level metrics, and dataset-construction sensitivity checks appear in \cref{fig:strips,app:supp-b}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/h_auc.pdf}
+\caption{Whole-protein AUC separating movers from controls across the 92 single-frame pairs for X-ray (circles; 32 movers, 35 controls) and cryo-EM (diamonds; 13 movers, 12 controls). Error bars show 95\% bootstrap confidence intervals over proteins (chance $= 0.5$). Blue indicates Ensembits outputs; black and gray indicate network-free baselines.}
+\label{fig:auc}
+\end{figure}
+
+\paragraph{Comparison with other structure tokenizers.} To check whether these trends are specific to Ensembits, we evaluated three additional public tokenizers on the same 184 single-frame structures using their released weights: DPLM-2 \citep{wang2025dplm2}, AminoAseed \citep{yuan2025structtok}, and ESM3 \citep{hayes2025esm3} (\cref{fig:tokenizers,tab:single-frame,app:tokenizers}). All three exhibit substantial X-ray same-state token flips---medians of 0.69 (DPLM-2), 0.22 (AminoAseed), and 0.63 (ESM3), compared with 0.257 for Ensembits level-0 (vocabularies differ in size, so raw flip rates are not directly comparable across models). In every model, control latent shifts correlate with resolution and the continuous latent has a higher AUC than its own discrete token (by $+0.055$, $+0.030$, and $+0.079$, versus $+0.051$ for Ensembits; only $+0.030$ is inconclusive at the 0.05 margin). AminoAseed's discrete token alone reaches an AUC of 0.918, matching Ensembits' continuous latent.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_tokenizers.pdf}
+\caption{Four structure tokenizers on the 92 single-frame pairs. (a) Median fraction of level-0 tokens that differ between same-state control entries (X-ray and cryo-EM); vocabularies differ in size, so the four floors are not on one scale. (b) Whole-protein AUC of each tokenizer's discrete token and continuous latent on the X-ray pairs, with 95\% bootstrap intervals (chance $= 0.5$). (c) Latent AUC minus token AUC with 95\% bootstrap intervals, for X-ray and cryo-EM pairs. Table values are in \cref{tab:single-frame}.}
+\label{fig:tokenizers}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Single-frame comparison on the 92 pairs (X-ray: 32 movers, 35 controls; cryo-EM: 13 and 12). Floor is the median fraction of level-0 tokens that differ between same-state controls; vocabularies differ in size, so floors are not on one scale (chance for two random residues is at least 0.995 in every tokenizer). AUC is the whole-protein mover-against-control AUC (chance 0.5); intervals are in \cref{fig:auc,fig:tokenizers}. $\Delta$ is the latent AUC minus the token AUC, and for the baselines the Ensembits latent AUC minus the baseline. Italics: inconclusive at the 0.05 margin.}\label{tab:single-frame}
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{floor (flip)} & \multicolumn{2}{c}{AUC, token} & \multicolumn{2}{c}{AUC, latent} & \multicolumn{2}{c}{$\Delta$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+tokenizer & codes / dim & X-ray & cryo-EM & X-ray & cryo-EM & X-ray & cryo-EM & X-ray & cryo-EM \\
+\midrule
+Ensembits (level 0) & 2048 / 128 & 0.26 & 0.48 & 0.864 & 0.865 & 0.915 & 0.936 & $+$0.051 & \textit{$+$0.071} \\
+DPLM-2 & 8192 / 13 & 0.69 & 0.81 & 0.805 & 0.814 & 0.861 & 0.949 & $+$0.055 & $+$0.135 \\
+AminoAseed & 512 / 1024 & 0.22 & 0.44 & 0.918 & 0.955 & 0.948 & 0.962 & \textit{$+$0.030} & \textit{$+$0.006} \\
+ESM3 & 4096 / 128 & 0.63 & 0.84 & 0.845 & 0.827 & 0.924 & 0.936 & $+$0.079 & $+$0.109 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+network-free baseline & AUC, X-ray & AUC, cryo-EM & $\Delta$, X-ray & $\Delta$, cryo-EM \\
+\midrule
+16-NN Jaccard & 0.982 & 0.981 & $-$0.067 & \textit{$-$0.045} \\
+raw descriptor & 0.912 & 0.891 & \textit{$+$0.003} & \textit{$+$0.045} \\
+C$\alpha$ RMSD (used to select the pairs) & 0.994 & 0.987 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+%% ================================================================ Multi-frame ensembles
+\subsection{Multi-frame ensembles: $P = 1$, 5, 10}\label{sec:multiframe}
+
+We ran molecular dynamics on proteins with a known pair of states and gave the tokenizer one, five or ten frames per ensemble. The questions were fixed before the runs: whether more frames help, whether the latent still beats the token, whether the 16-NN Jaccard still beats the latent, and whether a plain average of the frames' single-frame latents (\M{z_pool}) beats the latent that the set encoder produces from all frames at once.
+
+Nine runs (of eight proteins) were judged under the state-separation rule of \cref{sec:data}: five proteins met it and are scored (AdK, ARF6, LIVBP, EF-Tu and PGK), and three did not, for the reasons in \cref{tab:stay-apart}; those three are shown and never pooled. More frames help every measure, and the two level-0 measures least (\cref{fig:multiframe}a); the same-state token floor falls from 0.53--0.62 at $P = 1$ to 0.32--0.47 at $P = 10$ (\sref{8}).
+
+\Cref{tab:multiframe} gives the contrasts as the blind macro over ARF6, LIVBP, EF-Tu and PGK; \sref{9} adds the macro over all five with the calibration protein. No label differs between the two, and every label at $P = 10$ and on the gain survives each change of frames we tried (evenly spaced, farthest-point, ten single-frame draws, five random sets).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_multiframe.pdf}
+\caption{Multi-frame MD, held-out replica score (chance $= 0.5$; evenly spaced frames). (a) Mean over the four blind proteins (ARF6, LIVBP, EF-Tu, PGK) at $P = 1$, 5 and 10 for six measures. (b) Level-0 token, latent and 16-neighbor Jaccard at $P = 10$ for each blind protein and their mean; the printed number is the latent minus token gap.}
+\label{fig:multiframe}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Latent against token: the latent leads in all four blind proteins, and the lead grows with frames.} Macro gap $+0.143$ at $P = 10$, positive in every protein ($+0.078$ to $+0.202$), and $+0.060$ on the gain from one frame to ten; against the level-0 codeword distance, $+0.111$ and $+0.061$.
+\item \textbf{Latent against the Jaccard: inconclusive} (macro $-0.007$). The Jaccard is numerically ahead in three of the four blind proteins and in AdK, never by the margin; the clear result that plain geometry beats the latent is from the single frames of \cref{sec:floors}.
+\item \textbf{Latent against the raw descriptor: no difference at $P = 10$ ($+0.001$), but ten frames help the descriptor more.} On the gain the encoder is below the descriptor in every protein, macro $-0.043$: inconclusive by the margin, but the sign is the same everywhere and it survives the correction of \cref{sec:multiple}.
+\item \textbf{Averaging against the set encoder: inconclusive, a little ahead everywhere.} \M{z_pool} scores higher in all five proteins by 0.012 to 0.020 at $P = 10$ (macro $-0.014$ for the latent).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Multi-frame MD, blind macro over ARF6, LIVBP, EF-Tu and PGK (evenly spaced frames; chance 0.5). Held-out replica score of the latent minus that of each comparison measure, at $P = 10$ and in the gain from $P = 1$ to 10; the range is over the four proteins. Italics: inconclusive at the 0.05 margin. Per-protein values and the macro over all five proteins are in \sref{9}.}\label{tab:multiframe}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+latent minus & at $P = 10$ & range over proteins & gain, $P = 1 \to 10$ \\
+\midrule
+level-0 token (\M{flip}) & $+$0.143 & $+$0.078 to $+$0.202 & $+$0.060 \\
+level-0 codeword (\M{c0}) & $+$0.111 & $+$0.064 to $+$0.149 & $+$0.061 \\
+three-level codeword sum (\M{c0+c1+c2}) & $+$0.058 & $+$0.031 to $+$0.081 & \textit{$+$0.031} \\
+16-NN Jaccard & \textit{$-$0.007} & $-$0.018 to $+$0.006 & \textit{$+$0.002} \\
+raw descriptor & \textit{$+$0.001} & $-$0.009 to $+$0.014 & \textit{$-$0.043} \\
+\M{z_pool} & \textit{$-$0.014} & $-$0.016 to $-$0.012 & \textit{$-$0.014} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two proteins separate less than their motion suggests. LIVBP's states start 6.44~\AA{} apart and every replica stayed on its own side, yet the latent reaches only 0.655 at $P = 10$ (ARF6, whose starts are 4.27~\AA{} apart, reaches 0.830). PGK is the weakest: the latent's lead is inconclusive at $+0.078$ on the even frames and clear on the farthest-point set.
+
+$P = 1$ is one draw: for AdK, ten different single frames give the latent a held-out score from 0.629 to 0.666 against 0.620 for the middle frame used here, so the gains from $P = 1$ to $P = 10$ are probably overstated by about 0.03 (measured on AdK alone; two further cautions are in \cref{app:supp-b}).
+
+%% ================================================================ Residual quantization depth
+\subsection{Effect of residual quantization depth}\label{sec:deeper}
+
+Because Ensembits applies three stages of residual vector quantization (RVQ) and its decoder takes the sum of all three codebook vectors \citep{shi2026ensembits}, we tested whether reading deeper quantization levels recovers the information lost at level~0. Using the same stored MD frames and 92 PDB pairs, we evaluated depths $k \in \{1, 2, 3\}$ under two metrics: \textbf{exact-match token flip} across the $k$-tuple of indices and \textbf{summed codeword distance} (\M{c0}, \M{c0+c1}, \M{c0+c1+c2}; criteria in \cref{app:supp-c}).
+
+\textbf{Exact-match tuples widen the gap.} Adding residual levels inflates the same-state noise floor at $P=10$, from $0.32$--$0.47$ at level~0 to $0.69$--$0.82$ at two levels and $0.86$--$0.94$ at three (\sref{10}). Because exact three-level matches rarely occur even between replicas of the same state, two- and three-level exact flips score lower than level~0 alone ($-0.021$ and $-0.048$, both inconclusive).
+
+\textbf{Summed codeword distances roughly halve the gap without closing it.} At $P=10$, the continuous latent still leads the three-level summed codeword (\M{c0+c1+c2}) by $+0.058$, which is $0.52$ of the level-0 codeword gap (\M{c0}, $+0.111$). On single frames, however, three-level codeword distance matches the latent closely (AUC 0.913 vs.\ 0.915) (\cref{tab:multiframe}, \sref{23}).
+
+%% ================================================================ Sensitivity to the SFTD weight
+\subsection{Sensitivity to the SFTD weight \lam}\label{sec:lambda}
+
+Ensembits is trained with a single-frame-to-token distillation (SFTD) loss weighted by $\lam$, which aligns latents encoded from random frame subsets toward the full ten-frame latent \citep{shi2026ensembits}. To separate training-objective effects from quantization itself, we evaluated twelve official checkpoints from the authors' archive spanning $\lambda \in [0, 500]$ plus the full ablation without SFTD or random frame subsampling (\code{nosftd}; checkpoint provenance in \cref{app:supp-c}) on all five MD proteins ($P=10$, evenly spaced frames) and all 92 single-frame pairs ($P=1$). At each checkpoint we tracked four quantities: the latent-minus-token held-out gap (\textbf{Q}), the \M{z_pool}-minus-latent gap (\textbf{W}), the same-state level-0 flip floor (\textbf{F}), and the latent's $P = 1 \to 10$ gain (\textbf{G}; decision criteria in \cref{app:supp-c}, sweep curves in \cref{fig:lambda}).
+
+\textbf{The distillation weight \lam\ primarily controls background token jitter.} As $\lam$ increases, the same-state flip floor \textbf{F} drops monotonically across all five proteins (Spearman $\rho = -0.98$ to $-0.99$ vs.\ $\log \lambda$): from $0.46$--$0.58$ at $\lambda = 0$ to $0.32$--$0.47$ at $\lambda = 10$ and $0.22$--$0.31$ at $\lambda = 100$. At $\lambda = 500$, the model collapses to a single constant token (floor $= 0$). Five of the seven low-$\lam$ checkpoints differ significantly from $\lambda = 10$ across every protein, and \code{nosftd} matches the high floor of $\lambda = 0$ (chance flip rate between unrelated residues is 0.996--0.997). The $0.32$--$0.47$ noise floor reported in \cref{sec:multiframe} is specific to the default $\lambda = 10$ checkpoint.
+
+\textbf{Quantization loss persists across \lam.} The latent-over-token lead \textbf{Q} remains positive and comparable in magnitude across every non-collapsed checkpoint, from \code{nosftd} and $\lambda = 0$ up to $\lambda = 100$ ($+0.06$ to $+0.22$ across the five proteins, versus $+0.08$ to $+0.20$ at $\lambda = 10$; \cref{fig:lambda,app:supp-c}). This rules out strong distillation as the cause of the discrete token gap and points toward discrete rounding itself, consistent with \cref{sec:deeper}. Across all twelve checkpoints and five proteins, \textbf{W} remains inconclusive ($-0.051$ to $+0.032$), meaning the set encoder never clearly outperforms simple mean pooling of single-frame latents, while \textbf{G} departs from its $\lambda = 10$ value by $\ge 0.05$ only at \code{nosftd} and the collapsed $\lambda = 500$ model.
+
+On the 92 single-frame pairs, increasing $\lam$ raises the level-0 token AUC from 0.77 to 0.89 while leaving the latent nearly unchanged. The default $\lambda = 10$ checkpoint sits near peak latent performance, though at $\lambda = 100$ the level-0 flip (0.893) edges past the latent (0.877); across the entire sweep, the network-free 16-neighbor Jaccard baseline (0.945) outperforms both (\cref{fig:lambda-auc,app:supp-c}).
+
+\FloatBarrier
+%% ================================================================ Multiple comparisons and verification
+\subsection{Multiple-comparison correction}\label{sec:multiple}
+
+To guard against false positives across many pairwise comparisons, we applied Holm's step-down correction \citep{holm1979} ($\alpha = 0.05$) across fifteen primary contrasts selected before testing: eight from the single-frame pairs (bootstrap $p$-values over proteins) and seven from multi-frame MD (exact sign-flip tests across each protein's six reference replicas, combined via Fisher's method over the four blind proteins; because triples share replicas, the MD $p$-values are somewhat anti-conservative).
+
+\textbf{Five of fifteen contrasts survive correction} (\cref{tab:holm}). Two favor the continuous latent over the level-0 token: at $P=10$ and on the $P = 1 \to 10$ gain. Three favor simpler baselines over the latent: 16-neighbor Jaccard on X-ray single frames ($-0.067$, adjusted $p = 0.0075$), raw descriptor gain from $P = 1$ to $10$ ($-0.043$), and \M{z_pool} at $P=10$ ($-0.014$). The single-frame X-ray latent-over-token margin ($+0.051$, \cref{sec:floors}) does not survive correction (raw $p = 0.0325$, adjusted $p = 0.3249$), and no cryo-EM contrast survives given the small sample size (13 movers, 12 controls). At the protein level, an exact two-sided test over four blind proteins cannot yield $p < 0.125$ ($0.0625$ over five).
+
+
+%% ================================================================ Evaluation on StructTokenBench
+\subsection{Evaluation on StructTokenBench}\label{sec:stb}
+
+We also evaluated Ensembits on the conformational sensitivity metric of StructTokenBench \citep{yuan2025structtok}, which aligns per-residue representations of paired chains via dynamic programming on cosine similarities and computes the Spearman correlation $\rho$ between alignment scores and TM-score across \stbNFS{} fold-switching pairs and \stbNAH{} apo--holo pairs (zero-shot). Because StructTokenBench operates on single static structures, Ensembits receives one frame per chain ($P=1$); StructTokenBench scores codebook vectors for discrete models rather than pre-quantization latents.
+
+\textbf{Raw Ensembits scores track chain length closely.} On the default metric, Ensembits' latent, level-0 token, and deeper RVQ readings all yield $\rho =$ \stbRawFS{} on fold switching and \stbRawAH{} on apo--holo (chance $= 0$; \cref{tab:stb-main}), matching the lowest published baseline (CHEAP, \stbCheapFS{} and \stbCheapAH{}) and trailing our AminoAseed and ESM3 re-runs across all \stbContrasts{} protocol-matched contrasts by \stbDeltaRange{} (all intervals exclude zero and survive Holm correction, though the Ensembits rows differ by less than 0.003 and are not independent). Ensembits' alignment scores correlate at \stbLengthCorr{} or higher with summed chain length, and chain length alone---with no learned representation---achieves $\rho = \stbLengthFS$ (fold switching) and $\stbLengthAH$ (apo--holo), within \stbLenGap{} of Ensembits. Relative to chain length alone, the latent adds \stbLenDeltaFS{} (95\% CI \stbLenLoFS{} to \stbLenHiFS{}) on fold switching and \stbLenDeltaAH{} (\stbLenLoAH{} to \stbLenHiAH{}) on apo--holo. Pairwise cosine similarities between Ensembits vectors are consistently positive due to a large shared mean component, so dynamic programming rewards aligning more residues against a gap penalty (\cref{app:supp-b}). Mean-centering the embeddings before alignment lifts Ensembits by \stbCentringGain{} to $\rho =$ \stbCentredFS{} and \stbCentredAH{} (within \stbCentredNearEsm{} of published ESM3), though it still trails centered AminoAseed and ESM3 re-runs across all \stbCentredContrasts{} contrasts (95\% CI excluding zero in \stbCentredSignificant{} cases; \cref{app:supp-b}).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{StructTokenBench's sensitivity metric: the Spearman $\rho$ of an alignment score of two chains' per-residue representations against their TM-score, on 74 fold-switching and 90 apo--holo pairs (chance: $\rho = 0$). Brackets are 95\,\% bootstrap intervals over pairs (10,000 resamples, the same draws for every row of a split); published values come without intervals. RVQ depths 2 and 3 (not shown) differ from the latent by less than 0.001 raw and 0.008 centered. The centered rows subtract one global mean of the vectors.}\label{tab:stb-main}
+\begin{tabular}{lrr}
+\toprule
+ & fold switching & apo--holo \\
+\midrule
+\textit{published, not re-run (no interval)} &  &  \\
+AminoAseed & 0.759 & 0.549 \\
+ProTokens & 0.659 & 0.541 \\
+ESM3 & 0.622 & 0.510 \\
+FoldSeek & 0.565 & 0.430 \\
+CHEAP (the lowest published) & 0.525 & 0.402 \\
+\textit{re-run here, the authors' pipeline} &  &  \\
+AminoAseed tokens & 0.759 [0.609, 0.865] & 0.548 [0.375, 0.689] \\
+ESM3 tokens & 0.623 [0.416, 0.781] & 0.510 [0.332, 0.655] \\
+\textit{no representation} &  &  \\
+chain lengths alone & 0.496 [0.274, 0.674] & 0.399 [0.210, 0.564] \\
+\textit{Ensembits, the benchmark's raw score (one frame per chain)} &  &  \\
+latent $z$ (continuous) & 0.523 [0.301, 0.698] & 0.402 [0.213, 0.566] \\
+level-0 token (discrete) & 0.523 [0.302, 0.698] & 0.405 [0.215, 0.568] \\
+\textit{Ensembits, mean-centered (secondary row, not the published metric)} &  &  \\
+latent $z$ (continuous) & 0.627 [0.415, 0.793] & 0.486 [0.308, 0.635] \\
+level-0 token (discrete) & 0.619 [0.406, 0.788] & 0.481 [0.303, 0.631] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Interpretation.} Low raw scores here do not by themselves imply that Ensembits fails to encode conformational change: the metric applies raw cosine similarity to embeddings quantized under Euclidean distance, using single frames outside Ensembits' multi-frame training regime. These results show that raw StructTokenBench sensitivity scores carry a chain-length confound across all evaluated tokenizers (re-run alignment scores correlate at \stbRerunLengthCorr{} or higher with summed length) and should be reported alongside a length-only baseline. Supplementary sensitivity checks---including partial correlations controlling for length and a training-cache overlap check (15 of 90 apo--holo pairs and 3 of 74 fold-switching pairs)---are provided in \cref{app:supp-b}.
+
+%% ================================================================ Explicit-solvent validation
+\subsection{Explicit-solvent checks: ATLAS PGK1 and adenylate kinase}\label{sec:explicit}
+
+To check whether the noise floor and latent advantage persist in longer explicit-solvent simulations, we examined one trajectory set from ATLAS \citep{vandermeersche2024atlas} and ran explicit-solvent MD on both states of adenylate kinase (AdK). Because AdK is our calibration system (\cref{sec:adk-cal}), these results are reported separately and excluded from the four-protein blind averages.
+
+\textit{ATLAS PGK1 chain.} We evaluated \code{2wzb_A} (human phosphoglycerate kinase~1; three 100~ns explicit-solvent replicas under CHARMM36m \citep{huang2017charmm36m}). Although indexed under closed entry 2WZB, its starting coordinates lie 0.97~\AA{} from open entry 2XE6 and 4.30~\AA{} from 2WZB, and none of the 3,003 frames approach 2WZB more closely than 2XE6. Comparing against our implicit-solvent \emph{open} PGK replicas, the $P=10$ same-state token floor is nearly identical: 0.346 in ATLAS versus 0.354 in implicit solvent (ratio 0.98; latent floor ratio 0.95). While force field, water model, trajectory length, and loop modeling all differ simultaneously, explicit solvent does not eliminate the same-state floor (\cref{app:explicit-atlas}).
+
+\textit{Adenylate kinase (70~ns explicit water).} We simulated open (4AKE, 8.24~nm box) and ligand-free closed (1AKE with Ap5A removed, 9.00~nm box) AdK in three 70~ns explicit-solvent replicas each; the larger closed-state box ensured minimum periodic-image distances stayed above 1.2~nm throughout, well outside the 1.0~nm nonbonded cutoff (\cref{app:explicit,fig:explicit-adk}a). At 0.2~ns, both states remain separated and the latent outperforms the level-0 token at $P=10$ (mean gap $+0.192$ across the 36 held-out triples). Over longer windows (10, 25, and 70~ns), mean gaps are $+0.154$, $+0.134$, and $+0.091$ (\cref{tab:explicit-adk-p10}), though the 10~ns result becomes inconclusive under our strict all-triples criterion due to a single slightly negative triple ($-0.0023$; \cref{app:explicit-details}). The $P=10$ level-0 same-state floor does not decrease with trajectory length: 0.381 at 0.2~ns, 0.431 at 10~ns, and 0.428 at 70~ns (versus 0.471 in implicit solvent). Both states stay near their starting conformations through 10~ns, after which the ligand-free closed replicas drift away from the closed crystal basin by 25--70~ns; this reflects the instability of apo closed AdK under this force field rather than tokenizer behavior (\cref{app:explicit}).
+
+%% ================================================================ Discussion and Limitations
+\section{Discussion and limitations}\label{sec:discussion}
+
+\subsection{Key takeaways}\label{sec:means}
+
+\textbf{The continuous latent preserves hinge geometry.} On single structures, Ensembits' continuous latent separates hinge movers from same-state controls with AUCs of 0.915 (X-ray) and 0.936 (cryo-EM). Across ten implicit-solvent MD frames, its held-out scores range from 0.60 to 0.83 on the four blind proteins, matching both the raw input descriptor ($+0.001$) and the network-free 16-neighbor Jaccard baseline ($-0.007$; \cref{sec:floors,sec:multiframe}).
+
+\textbf{Discrete quantization introduces hyperparameter-sensitive jitter.} At $P=10$, level-0 tokens lag the continuous latent across every blind protein ($+0.143$ macro gap, surviving Holm correction; \cref{sec:multiple}). Although discrete tokens retain hinge signal (hinge residues flip more strongly than rigid regions in four of five MD proteins; \cref{sec:flipjump}), their 0.32--0.47 same-state floor depends on both crystallographic resolution (\cref{sec:floors}) and the SFTD weight $\lambda$ (\cref{sec:lambda}). Reading deeper RVQ levels does not fully resolve this trade-off: three-level exact tuples saturate the noise floor (0.86--0.94), while summed codeword distances recover only about half of the level-0 gap ($+0.111$ to $+0.058$; \cref{sec:deeper}).
+
+\textbf{Benchmark metrics require explicit null baselines.} On StructTokenBench's sensitivity metric, raw Ensembits scores sit within \stbLenGap{} of chain length alone, and mean-centering adds \stbCentringGain{} without closing the gap to centered AminoAseed or ESM3 (\cref{sec:stb}).
+
+\subsection{Limitations}\label{sec:notshown}
+
+Three main limitations bound our conclusions (additional details in \cref{app:limits}):
+\begin{enumerate}
+\item \textbf{Local conformational sampling:} All MD ensembles sample local fluctuations around crystal structures (0.2~ns implicit solvent across the blind set; $3 \times 70$~ns explicit solvent for AdK) rather than full open--closed transition paths, and the closed AdK start (1AKE) is a ligand-stripped crystal structure rather than an experimental apo state.
+\item \textbf{Implicit-solvent primary benchmark:} Explicit-solvent checks cover only two systems (one ATLAS chain and calibration protein AdK); the four-protein blind comparison rests on implicit solvent.
+\item \textbf{Representation-level evaluation only:} We did not train or fine-tune downstream protein language models on the tokens.
+\end{enumerate}
+
+\subsection{Future work and evaluation recommendations}\label{sec:next}
+
+Next steps include simulating holo AdK (1AKE with Ap5A bound) to maintain the closed state in explicit water, extending two-state explicit-solvent benchmarks to PGK (2XE6/2WZB) and additional conformational mechanisms beyond hinges (such as shear or piston motions), and testing whether the continuous-versus-discrete gap translates into downstream protein language model performance.
+
+Our findings suggest three practices when benchmarking protein structure tokenizers on conformational change: (1) report every representation metric alongside a same-state noise floor and a network-free geometric baseline on identical frames; (2) evaluate separation at the replica or pair level with an explicit chance level rather than pooling frames across trajectories; and (3) report the exact frame count, sampling scheme, and training checkpoint (e.g., $\lambda$), as background token jitter varies markedly with all three. Code, pair manifests, and supplementary tables are at \repourl{}.
+%% ================================================================ Use of AI tools
+\section*{Use of AI tools}\label{sec:aiuse}
+LLMs were used to propose candidate PDB pairs (all verified programmatically against RCSB records), to help write analysis, simulation and plotting code, and to edit the manuscript. The author is responsible for the content.
+\bibliographystyle{abbrvnat}
+{\small\setlength{\bibsep}{2pt}\bibliography{refs}}
+\clearpage
+\appendix
+% From here every subsection starts after the floats before it have been placed, so tables and figures of the appendices stay in the order of the text
+\let\subsectionorig\subsection
+\renewcommand{\subsection}{\FloatBarrier\subsectionorig}
+
+\section*{Supplementary tables}
+Tables that only list per-cell values are in the code repository (\repourl) and are cited as Supplementary Tables S1--S24.
+
+%% ================================================================ Experimental setup and dataset construction
+\section{Experimental setup and dataset construction}\label{app:setup}
+
+\subsection{Fixed model and simulation settings}\label{app:setup-fixed}
+
+\Cref{tab:setup-fixed} lists the settings held fixed throughout our experiments. All evaluations use the authors' released Ensembits code and checkpoints unchanged \citep{shi2026ensembits,shi2026ensembitsdata}. The primary checkpoint corresponds to the authors' reported model using a 256-dimensional local descriptor ($K = 16$), a three-level RVQ codebook of sizes $[2048, 128, 128]$, and SFTD weight $\lam = 10$; all thirteen public archive checkpoints (twelve of them evaluated in \cref{sec:lambda}) share this 256-dimensional architecture.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Model, checkpoint and simulation settings held fixed throughout.}\label{tab:setup-fixed}
+\begin{tabular}{@{}p{0.155\textwidth} p{0.80\textwidth}@{}}
+\toprule
+setting & value \\
+\midrule
+tokenizer & Ensembits~\citep{shi2026ensembits}, the authors' released code, used unchanged \\
+checkpoint & the BioEmu-CATH/MISATO checkpoint ($\lambda = 10$), 256-D descriptor, 128-D latent, residual quantizer with 3 codebooks of 2048, 128 and 128 vectors \\
+other checkpoints & 11 from the authors' archive~\citep{shi2026ensembitsdata} \\
+implicit-solvent MD (five proteins) & OpenMM~\citep{eastman2024openmm8}, GBn2 implicit solvent~\citep{nguyen2013gbneck2}, 0.15 M salt, amber14 (ff14SB~\citep{maier2015ff14sb}), 310 K; 3 replicas of 0.2~ns per state, a frame every 2 ps; waters and ligands dropped \\
+explicit-solvent MD run here (AdK only) & amber14 ff14SB + TIP3P~\citep{maier2015ff14sb,jorgensen1983tip3p}, 150 mM NaCl, 310 K LangevinMiddle 1/ps~\citep{zhang2019thermostat}, PME~\citep{essmann1995pme}, HBonds constrained, 4 fs with hydrogen mass repartitioning~\citep{hopkins2015hmr}, 160 ps restrained equilibration, 3 $\times$ 70 ns per state, 10 ps stride; rhombic dodecahedra of built edge 8.237~nm (4AKE) and 9.00~nm (1AKE); OpenMM 8.6.1, CUDA mixed precision. Mean kinetic temperature 311.01--311.08~K over the six replicas \\
+frames given to the tokenizer & $P = 1$: frame 50; $P = 5$: frames 0, 25, 50, 74, 99; $P = 10$: frames 0, 11, 22, ..., 99; also farthest-point sampling, ten single-frame draws and five random sets at each $P$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Construction of the 92 single-frame pairs}\label{app:setup-pairs}
+
+\paragraph{Filtering and alignment rules.} X-ray structures were required to have resolution $\le 3.0$~\AA{} and cryo-EM structures $\le 4.0$~\AA{}. To prevent sequence redundancy, at most one pair was retained per RCSB 30\% sequence-identity cluster \citep{rcsbclusters}, computed with DIAMOND DeepClust \citep{buchfink2023deepclust}. Paired chains were matched by sequence alignment ($\ge 98\%$ identity over at least 100 aligned residues) rather than PDB residue numbering; residues adjacent to numbering gaps were kept in the model input but excluded from per-residue summary metrics.
+
+Candidate pairs were compiled from the PDB \citep{berman2000pdb,wwpdb2019} (108 candidates plus 1 manual addition) and verified programmatically against RCSB metadata and coordinate criteria; 92 pairs satisfied all filters. For the rigid-domain analyses in \cref{sec:floors}, we used a lightweight DynDom-style domain-splitting heuristic \citep{hayward1998dyndom,hayward2002dyndom150}; because it detects small rotations up to $9.5^\circ$ in controls, it is used only to partition known movers rather than to classify domain motions.
+
+%% ================================================================ Mover-versus-control AUC test
+\section{Mover-versus-control AUC test}\label{app:mover}
+
+Single-frame separation in \cref{sec:floors} is quantified by the area under the ROC curve (AUC; $0.5 =$ chance, $1.0 =$ perfect separation):
+\begin{enumerate}
+  \item Each protein pair is summarized by its whole-protein mean residue shift under the evaluated measure.
+  \item Pairs are partitioned into movers (open-versus-closed conformational states) and controls (same-state entries).
+  \item Across all (mover, control) pairs, the AUC equals the fraction in which the mover scores higher than the control (with ties counted as 0.5).
+\end{enumerate}
+X-ray and cryo-EM pairs are evaluated separately because they differ systematically in resolution, protein size, and membrane-protein composition (\cref{sec:floors}). Confidence intervals are 95\% percentile intervals from 4{,}000 bootstrap resamples over protein pairs (seed 0), unadjusted for multiple comparisons (multiplicity correction is applied separately in \cref{sec:multiple}). Because 20 mover--control pairings share a common PDB entry and resampling treats movers and controls independently, the resulting intervals may be slightly narrow.
+
+For the per-residue variant of the test, residues within each mover are grouped into hinge versus rigid-backbone positions, one AUC is computed per mover, and we report the median across movers.
+
+%% ================================================================ Definitions and evaluation measures
+\section{Definitions and evaluation measures}\label{app:terms}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Evaluation measures compared in \cref{sec:baselines}. Each measure is computed per residue between two structures or ensembles and averaged over aligned residues.}\label{tab:measures}
+\begin{tabular}{@{}p{0.175\textwidth} p{0.78\textwidth}@{}}
+\toprule
+Measure & Definition \\
+\midrule
+\textbf{latent} & Euclidean distance between a residue's two 128-D continuous encoder latents $z$ prior to quantization. \\
+\textbf{flip} & Indicator (1 if different, 0 if identical) of whether a residue's level-0 token changes; the protein mean gives the fraction of flipped residues. \\
+\textbf{c0} & Euclidean distance between the two level-0 codebook vectors (continuous distance rather than binary identity). \\
+\textbf{L0+L1, L0+L1+L2; c0+c1, c0+c1+c2} & Deeper RVQ analogs: binary flip if any of the first $k$ token indices differ, and Euclidean distance between sums of the first $k$ codebook vectors (\cref{sec:deeper}). \\
+\textbf{z\_pool} & Mean-pooling baseline: each of the $P$ frames is encoded independently at $P = 1$ and averaged per residue before computing Euclidean distance. Identical to \textbf{latent} at $P = 1$; differences at $P > 1$ isolate the set encoder. \\
+\textbf{Jaccard} & Network-free baseline: $1 - \text{Jaccard}$ overlap of a residue's $K = 16$ nearest C$\alpha$ neighbors (including the residue itself, matching Ensembits' neighborhood definition; excluding self does not alter conclusions, \cref{app:supp}). Extended to multi-frame ensembles using neighbor-frequency counts. \\
+\textbf{descriptor} & Network-free baseline: Ensembits' reconstruction loss computed directly between raw input descriptors of the two ensembles. \\
+\textbf{angle} & Network-free baseline: change in backbone torsion angles. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{description}[style=nextline,leftmargin=1.2em]
+  \item[Mover (hinge pair) and control] Two separate PDB entries of the same protein: movers differ by $\ge 1.5$~\AA{} C$\alpha$ RMSD across documented states, whereas controls share the same conformational state (\cref{sec:data}).
+  \item[$P$] Number of frames provided to the tokenizer per state ($P = 1$ is a single structure).
+  \item[Held-out replica score] Fraction of residues for which a second MD replica of the same state is closer to a reference replica than a replica of the alternate state (ties $= 0.5$; chance $= 0.5$; \cref{sec:data}).
+  \item[Effect-size verdict] Pairwise contrasts require a mean gap $\ge 0.05$ with consistent sign across all 36 triples (MD) or a 95\% bootstrap CI excluding zero (single-frame pairs), plus stability across frame-sampling schemes (\cref{sec:multiframe}). In tables, a contrast that meets these requirements is labeled \emph{outperforms} or \emph{underperforms} according to its sign, and any other contrast is \emph{inconclusive}.
+  \item[$\lam$] Weight of the single-frame-to-token distillation (SFTD) loss during training (\cref{sec:lambda}).
+  \item[State-separation criteria] A simulated protein passes if all three criteria hold: (\textbf{C1}) in every replica, at least 90\% of frames remain closer in C$\alpha$ RMSD (excluding the first and last five residues) to their own starting structure than to the alternate state; (\textbf{C2}) median inter-state ensemble RMSD is at least $1.25\times$ the median intra-state replica RMSD and at least $0.5\times$ the crystal-to-crystal RMSD; and (\textbf{C3}) trajectory quality checks pass for both states. Five of eight simulated proteins satisfied all three criteria (\cref{sec:multiframe}).
+  \item[Blind macro] Mean across the four blind MD proteins (ARF6, LIVBP, EF-Tu, and PGK); ``all five'' adds the AdK calibration system (\cref{sec:adk-cal}).
+  \item[Same-state floor] Mean shift of a measure between same-state MD replicas or control PDB entries.
+\end{description}
+
+%% ================================================================ Comparison with other structure tokenizers
+\section{Comparison with additional structure tokenizers}\label{app:tokenizers}
+
+To test whether high same-state noise floors and latent-over-token gaps are specific to Ensembits, we evaluated three additional public tokenizers on the same 184 single-frame structures using their released code and checkpoints unchanged (\sref{5}): the DPLM-2 structure tokenizer \citep{wang2025dplm2}, AminoAseed \citep{yuan2025structtok}, and ESM3's structure encoder \citep{hayes2025esm3}. All three models received identical N, C$\alpha$, and C backbone coordinates with sequential chain-order indices (matching Ensembits' handling of chain gaps). For each model, ``latent'' refers to the continuous per-residue representation immediately preceding quantization; because none of the three uses Ensembits' three-stage residual quantizer, \cref{sec:deeper} has no counterpart here. ESM3 was evaluated with the \code{esm3-sm-open-v1} weights, strictly for non-commercial academic evaluation; no model weights are redistributed with this work.
+
+\paragraph{Detailed results.} Across the 35 X-ray controls, latent shift correlates with resolution at Spearman $\rho = +0.65$ (DPLM-2), $+0.69$ (AminoAseed), and $+0.61$ (ESM3), compared with $+0.62$ for Ensembits. Floors, AUCs, and latent-minus-token contrasts are in \cref{tab:single-frame}.
+
+These single-frame comparisons are not intended as a definitive model ranking: codebook sizes differ, training-set overlap with these PDB entries is not uniformly disclosed (the largest model reports a 236M-structure corpus without a published hold-out list), and confidence intervals largely overlap. AminoAseed's discrete token alone achieves an AUC of 0.918---matching Ensembits' continuous latent ($+0.003$) and trailing its own latent by only $0.030$. On X-ray pairs, DPLM-2's 13-dimensional latent and ESM3's discrete token both trail Ensembits' latent ($-0.054$ and $-0.071$), and splitting movers by motion type shows that DPLM-2 and ESM3 tokens degrade more sharply than their latents on local motions relative to rigid-domain motions, whereas AminoAseed does not (Supplementary Tables S6 and S7). DPLM-2 discretizes by taking the sign of 13 latent coordinates, so a token flips whenever one coordinate crosses zero; approximately 0.29\% of evaluated residues fall within $4 \times 10^{-4}$ of a zero boundary, so rounding explains only a small part of its same-state floor.
+
+\section{Reproducibility and software environment}\label{app:reproduce}
+
+All tables and quantitative plots are generated programmatically from stored evaluation outputs. Analysis and scoring ran in Python~3.11 and molecular dynamics simulations used OpenMM~8.6.1. Code, pair manifests, supplementary tables, and processed trajectory archives are available at \repourl{}.
+
+\subsection{Extended scope and limitations}\label{app:limits}
+
+Beyond the three primary limitations summarized in \cref{sec:notshown}, several scope boundaries apply to these results. Our ensembles capture local molecular dynamics around crystal structures rather than full transition paths or generative ensemble samples \citep{jing2024alphaflow,lewis2025bioemu}, and our 92 single-frame pairs were assembled programmatically from PDB records rather than drawn from a curated motion database \citep{flores2006molmovdb,hayward1998dyndom}. We did not evaluate ProTokens or AIDO.st \citep{lin2023protokens,zhang2024locality}, which score above ESM3 on StructTokenBench fold switching.
+
+{\footnotesize
+\begin{enumerate}
+\item \emph{Within-protein comparisons only.} Cross-protein vocabulary alignment and single-structure flexibility prediction are untested; $P=1$ serves only as the baseline of our frame-count sweep, and we make no claims regarding catalytic, binding, or functional annotation tasks.
+\item \emph{System count and exclusions.} Five of eight simulated proteins satisfied all state-separation criteria (four blind plus AdK); LAO, MBP (apo and maltose-bound), and ArgK did not and were excluded from pooled averages. Missing internal loops in EF-Tu and PGK were modeled from SEQRES records for simulation and excluded from scoring.
+\item \emph{Training-set overlap.} Eight of the 92 single-frame pairs share a PDB entry with Ensembits' training caches (as do closed LAO and MBP); overlap via sequence homologs or alternate entries of the same protein was not exhaustively screened (\cref{sec:floors}).
+\item \emph{Model and parameter scope.} Primary evaluations use the reported $\lambda=10$ checkpoint; the $\lambda$ sweep covers five proteins at $P=10$ with evenly spaced frames. The mean-pooling baseline (\M{z_pool}) is defined here rather than in the original work.
+\item \emph{Statistical precision and MD reproducibility.} Multiplicity correction covers fifteen primary contrasts with approximate $p$-values (exact two-sided protein-level tests across four blind proteins have a minimum possible $p = 0.125$). GPU molecular dynamics is not bitwise deterministic across repeated runs, and sharing a single starting conformation across replicas likely yields slightly lower same-state floors than independent experimental starts.
+\end{enumerate}
+}
+
+%% ================================================================ Explicit-solvent details
+\section{Explicit-solvent details}\label{app:explicit}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_explicit.pdf}
+\caption{Adenylate kinase in explicit solvent. (a) C$\alpha$ RMSD of each replica to the 4AKE (open) and 1AKE (closed) crystal structures (1~ns means), with minimum periodic-image clearance per 10~ns block plotted underneath (dashed line: 1.0~nm nonbonded cutoff; dotted line: 1.2~nm clearance threshold). (b) Level-0 \M{flip} same-state floor at $P=10$ per state as a function of window length; open markers denote windows where that state no longer meets the drift criterion (chance level-0 flip at $P=10$ is 0.996).}\label{fig:explicit-adk}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Adenylate kinase in explicit solvent, ten evenly spaced frames per replica (open 4AKE and closed 1AKE, three replicas each). Held-out score over the 36 triples and the same-state floor (the mean over the six same-state replica pairs, three per state). The other measures and the pair AUCs are in \sref{24}. The first column is AdK in 0.2 ns of implicit solvent.}\label{tab:explicit-adk-p10}
+\begin{tabular}{lrrrrr}
+\toprule
+measure & implicit, 0.2 ns & 0.2~ns & 10~ns & 25~ns$^{\dagger}$ & 70~ns$^{\dagger}$ \\
+\midrule
+\textit{held-out score over the 36 triples} &  &  &  &  &  \\
+level-0 \M{flip} (L0) & 0.584 & 0.629 & 0.569 & 0.550 & 0.520 \\
+\M{latent} & 0.753 & 0.822 & 0.723 & 0.684 & 0.611 \\
+\quad \M{latent} $-$ \M{flip}, mean & $+$0.168 & $+$0.192 & $+$0.154 & $+$0.134 & $+$0.091 \\
+\quad minimum over the triples & $+$0.079 & $+$0.107 & $-$0.002 & $-$0.014 & $-$0.054 \\
+\quad verdict & outperforms & outperforms & inconclusive & inconclusive & inconclusive \\
+\midrule \textit{same-state floor (mean of the two states)} &  &  &  &  &  \\
+level-0 \M{flip} (L0) & 0.471 & 0.381 & 0.431 & 0.431 & 0.428 \\
+\M{latent} & 2.814 & 2.382 & 2.632 & 2.671 & 2.585 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize $^{\dagger}$ the apo closed state (1AKE) is not held in this window: its held-out scores describe two ensembles that have merged. The verdict for \M{latent} $-$ \M{flip} is taken on the 36 per-triple gaps (outperforms: every gap above 0 and the mean at least $+0.05$; underperforms: every gap below 0 and the mean at most $-0.05$; otherwise inconclusive). Chance level of the level-0 \M{flip} at $P=10$: 0.996 (two sequences agreeing at random); chance for a held-out score is 0.5.}
+\end{table}
+
+\subsection{AdK explicit-solvent simulation protocol}\label{app:explicit-what}
+
+Each AdK state was solvated in a rhombic dodecahedron of explicit TIP3P water \citep{jorgensen1983tip3p} with 150~mM NaCl and parameterized with the OpenMM \code{amber14} bundle (ff14SB for the protein \citep{maier2015ff14sb}). Systems were energy-minimized and equilibrated for 160~ps with gradually released positional restraints. Production trajectories were simulated at 310~K using a middle-scheme Langevin thermostat at 1~ps$^{-1}$ \citep{zhang2019thermostat}, a Monte Carlo barostat at 1~bar (25-step interval), particle-mesh Ewald electrostatics \citep{essmann1995pme}, constrained hydrogen bonds, and a 4~fs time step with hydrogen mass repartitioning \citep{hopkins2015hmr}, saving 7,000 frames per replica. The three replicas per state share the same solvated starting box and differ only in initial velocity seeds. Simulations ran in CUDA mixed precision under OpenMM~8.6.1 \citep{eastman2024openmm8} (49,302 atoms for the 1AKE system). Closed 1AKE was solvated in a 9.00~nm box to keep the periodic-image clearance above 1.2~nm as the ligand-free structure opens. Mean kinetic temperature over the six replicas was 311.01--311.08~K against the 310~K target; equilibration checks and box dimensions are in \sref{15}. State-stability criteria, periodic-image clearance, and held-out scores at $P = 1$ and $P = 5$ and by 10~ns block are in Supplementary Tables S16--S19.
+
+\subsection{Notes on the AdK explicit-solvent summary table}\label{app:explicit-details}
+
+At 10~ns the mean gap is $+0.154$ (median $+0.169$), yet one triple falls slightly below zero ($-0.0023$), so the label in \cref{tab:explicit-adk-p10} is inconclusive.
+
+At 70~ns ($P = 10$), held-out scores are \M{latent} 0.611 and \M{flip} 0.520 (chance 0.5), with a between-to-within distance ratio of 1.306 and a level-0 pair AUC of 0.81. Because the ligand-free closed state is no longer held by 70~ns, these reflect partially merged ensembles. 70~ns does not sample equilibrium open--closed transitions, and because the explicit-solvent runs differ from the implicit-solvent runs simultaneously in solvent model, time step, thermostat, barostat, and box geometry, the two are reported side by side rather than directly subtracted.
+
+\subsection{ATLAS PGK1 trajectory details}\label{app:explicit-atlas}
+
+\sref{20} details the ten-frame comparison from \cref{sec:explicit}, \sref{21} reports all cells across $P \in \{1, 5, 10\}$, and \sref{22} tracks single-frame floors across each 10~ns decile of the 100~ns trajectories. Because all three ATLAS \code{2wzb_A} replicas share an identical starting frame---which slightly depresses multi-frame floors---we also computed floors excluding the start frame; conclusions against the like-for-like implicit-solvent \emph{open} PGK replicas are unchanged. Eleven modeled residues missing from the crystal structure (residue~1 and residues~132--141) were excluded from tokenization.
+
+%% ================================================================ Codebook magnitude of level-0 token flips
+\section{Codebook magnitude of level-0 token flips}\label{sec:flipjump}
+
+With 2{,}048 level-0 codes, a token flip can reflect either a small step to a neighboring codeword or a large jump across the codebook. Using the level-0 codebook geometry alone, the median Euclidean distance from a codeword to its nearest neighbor is 3.58, the median pairwise distance across all codes is 14.95, and their geometric mean (7.31) serves as a reference threshold separating local from large jumps. Over flipped residues only, we measured both the Euclidean distance between old and new codewords and the nearest-neighbor rank of the new code among the 2{,}047 alternatives.
+
+\textbf{Same-state flips are predominantly local codebook steps.} Across X-ray controls, the median flip distance is 4.08---just above the nearest-neighbor distance and well below 7.31---with 62.6\% of flips landing within the 10 nearest codes (chance $= 0.49\%$). Cryo-EM controls show a similar pattern (median 4.11; 51.6\% within the 10 nearest codes), as do the five MD proteins at $P=10$ (medians 3.93--4.50; 55--67\% within the 10 nearest codes).
+
+\textbf{Conformational-change flips travel farther.} Across pairs with at least five flips, median flip distance separates movers from controls with an AUC of 0.842 (95\% CI $[0.746, 0.922]$) on X-ray and 0.936 ($[0.788, 1.000]$) on cryo-EM. In four of the five MD proteins, between-state flips at hinge residues span larger codebook distances than flips at unchanged residues: medians are 5.57 (AdK), 6.74 (ARF6), 7.26 (EF-Tu), and 5.57 (PGK), compared with 3.92--4.31 at unchanged residues. LIVBP is the exception (30 hinge flips, median 3.86), and even for ARF6 and EF-Tu, hinge medians remain near the 7.31 threshold.
+
+Thus, while same-state flips rarely correspond to distant codebook jumps, many mover flips also consist of local steps. Because these distances are measured in codebook space rather than decoded Cartesian coordinates, they do not by themselves establish whether neighboring codes behave interchangeably during downstream modeling.
+
+%% ================================================================ Supplementary tables and figures
+\section{Supplementary tables and figures}\label{app:supp}
+\FloatBarrier
+\subsection{Single-frame floors, tokenizers, multi-frame MD, and StructTokenBench}\label{app:supp-b}
+
+\setlength{\floatsep}{6pt}\setlength{\textfloatsep}{8pt}\setlength{\intextsep}{6pt}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.85}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/h_strips.pdf}
+\caption{Per-pair distributions for the 92 single-frame PDB pairs: same-state controls (gray) and hinge movers (orange), with black ticks marking medians. Left: X-ray (35 controls, 32 movers); right: cryo-EM (12 controls, 13 movers). Rows show continuous latent distance, level-0 token flip fraction, and 16-nearest-neighbor Jaccard distance; whole-protein AUC (chance $= 0.5$) is shown in each panel.}
+\label{fig:strips}
+\end{figure}
+
+\paragraph{Per-residue localization (\cref{sec:floors}).} When ranking hinge residues (backbone torsion change $\ge 30^\circ$) above unchanged residues ($< 10^\circ$) within each mover, the continuous latent outperforms the 16-neighbor Jaccard baseline on both X-ray (median per-mover AUC 0.847 vs.\ 0.748; $+0.103$) and cryo-EM (0.708 vs.\ 0.633; $+0.081$), whereas the level-0 token scores lower (0.653 and 0.552) and the raw descriptor outperforms the latent on cryo-EM ($-0.083$). Both evaluation directions partly reflect metric alignment: per-residue hinge labels are defined by backbone torsions (which enter the encoder descriptor directly but not C$\alpha$ neighbor sets), whereas whole-protein mover labels reflect global C$\alpha$ displacements. Even on residues whose 16 nearest C$\alpha$ neighbors do not change between states, continuous representations still separate movers from controls (latent AUC 0.806, token 0.761, descriptor 0.825; Jaccard is 0.500 by definition on this subset), though this subset cannot distinguish local backbone strain from resolution differences.
+
+\paragraph{Sensitivity checks on pair construction.} Stratifying X-ray movers by rigid-domain rotation ($\ge 20^\circ$) changes latent AUC by only 0.007 (0.913 across 22 rigid-domain movers vs.\ 0.920 across 10 local movers). Removing the 8 of 92 pairs (4 movers, 4 controls, all X-ray) that share a PDB entry with BioEmu-CATH or MISATO training caches shifts all AUCs by at most 0.022 and changes only the single-frame X-ray latent-versus-token verdict to inconclusive (\sref{4}). Because Ensembits' $K=16$ neighborhood includes the query residue itself in slot~0, the Jaccard baseline shares one element by construction; dropping slot~0 (15 neighbors) leaves all primary conclusions unchanged, while taking the 17 nearest neighbors and dropping slot~0 changes only the size of the rigid-core residue subset (from 39 to 25 residues in AdK and from 22 to 30 in ARF6) without altering headline verdicts.
+
+\paragraph{Additional multi-frame MD caveats (\cref{sec:multiframe}).} Because the three replicas of each state share a single starting crystal structure and differ only in initial velocities, measured same-state floors are likely lower---and held-out separation slightly easier---than across independently determined structures. For the two systems with missing internal loops modeled from SEQRES records for simulation and excluded from scoring (13 residues in EF-Tu, 10 in PGK), all metrics fall within the range of the three intact proteins except PGK's smaller latent-over-token lead ($+0.078$ vs.\ $+0.112$--$+0.202$) and $P = 1 \to 10$ gain ($+0.041$ vs.\ $+0.048$--$+0.088$).
+
+\paragraph{Same-state floor and resolution (\cref{sec:floors}).} Across the 35 X-ray controls, same-state shifts correlate strongly with the poorer resolution of the two entries---Spearman $\rho = +0.62$ for the latent, $+0.53$ for level-0 token flips, and $+0.61$ for both 16-neighbor Jaccard and the raw descriptor (with similar trends across the 32 movers)---whereas C$\alpha$ RMSD does not (movers: $\rho = +0.19$, $p = 0.30$). Coordinate uncertainty of a few tenths of an \AA{} suffices to swap the 16th nearest neighbor: 11\% to 53\% of residues in same-state X-ray controls exchange at least one neighbor. Because movers have slightly poorer resolution on average (median worse entry 2.15~\AA{} vs.\ 1.77~\AA{}), post hoc 1-to-1 resolution matching within 0.3~\AA{} (23 pairs) reduces latent AUC from 0.92 to 0.85 and Jaccard AUC from 0.98 to 0.96 without changing their ordering (\sref{3}). Cryo-EM pairs are confounded further by protein class and size---all 13 cryo-EM movers are membrane proteins, larger and lower resolution than controls (median 1{,}000 vs.\ 392 aligned residues; 3.5~\AA{} vs.\ 2.2~\AA{})---so these comparisons should not be read as a general comparison of cryo-EM versus X-ray (\cref{fig:resolution}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/h_resolution.pdf}
+\caption{Continuous latent distance between same-state X-ray entries of the same protein (35 control pairs) plotted against the poorer resolution of the two entries (higher values indicate lower resolution; Spearman $\rho = +0.62$).}
+\label{fig:resolution}
+\end{figure}
+
+\paragraph{Mean pooling versus set encoder and state-separation ratios (\cref{sec:multiframe}).} Averaging single-frame latents (\M{z_pool}) reduces same-state latent distances substantially more than the set encoder (e.g., 1.969 vs.\ 2.814 on AdK; 1.938 vs.\ 2.694 on ARF6, with the same direction across all proteins), while changing the held-out replica score only modestly. The between-state to same-state latent ratio at $P = 10$ (evenly spaced frames) does not scale simply with structural amplitude: LIVBP reaches a ratio of 1.25 despite starting 6.44~\AA{} apart, whereas ARF6 reaches 1.90 (held-out score 0.830) from starting structures 4.27~\AA{} apart.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Every simulated protein under the state-separation criteria. C1: in every replica at least 90\,\% of frames are nearer the replica's own starting structure. C2: the between-state median is at least $1.25\times$ the within-state median and half the starting RMSD. C3 (trajectory quality checks) held everywhere. A protein that fails any criterion is shown and excluded from pooled averages. res.: residues of the open state.}\label{tab:stay-apart}
+\begin{tabular}{@{}l@{\hspace{5pt}}c@{\hspace{5pt}}r@{\hspace{5pt}}r@{\hspace{5pt}}r@{\hspace{5pt}}r@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}l@{}}
+\toprule
+protein & open / closed & res. & between (\AA) & within (\AA) & start (\AA) & C1 & C2 & states \\
+\midrule
+AdK & 4AKE / 1AKE & 214 & 8.61 & 2.44 & 7.25 & yes & yes & separated \\
+ARF6 & 1E0S / 2J5X & 164 & 4.91 & 1.34 & 4.27 & yes & yes & separated \\
+LIVBP & 1Z15 / 1Z16 & 344 & 6.21 & 1.66 & 6.44 & yes & yes & separated \\
+EF-Tu & 6EZE / 2BVN & 385 & 11.49 & 1.94 & 11.26 & yes & yes & separated \\
+PGK & 2XE6 / 2WZB & 413 & 4.44 & 1.56 & 3.78 & yes & yes & separated \\
+LAO & 2LAO / 1LST & 238 & 3.56 & 1.60 & 4.68 & no & yes & not separated \\
+MBP & 1OMP / 1ANF & 370 & 1.73 & 1.70 & 3.74 & no & no & not separated \\
+MBP + maltose & 1OMP / 1ANF & 370 & 2.76 & 1.61 & 3.74 & no & yes & not separated \\
+ArgK & 3M10 / 1M15 & 356 & 2.23 & 1.52 & 3.02 & no & yes & not separated \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{StructTokenBench contrasts (\cref{sec:stb}).} Published baselines are in \cref{tab:stb-main}; protocol-matched contrasts with Holm correction and length correlations are in \sref{12}.
+
+\paragraph{Comparison against chain length alone.} In an unadjusted comparison outside the sixteen primary contrasts, Ensembits' raw latent minus the chain-length baseline is \stbLenDeltaFS{} (95\% CI [\stbLenLoFS{}, \stbLenHiFS{}]) on fold switching and \stbLenDeltaAH{} ([\stbLenLoAH{}, \stbLenHiAH{}]) on apo--holo; corresponding values for the level-0 token are \stbLenTokenDeltaFS{} ([\stbLenTokenLoFS{}, \stbLenTokenHiFS{}]) and \stbLenTokenDeltaAH{} ([\stbLenTokenLoAH{}, \stbLenTokenHiAH{}]). Raw scores sit modestly above chain length on fold switching and are indistinguishable from chain length on apo--holo.
+
+\paragraph{Post hoc partial-correlation analysis.} Because Ensembits' alignment scores correlate strongly with summed chain length on apo--holo (\stbAHCorr{} for the latent; \stbAHCorrToken{} for the level-0 token), partial rank correlations controlling for length are sensitive to the length summary chosen: on apo--holo they lie between \stbPartialAHLow{} and \stbPartialAHHigh{} with confidence intervals spanning zero, and on fold switching the latent shifts from \stbPartialLatentSum{} (controlling for summed length) to \stbPartialLatentMin{} (controlling for shorter chain length), whereas re-run baselines move by at most \stbRerunMove{} (\sref{13}). Across the \stbPartialCentredOf{} centered partial-$\rho$ contrasts, \stbPartialCentredNot{} confidence intervals include zero.
+
+\paragraph{Substitution-score distribution.} Post hoc inspection of the alignment matrices shows why raw Ensembits scores track chain length: sampled pairwise substitution scores ($\lfloor 100\cos\rfloor$) between residues of different chains are uniformly positive, averaging \stbCosMean{} (SD \stbCosSd{}) against Biotite's default gap penalty of $-\stbGapPenalty$, so dynamic programming rewards aligning as many residues as possible. By contrast, AminoAseed's token substitution scores average \stbAminoSubMean{} (SD \stbAminoSubSd{}), giving matches and mismatches opposite signs.
+
+\paragraph{Dataset and training-cache overlap.} One StructTokenBench apo--holo pair (1GQZ chain~A vs.\ 2GKE chain~A) also appears in our 92-pair single-frame benchmark, and \stbSharedFourAH{} apo--holo and \stbSharedFourFS{} fold-switching pairs share at least one PDB entry with it. Matching by PDB entry ID against the BioEmu-CATH and MISATO caches used to train Ensembits, \stbOverlapFS{} of \stbNFS{} fold-switching pairs and \stbOverlapAH{} of \stbNAH{} apo--holo pairs contain at least one cached entry (\stbOverlapBoth{} apo--holo pair contains both). Excluding overlapping pairs shifts all rows---including the chain-length baseline---and leaves Ensembits' raw apo--holo scores within \stbWithLengthAH{} of chain length (\sref{14}; AminoAseed and ESM3 training sets were not screened).
+
+%% ================================================================ Supplementary tables for RVQ depth, lambda, and multiplicity
+\FloatBarrier
+\subsection{RVQ depth, SFTD weight $\lambda$, and multiple-comparison tables}\label{app:supp-c}
+
+\Cref{tab:holm} and \cref{fig:lambda,fig:lambda-auc} (with Supplementary Tables S10, S11 and S23) provide the numerical results supporting \cref{sec:deeper,sec:flipjump,sec:lambda,sec:multiple}. Chance is 0.5 for all held-out scores and AUCs, and all multi-frame MD metrics use evenly spaced frames.
+
+\paragraph{Extended RVQ depth results (\cref{sec:deeper}).} In \sref{23}, the continuous latent's lead at depth $k \in \{1, 2, 3\}$ is classified as \emph{closed} if it no longer meets the consistent-gain threshold across frame choices, \emph{narrowed} if it still meets the threshold but drops to at most half the level-0 gap, and \emph{not closed} otherwise. Under exact-match tuples, rising same-state floors (\sref{10}) leave few non-tie residue decisions in the held-out test: only 0.18--0.28 at two levels and 0.07--0.15 at three levels, versus 0.27--0.39 at level~0. Depth also affects per-residue hinge localization on X-ray movers (median per-mover AUC across 29 movers with both hinge and rigid classes): while the latent achieves 0.847 and the raw descriptor 0.824, exact-match flips degrade with depth (0.653, 0.590, 0.540), whereas summed codeword distances improve steadily (0.748, 0.772, 0.803) without reaching the continuous latent.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/c_fig_lambda.pdf}
+\caption{Sensitivity of the four evaluation quantities (\textbf{Q}, \textbf{W}, \textbf{F}, \textbf{G}) across twelve official Ensembits checkpoints at $P=10$ (five MD proteins, evenly spaced frames). The horizontal axis is categorical; \textit{none} (\code{nosftd}) denotes the ablation trained without distillation or random frame subsampling.}
+\label{fig:lambda}
+\end{figure}
+
+\paragraph{SFTD formulation and checkpoint sweep notes (\cref{sec:lambda}).} During training, each step encodes a random subset of $P' \in [1, 10]$ frames into $z_2$ and all ten frames into $z_1$, adding $\lambda\,\mathrm{MSE}(z_2, \operatorname{sg}(z_1))$ where $\operatorname{sg}$ denotes stop-gradient \citep{shi2026ensembits}; at $\lambda = 0$ both branches still execute without the penalty. A quantity \emph{depends on} $\lambda$ if at least 4 of the 7 checkpoints with $\lambda \le 5$ differ from $\lambda = 10$ in every protein (a different label for \textbf{Q} and \textbf{W}, a difference of at least 0.05 in the same direction for \textbf{F} and \textbf{G}), \emph{does not depend} on it if no other checkpoint differs in any protein, and is \emph{mixed} otherwise (per-checkpoint verdicts: \sref{11}). The latent-over-token gap \textbf{Q} is classified as \emph{mixed} rather than invariant solely due to two cells: PGK at $\lambda = 5$ ($+0.093$ vs.\ $+0.078$ at $\lambda = 10$, crossing our margin threshold) and LIVBP at the collapsed $\lambda = 500$ checkpoint (which also has the worst validation reconstruction loss).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/h_lambda_auc.pdf}
+\caption{Whole-protein AUC across all 92 single-frame pairs (X-ray and cryo-EM pooled) evaluated across the twelve Ensembits checkpoints (chance $= 0.5$). The pooled network-free 16-neighbor Jaccard baseline (0.945, flat across checkpoints) is lower than the modality-specific 0.98 values in \cref{tab:single-frame}. At $\lambda = 500$, the model collapses to a single token (level-0 AUC $= 0.5$). The shaded column marks the default $\lambda = 10$ checkpoint; \textit{none} denotes \code{nosftd}.}
+\label{fig:lambda-auc}
+\end{figure}
+
+\paragraph{Note on the Holm-adjusted table.} \M{z_pool} leads the set encoder by only 0.014 (below our 0.05 practical margin), yet survives Holm correction because its sign is consistent across all five proteins.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{The fifteen headline contrasts, selected before testing, with Holm--Bonferroni adjustment over all fifteen and within each group. The effect is a difference of whole-protein AUCs for the single-frame rows and the blind-macro gap in held-out score for the multi-frame rows (at $P = 10$, or the gain from $P = 1$ to 10); chance is 0.5 in both cases.}\label{tab:holm}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+latent minus & effect & $p$ & Holm, all 15 & Holm, within group & survives \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{single-frame pairs, X-ray}} \\
+level-0 token & $+$0.051 & 0.0325 & 0.3249 & 0.2274 & no \\
+16-NN Jaccard & $-$0.067 & 5.0$\times 10^{-4}$ & 0.0075 & 0.0040 & \textbf{yes} \\
+raw descriptor & $+$0.003 & 0.8543 & 1.0000 & 1.0000 & no \\
+level-0 codeword & $+$0.014 & 0.4939 & 1.0000 & 1.0000 & no \\
+\multicolumn{6}{@{}l}{\textit{single-frame pairs, cryo-EM}} \\
+level-0 token & $+$0.071 & 0.0730 & 0.5839 & 0.4379 & no \\
+16-NN Jaccard & $-$0.045 & 0.1545 & 1.0000 & 0.7723 & no \\
+raw descriptor & $+$0.045 & 0.2269 & 1.0000 & 0.9078 & no \\
+level-0 codeword & $+$0.019 & 0.4789 & 1.0000 & 1.0000 & no \\
+\multicolumn{6}{@{}l}{\textit{multi-frame MD, blind macro}} \\
+level-0 token, $P = 10$ & $+$0.143 & 5.3$\times 10^{-4}$ & 0.0075 & 0.0037 & \textbf{yes} \\
+16-NN Jaccard, $P = 10$ & $-$0.007 & 0.2180 & 1.0000 & 0.4361 & no \\
+raw descriptor, $P = 10$ & $+$0.001 & 0.5280 & 1.0000 & 0.5280 & no \\
+level-0 token, gain $1 \to 10$ & $+$0.060 & 0.0013 & 0.0139 & 0.0051 & \textbf{yes} \\
+16-NN Jaccard, gain $1 \to 10$ & $+$0.002 & 0.0477 & 0.4297 & 0.1432 & no \\
+raw descriptor, gain $1 \to 10$ & $-$0.043 & 5.3$\times 10^{-4}$ & 0.0075 & 0.0037 & \textbf{yes} \\
+\M{z_pool}, $P = 10$ & $-$0.014 & 9.2$\times 10^{-4}$ & 0.0110 & 0.0046 & \textbf{yes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

@@ -1,0 +1,3 @@
+split,pairs,pairs_with_a_chain_in_training_caches,pairs_with_both_chains_in_training_caches,pairs_with_a_chain_in_mdcath_evaluation_set,pairs_with_an_entry_in_experiment_04_panel,distinct_entries,distinct_entries_in_training_caches
+fold_switching,74,3,0,3,0,140,3
+apo_holo,90,15,1,6,5,180,16

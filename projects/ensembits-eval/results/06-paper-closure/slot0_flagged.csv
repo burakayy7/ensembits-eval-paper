@@ -1,0 +1,71 @@
+variant,experiment,where,quantity,with_residue_itself,without,difference,kind,flagged
+16 others (post hoc),05,adk,"class size, trimmed: rigid",39.0,25.0,-14.0,count,True
+16 others (post hoc),05,adk,class size: rigid,43.0,28.0,-15.0,count,True
+16 others (post hoc),05,adk P1,rigid-core ratio flip,1.1009174311926604,1.0333333333333334,-0.06758409785932695,score,True
+16 others (post hoc),05,adk P1,rigid-core auc latent,0.5370492122628875,0.5003851851851852,-0.03666402707770233,score,True
+16 others (post hoc),05,adk P1,rigid-core ratio latent,1.0541068086821352,1.011138700962899,-0.042968107719236315,score,True
+16 others (post hoc),05,adk P1,rigid-core ratio codeword,1.0951920094854506,1.0387923112422452,-0.05639969824320534,score,True
+16 others (post hoc),05,adk P1,rigid-core auc jaccard,0.5252940317042881,0.5453037037037037,0.020009671999415612,score,True
+16 others (post hoc),05,adk P1,localisation excess AUC jaccard,0.52890625,0.5924479166666666,0.06354166666666661,score,True
+16 others (post hoc),05,adk P1,rigid-core auc angle,0.506952053960601,0.5370074074074074,0.030055353446806432,score,True
+16 others (post hoc),05,adk P1,rigid-core ratio angle,1.0171283775285893,1.0911233496805186,0.0739949721519293,score,True
+16 others (post hoc),05,adk P1,rigid-core auc z_pool,0.5370492122628875,0.5003851851851852,-0.03666402707770233,score,True
+16 others (post hoc),05,adk P1,rigid-core ratio z_pool,1.0541068086821352,1.011138700962899,-0.042968107719236315,score,True
+16 others (post hoc),05,adk P5,rigid-core ratio flip,1.380952380952381,1.2349726775956285,-0.14597970335675248,score,True
+16 others (post hoc),05,adk P5,rigid-core auc latent,0.6267806267806267,0.5970962962962963,-0.02968433048433039,score,True
+16 others (post hoc),05,adk P5,rigid-core ratio latent,1.1964758062629328,1.1420738913450914,-0.05440191491784141,score,True
+16 others (post hoc),05,adk P5,rigid-core ratio codeword,1.4389658068877178,1.2958048678135505,-0.14316093907416727,score,True
+16 others (post hoc),05,adk P5,rigid-core auc angle,0.5584410840821097,0.5344,-0.0240410840821097,score,True
+16 others (post hoc),05,adk P5,rigid-core auc z_pool,0.615153286093457,0.5787851851851852,-0.036368100908271805,score,True
+16 others (post hoc),05,adk P5,rigid-core ratio z_pool,1.1851436259242218,1.1099094827499234,-0.07523414317429844,score,True
+16 others (post hoc),05,adk P10,rigid-core ratio flip,1.1349206349206349,1.054726368159204,-0.08019426676143082,score,True
+16 others (post hoc),05,adk P10,rigid-core auc latent,0.6133878783451433,0.5821037037037037,-0.03128417464143962,score,True
+16 others (post hoc),05,adk P10,rigid-core ratio latent,1.2338338170556356,1.1506266824334572,-0.08320713462217832,score,True
+16 others (post hoc),05,adk P10,rigid-core ratio codeword,1.1470877213044182,1.0954083848911882,-0.05167933641322997,score,True
+16 others (post hoc),05,adk P10,rigid-core ratio jaccard,1.2821764369074122,1.1955292058701041,-0.08664723103730809,score,True
+16 others (post hoc),05,adk P10,rigid-core auc z_pool,0.635205883069131,0.601037037037037,-0.034168846032093914,score,True
+16 others (post hoc),05,adk P10,rigid-core ratio z_pool,1.2746015539895184,1.1671519882673345,-0.10744956572218389,score,True
+16 others (post hoc),05,lao P1,rigid-core ratio flip,1.0247349823321557,0.9955257270693513,-0.02920925526280438,score,True
+16 others (post hoc),05,lao P1,pair AUC jaccard,0.9629629629629629,1.0,0.03703703703703709,score,True
+16 others (post hoc),05,lao P10,rigid-core ratio flip,1.0222222222222221,1.0875000000000001,0.06527777777777799,score,True
+16 others (post hoc),05,lao P10,rigid-core ratio codeword,1.0544778006874471,1.1229610856968475,0.06848328500940037,score,True
+16 others (post hoc),05,lao P10,rigid-core ratio jaccard,1.1737012082241698,1.1463114738133546,-0.02738973441081516,score,True
+16 others (post hoc),05,lao P10,rigid-core ratio angle,1.0165693041909782,1.0626759499427028,0.04610664575172452,score,True
+16 others (post hoc),05,mbp P1,rigid-core ratio flip,1.0205128205128204,0.987228607918263,-0.033284212594557494,score,True
+16 others (post hoc),05,mbp P1,rigid-core ratio codeword,1.0346441907412833,1.0001216427654742,-0.034522547975809115,score,True
+16 others (post hoc),05,mbp P1,pair AUC jaccard,0.6666666666666666,0.6296296296296297,-0.03703703703703698,score,True
+16 others (post hoc),05,mbp P1,localisation excess AUC jaccard,0.46208630079597823,0.5475492249685798,0.0854629241726016,score,True
+16 others (post hoc),05,mbp P5,localisation excess AUC jaccard,0.4549643904482614,0.42940930037704234,-0.02555509007121909,score,True
+16 others (post hoc),05,mbp P5,rigid-core ratio angle,0.9908772346904309,1.0247023924659806,0.03382515777554973,score,True
+16 others (post hoc),05,mbp P10,rigid-core ratio flip,1.0866462793068297,1.0572597137014315,-0.029386565605398207,score,True
+16 others (post hoc),05,mbp P10,pair AUC jaccard,0.7777777777777778,0.7407407407407407,-0.03703703703703709,score,True
+16 others (post hoc),05,mbp P10,rigid-core ratio angle,1.020804270741468,1.0494736185094378,0.02866934776796981,score,True
+16 others (post hoc),05,arf6,"class size, trimmed: rigid",22.0,30.0,8.0,count,True
+16 others (post hoc),05,arf6,class size: rigid,22.0,30.0,8.0,count,True
+16 others (post hoc),05,arf6 P1,rigid-core ratio latent,1.032992193575284,1.0567579906278888,0.023765797052604842,score,True
+16 others (post hoc),05,arf6 P1,rigid-core ratio codeword,1.034051645401207,1.0646113573542346,0.030559711953027646,score,True
+16 others (post hoc),05,arf6 P1,rigid-core auc jaccard,0.5418388429752066,0.5175411522633745,-0.024297690711832076,score,True
+16 others (post hoc),05,arf6 P1,rigid-core ratio jaccard,1.1210113471936638,1.0495807473590582,-0.07143059983460565,score,True
+16 others (post hoc),05,arf6 P1,localisation excess AUC jaccard,0.8127192982456141,0.7785087719298246,-0.03421052631578947,score,True
+16 others (post hoc),05,arf6 P1,rigid-core auc angle,0.4542393633302724,0.4773868312757202,0.023147467945447753,score,True
+16 others (post hoc),05,arf6 P1,rigid-core ratio angle,0.9464724543331708,0.9753723804174643,0.02889992608429348,score,True
+16 others (post hoc),05,arf6 P1,rigid-core ratio z_pool,1.032992193575284,1.0567579906278888,0.023765797052604842,score,True
+16 others (post hoc),05,arf6 P5,rigid-core ratio flip,1.1182795698924732,1.0699588477366255,-0.048320722155847706,score,True
+16 others (post hoc),05,arf6 P5,rigid-core auc latent,0.6022727272727273,0.6488477366255144,0.04657500935278713,score,True
+16 others (post hoc),05,arf6 P5,rigid-core ratio latent,1.149592737226148,1.2087209882251944,0.05912825099904628,score,True
+16 others (post hoc),05,arf6 P5,rigid-core auc jaccard,0.5432927762473218,0.599917695473251,0.05662491922592927,score,True
+16 others (post hoc),05,arf6 P5,rigid-core ratio jaccard,1.1099888781874019,1.2585369110691604,0.14854803288175855,score,True
+16 others (post hoc),05,arf6 P5,rigid-core ratio angle,1.0192920637991452,1.123422225328832,0.1041301615296868,score,True
+16 others (post hoc),05,arf6 P5,rigid-core auc z_pool,0.5959978573614937,0.6517283950617284,0.05573053770023473,score,True
+16 others (post hoc),05,arf6 P5,rigid-core ratio z_pool,1.158071555779431,1.2180194736137075,0.059947917834276554,score,True
+16 others (post hoc),05,arf6 P10,rigid-core ratio flip,1.4095238095238096,1.367816091954023,-0.04170771756978664,score,True
+16 others (post hoc),05,arf6 P10,rigid-core ratio codeword,1.459064481525029,1.4073143820453473,-0.05175009947968179,score,True
+16 others (post hoc),05,arf6 P10,rigid-core auc jaccard,0.5833333333333334,0.6386728395061728,0.05533950617283945,score,True
+16 others (post hoc),05,arf6 P10,rigid-core ratio jaccard,1.204391560150656,1.3300448874821358,0.12565332733147971,score,True
+16 others (post hoc),05,arf6 P10,rigid-core auc angle,0.5903734312825222,0.5699382716049383,-0.020435159677583914,score,True
+16 others (post hoc),05,arf6 P10,rigid-core ratio angle,1.1994794260203585,1.2659085923972768,0.06642916637691831,score,True
+16 others (post hoc),05,arf6 P10,rigid-core ratio z_pool,1.3603355507517367,1.3320733657585058,-0.028262184993230965,score,True
+16 others (post hoc),04,"X-ray, 32 movers estimable under both","mean moving_vs_rigid AUC, latent",0.7509376710608833,0.6970755398905661,-0.05386213117031713,score,True
+16 others (post hoc),04,"X-ray, 32 movers estimable under both","mean moving_vs_rigid AUC, descriptor",0.7285635216779471,0.6988769460489647,-0.02968657562898247,score,True
+16 others (post hoc),04,"all 92, 44 movers estimable under both","mean moving_vs_rigid AUC, latent",0.7478885666995386,0.7011964329058674,-0.04669213379367121,score,True
+16 others (post hoc),04,"all 92, 44 movers estimable under both","mean moving_vs_rigid AUC, descriptor",0.7291563265805677,0.6963144089422637,-0.03284191763830402,score,True

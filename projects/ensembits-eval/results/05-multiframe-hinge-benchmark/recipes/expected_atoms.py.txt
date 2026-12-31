@@ -1,0 +1,31 @@
+"""How many atoms and residues each simulation will have, before any of them runs.
+
+    .venvs/openmm/bin/python -I expected_atoms.py <file.pdb> ...
+
+Does what `openmm.sample` does to a structure that matters for the count: PDBFixer
+adds missing heavy atoms (and no missing residues: the clean files carry no SEQRES),
+then hydrogens at pH 7 with the same force field. Run in the OpenMM environment, not
+this project's. A check on the plan, not the plan: the count that counts is the
+sealed ensemble's.
+"""
+import sys
+from openmm import app
+from pdbfixer import PDBFixer
+
+forcefield = app.ForceField("amber14-all.xml", "implicit/gbn2.xml")
+for path in sys.argv[1:]:
+    fixer = PDBFixer(filename=path)
+    fixer.findMissingResidues()
+    fixer.findNonstandardResidues()
+    fixer.findMissingAtoms()
+    missing_atoms = sum(len(v) for v in fixer.missingAtoms.values())
+    missing_terminal = sum(len(v) for v in fixer.missingTerminals.values())
+    residues_with_missing = len(fixer.missingAtoms)
+    fixer.addMissingAtoms()
+    modeller = app.Modeller(fixer.topology, fixer.positions)
+    modeller.addHydrogens(forcefield, pH=7.0)
+    chains = list(modeller.topology.chains())
+    residues = sum(1 for _ in modeller.topology.residues())
+    print(f"{path.split('/')[-1]:18s} chains {len(chains)} residues {residues} atoms {modeller.topology.getNumAtoms()} "
+          f"| missing residues {sum(len(v) for v in fixer.missingResidues.values())}, nonstandard {len(fixer.nonstandardResidues)}, "
+          f"residues with missing heavy atoms {residues_with_missing} ({missing_atoms} atoms), terminal atoms {missing_terminal}")

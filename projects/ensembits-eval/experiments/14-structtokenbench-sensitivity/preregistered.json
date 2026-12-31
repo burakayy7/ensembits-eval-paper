@@ -1,0 +1,5 @@
+{
+  "readme_sha256_above_the_changes_heading": "3ff1522baafe2cdc185ee19a87865a26cb68ea64152b48e6a7497afa70673085",
+  "frozen_utc": "2026-12-28T22:52:27Z",
+  "note": "frozen before any Ensembits representation, alignment score or Spearman correlation was computed on any pair of the two splits; the published table had not been read when G1's tolerance was written"
+}

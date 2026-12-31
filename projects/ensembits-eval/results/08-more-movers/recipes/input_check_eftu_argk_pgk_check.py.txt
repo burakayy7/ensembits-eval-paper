@@ -1,0 +1,458 @@
+#!/usr/bin/env python3
+"""Independent stdlib-only check of experiment-08 clean PDB inputs."""
+import hashlib
+import json
+import math
+import os
+import sys
+
+ROOT = "/Users/burakayyorgun/Documents/gitclones/simulations"
+EXP = ROOT + "/projects/ensembits-eval/experiments/08-more-movers/structures.json"
+ORIG = ROOT + "/projects/ensembits-eval/data/04-single-chain-hinge/{e}/{e}.pdb"
+
+THREE2ONE = {
+    "ALA": "A", "ARG": "R", "ASN": "N", "ASP": "D", "CYS": "C", "GLN": "Q",
+    "GLU": "E", "GLY": "G", "HIS": "H", "ILE": "I", "LEU": "L", "LYS": "K",
+    "MET": "M", "PHE": "F", "PRO": "P", "SER": "S", "THR": "T", "TRP": "W",
+    "TYR": "Y", "VAL": "V",
+}
+HEAVY = {"GLY": 4, "ALA": 5, "SER": 6, "CYS": 6, "VAL": 7, "THR": 7, "ILE": 8,
+         "LEU": 8, "ASP": 8, "ASN": 8, "GLU": 9, "GLN": 9, "LYS": 9, "MET": 8,
+         "HIS": 10, "PRO": 7, "PHE": 11, "TYR": 12, "ARG": 11, "TRP": 14}
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        h.update(f.read())
+    return h.hexdigest()
+
+
+def parse_atom(line):
+    name = line[12:16]
+    return {
+        "rec": line[0:6].strip(),
+        "serial": line[6:11],
+        "name": name.strip(),
+        "rawname": name,
+        "alt": line[16],
+        "res": line[17:20].strip(),
+        "chain": line[21],
+        "num": int(line[22:26]),
+        "ic": line[26],
+        "x": float(line[30:38]), "y": float(line[38:46]), "z": float(line[46:54]),
+        "occ": float(line[54:60]) if line[54:60].strip() else None,
+        "b": float(line[60:66]) if line[60:66].strip() else None,
+        "el": line[76:78].strip() if len(line) >= 78 else "",
+        "line": line,
+    }
+
+
+def is_h(a):
+    el = a["el"].upper()
+    if el:
+        return el in ("H", "D")
+    n = a["rawname"]
+    return n.strip().upper().startswith("H") or (n[0] in "0123456789" and n[1] == "H")
+
+
+def read_lines(path):
+    with open(path) as f:
+        return [l.rstrip("\n") for l in f]
+
+
+def d3(a, b):
+    return math.sqrt((a["x"] - b["x"]) ** 2 + (a["y"] - b["y"]) ** 2 + (a["z"] - b["z"]) ** 2)
+
+
+out = []
+
+
+def P(*a):
+    s = " ".join(str(x) for x in a)
+    out.append(s)
+    print(s)
+
+
+def verdict(ok):
+    return "PASS" if ok else "FAIL"
+
+
+def load_clean(path):
+    lines = read_lines(path)
+    recs = {}
+    atoms = []
+    seqres = []
+    for l in lines:
+        r = l[0:6].strip()
+        recs[r] = recs.get(r, 0) + 1
+        if l.startswith("ATOM") or l.startswith("HETATM"):
+            atoms.append(parse_atom(l))
+        elif l.startswith("SEQRES"):
+            seqres.append(l)
+    return lines, recs, atoms, seqres
+
+
+def residues_of(atoms):
+    """ordered list of residues: dict(num, ic, res, atoms=[...])"""
+    resl = []
+    for a in atoms:
+        key = (a["chain"], a["num"], a["ic"])
+        if not resl or resl[-1]["key"] != key:
+            resl.append({"key": key, "num": a["num"], "ic": a["ic"], "res": a["res"],
+                         "atoms": [], "resnames": set()})
+        resl[-1]["atoms"].append(a)
+        resl[-1]["resnames"].add(a["res"])
+    return resl
+
+
+def load_orig(path, chain):
+    lines = read_lines(path)
+    atoms = []
+    seqres = []
+    hetatm_chain = []
+    models = 0
+    for l in lines:
+        if l.startswith("MODEL"):
+            models += 1
+        if l.startswith("ATOM") and l[21] == chain:
+            atoms.append(parse_atom(l))
+        elif l.startswith("HETATM") and l[21] == chain:
+            hetatm_chain.append(parse_atom(l))
+        elif l.startswith("SEQRES") and l[11] == chain:
+            seqres.append(l)
+    return atoms, hetatm_chain, seqres, models
+
+
+def first_altloc_atoms(atoms):
+    """Per atom (resnum, ic, atomname): keep the first occurrence in the file
+    (this is the first altloc as it appears). Returns dict key->atom and the
+    set of alt letters seen, plus a stricter per-residue-first-letter variant."""
+    kept = {}
+    alts = []
+    for a in atoms:
+        key = (a["num"], a["ic"], a["name"])
+        if a["alt"] != " " and a["alt"] not in alts:
+            alts.append(a["alt"])
+        if key not in kept:
+            kept[key] = a
+    return kept, alts
+
+
+def gap_list(numbers):
+    gaps = []
+    for i in range(len(numbers) - 1):
+        if numbers[i + 1] != numbers[i] + 1:
+            gaps.append((i, numbers[i], numbers[i + 1]))
+    return gaps
+
+
+def seqres_names(lines):
+    names = []
+    for l in lines:
+        names.extend(l[19:70].split())
+    return names
+
+
+def main():
+    rec = json.load(open(EXP))
+
+    # ---------------- LIVBP ----------------
+    P("=" * 70)
+    P("LIVBP (key livbp): sha256 / numbers / built_ids only")
+    for st in ("open", "closed"):
+        s = rec["livbp"]["states"][st]
+        path = os.path.join(ROOT, s["input"])
+        h = sha(path)
+        nums = s["numbers"]
+        ok_sha = h == s["sha256"]
+        ok_num = nums == list(range(1, 345))
+        ok_built = s["built_ids"] == []
+        P(f"  livbp {st}: sha256 {verdict(ok_sha)} (file {h[:16]}.. recorded {s['sha256'][:16]}..); "
+          f"numbers==1..344 contiguous {verdict(ok_num)} (len {len(nums)}, first {nums[0]}, last {nums[-1]}); "
+          f"built_ids empty {verdict(ok_built)}")
+
+    # ---------------- three proteins ----------------
+    seqs_by_state = {}
+    names_by_state = {}
+    for key in ("eftu", "argk", "pgk"):
+        for st in ("open", "closed"):
+            s = rec[key]["states"][st]
+            tag = f"{key} {st} ({s['entry']} chain {s['chain']})"
+            P("=" * 70)
+            P(tag)
+            cpath = os.path.join(ROOT, s["input"])
+            opath = ORIG.format(e=s["entry"])
+            # 1
+            hc, ho = sha(cpath), sha(opath)
+            P(f"  1. clean sha256 {verdict(hc == s['sha256'])}: file {hc} recorded {s['sha256']}")
+            P(f"     original sha256 {verdict(ho == s['source_sha256'])}: file {ho} recorded {s['source_sha256']}")
+            lines, recs, catoms, cseq = load_clean(cpath)
+            cres = residues_of(catoms)
+            # 2
+            nhet = sum(1 for a in catoms if a["rec"] == "HETATM")
+            nh = sum(1 for a in catoms if is_h(a))
+            occs = sorted(set(a["occ"] for a in catoms))
+            chains = sorted(set(a["chain"] for a in catoms))
+            ics = sorted(set(a["ic"] for a in catoms))
+            alts = sorted(set(a["alt"] for a in catoms))
+            ok2 = (nhet == 0 and nh == 0 and occs == [1.0] and chains == ["A"] and ics == [" "]
+                   and len(catoms) == s["atoms"] and len(cres) == s["residues"])
+            P(f"  2. {verdict(ok2)}: record types {recs}; HETATM {nhet}; hydrogens {nh}; occupancies {occs}; "
+              f"chains {chains}; insertion codes {ics}; altloc column values {alts}")
+            P(f"     atoms {len(catoms)} (recorded {s['atoms']}), residues {len(cres)} (recorded {s['residues']}); "
+              f"seqres_lines in file {len(cseq)} (recorded {s.get('seqres_lines')})")
+            # structural sanity
+            bad_res_atoms = [(r["num"], r["resnames"]) for r in cres if len(r["resnames"]) != 1]
+            P(f"     residues with >1 resname within one number: {bad_res_atoms}")
+            tail = [l[:6] for l in lines[-3:]]
+            P(f"     last 3 records: {tail}; TER present {'TER' in recs}; END present {'END' in recs}")
+            serials = [int(a["serial"]) for a in catoms]
+            P(f"     atom serials: first {serials[0]}, last {serials[-1]}, strictly +1: {serials == list(range(serials[0], serials[0] + len(serials)))}")
+            # 3
+            cnums = [r["num"] for r in cres]
+            ok3 = cnums == s["numbers"]
+            incr = all(cnums[i] < cnums[i + 1] for i in range(len(cnums) - 1))
+            P(f"  3. {verdict(ok3)}: clean-file residue numbers == recorded numbers ({len(cnums)} vs {len(s['numbers'])}); "
+              f"strictly increasing {incr}; first {cnums[0]} last {cnums[-1]}")
+            # 4
+            oatoms, ohet, oseq, nmodels = load_orig(opath, s["chain"])
+            okept, oalts = first_altloc_atoms(oatoms)
+            # also original residue-name by (num,ic) first
+            maxdiff = 0.0
+            maxat = None
+            nomatch = []
+            namediff = []
+            bdiff = 0
+            for a in catoms:
+                k = (a["num"], a["ic"], a["name"])
+                o = okept.get(k)
+                if o is None:
+                    nomatch.append((a["num"], a["res"], a["name"]))
+                    continue
+                if o["res"] != a["res"]:
+                    namediff.append((a["num"], a["res"], o["res"]))
+                dd = max(abs(a["x"] - o["x"]), abs(a["y"] - o["y"]), abs(a["z"] - o["z"]))
+                if dd > maxdiff:
+                    maxdiff, maxat = dd, (a["num"], a["res"], a["name"])
+                if a["b"] != o["b"]:
+                    bdiff += 1
+            cset = set((a["num"], a["ic"], a["name"]) for a in catoms)
+            keptnums = set((r["num"], r["ic"]) for r in cres)
+            missing = []
+            for k, o in okept.items():
+                if (k[0], k[1]) in keptnums and not is_h(o) and k not in cset:
+                    missing.append((k[0], o["res"], k[2]))
+            # also: original residues with ic != ' ' among kept numbers
+            o_ic = sorted(set((a["num"], a["ic"]) for a in oatoms if a["ic"] != " "))
+            # heterogeneous resnames in original within kept residues
+            hetero = {}
+            for a in oatoms:
+                if (a["num"], a["ic"]) in keptnums:
+                    hetero.setdefault((a["num"], a["ic"]), set()).add(a["res"])
+            hetero = {k: v for k, v in hetero.items() if len(v) > 1}
+            ok4 = (maxdiff <= 0.0010001 and not nomatch and not missing and not namediff)
+            P(f"  4. {verdict(ok4)}: max |dx|,|dy|,|dz| over {len(catoms)} atoms = {maxdiff:.4f} A "
+              f"(atom {maxat}); clean atoms w/o original counterpart: {len(nomatch)} {nomatch[:5]}; "
+              f"resname mismatches: {len(namediff)} {namediff[:5]}; B-factor differing: {bdiff}")
+            P(f"     original heavy atoms (first altloc) of kept residues missing in clean: {len(missing)} {missing[:10]}")
+            P(f"     original chain: ATOM records {len(oatoms)}, MODEL records {nmodels}, altloc letters seen {oalts}, "
+              f"HETATM in chain {len(ohet)} (resnames {sorted(set(a['res'] for a in ohet))}); "
+              f"insertion codes in original chain {o_ic[:10]}; kept residues w/ >1 resname in original {hetero}")
+            # also check: original first-altloc rule — blank altloc or first letter listed
+            first_letter = oalts[0] if oalts else None
+            viol = [a for a in catoms if False]
+            # check that for atoms with altlocs the kept atom is from the first letter (or blank)
+            alt_nonfirst = 0
+            for a in catoms:
+                o = okept.get((a["num"], a["ic"], a["name"]))
+                if o and o["alt"] not in (" ", first_letter):
+                    alt_nonfirst += 1
+            P(f"     matched original atoms whose altloc is neither blank nor first letter '{first_letter}': {alt_nonfirst}")
+            # 5
+            exp = [l[:11] + "A" + l[12:] for l in oseq]
+            ok5 = (exp == cseq)
+            ok5r = ([l.rstrip() for l in exp] == [l.rstrip() for l in cseq])
+            first_diff = next((i for i in range(min(len(exp), len(cseq))) if exp[i] != cseq[i]), None)
+            P(f"  5. {verdict(ok5)} (exact), rstrip-equal {ok5r}: original chain SEQRES lines {len(oseq)}, clean {len(cseq)}, "
+              f"first differing line index {first_diff}")
+            # 6
+            nums = s["numbers"]
+            gaps = gap_list(nums)
+            expected_built = []
+            for (_, a, b) in gaps:
+                expected_built.extend(range(a + 1, b))
+            ok6 = (sorted(s["built_ids"]) == expected_built)
+            P(f"  6. {verdict(ok6)}: recorded built_ids {s['built_ids'][0] if s['built_ids'] else None}..{s['built_ids'][-1] if s['built_ids'] else None} "
+              f"(n={len(s['built_ids'])}) vs computed n={len(expected_built)}; gaps: "
+              + "; ".join(f"{a+1}..{b-1} (len {b-a-1})" for (_, a, b) in gaps))
+            # 8 bonds
+            cai = {}
+            for r in cres:
+                d = {a["name"]: a for a in r["atoms"]}
+                r["d"] = d
+            maxcn = (0, None)
+            nbad = []
+            for i in range(len(cres) - 1):
+                r1, r2 = cres[i], cres[i + 1]
+                if r2["num"] == r1["num"] + 1:
+                    if "C" in r1["d"] and "N" in r2["d"]:
+                        dd = d3(r1["d"]["C"], r2["d"]["N"])
+                        if dd > maxcn[0]:
+                            maxcn = (dd, (r1["num"], r2["num"]))
+                        if dd >= 1.6:
+                            nbad.append((r1["num"], r2["num"], round(dd, 3)))
+                    else:
+                        nbad.append((r1["num"], r2["num"], "missing C/N"))
+            P(f"  8. {verdict(not nbad)}: largest C(i)-N(i+1) among {sum(1 for i in range(len(cres)-1) if cres[i+1]['num']==cres[i]['num']+1)} "
+              f"non-gap neighbours = {maxcn[0]:.3f} A at residues {maxcn[1]}; pairs >= 1.6 A: {nbad}")
+            cmin = min((d3(cres[i]['d']['C'], cres[i+1]['d']['N']), cres[i]['num']) for i in range(len(cres)-1) if cres[i+1]['num']==cres[i]['num']+1)
+            P(f"     smallest non-gap C-N = {cmin[0]:.3f} A at residue {cmin[1]}")
+            for (i, a, b) in gaps:
+                k = b - a - 1
+                dca = d3(cres[i]["d"]["CA"], cres[i + 1]["d"]["CA"])
+                dcn = d3(cres[i]["d"]["C"], cres[i + 1]["d"]["N"])
+                P(f"     gap {a}->{b} (k={k} built): CA-CA = {dca:.2f} A (max allowed 3.8*(k+1) = {3.8*(k+1):.1f}; "
+                  f"ratio {dca/(3.8*(k+1)):.2f}); C-N = {dcn:.2f} A")
+                # segment lengths around gap
+            # segments
+            segs = []
+            st0 = 0
+            for (i, a, b) in gaps:
+                segs.append((cres[st0]["num"], cres[i]["num"], i - st0 + 1))
+                st0 = i + 1
+            segs.append((cres[st0]["num"], cres[-1]["num"], len(cres) - st0))
+            P(f"     contiguous segments (first, last, length): {segs}")
+            # 9 SEQRES
+            names = seqres_names(oseq)
+            names_by_state[(key, st)] = names
+            rnames = [r["res"] for r in cres]
+            # per-segment offset: idx0 = num + off  (0-based into names)
+            offsets = []
+            for (i0, i1) in [(0, 0)]:
+                pass
+            seg_idx = []
+            st0 = 0
+            bounds = [g[0] for g in gaps]
+            starts = [0] + [i + 1 for i in bounds]
+            ends = [i for i in bounds] + [len(cres) - 1]
+            for a_i, b_i in zip(starts, ends):
+                # find offsets that match all residues in segment
+                cand = []
+                for off in range(-400, 400):
+                    ok = True
+                    for j in range(a_i, b_i + 1):
+                        idx = cres[j]["num"] + off
+                        if idx < 0 or idx >= len(names) or names[idx] != rnames[j]:
+                            ok = False
+                            break
+                    if ok:
+                        cand.append(off)
+                seg_idx.append(((cres[a_i]["num"], cres[b_i]["num"]), cand))
+            P(f"  9. SEQRES length {len(names)}; first 12 names {names[:12]}")
+            for (rng, cand) in seg_idx:
+                P(f"     segment {rng[0]}..{rng[1]}: offsets (0-based idx = number + off) fully matching all names: {cand} "
+                  f"(=> SEQRES 1-based index of residue number n is n+{cand[0]+1 if cand else None})")
+            # use common offset
+            common = set(seg_idx[0][1])
+            for _, cand in seg_idx[1:]:
+                common &= set(cand)
+            P(f"     offsets common to all segments: {sorted(common)}")
+            if common:
+                off = sorted(common)[0]
+                built = [(n, names[n + off] if 0 <= n + off < len(names) else None) for n in expected_built]
+                P(f"     SEQRES names for built ids ({len(built)}): " + " ".join(f"{n}:{nm}" for n, nm in built))
+                # terminal unresolved
+                lead = [names[i] for i in range(0, cnums[0] + off)]
+                trail = [names[i] for i in range(cnums[-1] + off + 1, len(names))]
+                P(f"     unresolved SEQRES residues before first kept ({cnums[0]}): {len(lead)} {lead}; after last kept ({cnums[-1]}): {len(trail)} {trail}")
+                names_by_state[(key, st, "built")] = [nm for _, nm in built]
+                names_by_state[(key, st, "built_ids")] = [n for n, _ in built]
+                names_by_state[(key, st, "off")] = off
+            # one-letter sequence
+            one = "".join(THREE2ONE.get(r, "X") for r in rnames)
+            seqs_by_state[(key, st)] = one
+            unusual = sorted(set(rnames) - set(THREE2ONE))
+            unusual_seqres = sorted(set(names) - set(THREE2ONE))
+            P(f"     unusual resnames in clean: {unusual}; unusual resnames in SEQRES: {unusual_seqres}")
+            # recorded sequence?
+            rs = s.get("sequence")
+            if rs is not None:
+                P(f"     recorded 'sequence' equals computed one-letter: {rs == one} (len {len(rs)} vs {len(one)})")
+            # completeness
+            inc = []
+            for r in cres:
+                nheavy = len([a for a in r["atoms"] if a["name"] != "OXT"])
+                if r["res"] in HEAVY and nheavy < HEAVY[r["res"]]:
+                    inc.append((r["num"], r["res"], nheavy, HEAVY[r["res"]]))
+                bb = [x for x in ("N", "CA", "C", "O") if x not in r["d"]]
+                if bb:
+                    inc.append((r["num"], r["res"], "missing backbone", bb))
+                if len(set(a["name"] for a in r["atoms"])) != len(r["atoms"]):
+                    inc.append((r["num"], r["res"], "duplicate atom names"))
+            nox = sum(1 for r in cres if "OXT" in r["d"])
+            P(f"     residues with missing heavy atoms or backbone ({len(inc)}): {inc[:25]}; OXT present in {nox} residues")
+            # clashes
+            cell = {}
+            allat = [(ri, a) for ri, r in enumerate(cres) for a in r["atoms"]]
+            for idx, (ri, a) in enumerate(allat):
+                cell.setdefault((int(a["x"] // 3), int(a["y"] // 3), int(a["z"] // 3)), []).append(idx)
+            clash = []
+            close = []
+            for idx, (ri, a) in enumerate(allat):
+                cx, cy, cz = int(a["x"] // 3), int(a["y"] // 3), int(a["z"] // 3)
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        for dz in (-1, 0, 1):
+                            for j in cell.get((cx + dx, cy + dy, cz + dz), []):
+                                if j <= idx:
+                                    continue
+                                rj, b = allat[j]
+                                if rj == ri:
+                                    continue
+                                dd = d3(a, b)
+                                if dd < 1.0:
+                                    clash.append((a["num"], a["name"], b["num"], b["name"], round(dd, 3)))
+                                elif dd < 2.0 and abs(rj - ri) > 1:
+                                    # not disulfide SG-SG
+                                    if not (a["name"] == "SG" and b["name"] == "SG"):
+                                        close.append((a["num"], a["res"], a["name"], b["num"], b["res"], b["name"], round(dd, 3)))
+            P(f"     heavy-atom pairs < 1.0 A (different residues): {len(clash)} {clash[:10]}")
+            P(f"     non-adjacent-residue heavy-atom pairs < 2.0 A (excluding SG-SG): {len(close)} {close[:10]}")
+            # disulfides
+            ss = []
+            for idx, (ri, a) in enumerate(allat):
+                pass
+            # distance sanity: any CA-CA between consecutive non-gap residues
+            cad = [d3(cres[i]["d"]["CA"], cres[i + 1]["d"]["CA"]) for i in range(len(cres) - 1) if cres[i + 1]["num"] == cres[i]["num"] + 1]
+            P(f"     CA-CA non-gap neighbours: min {min(cad):.2f} max {max(cad):.2f} (cis-Pro ~2.9, trans ~3.8)")
+            # gap adjacency
+            P(f"     first kept residue {cres[0]['num']} ({cres[0]['res']}), last {cres[-1]['num']} ({cres[-1]['res']}); "
+              f"gap flanks: " + ", ".join(f"{a} ({cres[i]['res']}) | {b} ({cres[i+1]['res']})" for (i, a, b) in gaps))
+
+    # ---------------- pairs: claims 7 and 9 ----------------
+    P("=" * 70)
+    P("PAIR CHECKS")
+    for key in ("eftu", "argk", "pgk"):
+        so, sc = seqs_by_state[(key, "open")], seqs_by_state[(key, "closed")]
+        mism = next((i for i in range(min(len(so), len(sc))) if so[i] != sc[i]), None)
+        ok7 = so == sc
+        P(f"  7. {key}: {verdict(ok7)}: lengths open {len(so)} closed {len(sc)}; first mismatch position {mism}")
+        if mism is not None:
+            P(f"     open[{mism}-3:{mism}+4] {so[max(0,mism-3):mism+4]} closed {sc[max(0,mism-3):mism+4]}")
+        # check numbering mapping
+        no, nc = rec[key]["states"]["open"]["numbers"], rec[key]["states"]["closed"]["numbers"]
+        P(f"     numbers identical between states: {no == nc}; built_ids identical: {rec[key]['states']['open']['built_ids'] == rec[key]['states']['closed']['built_ids']}"
+          f"; offsets (0-based idx = num+off): open {names_by_state.get((key,'open','off'))}, closed {names_by_state.get((key,'closed','off'))}")
+        bo = names_by_state.get((key, "open", "built"))
+        bc = names_by_state.get((key, "closed", "built"))
+        if bo is not None and bc is not None:
+            P(f"  9. {key}: {verdict(bo == bc)}: open built names {len(bo)}: {' '.join(bo)}")
+            P(f"     closed built names {len(bc)}: {' '.join(bc)}")
+            P(f"     one-letter open {''.join(THREE2ONE.get(x,'X') for x in bo)} / closed {''.join(THREE2ONE.get(x,'X') for x in bc)}")
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "report.txt"), "w") as f:
+        f.write("\n".join(out) + "\n")
+
+
+if __name__ == "__main__":
+    main()

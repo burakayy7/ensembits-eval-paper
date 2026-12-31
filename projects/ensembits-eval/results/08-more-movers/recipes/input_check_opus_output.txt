@@ -1,0 +1,88 @@
+########################################################################
+## eftu
+[6] gaps: [(41, 55, 13)]
+[6] interior ids == built_ids: True  (n=13 vs 13)
+[8] eftu/open(6EZE)      top3 C-N (no gap): [(1.343, 112, 113), (1.34, 162, 163), (1.339, 327, 328)]  | flagged >=1.6: 0  | min 1.318
+[8] eftu/open(6EZE)      gaps (res_i,res_j,k_built,CA-CA,C-N,limit,CA-CA<limit): [(41, 55, 13, 25.09, 24.54, 53.2, True)]
+[9] eftu/open(6EZE)      2 runs, offsets per run (resnum+offset = SEQRES index 0-based): [(9, 41, [0]), (55, 393, [0])]
+      gap 41-55: offset left=0 right=0 -> SEQRES names ['ALA', 'ALA', 'ARG', 'ALA', 'PHE', 'ASP', 'GLN', 'ILE', 'ASP', 'ASN', 'ALA', 'PRO', 'GLU']
+      chain-end SEQRES residues with no coordinates: N-term 9 ['MET', 'SER', 'LYS', 'GLU', 'LYS', 'PHE', 'GLU', 'ARG', 'THR'] | C-term 0 
+      close heavy-atom pairs <2.0 A, non-adjacent residues (SG-SG excluded): 0 []
+      cis peptides (|omega|<90): 0 []
+      backbone bonds out of range: 0 []
+[8] eftu/closed(2BVN)    top3 C-N (no gap): [(1.35, 327, 328), (1.346, 112, 113), (1.346, 299, 300)]  | flagged >=1.6: 0  | min 1.320
+[8] eftu/closed(2BVN)    gaps (res_i,res_j,k_built,CA-CA,C-N,limit,CA-CA<limit): [(41, 55, 13, 16.47, 16.79, 53.2, True)]
+[9] eftu/closed(2BVN)    2 runs, offsets per run (resnum+offset = SEQRES index 0-based): [(9, 41, [-1]), (55, 393, [-1])]
+      gap 41-55: offset left=-1 right=-1 -> SEQRES names ['ALA', 'ALA', 'ARG', 'ALA', 'PHE', 'ASP', 'GLN', 'ILE', 'ASP', 'ASN', 'ALA', 'PRO', 'GLU']
+      chain-end SEQRES residues with no coordinates: N-term 8 ['SER', 'LYS', 'GLU', 'LYS', 'PHE', 'GLU', 'ARG', 'THR'] | C-term 0 
+      close heavy-atom pairs <2.0 A, non-adjacent residues (SG-SG excluded): 0 []
+      cis peptides (|omega|<90): 0 []
+      backbone bonds out of range: 0 []
+[9] built-id SEQRES names identical between states: True
+########################################################################
+## argk
+[6] gaps: [(310, 320, 9)]
+[6] interior ids == built_ids: True  (n=9 vs 9)
+[8] argk/open(3M10)      top3 C-N (no gap): [(1.346, 83, 84), (1.345, 271, 272), (1.345, 257, 258)]  | flagged >=1.6: 0  | min 1.324
+[8] argk/open(3M10)      gaps (res_i,res_j,k_built,CA-CA,C-N,limit,CA-CA<limit): [(310, 320, 9, 7.34, 8.27, 38.0, True)]
+[9] argk/open(3M10)      2 runs, offsets per run (resnum+offset = SEQRES index 0-based): [(2, 310, [-1]), (320, 357, [-1])]
+      gap 310-320: offset left=-1 right=-1 -> SEQRES names ['THR', 'ARG', 'GLY', 'GLU', 'HIS', 'THR', 'GLU', 'SER', 'GLU']
+      chain-end SEQRES residues with no coordinates: N-term 1 ['MET'] | C-term 0 
+      close heavy-atom pairs <2.0 A, non-adjacent residues (SG-SG excluded): 0 []
+      cis peptides (|omega|<90): 1 [(204, 'TRP', 205, 'PRO', 1.9)]
+      backbone bonds out of range: 0 []
+[8] argk/closed(1M15)    top3 C-N (no gap): [(1.354, 203, 204), (1.353, 339, 340), (1.349, 212, 213)]  | flagged >=1.6: 0  | min 1.305
+[8] argk/closed(1M15)    gaps (res_i,res_j,k_built,CA-CA,C-N,limit,CA-CA<limit): [(310, 320, 9, 10.34, 9.07, 38.0, True)]
+[9] argk/closed(1M15)    2 runs, offsets per run (resnum+offset = SEQRES index 0-based): [(2, 310, [-1]), (320, 357, [-1])]
+      gap 310-320: offset left=-1 right=-1 -> SEQRES names ['THR', 'ARG', 'GLY', 'GLU', 'HIS', 'THR', 'GLU', 'SER', 'GLU']
+      chain-end SEQRES residues with no coordinates: N-term 1 ['MET'] | C-term 0 
+      close heavy-atom pairs <2.0 A, non-adjacent residues (SG-SG excluded): 0 []
+      cis peptides (|omega|<90): 1 [(204, 'TRP', 205, 'PRO', 4.7)]
+      backbone bonds out of range: 0 []
+[9] built-id SEQRES names identical between states: True
+########################################################################
+## pgk
+[6] gaps: [(131, 142, 10)]
+[6] interior ids == built_ids: True  (n=10 vs 10)
+[8] pgk/open(2XE6)       top3 C-N (no gap): [(1.339, 16, 17), (1.338, 159, 160), (1.336, 171, 172)]  | flagged >=1.6: 0  | min 1.286
+[8] pgk/open(2XE6)       gaps (res_i,res_j,k_built,CA-CA,C-N,limit,CA-CA<limit): [(131, 142, 10, 11.5, 10.64, 41.8, True)]
+[9] pgk/open(2XE6)       2 runs, offsets per run (resnum+offset = SEQRES index 0-based): [(4, 131, [0]), (142, 416, [0])]
+      gap 131-142: offset left=0 right=0 -> SEQRES names ['LYS', 'ASP', 'ALA', 'SER', 'GLY', 'ASN', 'LYS', 'VAL', 'LYS', 'ALA']
+      chain-end SEQRES residues with no coordinates: N-term 4 ['MET', 'SER', 'LEU', 'SER'] | C-term 0 
+      close heavy-atom pairs <2.0 A, non-adjacent residues (SG-SG excluded): 0 []
+      cis peptides (|omega|<90): 1 [(205, 'ARG', 206, 'PRO', 7.1)]
+      backbone bonds out of range: 4 [('N-CA', 202, 'SER', 1.373), ('N-CA', 208, 'LEU', 1.361), ('N-CA', 399, 'LEU', 1.586), ('CA-C', 399, 'LEU', 1.445)]
+[8] pgk/closed(2WZB)     top3 C-N (no gap): [(1.359, 337, 338), (1.358, 130, 131), (1.356, 205, 206)]  | flagged >=1.6: 0  | min 1.287
+[8] pgk/closed(2WZB)     gaps (res_i,res_j,k_built,CA-CA,C-N,limit,CA-CA<limit): [(131, 142, 10, 11.58, 12.38, 41.8, True)]
+[9] pgk/closed(2WZB)     2 runs, offsets per run (resnum+offset = SEQRES index 0-based): [(4, 131, [-1]), (142, 416, [-1])]
+      gap 131-142: offset left=-1 right=-1 -> SEQRES names ['LYS', 'ASP', 'ALA', 'SER', 'GLY', 'ASN', 'LYS', 'VAL', 'LYS', 'ALA']
+      chain-end SEQRES residues with no coordinates: N-term 3 ['SER', 'LEU', 'SER'] | C-term 0 
+      close heavy-atom pairs <2.0 A, non-adjacent residues (SG-SG excluded): 0 []
+      cis peptides (|omega|<90): 1 [(205, 'ARG', 206, 'PRO', 3.6)]
+      backbone bonds out of range: 2 [('N-CA', 128, 'GLU', 1.55), ('CA-C', 128, 'GLU', 1.317)]
+[9] built-id SEQRES names identical between states: True
+########################################################################
+## murd
+[6] gaps: [(197, 199, 1), (219, 225, 5), (239, 246, 6)]
+[6] interior ids == built_ids: True  (n=12 vs 12)
+[8] murd/open(1EEH)      top3 C-N (no gap): [(1.352, 402, 403), (1.349, 39, 40), (1.348, 187, 188)]  | flagged >=1.6: 0  | min 1.320
+[8] murd/open(1EEH)      gaps (res_i,res_j,k_built,CA-CA,C-N,limit,CA-CA<limit): [(197, 199, 1, 5.51, 3.32, 7.6, True), (219, 225, 5, 11.47, 10.6, 22.8, True), (239, 246, 6, 6.6, 7.95, 26.6, True)]
+[9] murd/open(1EEH)      4 runs, offsets per run (resnum+offset = SEQRES index 0-based): [(1, 197, [-1]), (199, 219, [-1]), (225, 239, [-1]), (246, 437, [-1])]
+      gap 197-199: offset left=-1 right=-1 -> SEQRES names ['LYS']
+      gap 219-225: offset left=-1 right=-1 -> SEQRES names ['ILE', 'ARG', 'GLY', 'ALA', 'ASP']
+      gap 239-246: offset left=-1 right=-1 -> SEQRES names ['ASN', 'HIS', 'GLN', 'GLN', 'GLY', 'GLU']
+      chain-end SEQRES residues with no coordinates: N-term 0  | C-term 0 
+      close heavy-atom pairs <2.0 A, non-adjacent residues (SG-SG excluded): 0 []
+      cis peptides (|omega|<90): 0 []
+      backbone bonds out of range: 0 []
+[8] murd/closed(2UAG)    top3 C-N (no gap): [(1.359, 353, 354), (1.352, 398, 399), (1.352, 141, 142)]  | flagged >=1.6: 0  | min 1.319
+[8] murd/closed(2UAG)    gaps (res_i,res_j,k_built,CA-CA,C-N,limit,CA-CA<limit): [(197, 199, 1, 5.57, 3.32, 7.6, True), (219, 225, 5, 10.82, 12.04, 22.8, True), (239, 246, 6, 6.62, 7.82, 26.6, True)]
+[9] murd/closed(2UAG)    4 runs, offsets per run (resnum+offset = SEQRES index 0-based): [(1, 197, [-1]), (199, 219, [-1]), (225, 239, [-1]), (246, 437, [-1])]
+      gap 197-199: offset left=-1 right=-1 -> SEQRES names ['KCX']
+      gap 219-225: offset left=-1 right=-1 -> SEQRES names ['ILE', 'ARG', 'GLY', 'ALA', 'ASP']
+      gap 239-246: offset left=-1 right=-1 -> SEQRES names ['ASN', 'HIS', 'GLN', 'GLN', 'GLY', 'GLU']
+      chain-end SEQRES residues with no coordinates: N-term 0  | C-term 0 
+      close heavy-atom pairs <2.0 A, non-adjacent residues (SG-SG excluded): 0 []
+      cis peptides (|omega|<90): 0 []
+      backbone bonds out of range: 0 []
+[9] built-id SEQRES names identical between states: False

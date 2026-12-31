@@ -1,0 +1,14 @@
+{
+ "readme_sha256_above_the_changes_heading": "3cee142ba39f23386a25b090965c301ff5edd2104bd99cb53e50d92f31937b00",
+ "frozen_utc": "2026-12-28T18:18:56Z",
+ "test_only": false,
+ "files": {
+  "data/13-adk-1ake-largebox/extract_report.json": "1d5b4e6ae8b81dfe2237c060d82323916f4890096469d1fa745b508b707b4e26",
+  "data/13-adk-1ake-largebox/frames_backbone.npz": "ecf7fe29a3d8b98c293d0c16241aaa0cc1c078986b43dff07bde661900398cdc",
+  "experiments/13-adk-1ake-largebox/analysis.py": "df17e3b3efa42e8c0e4a30fca0f55022daf23b6f61685c971bfb8a7de92563bb",
+  "experiments/13-adk-1ake-largebox/image_check.py": "346aaf73ef9483ba220223bc384d29f1936fb31c0b488ccb18c626085a984b32",
+  "experiments/13-adk-1ake-largebox/report.py": "89f126cff3911bb11662058294f26adedda74d2d174b798eedc8ad848ddde314",
+  "experiments/13-adk-1ake-largebox/run.py": "ade7e2a2be01a9dcbadcc50989e943f5eaf81324fceead969240f59b9e31e86d"
+ },
+ "note": "the new 1AKE backbone arrays and the code, frozen after the README and after the independent recomputation, before any Ensembits score"
+}

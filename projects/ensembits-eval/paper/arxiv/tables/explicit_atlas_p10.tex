@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{One ATLAS chain in explicit solvent against this work's implicit-solvent replicas of the same protein, at ten frames. The same-state floor of \code{2wzb_A} (three replicas of 100~ns; every frame after the start, in 100 disjoint sets of ten that use each frame once) beside the floor of experiment 08's implicit-solvent PGK replicas (0.2~ns, the same scheme on their 100 frames), open and closed. The start structure of the ATLAS chain is open-like, so the open replicas are the like-for-like reference.}\label{tab:explicit-atlas-p10}
+\begin{tabular}{llrrrrll}
+\toprule
+measure & \shortstack[l]{ATLAS,\\median [range]} & \shortstack[r]{implicit\\open} & \shortstack[r]{implicit\\closed} & \shortstack[r]{ratio\\vs open} & \shortstack[r]{ratio\\vs closed} & \shortstack[l]{label\\vs open} & \shortstack[l]{label\\vs closed} \\
+\midrule
+level-0 \M{flip} & 0.346 [0.308, 0.382] & 0.354 & 0.409 & 0.98 & 0.85 & \textsc{overlapping} & \textsc{below} \\
+\M{flip3} (L0$+$L1$+$L2) & 0.836 [0.807, 0.863] & 0.865 & 0.894 & 0.97 & 0.94 & \textsc{below} & \textsc{below} \\
+\M{latent} & 1.87 [1.78, 1.97] & 1.97 & 2.24 & 0.95 & 0.84 & \textsc{overlapping} & \textsc{below} \\
+\M{z_pool} & 1.27 [1.20, 1.32] & 1.32 & 1.52 & 0.96 & 0.83 & \textsc{overlapping} & \textsc{below} \\
+16-NN \M{jaccard} & 0.067 [0.063, 0.070] & 0.075 & 0.082 & 0.89 & 0.81 & \textsc{below} & \textsc{below} \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Each cell is the median over sets, with the range over sets in brackets; a floor is the mean of the three same-state replica-pair floors of that set. The label compares the three ATLAS replica-pair means with the three implicit ones: \textsc{below} means all three are smaller than all three, \textsc{overlapping} otherwise. \textbf{No $p$-value is claimed}: the sets share replicas and frames, the implicit side has ten sets to ATLAS's 100, and the implicit sets span 0.2~ns where ATLAS's span 100~ns. Part of the gap to the closed state is a difference between the two implicit states and not the water: the implicit open floor is 13.5\% below the implicit closed one for the level-0 \M{flip} and 12.0\% below it for the \M{latent}.}
+\end{table}

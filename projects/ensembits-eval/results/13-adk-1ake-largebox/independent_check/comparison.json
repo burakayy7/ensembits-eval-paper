@@ -1,0 +1,11504 @@
+{
+ "rows": [
+  [
+   "crystal Ca RMSD all 214 (A)",
+   "7.130700153",
+   "7.130700223",
+   "7.01e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "crystal Ca RMSD trimmed 204 (A)",
+   "7.249823579",
+   "7.24982365",
+   "7.04e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "crystal Rg 4AKE (A)",
+   "19.45661483",
+   "19.45661487",
+   "4.49e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "crystal Rg 1AKE (A)",
+   "16.37270448",
+   "16.37270437",
+   "1.05e-07",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r1 rmsd_4AKE (A)",
+   "0.6627136701",
+   "0.6627136719",
+   "1.76e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r1 rmsd_1AKE (A)",
+   "7.15318764",
+   "7.153187703",
+   "6.38e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r1 Rg (A)",
+   "19.41275643",
+   "19.41275643",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r1 nearer_own",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r1 within 2.0 A",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r1 passes",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r1 g0.csv rmsd_4AKE",
+   "0.663",
+   "0.663",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r1 g0.csv rmsd_1AKE",
+   "7.153",
+   "7.153",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r1 g0.csv rg",
+   "19.413",
+   "19.413",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r1 g0.csv G0",
+   "True",
+   "True",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r2 rmsd_4AKE (A)",
+   "0.6300356628",
+   "0.6300356123",
+   "5.05e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r2 rmsd_1AKE (A)",
+   "7.171596522",
+   "7.171596576",
+   "5.37e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r2 Rg (A)",
+   "19.5391295",
+   "19.5391295",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r2 nearer_own",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r2 within 2.0 A",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r2 passes",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r2 g0.csv rmsd_4AKE",
+   "0.63",
+   "0.63",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r2 g0.csv rmsd_1AKE",
+   "7.172",
+   "7.172",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r2 g0.csv rg",
+   "19.539",
+   "19.539",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r2 g0.csv G0",
+   "True",
+   "True",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r3 rmsd_4AKE (A)",
+   "0.7141465071",
+   "0.7141464403",
+   "6.68e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r3 rmsd_1AKE (A)",
+   "7.152234252",
+   "7.152234321",
+   "6.98e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r3 Rg (A)",
+   "19.51480605",
+   "19.51480605",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r3 nearer_own",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r3 within 2.0 A",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r3 passes",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r3 g0.csv rmsd_4AKE",
+   "0.714",
+   "0.714",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r3 g0.csv rmsd_1AKE",
+   "7.152",
+   "7.152",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r3 g0.csv rg",
+   "19.515",
+   "19.515",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 4AKE_r3 g0.csv G0",
+   "True",
+   "True",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r1 rmsd_4AKE (A)",
+   "7.145474448",
+   "7.145474454",
+   "6.04e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r1 rmsd_1AKE (A)",
+   "0.6169674777",
+   "0.6169674381",
+   "3.96e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r1 Rg (A)",
+   "16.39144814",
+   "16.39144814",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r1 nearer_own",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r1 within 2.0 A",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r1 passes",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r1 g0.csv rmsd_4AKE",
+   "7.145",
+   "7.145",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r1 g0.csv rmsd_1AKE",
+   "0.617",
+   "0.617",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r1 g0.csv rg",
+   "16.391",
+   "16.391",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r1 g0.csv G0",
+   "True",
+   "True",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r2 rmsd_4AKE (A)",
+   "7.207713739",
+   "7.207713747",
+   "8.05e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r2 rmsd_1AKE (A)",
+   "0.5609615375",
+   "0.5609614742",
+   "6.33e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r2 Rg (A)",
+   "16.40753034",
+   "16.40753034",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r2 nearer_own",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r2 within 2.0 A",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r2 passes",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r2 g0.csv rmsd_4AKE",
+   "7.208",
+   "7.208",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r2 g0.csv rmsd_1AKE",
+   "0.561",
+   "0.561",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r2 g0.csv rg",
+   "16.408",
+   "16.408",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r2 g0.csv G0",
+   "True",
+   "True",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r3 rmsd_4AKE (A)",
+   "7.184030142",
+   "7.184030148",
+   "5.27e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r3 rmsd_1AKE (A)",
+   "0.5857614979",
+   "0.5857614986",
+   "6.9e-10",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r3 Rg (A)",
+   "16.37950885",
+   "16.37950885",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r3 nearer_own",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r3 within 2.0 A",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r3 passes",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r3 g0.csv rmsd_4AKE",
+   "7.184",
+   "7.184",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r3 g0.csv rmsd_1AKE",
+   "0.586",
+   "0.586",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r3 g0.csv rg",
+   "16.38",
+   "16.38",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "G0 1AKE_r3 g0.csv G0",
+   "True",
+   "True",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 C1",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 C2",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 between median (A)",
+   "7.393501358",
+   "7.393501358",
+   "8.88e-16",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 within median (A)",
+   "1.181120619",
+   "1.181120619",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 between_over_within",
+   "6.259734391",
+   "6.259734391",
+   "1.42e-16",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "H0.2 between_over_start",
+   "1.019818107",
+   "1.019818097",
+   "9.72e-09",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r1 median_own (A)",
+   "1.241847308",
+   "1.241847286",
+   "2.23e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r1 median_other (A)",
+   "7.559614247",
+   "7.559614289",
+   "4.22e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r1 first_own (A)",
+   "0.9333383613",
+   "0.9333383678",
+   "6.53e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r1 last_own (A)",
+   "1.230480854",
+   "1.230480818",
+   "3.62e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r1 clearance in layer A (nm)",
+   "2.225",
+   "2.225",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r1 layer_a.csv median_own",
+   "1.242",
+   "1.242",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r2 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r2 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r2 median_own (A)",
+   "1.910826362",
+   "1.910826367",
+   "4.99e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r2 median_other (A)",
+   "6.486075872",
+   "6.486075904",
+   "3.22e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r2 first_own (A)",
+   "0.9429501159",
+   "0.9429501122",
+   "3.74e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r2 last_own (A)",
+   "2.453174271",
+   "2.453174282",
+   "1.09e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r2 clearance in layer A (nm)",
+   "2.433",
+   "2.433",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r2 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r2 layer_a.csv median_own",
+   "1.911",
+   "1.911",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r3 median_own (A)",
+   "1.148752933",
+   "1.148752956",
+   "2.25e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r3 median_other (A)",
+   "7.314795293",
+   "7.314795339",
+   "4.62e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r3 first_own (A)",
+   "0.8298882133",
+   "0.8298882207",
+   "7.35e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r3 last_own (A)",
+   "1.429446383",
+   "1.429446402",
+   "1.92e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r3 clearance in layer A (nm)",
+   "2.157",
+   "2.156",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 4AKE_r3 layer_a.csv median_own",
+   "1.149",
+   "1.149",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r1 median_own (A)",
+   "0.9409599606",
+   "0.9409599654",
+   "4.83e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r1 median_other (A)",
+   "7.303682731",
+   "7.303682744",
+   "1.32e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r1 first_own (A)",
+   "0.7561249",
+   "0.7561248615",
+   "3.86e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r1 last_own (A)",
+   "0.935165096",
+   "0.935165092",
+   "4.07e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r1 clearance in layer A (nm)",
+   "3.725",
+   "3.725",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r1 layer_a.csv median_own",
+   "0.941",
+   "0.941",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r2 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r2 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r2 median_own (A)",
+   "0.9418623696",
+   "0.9418623053",
+   "6.43e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r2 median_other (A)",
+   "7.341700084",
+   "7.341700096",
+   "1.18e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r2 first_own (A)",
+   "0.7870997064",
+   "0.7870996515",
+   "5.49e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r2 last_own (A)",
+   "1.047790728",
+   "1.047790643",
+   "8.5e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r2 clearance in layer A (nm)",
+   "3.59",
+   "3.59",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r2 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r2 layer_a.csv median_own",
+   "0.942",
+   "0.942",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r3 median_own (A)",
+   "0.9374456799",
+   "0.9374457392",
+   "5.92e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r3 median_other (A)",
+   "7.49772327",
+   "7.497723281",
+   "1.1e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r3 first_own (A)",
+   "0.9428646196",
+   "0.9428646461",
+   "2.65e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r3 last_own (A)",
+   "1.147268332",
+   "1.147268394",
+   "6.24e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r3 clearance in layer A (nm)",
+   "3.595",
+   "3.595",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 1AKE_r3 layer_a.csv median_own",
+   "0.937",
+   "0.937",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 state_held 4AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 state_held 1AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H0.2 both_states_held",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 C1",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 C2",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 between median (A)",
+   "7.093186803",
+   "7.093186803",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 within median (A)",
+   "2.673065462",
+   "2.673065462",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 between_over_within",
+   "2.653577664",
+   "2.653577664",
+   "0",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "H10 between_over_start",
+   "0.9783944017",
+   "0.9783943922",
+   "9.72e-09",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r1 median_own (A)",
+   "2.732408061",
+   "2.732408069",
+   "8.82e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r1 median_other (A)",
+   "8.11965069",
+   "8.119650729",
+   "3.9e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r1 first_own (A)",
+   "0.9333383613",
+   "0.9333383678",
+   "6.53e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r1 last_own (A)",
+   "2.764089082",
+   "2.76408908",
+   "1.81e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r1 clearance in layer A (nm)",
+   "1.361",
+   "1.361",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r1 layer_a.csv median_own",
+   "2.732",
+   "2.732",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r2 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r2 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r2 median_own (A)",
+   "2.285183009",
+   "2.28518303",
+   "2.11e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r2 median_other (A)",
+   "7.507866388",
+   "7.507866429",
+   "4.11e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r2 first_own (A)",
+   "0.9429501159",
+   "0.9429501122",
+   "3.74e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r2 last_own (A)",
+   "2.049261369",
+   "2.049261365",
+   "4.23e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r2 clearance in layer A (nm)",
+   "1.577",
+   "1.578",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "H10 4AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r2 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r2 layer_a.csv median_own",
+   "2.285",
+   "2.285",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r3 median_own (A)",
+   "1.982656615",
+   "1.982656604",
+   "1.19e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r3 median_other (A)",
+   "8.421271915",
+   "8.421271967",
+   "5.24e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r3 first_own (A)",
+   "0.8298882133",
+   "0.8298882207",
+   "7.35e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r3 last_own (A)",
+   "1.870544473",
+   "1.870544442",
+   "3.14e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r3 clearance in layer A (nm)",
+   "1.571",
+   "1.571",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 4AKE_r3 layer_a.csv median_own",
+   "1.983",
+   "1.983",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r1 median_own (A)",
+   "2.585302687",
+   "2.585302773",
+   "8.57e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r1 median_other (A)",
+   "6.260877731",
+   "6.260877742",
+   "1.09e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r1 first_own (A)",
+   "0.7561249",
+   "0.7561248615",
+   "3.86e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r1 last_own (A)",
+   "3.645354467",
+   "3.645354574",
+   "1.07e-07",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r1 clearance in layer A (nm)",
+   "3.469",
+   "3.469",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r1 layer_a.csv median_own",
+   "2.585",
+   "2.585",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r2 closer_to_own_start",
+   "0.956",
+   "0.956",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r2 tail_closer_to_other",
+   "0.044",
+   "0.044",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r2 median_own (A)",
+   "2.766639983",
+   "2.766639994",
+   "1.14e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r2 median_other (A)",
+   "6.095041073",
+   "6.095041083",
+   "9.19e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r2 first_own (A)",
+   "0.7870997064",
+   "0.7870996515",
+   "5.49e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r2 last_own (A)",
+   "2.730933401",
+   "2.730933401",
+   "2.19e-10",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r2 clearance in layer A (nm)",
+   "3.178",
+   "3.178",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r2 layer_a.csv closer_to_own",
+   "0.9560",
+   "0.9560",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r2 layer_a.csv median_own",
+   "2.767",
+   "2.767",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r3 median_own (A)",
+   "2.43726078",
+   "2.437260788",
+   "8.03e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r3 median_other (A)",
+   "6.229635452",
+   "6.229635451",
+   "9.33e-10",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r3 first_own (A)",
+   "0.9428646196",
+   "0.9428646461",
+   "2.65e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r3 last_own (A)",
+   "2.895211707",
+   "2.895211758",
+   "5.15e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r3 clearance in layer A (nm)",
+   "3.121",
+   "3.121",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 1AKE_r3 layer_a.csv median_own",
+   "2.437",
+   "2.437",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 state_held 4AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 state_held 1AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H10 both_states_held",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 C1",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 C2",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 between median (A)",
+   "5.968713505",
+   "5.968713505",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 within median (A)",
+   "3.112639207",
+   "3.112639207",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 between_over_within",
+   "1.917573194",
+   "1.917573194",
+   "0",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "H25 between_over_start",
+   "0.8232908621",
+   "0.8232908541",
+   "9.72e-09",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r1 median_own (A)",
+   "3.322368225",
+   "3.322368229",
+   "3.55e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r1 median_other (A)",
+   "7.216598444",
+   "7.216598475",
+   "3.12e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r1 first_own (A)",
+   "0.9333383613",
+   "0.9333383678",
+   "6.53e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r1 last_own (A)",
+   "3.471992323",
+   "3.471992322",
+   "1.05e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r1 clearance in layer A (nm)",
+   "1.357",
+   "1.357",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r1 layer_a.csv median_own",
+   "3.322",
+   "3.322",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r2 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r2 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r2 median_own (A)",
+   "2.36150867",
+   "2.361508666",
+   "4.56e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r2 median_other (A)",
+   "7.912422189",
+   "7.912422213",
+   "2.37e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r2 first_own (A)",
+   "0.9429501159",
+   "0.9429501122",
+   "3.74e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r2 last_own (A)",
+   "2.970270105",
+   "2.970270081",
+   "2.41e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r2 clearance in layer A (nm)",
+   "1.229",
+   "1.229",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r2 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r2 layer_a.csv median_own",
+   "2.362",
+   "2.362",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r3 median_own (A)",
+   "1.888944389",
+   "1.888944384",
+   "4.83e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r3 median_other (A)",
+   "8.11974848",
+   "8.11974852",
+   "4.04e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r3 first_own (A)",
+   "0.8298882133",
+   "0.8298882207",
+   "7.35e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r3 last_own (A)",
+   "2.46740723",
+   "2.467407252",
+   "2.26e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r3 clearance in layer A (nm)",
+   "1.469",
+   "1.468",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "H25 4AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 4AKE_r3 layer_a.csv median_own",
+   "1.889",
+   "1.889",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r1 label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r1 closer_to_own_start",
+   "0.5668",
+   "0.5668",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r1 tail_closer_to_other",
+   "0.859",
+   "0.859",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r1 median_own (A)",
+   "3.925798653",
+   "3.925798747",
+   "9.38e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r1 median_other (A)",
+   "4.479543372",
+   "4.479543378",
+   "5.39e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r1 first_own (A)",
+   "0.7561249",
+   "0.7561248615",
+   "3.86e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r1 last_own (A)",
+   "4.562014099",
+   "4.562014196",
+   "9.71e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r1 clearance in layer A (nm)",
+   "2.998",
+   "2.998",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r1 layer_a.csv label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r1 layer_a.csv closer_to_own",
+   "0.5668",
+   "0.5668",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r1 layer_a.csv median_own",
+   "3.926",
+   "3.926",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r2 closer_to_own_start",
+   "0.9724",
+   "0.9724",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r2 tail_closer_to_other",
+   "0.025",
+   "0.025",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r2 median_own (A)",
+   "3.444963744",
+   "3.444963742",
+   "1.92e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r2 median_other (A)",
+   "6.106859672",
+   "6.10685969",
+   "1.78e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r2 first_own (A)",
+   "0.7870997064",
+   "0.7870996515",
+   "5.49e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r2 last_own (A)",
+   "3.523938497",
+   "3.523938529",
+   "3.22e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r2 clearance in layer A (nm)",
+   "3.091",
+   "3.091",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r2 layer_a.csv closer_to_own",
+   "0.9724",
+   "0.9724",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r2 layer_a.csv median_own",
+   "3.445",
+   "3.445",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r3 median_own (A)",
+   "3.107853979",
+   "3.107854035",
+   "5.56e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r3 median_other (A)",
+   "5.774101143",
+   "5.774101136",
+   "6.66e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r3 first_own (A)",
+   "0.9428646196",
+   "0.9428646461",
+   "2.65e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r3 last_own (A)",
+   "3.202530628",
+   "3.202530698",
+   "6.95e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r3 clearance in layer A (nm)",
+   "3.121",
+   "3.121",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 1AKE_r3 layer_a.csv median_own",
+   "3.108",
+   "3.108",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 state_held 4AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 state_held 1AKE",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H25 both_states_held",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 C1",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 C2",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 between median (A)",
+   "4.575252543",
+   "4.575252543",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 within median (A)",
+   "3.504370167",
+   "3.504370167",
+   "4.44e-16",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 between_over_within",
+   "1.305584834",
+   "1.305584834",
+   "1.7e-16",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "H70 between_over_start",
+   "0.631084673",
+   "0.6310846669",
+   "9.72e-09",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r1 median_own (A)",
+   "2.649794341",
+   "2.649794348",
+   "7.04e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r1 median_other (A)",
+   "7.172163716",
+   "7.172163749",
+   "3.31e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r1 first_own (A)",
+   "0.9333383613",
+   "0.9333383678",
+   "6.53e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r1 last_own (A)",
+   "2.32645691",
+   "2.326456889",
+   "2.11e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r1 clearance in layer A (nm)",
+   "1.357",
+   "1.357",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r1 layer_a.csv median_own",
+   "2.650",
+   "2.650",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r2 closer_to_own_start",
+   "0.9637142857",
+   "0.9637142857",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r2 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r2 median_own (A)",
+   "2.537680013",
+   "2.537680018",
+   "4.69e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r2 median_other (A)",
+   "7.763775768",
+   "7.763775786",
+   "1.82e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r2 first_own (A)",
+   "0.9429501159",
+   "0.9429501122",
+   "3.74e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r2 last_own (A)",
+   "2.318903149",
+   "2.31890314",
+   "8.45e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r2 clearance in layer A (nm)",
+   "1.229",
+   "1.229",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r2 layer_a.csv closer_to_own",
+   "0.9637",
+   "0.9637",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r2 layer_a.csv median_own",
+   "2.538",
+   "2.538",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r3 median_own (A)",
+   "1.991114458",
+   "1.991114466",
+   "7.75e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r3 median_other (A)",
+   "7.490437988",
+   "7.490438014",
+   "2.54e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r3 first_own (A)",
+   "0.8298882133",
+   "0.8298882207",
+   "7.35e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r3 last_own (A)",
+   "2.522944476",
+   "2.522944471",
+   "4.81e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r3 clearance in layer A (nm)",
+   "1.454",
+   "1.453",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 4AKE_r3 layer_a.csv median_own",
+   "1.991",
+   "1.991",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r1 label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r1 closer_to_own_start",
+   "0.2324285714",
+   "0.2324285714",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r1 tail_closer_to_other",
+   "0.88",
+   "0.88",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r1 median_own (A)",
+   "4.910554465",
+   "4.910554544",
+   "7.82e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r1 median_other (A)",
+   "3.654817296",
+   "3.654817309",
+   "1.32e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r1 first_own (A)",
+   "0.7561249",
+   "0.7561248615",
+   "3.86e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r1 last_own (A)",
+   "4.979786125",
+   "4.979786216",
+   "9.09e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r1 clearance in layer A (nm)",
+   "2.532",
+   "2.532",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r1 layer_a.csv label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r1 layer_a.csv closer_to_own",
+   "0.2324",
+   "0.2324",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r1 layer_a.csv median_own",
+   "4.911",
+   "4.911",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r2 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r2 closer_to_own_start",
+   "0.4888571429",
+   "0.4888571429",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r2 tail_closer_to_other",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r2 median_own (A)",
+   "4.615721862",
+   "4.61572192",
+   "5.83e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r2 median_other (A)",
+   "4.324040068",
+   "4.324040082",
+   "1.39e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r2 first_own (A)",
+   "0.7870997064",
+   "0.7870996515",
+   "5.49e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r2 last_own (A)",
+   "7.871847754",
+   "7.871847846",
+   "9.26e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r2 clearance in layer A (nm)",
+   "2.734",
+   "2.734",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r2 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r2 layer_a.csv closer_to_own",
+   "0.4889",
+   "0.4889",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r2 layer_a.csv median_own",
+   "4.616",
+   "4.616",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r3 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r3 closer_to_own_start",
+   "0.4185714286",
+   "0.4185714286",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r3 tail_closer_to_other",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r3 median_own (A)",
+   "5.359091527",
+   "5.359091549",
+   "2.21e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r3 median_other (A)",
+   "4.546415258",
+   "4.546415284",
+   "2.58e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r3 first_own (A)",
+   "0.9428646196",
+   "0.9428646461",
+   "2.65e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r3 last_own (A)",
+   "6.641246437",
+   "6.641246464",
+   "2.71e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r3 clearance in layer A (nm)",
+   "2.595",
+   "2.595",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r3 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r3 layer_a.csv closer_to_own",
+   "0.4186",
+   "0.4186",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 1AKE_r3 layer_a.csv median_own",
+   "5.359",
+   "5.359",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 state_held 4AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 state_held 1AKE",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "H70 both_states_held",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 C1",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 C2",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 between median (A)",
+   "7.093186803",
+   "7.093186803",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 within median (A)",
+   "2.673065462",
+   "2.673065462",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 between_over_within",
+   "2.653577664",
+   "2.653577664",
+   "0",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B1 between_over_start",
+   "0.9783944017",
+   "0.9783943922",
+   "9.72e-09",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r1 median_own (A)",
+   "2.732408061",
+   "2.732408069",
+   "8.82e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r1 median_other (A)",
+   "8.11965069",
+   "8.119650729",
+   "3.9e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r1 first_own (A)",
+   "0.9333383613",
+   "0.9333383678",
+   "6.53e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r1 last_own (A)",
+   "2.764089082",
+   "2.76408908",
+   "1.81e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r1 clearance in layer A (nm)",
+   "1.361",
+   "1.361",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r1 layer_a.csv median_own",
+   "2.732",
+   "2.732",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r2 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r2 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r2 median_own (A)",
+   "2.285183009",
+   "2.28518303",
+   "2.11e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r2 median_other (A)",
+   "7.507866388",
+   "7.507866429",
+   "4.11e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r2 first_own (A)",
+   "0.9429501159",
+   "0.9429501122",
+   "3.74e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r2 last_own (A)",
+   "2.049261369",
+   "2.049261365",
+   "4.23e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r2 clearance in layer A (nm)",
+   "1.577",
+   "1.578",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "B1 4AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r2 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r2 layer_a.csv median_own",
+   "2.285",
+   "2.285",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r3 median_own (A)",
+   "1.982656615",
+   "1.982656604",
+   "1.19e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r3 median_other (A)",
+   "8.421271915",
+   "8.421271967",
+   "5.24e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r3 first_own (A)",
+   "0.8298882133",
+   "0.8298882207",
+   "7.35e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r3 last_own (A)",
+   "1.870544473",
+   "1.870544442",
+   "3.14e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r3 clearance in layer A (nm)",
+   "1.571",
+   "1.571",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 4AKE_r3 layer_a.csv median_own",
+   "1.983",
+   "1.983",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r1 median_own (A)",
+   "2.585302687",
+   "2.585302773",
+   "8.57e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r1 median_other (A)",
+   "6.260877731",
+   "6.260877742",
+   "1.09e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r1 first_own (A)",
+   "0.7561249",
+   "0.7561248615",
+   "3.86e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r1 last_own (A)",
+   "3.645354467",
+   "3.645354574",
+   "1.07e-07",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r1 clearance in layer A (nm)",
+   "3.469",
+   "3.469",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r1 layer_a.csv median_own",
+   "2.585",
+   "2.585",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r2 closer_to_own_start",
+   "0.956",
+   "0.956",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r2 tail_closer_to_other",
+   "0.044",
+   "0.044",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r2 median_own (A)",
+   "2.766639983",
+   "2.766639994",
+   "1.14e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r2 median_other (A)",
+   "6.095041073",
+   "6.095041083",
+   "9.19e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r2 first_own (A)",
+   "0.7870997064",
+   "0.7870996515",
+   "5.49e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r2 last_own (A)",
+   "2.730933401",
+   "2.730933401",
+   "2.19e-10",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r2 clearance in layer A (nm)",
+   "3.178",
+   "3.178",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r2 layer_a.csv closer_to_own",
+   "0.9560",
+   "0.9560",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r2 layer_a.csv median_own",
+   "2.767",
+   "2.767",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r3 median_own (A)",
+   "2.43726078",
+   "2.437260788",
+   "8.03e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r3 median_other (A)",
+   "6.229635452",
+   "6.229635451",
+   "9.33e-10",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r3 first_own (A)",
+   "0.9428646196",
+   "0.9428646461",
+   "2.65e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r3 last_own (A)",
+   "2.895211707",
+   "2.895211758",
+   "5.15e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r3 clearance in layer A (nm)",
+   "3.121",
+   "3.121",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 1AKE_r3 layer_a.csv median_own",
+   "2.437",
+   "2.437",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 state_held 4AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 state_held 1AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B1 both_states_held",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 C1",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 C2",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 between median (A)",
+   "5.920036504",
+   "5.920036504",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 within median (A)",
+   "3.321713849",
+   "3.321713849",
+   "4.44e-16",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 between_over_within",
+   "1.782223507",
+   "1.782223507",
+   "1.25e-16",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B2 between_over_start",
+   "0.8165766297",
+   "0.8165766217",
+   "9.72e-09",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r1 median_own (A)",
+   "3.528153061",
+   "3.528153079",
+   "1.81e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r1 median_other (A)",
+   "7.013137852",
+   "7.01313789",
+   "3.83e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r1 first_own (A)",
+   "2.685844674",
+   "2.685844666",
+   "8.04e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r1 last_own (A)",
+   "3.372418417",
+   "3.372418419",
+   "1.99e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r1 clearance in layer A (nm)",
+   "1.357",
+   "1.357",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r1 layer_a.csv median_own",
+   "3.528",
+   "3.528",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r2 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r2 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r2 median_own (A)",
+   "2.467825551",
+   "2.467825554",
+   "2.92e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r2 median_other (A)",
+   "8.268268817",
+   "8.268268844",
+   "2.65e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r2 first_own (A)",
+   "2.37838147",
+   "2.378381466",
+   "4.4e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r2 last_own (A)",
+   "2.36258007",
+   "2.362580046",
+   "2.41e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r2 clearance in layer A (nm)",
+   "1.229",
+   "1.229",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r2 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r2 layer_a.csv median_own",
+   "2.468",
+   "2.468",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r3 median_own (A)",
+   "1.682888589",
+   "1.682888566",
+   "2.25e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r3 median_other (A)",
+   "7.941513338",
+   "7.941513396",
+   "5.75e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r3 first_own (A)",
+   "1.855128631",
+   "1.855128598",
+   "3.26e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r3 last_own (A)",
+   "2.448371409",
+   "2.448371405",
+   "4.5e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r3 clearance in layer A (nm)",
+   "1.58",
+   "1.58",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 4AKE_r3 layer_a.csv median_own",
+   "1.683",
+   "1.683",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r1 label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r1 closer_to_own_start",
+   "0.379",
+   "0.379",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r1 tail_closer_to_other",
+   "0.621",
+   "0.621",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r1 median_own (A)",
+   "4.393032535",
+   "4.393032608",
+   "7.24e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r1 median_other (A)",
+   "4.010269494",
+   "4.010269495",
+   "6.15e-10",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r1 first_own (A)",
+   "3.509106418",
+   "3.509106505",
+   "8.71e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r1 last_own (A)",
+   "4.680093594",
+   "4.680093688",
+   "9.48e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r1 clearance in layer A (nm)",
+   "3.092",
+   "3.092",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r1 layer_a.csv label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r1 layer_a.csv closer_to_own",
+   "0.3790",
+   "0.3790",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r1 layer_a.csv median_own",
+   "4.393",
+   "4.393",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r2 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r2 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r2 median_own (A)",
+   "3.439241803",
+   "3.439241796",
+   "7.63e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r2 median_other (A)",
+   "6.289086986",
+   "6.289087002",
+   "1.62e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r2 first_own (A)",
+   "2.723105919",
+   "2.723105907",
+   "1.16e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r2 last_own (A)",
+   "4.278149437",
+   "4.278149453",
+   "1.61e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r2 clearance in layer A (nm)",
+   "3.091",
+   "3.091",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r2 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r2 layer_a.csv median_own",
+   "3.439",
+   "3.439",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r3 median_own (A)",
+   "3.403141792",
+   "3.403141859",
+   "6.7e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r3 median_other (A)",
+   "5.460379298",
+   "5.460379284",
+   "1.43e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r3 first_own (A)",
+   "2.921219311",
+   "2.921219359",
+   "4.72e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r3 last_own (A)",
+   "3.019387335",
+   "3.019387373",
+   "3.8e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r3 clearance in layer A (nm)",
+   "3.169",
+   "3.169",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 1AKE_r3 layer_a.csv median_own",
+   "3.403",
+   "3.403",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 state_held 4AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 state_held 1AKE",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B2 both_states_held",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 C1",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 C2",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 between median (A)",
+   "4.704225238",
+   "4.704225238",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 within median (A)",
+   "3.261462497",
+   "3.261462497",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 between_over_within",
+   "1.442366804",
+   "1.442366804",
+   "0",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B3 between_over_start",
+   "0.6488744432",
+   "0.6488744369",
+   "9.72e-09",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r1 median_own (A)",
+   "3.52410375",
+   "3.52410376",
+   "9.79e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r1 median_other (A)",
+   "6.206307468",
+   "6.206307517",
+   "4.83e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r1 first_own (A)",
+   "3.506380427",
+   "3.506380431",
+   "3.44e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r1 last_own (A)",
+   "2.523391476",
+   "2.52339146",
+   "1.58e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r1 clearance in layer A (nm)",
+   "1.62",
+   "1.62",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r1 layer_a.csv median_own",
+   "3.524",
+   "3.524",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r2 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r2 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r2 median_own (A)",
+   "2.250988126",
+   "2.250988101",
+   "2.5e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r2 median_other (A)",
+   "8.123780189",
+   "8.123780224",
+   "3.5e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r2 first_own (A)",
+   "2.184123135",
+   "2.184123109",
+   "2.53e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r2 last_own (A)",
+   "2.840528322",
+   "2.840528324",
+   "2.29e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r2 clearance in layer A (nm)",
+   "1.476",
+   "1.475",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r2 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r2 layer_a.csv median_own",
+   "2.251",
+   "2.251",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r3 median_own (A)",
+   "2.208642932",
+   "2.208642944",
+   "1.23e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r3 median_other (A)",
+   "7.516154033",
+   "7.516154088",
+   "5.5e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r3 first_own (A)",
+   "2.491945968",
+   "2.491945963",
+   "5.28e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r3 last_own (A)",
+   "3.096522357",
+   "3.096522353",
+   "3.66e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r3 clearance in layer A (nm)",
+   "1.469",
+   "1.468",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "B3 4AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 4AKE_r3 layer_a.csv median_own",
+   "2.209",
+   "2.209",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r1 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r1 closer_to_own_start",
+   "0.098",
+   "0.098",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r1 tail_closer_to_other",
+   "0.902",
+   "0.902",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r1 median_own (A)",
+   "4.736081861",
+   "4.736081951",
+   "9.04e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r1 median_other (A)",
+   "3.512206953",
+   "3.512206947",
+   "5.96e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r1 first_own (A)",
+   "4.503501558",
+   "4.503501649",
+   "9.16e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r1 last_own (A)",
+   "6.169336713",
+   "6.169336779",
+   "6.58e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r1 clearance in layer A (nm)",
+   "2.798",
+   "2.798",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r1 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r1 layer_a.csv closer_to_own",
+   "0.0980",
+   "0.0980",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r1 layer_a.csv median_own",
+   "4.736",
+   "4.736",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r2 closer_to_own_start",
+   "0.972",
+   "0.972",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r2 tail_closer_to_other",
+   "0.028",
+   "0.028",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r2 median_own (A)",
+   "3.981578188",
+   "3.981578217",
+   "2.92e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r2 median_other (A)",
+   "5.375755974",
+   "5.375755992",
+   "1.87e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r2 first_own (A)",
+   "4.234387957",
+   "4.234387968",
+   "1.14e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r2 last_own (A)",
+   "3.920180429",
+   "3.920180478",
+   "4.9e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r2 clearance in layer A (nm)",
+   "3.402",
+   "3.402",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r2 layer_a.csv closer_to_own",
+   "0.9720",
+   "0.9720",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r2 layer_a.csv median_own",
+   "3.982",
+   "3.982",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r3 label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r3 closer_to_own_start",
+   "0.814",
+   "0.814",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r3 tail_closer_to_other",
+   "0.186",
+   "0.186",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r3 median_own (A)",
+   "3.786209586",
+   "3.786209644",
+   "5.83e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r3 median_other (A)",
+   "5.187702422",
+   "5.187702424",
+   "1.64e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r3 first_own (A)",
+   "3.237005009",
+   "3.237005049",
+   "3.97e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r3 last_own (A)",
+   "5.577271333",
+   "5.577271371",
+   "3.78e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r3 clearance in layer A (nm)",
+   "3.372",
+   "3.372",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r3 layer_a.csv label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r3 layer_a.csv closer_to_own",
+   "0.8140",
+   "0.8140",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 1AKE_r3 layer_a.csv median_own",
+   "3.786",
+   "3.786",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 state_held 4AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 state_held 1AKE",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B3 both_states_held",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 C1",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 C2",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 between median (A)",
+   "3.839322098",
+   "3.839322098",
+   "4.44e-16",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 within median (A)",
+   "3.230349909",
+   "3.230349909",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 between_over_within",
+   "1.188515859",
+   "1.188515859",
+   "0",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B4 between_over_start",
+   "0.5295745553",
+   "0.5295745501",
+   "9.72e-09",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r1 median_own (A)",
+   "1.959550437",
+   "1.959550427",
+   "9.68e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r1 median_other (A)",
+   "7.180630282",
+   "7.180630312",
+   "3.03e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r1 first_own (A)",
+   "2.868775088",
+   "2.868775082",
+   "6.27e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r1 last_own (A)",
+   "1.563268624",
+   "1.563268567",
+   "5.67e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r1 clearance in layer A (nm)",
+   "1.56",
+   "1.56",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r1 layer_a.csv median_own",
+   "1.960",
+   "1.960",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r2 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r2 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r2 median_own (A)",
+   "2.602952085",
+   "2.602952088",
+   "3e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r2 median_other (A)",
+   "7.596596677",
+   "7.596596688",
+   "1.13e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r2 first_own (A)",
+   "2.658915849",
+   "2.658915836",
+   "1.33e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r2 last_own (A)",
+   "3.924967417",
+   "3.924967437",
+   "2.04e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r2 clearance in layer A (nm)",
+   "1.419",
+   "1.418",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "B4 4AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r2 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r2 layer_a.csv median_own",
+   "2.603",
+   "2.603",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r3 median_own (A)",
+   "2.018401846",
+   "2.018401844",
+   "2.06e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r3 median_other (A)",
+   "6.850338407",
+   "6.850338473",
+   "6.61e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r3 first_own (A)",
+   "3.184541809",
+   "3.184541807",
+   "1.63e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r3 last_own (A)",
+   "1.770031068",
+   "1.770031031",
+   "3.71e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r3 clearance in layer A (nm)",
+   "1.684",
+   "1.684",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 4AKE_r3 layer_a.csv median_own",
+   "2.018",
+   "2.018",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r1 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r1 closer_to_own_start",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r1 tail_closer_to_other",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r1 median_own (A)",
+   "6.664568169",
+   "6.664568233",
+   "6.42e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r1 median_other (A)",
+   "2.124859721",
+   "2.12485968",
+   "4.1e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r1 first_own (A)",
+   "6.186491092",
+   "6.186491157",
+   "6.44e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r1 last_own (A)",
+   "6.388525375",
+   "6.388525434",
+   "5.86e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r1 clearance in layer A (nm)",
+   "2.532",
+   "2.532",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r1 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r1 layer_a.csv closer_to_own",
+   "0.0000",
+   "0.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r1 layer_a.csv median_own",
+   "6.665",
+   "6.665",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r2 label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r2 closer_to_own_start",
+   "0.494",
+   "0.494",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r2 tail_closer_to_other",
+   "0.506",
+   "0.506",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r2 median_own (A)",
+   "4.354554094",
+   "4.354554155",
+   "6.18e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r2 median_other (A)",
+   "4.360409369",
+   "4.360409382",
+   "1.28e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r2 first_own (A)",
+   "3.950501694",
+   "3.95050174",
+   "4.58e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r2 last_own (A)",
+   "6.171263636",
+   "6.171263681",
+   "4.52e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r2 clearance in layer A (nm)",
+   "3.172",
+   "3.172",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r2 layer_a.csv label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r2 layer_a.csv closer_to_own",
+   "0.4940",
+   "0.4940",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r2 layer_a.csv median_own",
+   "4.355",
+   "4.355",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r3 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r3 closer_to_own_start",
+   "0.092",
+   "0.092",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r3 tail_closer_to_other",
+   "0.908",
+   "0.908",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r3 median_own (A)",
+   "5.564472066",
+   "5.564472105",
+   "3.8e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r3 median_other (A)",
+   "4.214248726",
+   "4.214248749",
+   "2.21e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r3 first_own (A)",
+   "5.495028715",
+   "5.495028763",
+   "4.75e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r3 last_own (A)",
+   "5.377130663",
+   "5.377130678",
+   "1.56e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r3 clearance in layer A (nm)",
+   "2.984",
+   "2.984",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r3 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r3 layer_a.csv closer_to_own",
+   "0.0920",
+   "0.0920",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 1AKE_r3 layer_a.csv median_own",
+   "5.564",
+   "5.564",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 state_held 4AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 state_held 1AKE",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B4 both_states_held",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 C1",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 C2",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 between median (A)",
+   "3.758995247",
+   "3.758995247",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 within median (A)",
+   "3.360312153",
+   "3.360312153",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 between_over_within",
+   "1.11864466",
+   "1.11864466",
+   "0",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B5 between_over_start",
+   "0.51849472",
+   "0.518494715",
+   "9.72e-09",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r1 median_own (A)",
+   "1.939755083",
+   "1.939755071",
+   "1.15e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r1 median_other (A)",
+   "7.494019131",
+   "7.494019169",
+   "3.77e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r1 first_own (A)",
+   "1.582762109",
+   "1.582762055",
+   "5.31e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r1 last_own (A)",
+   "2.639429788",
+   "2.639429798",
+   "1.02e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r1 clearance in layer A (nm)",
+   "1.621",
+   "1.62",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r1 layer_a.csv median_own",
+   "1.940",
+   "1.940",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r2 label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r2 closer_to_own_start",
+   "0.749",
+   "0.749",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r2 tail_closer_to_other",
+   "0.251",
+   "0.251",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r2 median_own (A)",
+   "3.946633517",
+   "3.946633553",
+   "3.57e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r2 median_other (A)",
+   "5.947793182",
+   "5.947793166",
+   "1.55e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r2 first_own (A)",
+   "3.821604035",
+   "3.821604059",
+   "2.47e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r2 last_own (A)",
+   "4.800839994",
+   "4.800840025",
+   "3.06e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r2 clearance in layer A (nm)",
+   "1.645",
+   "1.645",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r2 layer_a.csv label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r2 layer_a.csv closer_to_own",
+   "0.7490",
+   "0.7490",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r2 layer_a.csv median_own",
+   "3.947",
+   "3.947",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r3 median_own (A)",
+   "1.822789423",
+   "1.822789401",
+   "2.24e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r3 median_other (A)",
+   "7.336476858",
+   "7.33647692",
+   "6.25e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r3 first_own (A)",
+   "1.933067116",
+   "1.93306708",
+   "3.57e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r3 last_own (A)",
+   "1.642969521",
+   "1.642969506",
+   "1.45e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r3 clearance in layer A (nm)",
+   "1.628",
+   "1.628",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 4AKE_r3 layer_a.csv median_own",
+   "1.823",
+   "1.823",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r1 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r1 closer_to_own_start",
+   "0.002",
+   "0.002",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r1 tail_closer_to_other",
+   "0.998",
+   "0.998",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r1 median_own (A)",
+   "5.639098571",
+   "5.639098645",
+   "7.33e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r1 median_other (A)",
+   "2.95253382",
+   "2.95253383",
+   "1.01e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r1 first_own (A)",
+   "6.505538582",
+   "6.505538646",
+   "6.34e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r1 last_own (A)",
+   "5.699054918",
+   "5.699055009",
+   "9.11e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r1 clearance in layer A (nm)",
+   "2.636",
+   "2.636",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r1 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r1 layer_a.csv closer_to_own",
+   "0.0020",
+   "0.0020",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r1 layer_a.csv median_own",
+   "5.639",
+   "5.639",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r2 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r2 closer_to_own_start",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r2 tail_closer_to_other",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r2 median_own (A)",
+   "6.932558802",
+   "6.932558876",
+   "7.36e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r2 median_other (A)",
+   "3.138715219",
+   "3.138715213",
+   "6.04e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r2 first_own (A)",
+   "5.949689161",
+   "5.949689188",
+   "2.67e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r2 last_own (A)",
+   "7.012669557",
+   "7.012669642",
+   "8.57e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r2 clearance in layer A (nm)",
+   "2.817",
+   "2.817",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r2 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r2 layer_a.csv closer_to_own",
+   "0.0000",
+   "0.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r2 layer_a.csv median_own",
+   "6.933",
+   "6.933",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r3 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r3 closer_to_own_start",
+   "0.024",
+   "0.024",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r3 tail_closer_to_other",
+   "0.976",
+   "0.976",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r3 median_own (A)",
+   "5.967739242",
+   "5.967739304",
+   "6.25e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r3 median_other (A)",
+   "4.131842656",
+   "4.131842671",
+   "1.53e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r3 first_own (A)",
+   "5.777907238",
+   "5.777907263",
+   "2.52e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r3 last_own (A)",
+   "5.733739724",
+   "5.733739777",
+   "5.35e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r3 clearance in layer A (nm)",
+   "3.075",
+   "3.075",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r3 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r3 layer_a.csv closer_to_own",
+   "0.0240",
+   "0.0240",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 1AKE_r3 layer_a.csv median_own",
+   "5.968",
+   "5.968",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 state_held 4AKE",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 state_held 1AKE",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B5 both_states_held",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 C1",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 C2",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 between median (A)",
+   "3.845092053",
+   "3.845092053",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 within median (A)",
+   "3.013184415",
+   "3.013184415",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 between_over_within",
+   "1.276089188",
+   "1.276089188",
+   "0",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B6 between_over_start",
+   "0.5303704305",
+   "0.5303704253",
+   "9.72e-09",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r1 median_own (A)",
+   "2.225187071",
+   "2.225187062",
+   "8.78e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r1 median_other (A)",
+   "7.796992956",
+   "7.796992996",
+   "4e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r1 first_own (A)",
+   "2.609797142",
+   "2.609797151",
+   "8.66e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r1 last_own (A)",
+   "1.726385032",
+   "1.726384985",
+   "4.7e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r1 clearance in layer A (nm)",
+   "1.757",
+   "1.757",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r1 layer_a.csv median_own",
+   "2.225",
+   "2.225",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r2 closer_to_own_start",
+   "0.997",
+   "0.997",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r2 tail_closer_to_other",
+   "0.003",
+   "0.003",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r2 median_own (A)",
+   "2.423815363",
+   "2.423815365",
+   "1.93e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r2 median_other (A)",
+   "7.516807145",
+   "7.516807165",
+   "2.07e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r2 first_own (A)",
+   "4.738260699",
+   "4.738260731",
+   "3.14e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r2 last_own (A)",
+   "2.353964858",
+   "2.353964848",
+   "9.98e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r2 clearance in layer A (nm)",
+   "1.326",
+   "1.327",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r2 layer_a.csv closer_to_own",
+   "0.9970",
+   "0.9970",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r2 layer_a.csv median_own",
+   "2.424",
+   "2.424",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r3 median_own (A)",
+   "1.984630496",
+   "1.984630478",
+   "1.77e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r3 median_other (A)",
+   "7.271574397",
+   "7.271574462",
+   "6.56e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r3 first_own (A)",
+   "1.69718777",
+   "1.697187744",
+   "2.59e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r3 last_own (A)",
+   "2.086378835",
+   "2.086378818",
+   "1.68e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r3 clearance in layer A (nm)",
+   "1.454",
+   "1.453",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 4AKE_r3 layer_a.csv median_own",
+   "1.985",
+   "1.985",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r1 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r1 closer_to_own_start",
+   "0.028",
+   "0.028",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r1 tail_closer_to_other",
+   "0.972",
+   "0.972",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r1 median_own (A)",
+   "5.11255931",
+   "5.112559394",
+   "8.46e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r1 median_other (A)",
+   "3.517781711",
+   "3.517781706",
+   "5.23e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r1 first_own (A)",
+   "5.673222703",
+   "5.673222786",
+   "8.32e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r1 last_own (A)",
+   "5.130275412",
+   "5.130275488",
+   "7.61e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r1 clearance in layer A (nm)",
+   "3.046",
+   "3.046",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r1 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r1 layer_a.csv closer_to_own",
+   "0.0280",
+   "0.0280",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r1 layer_a.csv median_own",
+   "5.113",
+   "5.113",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r2 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r2 closer_to_own_start",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r2 tail_closer_to_other",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r2 median_own (A)",
+   "6.861381754",
+   "6.861381822",
+   "6.78e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r2 median_other (A)",
+   "3.38491274",
+   "3.384912753",
+   "1.28e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r2 first_own (A)",
+   "7.133748969",
+   "7.133749044",
+   "7.54e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r2 last_own (A)",
+   "6.535395773",
+   "6.53539583",
+   "5.74e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r2 clearance in layer A (nm)",
+   "2.734",
+   "2.734",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r2 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r2 layer_a.csv closer_to_own",
+   "0.0000",
+   "0.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r2 layer_a.csv median_own",
+   "6.861",
+   "6.861",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r3 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r3 closer_to_own_start",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r3 tail_closer_to_other",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r3 median_own (A)",
+   "6.527436243",
+   "6.527436305",
+   "6.2e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r3 median_other (A)",
+   "3.39724141",
+   "3.397241427",
+   "1.71e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r3 first_own (A)",
+   "5.873641956",
+   "5.873642005",
+   "4.93e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r3 last_own (A)",
+   "7.174716742",
+   "7.174716777",
+   "3.49e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r3 clearance in layer A (nm)",
+   "2.595",
+   "2.595",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r3 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r3 layer_a.csv closer_to_own",
+   "0.0000",
+   "0.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 1AKE_r3 layer_a.csv median_own",
+   "6.527",
+   "6.527",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 state_held 4AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 state_held 1AKE",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B6 both_states_held",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 C1",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 C2",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 between median (A)",
+   "4.223453308",
+   "4.223453308",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 within median (A)",
+   "3.455197011",
+   "3.455197011",
+   "4.44e-16",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 between_over_within",
+   "1.222348044",
+   "1.222348044",
+   "1.82e-16",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B7 between_over_start",
+   "0.5825594597",
+   "0.5825594541",
+   "9.72e-09",
+   "1e-04 rel",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r1 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r1 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r1 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r1 median_own (A)",
+   "3.03364177",
+   "3.033641787",
+   "1.62e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r1 median_other (A)",
+   "6.952116621",
+   "6.952116676",
+   "5.52e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r1 first_own (A)",
+   "1.573359231",
+   "1.573359204",
+   "2.74e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r1 last_own (A)",
+   "2.32645691",
+   "2.326456889",
+   "2.11e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r1 clearance in layer A (nm)",
+   "1.889",
+   "1.89",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r1 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r1 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r1 layer_a.csv median_own",
+   "3.034",
+   "3.034",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r2 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r2 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r2 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r2 median_own (A)",
+   "2.535049852",
+   "2.535049859",
+   "6.92e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r2 median_other (A)",
+   "8.303776259",
+   "8.303776284",
+   "2.55e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r2 first_own (A)",
+   "2.400751132",
+   "2.400751116",
+   "1.61e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r2 last_own (A)",
+   "2.318903149",
+   "2.31890314",
+   "8.45e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r2 clearance in layer A (nm)",
+   "1.397",
+   "1.397",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r2 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r2 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r2 layer_a.csv median_own",
+   "2.535",
+   "2.535",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r3 label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r3 closer_to_own_start",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r3 tail_closer_to_other",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r3 median_own (A)",
+   "2.288157544",
+   "2.288157544",
+   "2.27e-11",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r3 median_other (A)",
+   "7.292539526",
+   "7.292539564",
+   "3.79e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r3 first_own (A)",
+   "2.041350733",
+   "2.041350736",
+   "2.5e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r3 last_own (A)",
+   "2.522944476",
+   "2.522944471",
+   "4.81e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r3 clearance in layer A (nm)",
+   "1.546",
+   "1.547",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r3 layer_a.csv label",
+   "holds",
+   "holds",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r3 layer_a.csv closer_to_own",
+   "1.0000",
+   "1.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 4AKE_r3 layer_a.csv median_own",
+   "2.288",
+   "2.288",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r1 label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r1 closer_to_own_start",
+   "0.12",
+   "0.12",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r1 tail_closer_to_other",
+   "0.88",
+   "0.88",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r1 median_own (A)",
+   "4.758969348",
+   "4.758969444",
+   "9.65e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r1 median_other (A)",
+   "3.960498029",
+   "3.960498024",
+   "4.96e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r1 first_own (A)",
+   "5.399692836",
+   "5.399692902",
+   "6.53e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r1 last_own (A)",
+   "4.979786125",
+   "4.979786216",
+   "9.09e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r1 clearance in layer A (nm)",
+   "3.175",
+   "3.175",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r1 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r1 layer_a.csv label",
+   "mixed",
+   "mixed",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r1 layer_a.csv closer_to_own",
+   "0.1200",
+   "0.1200",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r1 layer_a.csv median_own",
+   "4.759",
+   "4.759",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r2 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r2 closer_to_own_start",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r2 tail_closer_to_other",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r2 median_own (A)",
+   "6.514471852",
+   "6.514471944",
+   "9.16e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r2 median_other (A)",
+   "3.791687371",
+   "3.791687379",
+   "8.23e-09",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r2 first_own (A)",
+   "6.532650191",
+   "6.532650264",
+   "7.23e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r2 last_own (A)",
+   "7.871847754",
+   "7.871847846",
+   "9.26e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r2 clearance in layer A (nm)",
+   "2.828",
+   "2.828",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r2 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r2 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r2 layer_a.csv closer_to_own",
+   "0.0000",
+   "0.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r2 layer_a.csv median_own",
+   "6.514",
+   "6.514",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r3 label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r3 closer_to_own_start",
+   "0",
+   "0",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r3 tail_closer_to_other",
+   "1",
+   "1",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r3 median_own (A)",
+   "6.326415761",
+   "6.32641579",
+   "2.88e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r3 median_other (A)",
+   "4.273694671",
+   "4.273694698",
+   "2.67e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r3 first_own (A)",
+   "7.508598086",
+   "7.508598128",
+   "4.25e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r3 last_own (A)",
+   "6.641246437",
+   "6.641246464",
+   "2.71e-08",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r3 clearance in layer A (nm)",
+   "3.04",
+   "3.04",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r3 clearance label in layer A",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r3 layer_a.csv label",
+   "crosses",
+   "crosses",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r3 layer_a.csv closer_to_own",
+   "0.0000",
+   "0.0000",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 1AKE_r3 layer_a.csv median_own",
+   "6.326",
+   "6.326",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 state_held 4AKE",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 state_held 1AKE",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "B7 both_states_held",
+   false,
+   false,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r1 completed",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r1 mean_T_K",
+   "311.0114086",
+   "311.0114086",
+   "0",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r1 T_ok",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r1 finite",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r1 volume 10-20 ns (inclusive ends)",
+   "374.4492428",
+   "374.449219",
+   "2.38e-05",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r1 volume 60-70 ns (inclusive ends)",
+   "374.4794845",
+   "374.480843",
+   "0.00136",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "R3 4AKE_r1 volume 10-20 ns (t>10 ns reading)",
+   "374.449219",
+   "374.449219",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r1 volume 60-70 ns (t>60 ns reading)",
+   "374.480843",
+   "374.480843",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r1 volume_change (signed, t>10/60 ns reading)",
+   "8.445470946e-05",
+   "8.445470946e-05",
+   "0",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r1 volume_ok",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r1 full range over mean 10-70 ns",
+   "0.01879742223",
+   "0.01879742229",
+   "5.66e-11",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r1 passes",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r2 completed",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r2 mean_T_K",
+   "311.0397657",
+   "311.0397657",
+   "0",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r2 T_ok",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r2 finite",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r2 volume 10-20 ns (inclusive ends)",
+   "374.4649441",
+   "374.466147",
+   "0.0012",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "R3 4AKE_r2 volume 60-70 ns (inclusive ends)",
+   "374.403999",
+   "374.403511",
+   "0.000488",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r2 volume 10-20 ns (t>10 ns reading)",
+   "374.466147",
+   "374.466147",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r2 volume 60-70 ns (t>60 ns reading)",
+   "374.403511",
+   "374.403511",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r2 volume_change (signed, t>10/60 ns reading)",
+   "-0.0001672674566",
+   "-0.0001672674566",
+   "0",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r2 volume_ok",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r2 full range over mean 10-70 ns",
+   "0.01971405027",
+   "0.01971403937",
+   "1.09e-08",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r2 passes",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r3 completed",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r3 mean_T_K",
+   "311.0256529",
+   "311.0256529",
+   "0",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r3 T_ok",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r3 finite",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r3 volume 10-20 ns (inclusive ends)",
+   "374.5079061",
+   "374.506655",
+   "0.00125",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "R3 4AKE_r3 volume 60-70 ns (inclusive ends)",
+   "374.5199231",
+   "374.518955",
+   "0.000968",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r3 volume 10-20 ns (t>10 ns reading)",
+   "374.506655",
+   "374.506655",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r3 volume 60-70 ns (t>60 ns reading)",
+   "374.518955",
+   "374.518955",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r3 volume_change (signed, t>10/60 ns reading)",
+   "3.284320809e-05",
+   "3.284320809e-05",
+   "0",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r3 volume_ok",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r3 full range over mean 10-70 ns",
+   "0.01936448807",
+   "0.01936449892",
+   "1.09e-08",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 4AKE_r3 passes",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r1 completed",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r1 mean_T_K",
+   "311.0792586",
+   "311.0792586",
+   "0",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r1 T_ok",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r1 finite",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r1 volume 10-20 ns (inclusive ends)",
+   "498.1375524",
+   "498.139792",
+   "0.00224",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "R3 1AKE_r1 volume 60-70 ns (inclusive ends)",
+   "498.1242138",
+   "498.125554",
+   "0.00134",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "R3 1AKE_r1 volume 10-20 ns (t>10 ns reading)",
+   "498.139792",
+   "498.139792",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r1 volume 60-70 ns (t>60 ns reading)",
+   "498.125554",
+   "498.125554",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r1 volume_change (signed, t>10/60 ns reading)",
+   "-2.858233819e-05",
+   "-2.858233819e-05",
+   "0",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r1 volume_ok",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r1 full range over mean 10-70 ns",
+   "0.01536280571",
+   "0.01536279412",
+   "1.16e-08",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r1 passes",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r2 completed",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r2 mean_T_K",
+   "311.0420457",
+   "311.0420457",
+   "0",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r2 T_ok",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r2 finite",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r2 volume 10-20 ns (inclusive ends)",
+   "498.032035",
+   "498.032885",
+   "0.00085",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r2 volume 60-70 ns (inclusive ends)",
+   "498.2068342",
+   "498.207678",
+   "0.000844",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r2 volume 10-20 ns (t>10 ns reading)",
+   "498.032885",
+   "498.032885",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r2 volume 60-70 ns (t>60 ns reading)",
+   "498.207678",
+   "498.207678",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r2 volume_change (signed, t>10/60 ns reading)",
+   "0.0003509667841",
+   "0.0003509667841",
+   "0",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r2 volume_ok",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r2 full range over mean 10-70 ns",
+   "0.01595524139",
+   "0.01595523626",
+   "5.13e-09",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r2 passes",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r3 completed",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r3 mean_T_K",
+   "311.0782643",
+   "311.0782643",
+   "0",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r3 T_ok",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r3 finite",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r3 volume 10-20 ns (inclusive ends)",
+   "498.0975594",
+   "498.097671",
+   "0.000112",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r3 volume 60-70 ns (inclusive ends)",
+   "498.2151479",
+   "498.213866",
+   "0.00128",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "R3 1AKE_r3 volume 10-20 ns (t>10 ns reading)",
+   "498.097671",
+   "498.097671",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r3 volume 60-70 ns (t>60 ns reading)",
+   "498.213866",
+   "498.213866",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r3 volume_change (signed, t>10/60 ns reading)",
+   "0.0002332775413",
+   "0.0002332775413",
+   "0",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r3 volume_ok",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r3 full range over mean 10-70 ns",
+   "0.01687153683",
+   "0.01687153576",
+   "1.07e-09",
+   "1e-06",
+   "OK"
+  ],
+  [
+   "R3 1AKE_r3 passes",
+   true,
+   true,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 frames_checked",
+   7000,
+   7000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 every_nth_frame",
+   1,
+   1,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 first frame nearer the other crystal (ns)",
+   "none",
+   "none",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 min (nm)",
+   "1.357",
+   "1.357",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 min_at_ns",
+   "10.3",
+   "10.3",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 mean lattice edge (nm)",
+   "8.09",
+   "8.09",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H0.2 min (nm)",
+   "2.225",
+   "2.225",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H0.2 frames",
+   20,
+   20,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H0.2 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H0.2 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H0.2 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H10 min (nm)",
+   "1.361",
+   "1.361",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H10 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H10 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H10 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H10 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H25 min (nm)",
+   "1.357",
+   "1.357",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H25 frames",
+   2500,
+   2500,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H25 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H25 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H25 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H70 min (nm)",
+   "1.357",
+   "1.357",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H70 frames",
+   7000,
+   7000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H70 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H70 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 H70 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B1 min (nm)",
+   "1.361",
+   "1.361",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B1 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B1 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B1 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B1 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B2 min (nm)",
+   "1.357",
+   "1.357",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B2 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B2 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B2 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B2 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B3 min (nm)",
+   "1.62",
+   "1.62",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B3 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B3 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B3 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B3 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B4 min (nm)",
+   "1.56",
+   "1.56",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B4 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B4 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B4 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B4 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B5 min (nm)",
+   "1.621",
+   "1.62",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B5 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B5 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B5 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B5 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B6 min (nm)",
+   "1.757",
+   "1.757",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B6 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B6 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B6 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B6 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B7 min (nm)",
+   "1.889",
+   "1.89",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B7 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B7 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B7 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 B7 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 clearance.csv min",
+   "1.357",
+   "1.357",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 clearance.csv share<1.2",
+   "0",
+   "0",
+   "0",
+   "0e+00",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r1 clearance.csv share<1.0",
+   "0",
+   "0",
+   "0",
+   "0e+00",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 frames_checked",
+   7000,
+   7000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 every_nth_frame",
+   1,
+   1,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 first frame nearer the other crystal (ns)",
+   "47.43",
+   "47.43",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 min (nm)",
+   "1.229",
+   "1.229",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 min_at_ns",
+   "19.67",
+   "19.67",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 mean lattice edge (nm)",
+   "8.091",
+   "8.091",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H0.2 min (nm)",
+   "2.433",
+   "2.433",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H0.2 frames",
+   20,
+   20,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H0.2 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H0.2 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H0.2 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H10 min (nm)",
+   "1.577",
+   "1.578",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "clearance 4AKE_r2 H10 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H10 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H10 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H10 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H25 min (nm)",
+   "1.229",
+   "1.229",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H25 frames",
+   2500,
+   2500,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H25 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H25 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H25 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H70 min (nm)",
+   "1.229",
+   "1.229",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H70 frames",
+   7000,
+   7000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H70 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H70 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 H70 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B1 min (nm)",
+   "1.577",
+   "1.578",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "clearance 4AKE_r2 B1 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B1 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B1 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B1 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B2 min (nm)",
+   "1.229",
+   "1.229",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B2 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B2 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B2 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B2 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B3 min (nm)",
+   "1.476",
+   "1.475",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B3 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B3 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B3 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B3 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B4 min (nm)",
+   "1.419",
+   "1.418",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "clearance 4AKE_r2 B4 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B4 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B4 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B4 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B5 min (nm)",
+   "1.645",
+   "1.645",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B5 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B5 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B5 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B5 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B6 min (nm)",
+   "1.326",
+   "1.327",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B6 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B6 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B6 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B6 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B7 min (nm)",
+   "1.397",
+   "1.397",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B7 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B7 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B7 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 B7 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 clearance.csv min",
+   "1.229",
+   "1.229",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 clearance.csv share<1.2",
+   "0",
+   "0",
+   "0",
+   "0e+00",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r2 clearance.csv share<1.0",
+   "0",
+   "0",
+   "0",
+   "0e+00",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 frames_checked",
+   7000,
+   7000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 every_nth_frame",
+   1,
+   1,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 first frame nearer the other crystal (ns)",
+   "none",
+   "none",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 min (nm)",
+   "1.454",
+   "1.453",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 min_at_ns",
+   "59.19",
+   "59.19",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 mean lattice edge (nm)",
+   "8.091",
+   "8.091",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H0.2 min (nm)",
+   "2.157",
+   "2.156",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H0.2 frames",
+   20,
+   20,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H0.2 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H0.2 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H0.2 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H10 min (nm)",
+   "1.571",
+   "1.571",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H10 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H10 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H10 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H10 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H25 min (nm)",
+   "1.469",
+   "1.468",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "clearance 4AKE_r3 H25 frames",
+   2500,
+   2500,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H25 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H25 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H25 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H70 min (nm)",
+   "1.454",
+   "1.453",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H70 frames",
+   7000,
+   7000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H70 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H70 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 H70 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B1 min (nm)",
+   "1.571",
+   "1.571",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B1 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B1 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B1 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B1 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B2 min (nm)",
+   "1.58",
+   "1.58",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B2 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B2 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B2 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B2 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B3 min (nm)",
+   "1.469",
+   "1.468",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "clearance 4AKE_r3 B3 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B3 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B3 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B3 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B4 min (nm)",
+   "1.684",
+   "1.684",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B4 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B4 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B4 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B4 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B5 min (nm)",
+   "1.628",
+   "1.628",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B5 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B5 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B5 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B5 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B6 min (nm)",
+   "1.454",
+   "1.453",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B6 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B6 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B6 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B6 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B7 min (nm)",
+   "1.546",
+   "1.547",
+   "0.001",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B7 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B7 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B7 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 B7 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 clearance.csv min",
+   "1.454",
+   "1.453",
+   "-",
+   "identical",
+   "DISAGREE"
+  ],
+  [
+   "clearance 4AKE_r3 clearance.csv share<1.2",
+   "0",
+   "0",
+   "0",
+   "0e+00",
+   "OK"
+  ],
+  [
+   "clearance 4AKE_r3 clearance.csv share<1.0",
+   "0",
+   "0",
+   "0",
+   "0e+00",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 frames_checked",
+   7000,
+   7000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 every_nth_frame",
+   1,
+   1,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 first frame nearer the other crystal (ns)",
+   "10.26",
+   "10.26",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 min (nm)",
+   "2.532",
+   "2.532",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 min_at_ns",
+   "38.45",
+   "38.45",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 mean lattice edge (nm)",
+   "8.898",
+   "8.898",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H0.2 min (nm)",
+   "3.725",
+   "3.725",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H0.2 frames",
+   20,
+   20,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H0.2 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H0.2 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H0.2 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H10 min (nm)",
+   "3.469",
+   "3.469",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H10 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H10 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H10 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H10 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H25 min (nm)",
+   "2.998",
+   "2.998",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H25 frames",
+   2500,
+   2500,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H25 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H25 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H25 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H70 min (nm)",
+   "2.532",
+   "2.532",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H70 frames",
+   7000,
+   7000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H70 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H70 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 H70 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B1 min (nm)",
+   "3.469",
+   "3.469",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B1 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B1 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B1 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B1 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B2 min (nm)",
+   "3.092",
+   "3.092",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B2 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B2 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B2 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B2 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B3 min (nm)",
+   "2.798",
+   "2.798",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B3 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B3 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B3 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B3 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B4 min (nm)",
+   "2.532",
+   "2.532",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B4 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B4 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B4 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B4 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B5 min (nm)",
+   "2.636",
+   "2.636",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B5 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B5 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B5 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B5 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B6 min (nm)",
+   "3.046",
+   "3.046",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B6 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B6 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B6 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B6 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B7 min (nm)",
+   "3.175",
+   "3.175",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B7 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B7 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B7 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 B7 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 clearance.csv min",
+   "2.532",
+   "2.532",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 clearance.csv share<1.2",
+   "0",
+   "0",
+   "0",
+   "0e+00",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r1 clearance.csv share<1.0",
+   "0",
+   "0",
+   "0",
+   "0e+00",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 frames_checked",
+   7000,
+   7000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 every_nth_frame",
+   1,
+   1,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 first frame nearer the other crystal (ns)",
+   "5.02",
+   "5.02",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 min (nm)",
+   "2.734",
+   "2.734",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 min_at_ns",
+   "55.6",
+   "55.6",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 mean lattice edge (nm)",
+   "8.898",
+   "8.898",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H0.2 min (nm)",
+   "3.59",
+   "3.59",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H0.2 frames",
+   20,
+   20,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H0.2 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H0.2 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H0.2 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H10 min (nm)",
+   "3.178",
+   "3.178",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H10 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H10 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H10 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H10 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H25 min (nm)",
+   "3.091",
+   "3.091",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H25 frames",
+   2500,
+   2500,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H25 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H25 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H25 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H70 min (nm)",
+   "2.734",
+   "2.734",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H70 frames",
+   7000,
+   7000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H70 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H70 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 H70 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B1 min (nm)",
+   "3.178",
+   "3.178",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B1 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B1 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B1 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B1 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B2 min (nm)",
+   "3.091",
+   "3.091",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B2 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B2 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B2 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B2 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B3 min (nm)",
+   "3.402",
+   "3.402",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B3 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B3 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B3 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B3 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B4 min (nm)",
+   "3.172",
+   "3.172",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B4 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B4 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B4 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B4 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B5 min (nm)",
+   "2.817",
+   "2.817",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B5 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B5 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B5 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B5 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B6 min (nm)",
+   "2.734",
+   "2.734",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B6 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B6 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B6 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B6 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B7 min (nm)",
+   "2.828",
+   "2.828",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B7 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B7 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B7 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 B7 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 clearance.csv min",
+   "2.734",
+   "2.734",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 clearance.csv share<1.2",
+   "0",
+   "0",
+   "0",
+   "0e+00",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r2 clearance.csv share<1.0",
+   "0",
+   "0",
+   "0",
+   "0e+00",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 frames_checked",
+   7000,
+   7000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 every_nth_frame",
+   1,
+   1,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 first frame nearer the other crystal (ns)",
+   "25.86",
+   "25.85",
+   "-",
+   "identical",
+   "DISAGREE"
+  ],
+  [
+   "clearance 1AKE_r3 min (nm)",
+   "2.595",
+   "2.595",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 min_at_ns",
+   "58.95",
+   "58.95",
+   "0",
+   "1e-09",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 mean lattice edge (nm)",
+   "8.898",
+   "8.898",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H0.2 min (nm)",
+   "3.595",
+   "3.595",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H0.2 frames",
+   20,
+   20,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H0.2 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H0.2 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H0.2 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H10 min (nm)",
+   "3.121",
+   "3.121",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H10 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H10 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H10 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H10 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H25 min (nm)",
+   "3.121",
+   "3.121",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H25 frames",
+   2500,
+   2500,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H25 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H25 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H25 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H70 min (nm)",
+   "2.595",
+   "2.595",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H70 frames",
+   7000,
+   7000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H70 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H70 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 H70 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B1 min (nm)",
+   "3.121",
+   "3.121",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B1 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B1 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B1 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B1 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B2 min (nm)",
+   "3.169",
+   "3.169",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B2 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B2 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B2 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B2 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B3 min (nm)",
+   "3.372",
+   "3.372",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B3 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B3 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B3 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B3 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B4 min (nm)",
+   "2.984",
+   "2.984",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B4 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B4 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B4 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B4 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B5 min (nm)",
+   "3.075",
+   "3.075",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B5 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B5 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B5 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B5 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B6 min (nm)",
+   "2.595",
+   "2.595",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B6 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B6 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B6 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B6 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B7 min (nm)",
+   "3.04",
+   "3.04",
+   "0",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B7 frames",
+   1000,
+   1000,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B7 n<1.2",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B7 n<1.0",
+   0,
+   0,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 B7 label",
+   "clean",
+   "clean",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 clearance.csv min",
+   "2.595",
+   "2.595",
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 clearance.csv share<1.2",
+   "0",
+   "0",
+   "0",
+   "0e+00",
+   "OK"
+  ],
+  [
+   "clearance 1AKE_r3 clearance.csv share<1.0",
+   "0",
+   "0",
+   "0",
+   "0e+00",
+   "OK"
+  ],
+  [
+   "traces_1ns rows",
+   420,
+   420,
+   "-",
+   "identical",
+   "OK"
+  ],
+  [
+   "traces_1ns worst |mean of the ns block - stored| rmsd_4AKE_A",
+   "5.36457803e-05",
+   "0",
+   "5.36e-05",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "traces_1ns worst |mean of the ns block - stored| rmsd_1AKE_A",
+   "5.643782127e-05",
+   "0",
+   "5.64e-05",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "traces_1ns worst |mean of the ns block - stored| rg_A",
+   "5.505476596e-05",
+   "0",
+   "5.51e-05",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "traces_1ns worst |mean of the ns block - stored| T_K",
+   "1.136868377e-13",
+   "0",
+   "1.14e-13",
+   "1e-03",
+   "OK"
+  ],
+  [
+   "traces_1ns worst |mean of the ns block - stored| volume_nm3",
+   "4.999999999e-05",
+   "0",
+   "5e-05",
+   "1e-02",
+   "OK"
+  ],
+  [
+   "table_vs_backbones_worst_rmsd_difference_A (mine over all six)",
+   "5.034040426e-05",
+   "5.03988474e-05",
+   "5.84e-08",
+   "1e-05",
+   "OK"
+  ],
+  [
+   "table_vs_backbones_worst_rg_difference_A (mine over all six)",
+   "5.06816356e-05",
+   "5.06816356e-05",
+   "3.55e-15",
+   "1e-05",
+   "OK"
+  ]
+ ],
+ "n_rows": 1419,
+ "n_disagreements": 18,
+ "disagreements": [
+  [
+   "H10 4AKE_r2 clearance in layer A (nm)",
+   "1.577",
+   "1.578",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "H25 4AKE_r3 clearance in layer A (nm)",
+   "1.469",
+   "1.468",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "B1 4AKE_r2 clearance in layer A (nm)",
+   "1.577",
+   "1.578",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "B3 4AKE_r3 clearance in layer A (nm)",
+   "1.469",
+   "1.468",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "B4 4AKE_r2 clearance in layer A (nm)",
+   "1.419",
+   "1.418",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "R3 4AKE_r1 volume 60-70 ns (inclusive ends)",
+   "374.4794845",
+   "374.480843",
+   "0.00136",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "R3 4AKE_r2 volume 10-20 ns (inclusive ends)",
+   "374.4649441",
+   "374.466147",
+   "0.0012",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "R3 4AKE_r3 volume 10-20 ns (inclusive ends)",
+   "374.5079061",
+   "374.506655",
+   "0.00125",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "R3 1AKE_r1 volume 10-20 ns (inclusive ends)",
+   "498.1375524",
+   "498.139792",
+   "0.00224",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "R3 1AKE_r1 volume 60-70 ns (inclusive ends)",
+   "498.1242138",
+   "498.125554",
+   "0.00134",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "R3 1AKE_r3 volume 60-70 ns (inclusive ends)",
+   "498.2151479",
+   "498.213866",
+   "0.00128",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "clearance 4AKE_r2 H10 min (nm)",
+   "1.577",
+   "1.578",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "clearance 4AKE_r2 B1 min (nm)",
+   "1.577",
+   "1.578",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "clearance 4AKE_r2 B4 min (nm)",
+   "1.419",
+   "1.418",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "clearance 4AKE_r3 H25 min (nm)",
+   "1.469",
+   "1.468",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "clearance 4AKE_r3 B3 min (nm)",
+   "1.469",
+   "1.468",
+   "0.001",
+   "1e-03",
+   "DISAGREE"
+  ],
+  [
+   "clearance 4AKE_r3 clearance.csv min",
+   "1.454",
+   "1.453",
+   "-",
+   "identical",
+   "DISAGREE"
+  ],
+  [
+   "clearance 1AKE_r3 first frame nearer the other crystal (ns)",
+   "25.86",
+   "25.85",
+   "-",
+   "identical",
+   "DISAGREE"
+  ]
+ ]
+}

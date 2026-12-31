@@ -1,0 +1,19 @@
+split,tokenizer,published_rho,source,E-latent_minus_published,E-L0_minus_published,E-L0-vec_minus_published,E-RVQ2_minus_published,E-RVQ3_minus_published,E-latent_published_inside_ci,E-L0_published_inside_ci,E-L0-vec_published_inside_ci,E-RVQ2_published_inside_ci,E-RVQ3_published_inside_ci
+fold_switching,AIDO.st,0.6611,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.138494,-0.138286,-0.138286,-0.13802,-0.13802,True,True,True,True,True
+fold_switching,AminoAseed,0.7589,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.236294,-0.236086,-0.236086,-0.23582,-0.23582,False,False,False,False,False
+fold_switching,Cheap (CHEAP),0.5251,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.002494,-0.002286,-0.002286,-0.00202,-0.00202,True,True,True,True,True
+fold_switching,ESM3,0.6223,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.099694,-0.099486,-0.099486,-0.09922,-0.09922,True,True,True,True,True
+fold_switching,FoldSeek,0.5654,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.042794,-0.042586,-0.042586,-0.04232,-0.04232,True,True,True,True,True
+fold_switching,MIF,0.5927,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.070094,-0.069886,-0.069886,-0.06962,-0.06962,True,True,True,True,True
+fold_switching,ProTokens,0.659,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.136394,-0.136186,-0.136186,-0.13592,-0.13592,True,True,True,True,True
+fold_switching,ProteinMPNN,0.5591,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.036494,-0.036286,-0.036286,-0.03602,-0.03602,True,True,True,True,True
+fold_switching,VanillaVQ,0.6151,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.092494,-0.092286,-0.092286,-0.09202,-0.09202,True,True,True,True,True
+apo_holo,AIDO.st,0.5425,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.140194,-0.137915,-0.139413,-0.140549,-0.139989,True,True,True,True,True
+apo_holo,AminoAseed,0.5488,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.146494,-0.144215,-0.145713,-0.146849,-0.146289,True,True,True,True,True
+apo_holo,Cheap (CHEAP),0.402,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",0.000306,0.002585,0.001087,-4.9e-05,0.000511,True,True,True,True,True
+apo_holo,ESM3,0.5097,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.107394,-0.105115,-0.106613,-0.107749,-0.107189,True,True,True,True,True
+apo_holo,FoldSeek,0.4303,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.027994,-0.025715,-0.027213,-0.028349,-0.027789,True,True,True,True,True
+apo_holo,MIF,0.4355,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.033194,-0.030915,-0.032413,-0.033549,-0.032989,True,True,True,True,True
+apo_holo,ProTokens,0.5405,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.138194,-0.135915,-0.137413,-0.138549,-0.137989,True,True,True,True,True
+apo_holo,ProteinMPNN,0.4522,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.049894,-0.047615,-0.049113,-0.050249,-0.049689,True,True,True,True,True
+apo_holo,VanillaVQ,0.5061,"StructTokenBench Table 3 (v1, v2, PMLR), Table 12 for AIDO.st and CHEAP (v2, PMLR)",-0.103794,-0.101515,-0.103013,-0.104149,-0.103589,True,True,True,True,True

@@ -1,0 +1,49 @@
+setting                                                             experiment 12                                 12b  equal
+-----------------------------------------------------------------------------------------------------------------------------
+constant FF_FILES                              ('amber14/protein.ff14SB.xml', 'am  ('amber14/protein.ff14SB.xml', 'am  yes
+constant TEMPERATURE_K                                                      310.0                               310.0  yes
+constant PRESSURE_BAR                                                         1.0                                 1.0  yes
+constant FRICTION_PER_PS                                                      1.0                                 1.0  yes
+constant CUTOFF_NM                                                            1.0                                 1.0  yes
+constant EWALD_TOLERANCE                                                   0.0005                              0.0005  yes
+constant HYDROGEN_MASS_AMU                                                    4.0                                 4.0  yes
+constant BAROSTAT_EVERY                                                        25                                  25  yes
+constant SOLVENT_RESIDUES                                     ('HOH', 'NA', 'CL')                 ('HOH', 'NA', 'CL')  yes
+constant EQUIL_SCHEDULE                        (('heat50', 2.0, 50.0, 1000.0, 5.0  (('heat50', 2.0, 50.0, 1000.0, 5.0  yes
+default --timestep-fs                                                         4.0                                 4.0  yes
+default --production-ps                                                   70000.0                             70000.0  yes
+default --segment-ps                                                       1000.0                              1000.0  yes
+default --frame-ps                                                           10.0                                10.0  yes
+default --platform                                                         'CUDA'                              'CUDA'  yes
+default --precision                                                       'mixed'                             'mixed'  yes
+default --equil-scale                                                         1.0                                 1.0  yes
+System XML sha256 (1AKE, CPU, same seed base)                    d66a96116d185132                    d66a96116d185132  yes
+Integrator XML sha256                                            a645b0df966e8d70                    a645b0df966e8d70  yes
+built atoms                                                                 49302                               49302  yes
+built constraints                                                           47558                               47558  yes
+built degrees_of_freedom                                                   100345                              100345  yes
+built forces                                   ['HarmonicBondForce', 'PeriodicTor  ['HarmonicBondForce', 'PeriodicTor  yes
+
+Deliberate, non-physical differences (defaults; every one of them is named in README.md):
+  --seed-base                experiment 12: 1200                         12b: 1300
+  --order                    experiment 12: '4AKE_r1,1AKE_r1,4AKE_r2,1AKE_r2,4AKE_r3,1AKE_r3' 12b: '1AKE_r1,1AKE_r2,1AKE_r3'
+  --bench-states             experiment 12: '4AKE,1AKE'                  12b: '1AKE'
+  --s3-prefix                experiment 12: 'exp12'                      12b: 'exp12/12b'
+  --budget-usd               experiment 12: 35.0                         12b: 15.0
+  --total-ns                 experiment 12: 420.0                        12b: 210.0
+  --overhead-usd             experiment 12: 0.5                          12b: 0.15
+  --overhead-hours           experiment 12: '(new in 12b)'               12b: 0.15
+  --gate-to-production       experiment 12: '(new in 12b)'               12b: 1.05
+  --extras-usd-per-hour      experiment 12: '(new in 12b)'               12b: 0.021438
+  --clearance-ps             experiment 12: '(new in 12b)'               12b: 100.0
+  --pbc-warn-nm              experiment 12: '(new in 12b)'               12b: 1.2
+  --pbc-abort-nm             experiment 12: '(new in 12b)'               12b: 1.0
+  --box-gate-min-edge-nm     experiment 12: '(new in 12b)'               12b: 8.75
+  --full-frame-ps            experiment 12: '(new in 12b)'               12b: 100.0
+  --extras-npz               experiment 12: '(new in 12b)'               12b: True
+  --extras-overhead-fraction experiment 12: '(new in 12b)'               12b: 0.01
+  --min-free-gb              experiment 12: '(new in 12b)'               12b: 25.0
+
+The real run's seeds are 1401, 1402, 1403 (--seed-base 1300); experiment 12's 1AKE replicas used 1301-1303. This comparison asked 12b for --seed-base 1200 so that the serialised objects line up.
+
+PHYSICS PARITY: EQUAL

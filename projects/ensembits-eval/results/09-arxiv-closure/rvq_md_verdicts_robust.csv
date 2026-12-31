@@ -1,0 +1,181 @@
+protein,status,lead,test,comparator,at,basis,verdict,mean_gap,min_gap,max_gap,ceiling,preregistered,even_verdict,downgraded,other_bases
+adk,stayed apart,latent,level,flip,P1,robust,adds,0.080347871,0.0023364486,0.14252336,False,True,adds,False,P1 averaged over ten draws: adds; R1: adds; R2: adds; R3: adds; R4: reflects; R5: adds
+adk,stayed apart,latent,level,flip,P5,robust,adds,0.14317238,0.0093457944,0.26168224,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+adk,stayed apart,latent,level,flip,P10,robust,adds,0.1684839,0.079439252,0.25700935,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+adk,stayed apart,latent,delta,flip,1->10,robust,reflects,0.088136033,0.01635514,0.17757009,False,True,adds,True,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,latent,level,flip2,P1,robust,adds,0.10877466,0.030373832,0.16588785,False,True,adds,False,P1 averaged over ten draws: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+adk,stayed apart,latent,level,flip2,P5,robust,adds,0.18951194,0.077102804,0.27803738,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+adk,stayed apart,latent,level,flip2,P10,robust,adds,0.21728972,0.13551402,0.31542056,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+adk,stayed apart,latent,delta,flip2,1->10,robust,reflects,0.10851506,0.035046729,0.19392523,False,True,adds,True,fps: adds; P1 averaged over ten draws: adds; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: adds
+adk,stayed apart,latent,level,flip3,P1,robust,adds,0.11474559,0.03271028,0.17990654,False,True,adds,False,P1 averaged over ten draws: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+adk,stayed apart,latent,level,flip3,P5,robust,adds,0.21469367,0.10981308,0.31542056,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+adk,stayed apart,latent,level,flip3,P10,robust,adds,0.23805815,0.1635514,0.33411215,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+adk,stayed apart,latent,delta,flip3,1->10,robust,reflects,0.12331256,0.058411215,0.22663551,False,True,adds,True,fps: adds; P1 averaged over ten draws: adds; R1: reflects; R2: reflects; R3: adds; R4: reflects; R5: adds
+adk,stayed apart,latent,level,codeword,P1,robust,reflects,0.033489097,-0.014018692,0.079439252,False,True,reflects,False,P1 averaged over ten draws: adds; R1: adds; R2: adds; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,latent,level,codeword,P5,robust,reflects,0.099558671,-0.0023364486,0.19859813,False,True,reflects,False,R1: adds; R2: adds; R3: reflects; R4: adds; R5: adds
+adk,stayed apart,latent,level,codeword,P10,robust,adds,0.12214434,0.053738318,0.20794393,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+adk,stayed apart,latent,delta,codeword,1->10,robust,reflects,0.088655244,0.01635514,0.18925234,False,True,adds,True,fps: adds; P1 averaged over ten draws: adds; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,latent,level,cw2,P1,robust,reflects,0.023104881,-0.046728972,0.086448598,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,latent,level,cw2,P5,robust,reflects,0.064511942,0,0.13551402,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,latent,level,cw2,P10,robust,reflects,0.092159917,0.01635514,0.21962617,False,True,adds,True,fps: adds; R1: adds; R2: adds; R3: adds; R4: reflects; R5: reflects
+adk,stayed apart,latent,delta,cw2,1->10,robust,reflects,0.069055036,-0.014018692,0.15654206,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,latent,level,cw3,P1,robust,reflects,0.01973001,-0.037383178,0.065420561,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,latent,level,cw3,P5,robust,reflects,0.052829699,-0.0093457944,0.13084112,False,True,reflects,False,R1: adds; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,latent,level,cw3,P10,robust,reflects,0.072559709,0.014018692,0.13084112,False,True,adds,True,fps: adds; R1: adds; R2: adds; R3: adds; R4: reflects; R5: reflects
+adk,stayed apart,latent,delta,cw3,1->10,robust,reflects,0.052829699,-0.01635514,0.12850467,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,flip2,level,flip,P1,robust,reflects,-0.028426791,-0.058411215,0,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,flip2,level,flip,P5,robust,reflects,-0.046339564,-0.070093458,-0.014018692,False,True,reflects,False,R1: reflects; R2: loses; R3: loses; R4: reflects; R5: reflects
+adk,stayed apart,flip2,level,flip,P10,robust,reflects,-0.048805815,-0.072429907,-0.023364486,False,True,reflects,False,fps: loses; R1: reflects; R2: loses; R3: loses; R4: reflects; R5: reflects
+adk,stayed apart,flip3,level,flip,P1,robust,reflects,-0.034397715,-0.072429907,0,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: loses; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,flip3,level,flip,P5,robust,loses,-0.071521288,-0.10514019,-0.025700935,False,True,loses,False,R1: loses; R2: loses; R3: loses; R4: loses; R5: loses
+adk,stayed apart,flip3,level,flip,P10,robust,loses,-0.069574247,-0.10046729,-0.028037383,False,True,loses,False,fps: loses; R1: loses; R2: loses; R3: loses; R4: loses; R5: loses
+adk,stayed apart,cw2,level,codeword,P1,robust,reflects,0.010384216,-0.039719626,0.063084112,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,cw2,level,codeword,P5,robust,reflects,0.035046729,-0.0046728972,0.10280374,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,cw2,level,codeword,P10,robust,reflects,0.029984424,-0.028037383,0.08411215,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,cw3,level,codeword,P1,robust,reflects,0.013759086,-0.023364486,0.072429907,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,cw3,level,codeword,P5,robust,reflects,0.046728972,-0.0070093458,0.10514019,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+adk,stayed apart,cw3,level,codeword,P10,robust,reflects,0.049584631,-0.021028037,0.12383178,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: adds; R4: reflects; R5: adds
+arf6,stayed apart,latent,level,flip,P1,robust,adds,0.1322832,0.042682927,0.22560976,False,True,adds,False,P1 averaged over ten draws: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,level,flip,P5,robust,adds,0.18157182,0.1097561,0.22256098,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,level,flip,P10,robust,adds,0.20240515,0.1554878,0.26219512,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,delta,flip,1->10,robust,reflects,0.070121951,-0.033536585,0.16768293,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: adds; R1: adds; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+arf6,stayed apart,latent,level,flip2,P1,robust,adds,0.19122629,0.11585366,0.28963415,False,True,adds,False,P1 averaged over ten draws: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,level,flip2,P5,robust,adds,0.23594173,0.16463415,0.29268293,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,level,flip2,P10,robust,adds,0.2528794,0.21036585,0.32926829,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,delta,flip2,1->10,robust,reflects,0.061653117,-0.051829268,0.125,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+arf6,stayed apart,latent,level,flip3,P1,robust,adds,0.2078252,0.11890244,0.31402439,False,True,adds,False,P1 averaged over ten draws: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,level,flip3,P5,robust,adds,0.26981707,0.20426829,0.32317073,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,level,flip3,P10,robust,adds,0.28760163,0.22560976,0.37804878,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,delta,flip3,1->10,robust,reflects,0.079776423,-0.048780488,0.15243902,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: adds; R1: adds; R2: reflects; R3: reflects; R4: adds; R5: reflects
+arf6,stayed apart,latent,level,codeword,P1,robust,reflects,0.071646341,-0.033536585,0.16768293,False,True,reflects,False,P1 averaged over ten draws: adds; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+arf6,stayed apart,latent,level,codeword,P5,robust,adds,0.11754743,0.067073171,0.16768293,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,level,codeword,P10,robust,adds,0.13397696,0.082317073,0.19817073,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,delta,codeword,1->10,robust,reflects,0.062330623,-0.051829268,0.17073171,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: adds; R1: adds; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+arf6,stayed apart,latent,level,cw2,P1,robust,reflects,0.047764228,-0.057926829,0.16158537,False,True,reflects,False,P1 averaged over ten draws: adds; R1: reflects; R2: reflects; R3: reflects; R4: adds; R5: reflects
+arf6,stayed apart,latent,level,cw2,P5,robust,adds,0.082317073,0.012195122,0.13719512,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,level,cw2,P10,robust,adds,0.090785908,0.036585366,0.16463415,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+arf6,stayed apart,latent,delta,cw2,1->10,robust,reflects,0.04302168,-0.088414634,0.17378049,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+arf6,stayed apart,latent,level,cw3,P1,robust,reflects,0.038787263,-0.036585366,0.11280488,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+arf6,stayed apart,latent,level,cw3,P5,robust,reflects,0.068258808,0.0091463415,0.16158537,False,True,adds,True,R1: reflects; R2: adds; R3: adds; R4: reflects; R5: reflects
+arf6,stayed apart,latent,level,cw3,P10,robust,reflects,0.067750678,-0.0030487805,0.14634146,False,True,reflects,False,fps: adds; R1: reflects; R2: reflects; R3: reflects; R4: adds; R5: adds
+arf6,stayed apart,latent,delta,cw3,1->10,robust,reflects,0.028963415,-0.054878049,0.10365854,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+arf6,stayed apart,flip2,level,flip,P1,robust,reflects,-0.058943089,-0.10365854,-0.030487805,False,True,loses,True,P1 averaged over ten draws: loses; R1: loses; R2: reflects; R3: reflects; R4: loses; R5: loses
+arf6,stayed apart,flip2,level,flip,P5,robust,loses,-0.054369919,-0.11280488,-0.006097561,False,True,loses,False,R1: loses; R2: loses; R3: loses; R4: loses; R5: loses
+arf6,stayed apart,flip2,level,flip,P10,robust,reflects,-0.050474255,-0.082317073,-0.018292683,False,True,loses,True,fps: reflects; R1: loses; R2: reflects; R3: reflects; R4: loses; R5: loses
+arf6,stayed apart,flip3,level,flip,P1,robust,loses,-0.075542005,-0.12195122,-0.027439024,False,True,loses,False,P1 averaged over ten draws: loses; R1: loses; R2: loses; R3: loses; R4: loses; R5: loses
+arf6,stayed apart,flip3,level,flip,P5,robust,loses,-0.088245257,-0.15243902,-0.039634146,False,True,loses,False,R1: loses; R2: loses; R3: loses; R4: loses; R5: loses
+arf6,stayed apart,flip3,level,flip,P10,robust,loses,-0.085196477,-0.12195122,-0.033536585,False,True,loses,False,fps: loses; R1: loses; R2: loses; R3: loses; R4: loses; R5: loses
+arf6,stayed apart,cw2,level,codeword,P1,robust,reflects,0.023882114,-0.030487805,0.070121951,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+arf6,stayed apart,cw2,level,codeword,P5,robust,reflects,0.035230352,-0.0030487805,0.076219512,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+arf6,stayed apart,cw2,level,codeword,P10,robust,reflects,0.043191057,0.006097561,0.070121951,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+arf6,stayed apart,cw3,level,codeword,P1,robust,reflects,0.032859079,-0.051829268,0.11280488,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+arf6,stayed apart,cw3,level,codeword,P5,robust,reflects,0.049288618,-0.0030487805,0.13414634,False,True,reflects,False,R1: reflects; R2: adds; R3: reflects; R4: reflects; R5: reflects
+arf6,stayed apart,cw3,level,codeword,P10,robust,reflects,0.066226287,-0.0030487805,0.13109756,False,True,reflects,False,fps: reflects; R1: reflects; R2: adds; R3: adds; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,flip,P1,robust,reflects,0.063307494,-0.018895349,0.13081395,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,flip,P5,robust,adds,0.094395995,0.0014534884,0.15261628,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: reflects
+livbp,stayed apart,latent,level,flip,P10,robust,adds,0.11151486,0.040697674,0.17877907,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+livbp,stayed apart,latent,delta,flip,1->10,robust,reflects,0.048207364,-0.07994186,0.11337209,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: adds; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,flip2,P1,robust,reflects,0.064357235,-0.030523256,0.13372093,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,flip2,P5,robust,reflects,0.10287468,-0.0014534884,0.1627907,False,True,reflects,False,R1: adds; R2: adds; R3: adds; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,flip2,P10,robust,adds,0.11280685,0.050872093,0.18023256,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+livbp,stayed apart,latent,delta,flip2,1->10,robust,reflects,0.048449612,-0.061046512,0.11046512,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: adds; R1: reflects; R2: adds; R3: reflects; R4: adds; R5: reflects
+livbp,stayed apart,latent,level,flip3,P1,robust,reflects,0.074854651,-0.013081395,0.13953488,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: adds; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,flip3,P5,robust,reflects,0.11296835,-0.0043604651,0.17296512,False,True,reflects,False,R1: adds; R2: adds; R3: adds; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,flip3,P10,robust,adds,0.13646641,0.047965116,0.20930233,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+livbp,stayed apart,latent,delta,flip3,1->10,robust,reflects,0.061611757,-0.043604651,0.12063953,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: adds; R1: reflects; R2: adds; R3: reflects; R4: adds; R5: reflects
+livbp,stayed apart,latent,level,codeword,P1,robust,reflects,0.05119509,-0.024709302,0.1119186,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,codeword,P5,robust,reflects,0.079215116,-0.0058139535,0.125,False,True,reflects,False,R1: reflects; R2: adds; R3: adds; R4: adds; R5: reflects
+livbp,stayed apart,latent,level,codeword,P10,robust,adds,0.098352713,0.023255814,0.16860465,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+livbp,stayed apart,latent,delta,codeword,1->10,robust,reflects,0.047157623,-0.074127907,0.12645349,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: adds; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,cw2,P1,robust,reflects,0.028423773,-0.066860465,0.1002907,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,cw2,P5,robust,reflects,0.057170543,0,0.11337209,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,cw2,P10,robust,reflects,0.066698966,-0.01744186,0.12645349,False,True,reflects,False,fps: reflects; R1: adds; R2: adds; R3: reflects; R4: adds; R5: adds
+livbp,stayed apart,latent,delta,cw2,1->10,robust,reflects,0.038275194,-0.10174419,0.1119186,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: adds; R3: adds; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,cw3,P1,robust,reflects,0.022690568,-0.020348837,0.072674419,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,cw3,P5,robust,reflects,0.039082687,-0.024709302,0.095930233,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,latent,level,cw3,P10,robust,reflects,0.053375323,-0.011627907,0.1002907,False,True,reflects,False,fps: reflects; R1: reflects; R2: adds; R3: reflects; R4: reflects; R5: adds
+livbp,stayed apart,latent,delta,cw3,1->10,robust,reflects,0.030684755,-0.043604651,0.088662791,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: adds; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,flip2,level,flip,P1,robust,reflects,-0.0010497416,-0.049418605,0.039244186,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,flip2,level,flip,P5,robust,reflects,-0.0084786822,-0.040697674,0.026162791,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,flip2,level,flip,P10,robust,reflects,-0.0012919897,-0.030523256,0.027616279,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,flip3,level,flip,P1,robust,reflects,-0.011547158,-0.050872093,0.036337209,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,flip3,level,flip,P5,robust,reflects,-0.018572351,-0.047965116,0.014534884,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,flip3,level,flip,P10,robust,reflects,-0.02495155,-0.056686047,0.0029069767,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,cw2,level,codeword,P1,robust,reflects,0.022771318,-0.039244186,0.0625,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,cw2,level,codeword,P5,robust,reflects,0.022044574,-0.011627907,0.058139535,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,cw2,level,codeword,P10,robust,reflects,0.031653747,-0.014534884,0.065406977,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,cw3,level,codeword,P1,robust,reflects,0.028504522,-0.029069767,0.095930233,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,cw3,level,codeword,P5,robust,reflects,0.040132429,-0.0029069767,0.072674419,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+livbp,stayed apart,cw3,level,codeword,P10,robust,reflects,0.04497739,-0.014534884,0.074127907,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+eftu,stayed apart,latent,level,flip,P1,robust,adds,0.10207587,0.049731183,0.16129032,False,True,adds,False,P1 averaged over ten draws: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,level,flip,P5,robust,adds,0.15972222,0.09811828,0.21908602,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,level,flip,P10,robust,adds,0.1817503,0.10752688,0.25672043,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,delta,flip,1->10,robust,reflects,0.079674432,0.0080645161,0.19758065,False,True,adds,True,fps: reflects; P1 averaged over ten draws: adds; R1: reflects; R2: adds; R3: adds; R4: reflects; R5: reflects
+eftu,stayed apart,latent,level,flip2,P1,robust,adds,0.13941159,0.077956989,0.21236559,False,True,adds,False,P1 averaged over ten draws: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,level,flip2,P5,robust,adds,0.19989546,0.15322581,0.26075269,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,level,flip2,P10,robust,adds,0.21191756,0.13575269,0.28091398,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,delta,flip2,1->10,robust,reflects,0.072505974,-0.012096774,0.17741935,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: adds; R1: reflects; R2: reflects; R3: adds; R4: reflects; R5: reflects
+eftu,stayed apart,latent,level,flip3,P1,robust,adds,0.15531661,0.091397849,0.22043011,False,True,adds,False,P1 averaged over ten draws: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,level,flip3,P5,robust,adds,0.23230287,0.17473118,0.30510753,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,level,flip3,P10,robust,adds,0.24761051,0.16666667,0.31182796,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,delta,flip3,1->10,robust,reflects,0.092293907,0.0094086022,0.20698925,False,True,adds,True,fps: reflects; P1 averaged over ten draws: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,level,codeword,P1,robust,reflects,0.052120669,0.001344086,0.11290323,False,True,adds,True,P1 averaged over ten draws: adds; R1: adds; R2: reflects; R3: reflects; R4: reflects; R5: adds
+eftu,stayed apart,latent,level,codeword,P5,robust,adds,0.11738351,0.065860215,0.17069892,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,level,codeword,P10,robust,adds,0.14941756,0.079301075,0.21639785,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,delta,codeword,1->10,robust,adds,0.097296894,0.025537634,0.21370968,False,True,adds,False,fps: adds; P1 averaged over ten draws: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: reflects
+eftu,stayed apart,latent,level,cw2,P1,robust,reflects,0.032780765,-0.0053763441,0.080645161,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+eftu,stayed apart,latent,level,cw2,P5,robust,adds,0.082810633,0.036290323,0.1344086,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,level,cw2,P10,robust,adds,0.10678017,0.038978495,0.14919355,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,delta,cw2,1->10,robust,reflects,0.073999403,0.0040322581,0.15456989,False,True,adds,True,fps: reflects; P1 averaged over ten draws: adds; R1: reflects; R2: reflects; R3: adds; R4: reflects; R5: reflects
+eftu,stayed apart,latent,level,cw3,P1,robust,reflects,0.025761649,-0.02016129,0.084677419,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+eftu,stayed apart,latent,level,cw3,P5,robust,reflects,0.064740143,0.02016129,0.11290323,False,True,adds,True,R1: reflects; R2: adds; R3: adds; R4: adds; R5: reflects
+eftu,stayed apart,latent,level,cw3,P10,robust,adds,0.08109319,0.033602151,0.12365591,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: adds; R5: adds
+eftu,stayed apart,latent,delta,cw3,1->10,robust,reflects,0.055331541,-0.028225806,0.1438172,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: adds; R5: reflects
+eftu,stayed apart,flip2,level,flip,P1,robust,reflects,-0.037335723,-0.065860215,-0.0053763441,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+eftu,stayed apart,flip2,level,flip,P5,robust,reflects,-0.040173238,-0.072580645,-0.024193548,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+eftu,stayed apart,flip2,level,flip,P10,robust,reflects,-0.030167264,-0.055107527,-0.0053763441,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+eftu,stayed apart,flip3,level,flip,P1,robust,reflects,-0.053240741,-0.075268817,-0.02016129,False,True,loses,True,P1 averaged over ten draws: loses; R1: reflects; R2: loses; R3: reflects; R4: reflects; R5: reflects
+eftu,stayed apart,flip3,level,flip,P5,robust,loses,-0.072580645,-0.094086022,-0.051075269,False,True,loses,False,R1: loses; R2: loses; R3: loses; R4: loses; R5: loses
+eftu,stayed apart,flip3,level,flip,P10,robust,loses,-0.065860215,-0.092741935,-0.036290323,False,True,loses,False,fps: loses; R1: loses; R2: loses; R3: reflects; R4: loses; R5: loses
+eftu,stayed apart,cw2,level,codeword,P1,robust,reflects,0.019339904,-0.01344086,0.048387097,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+eftu,stayed apart,cw2,level,codeword,P5,robust,reflects,0.034572879,-0.014784946,0.072580645,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+eftu,stayed apart,cw2,level,codeword,P10,robust,reflects,0.042637395,0.01344086,0.067204301,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+eftu,stayed apart,cw3,level,codeword,P1,robust,reflects,0.02635902,-0.0080645161,0.077956989,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+eftu,stayed apart,cw3,level,codeword,P5,robust,adds,0.052643369,0.014784946,0.088709677,False,True,adds,False,R1: adds; R2: adds; R3: adds; R4: reflects; R5: adds
+eftu,stayed apart,cw3,level,codeword,P10,robust,adds,0.068324373,0.037634409,0.1155914,False,True,adds,False,fps: adds; R1: adds; R2: adds; R3: adds; R4: reflects; R5: adds
+pgk,stayed apart,latent,level,flip,P1,robust,reflects,0.036807279,-0.045905707,0.08560794,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,flip,P5,robust,reflects,0.055555556,-0.063275434,0.14640199,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,flip,P10,robust,reflects,0.078232699,-0.039702233,0.19354839,False,True,reflects,False,fps: adds; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,delta,flip,1->10,robust,reflects,0.04142542,-0.078163772,0.16873449,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,flip2,P1,robust,reflects,0.042183623,-0.058312655,0.10669975,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,flip2,P5,robust,reflects,0.061896884,-0.08560794,0.17493797,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,flip2,P10,robust,reflects,0.079886959,-0.038461538,0.19602978,False,True,reflects,False,fps: adds; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,delta,flip2,1->10,robust,reflects,0.037703336,-0.09057072,0.1439206,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,flip3,P1,robust,reflects,0.040736146,-0.068238213,0.099255583,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,flip3,P5,robust,reflects,0.063964709,-0.091811414,0.19478908,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,flip3,P10,robust,reflects,0.093189964,-0.038461538,0.22456576,False,True,reflects,False,fps: adds; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,delta,flip3,1->10,robust,reflects,0.052453819,-0.074441687,0.17369727,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,codeword,P1,robust,reflects,0.025227461,-0.054590571,0.076923077,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,codeword,P5,robust,reflects,0.04693962,-0.075682382,0.12158809,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,codeword,P10,robust,reflects,0.063964709,-0.045905707,0.18238213,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,delta,codeword,1->10,robust,reflects,0.038737248,-0.05955335,0.17121588,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,cw2,P1,robust,reflects,0.024331403,-0.047146402,0.094292804,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,cw2,P5,robust,reflects,0.032533774,-0.086848635,0.11414392,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,cw2,P10,robust,reflects,0.047697822,-0.039702233,0.14640199,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,delta,cw2,1->10,robust,reflects,0.023366419,-0.095533499,0.1426799,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,cw3,P1,robust,reflects,0.020471464,-0.019851117,0.071960298,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,cw3,P5,robust,reflects,0.026743865,-0.075682382,0.12655087,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,level,cw3,P10,robust,reflects,0.031224152,-0.05955335,0.1191067,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,latent,delta,cw3,1->10,robust,reflects,0.010752688,-0.084367246,0.11290323,False,True,reflects,False,fps: reflects; P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,flip2,level,flip,P1,robust,reflects,-0.0053763441,-0.02853598,0.02853598,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,flip2,level,flip,P5,robust,reflects,-0.0063413289,-0.038461538,0.022332506,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,flip2,level,flip,P10,robust,reflects,-0.0016542597,-0.024813896,0.019851117,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,flip3,level,flip,P1,robust,reflects,-0.0039288668,-0.035980149,0.049627792,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,flip3,level,flip,P5,robust,reflects,-0.0084091536,-0.048387097,0.02853598,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,flip3,level,flip,P10,robust,reflects,-0.014957265,-0.043424318,0.014888337,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,cw2,level,codeword,P1,robust,reflects,0.00089605735,-0.048387097,0.03101737,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,cw2,level,codeword,P5,robust,reflects,0.014405845,-0.023573201,0.050868486,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,cw2,level,codeword,P10,robust,reflects,0.016266887,-0.012406948,0.044665012,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,cw3,level,codeword,P1,robust,reflects,0.0047559967,-0.040942928,0.053349876,False,True,reflects,False,P1 averaged over ten draws: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,cw3,level,codeword,P5,robust,reflects,0.020195754,-0.022332506,0.062034739,False,True,reflects,False,R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects
+pgk,stayed apart,cw3,level,codeword,P10,robust,reflects,0.032740557,-0.014888337,0.069478908,False,True,reflects,False,fps: reflects; R1: reflects; R2: reflects; R3: reflects; R4: reflects; R5: reflects

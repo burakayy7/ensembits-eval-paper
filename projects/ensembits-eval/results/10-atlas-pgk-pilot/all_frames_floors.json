@@ -1,0 +1,760 @@
+{
+ "experiment": "10-atlas-pgk-pilot",
+ "stage": "all_frames_correction",
+ "env": "4ed92802cd6f",
+ "model": {
+  "repo": "https://github.com/OliverLaboratory/Ensembits.git",
+  "commit": "99ce2047dbee8f752b50439a29ea6095c93be320",
+  "checkpoint": "bioemu_cath_misato_lam10",
+  "best_pt_sha256": "f2023eb670c8d230"
+ },
+ "device": "cpu",
+ "ensembles": [
+  {
+   "run": "run_0134_pgk_open_sample",
+   "label": "pgk_open",
+   "spec_hash": "d3f90c718ae8e8d3c08de611dea309142266c70dbd0c74325d483ed8aee31a25",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "53a73e5a7f823f48"
+  },
+  {
+   "run": "run_0135_pgk_closed_sample",
+   "label": "pgk_closed",
+   "spec_hash": "af7f91620c828c4401723f54916ee4bad8a80f86db5ce4cb0c50f8ee5c97e59d",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "64d5335289195649"
+  }
+ ],
+ "implicit_reference_status": "stayed apart",
+ "no_frames_because_for_atlas": "the ATLAS trajectories are not sealed ensembles of this platform; their hashes are in data/09-arxiv-closure/atlas/atlas_download_manifest.json",
+ "script_sha256": "5c7817f672fff738cf75f2ab13db322f77750fa95598f1588f057034b23f4637",
+ "run_py_sha256": "55e5715557b79fadb54ab06586df907acebe7870fc733873124fe6ed79cf2091",
+ "readme_sha256_above_the_changes_heading": "480fe341b7f6e64a06e78826ef61e23805d6e30a82809a5f77b0be56370173ba",
+ "chain": "2wzb_A",
+ "residues": {
+  "resolved": 405,
+  "modelled_numbers": [
+   1,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138,
+   139,
+   140,
+   141
+  ]
+ },
+ "gates": {
+  "atlas_registered_frames_worst_difference": 0.0,
+  "implicit_registered_frames_worst_difference": 0.0,
+  "limit": 1e-06
+ },
+ "design": {
+  "atlas": "frames 1..1000, disjoint evenly spread sets, every frame once: P10 {k+100j}, P5 {k+200j}, P1 each frame",
+  "implicit": "frames 0..99 of experiment 08's replicas, open and closed: P10 {k+10j}, P5 {k+20j}, P1 each frame"
+ },
+ "cells": {
+  "P10:flip": {
+   "atlas": {
+    "median": 0.345679012345679,
+    "min": 0.3078189300411523,
+    "max": 0.38189300411522636,
+    "sets": 100,
+    "pair_means": [
+     0.3540987654320988,
+     0.35528395061728396,
+     0.32446913580246917
+    ]
+   },
+   "implicit_open": {
+    "median": 0.3535980148883374,
+    "min": 0.3192721257237386,
+    "max": 0.3705541770057899,
+    "sets": 10,
+    "pair_means": [
+     0.34764267990074443,
+     0.3617866004962779,
+     0.3483870967741936
+    ]
+   },
+   "implicit_closed": {
+    "median": 0.4090157154673284,
+    "min": 0.39702233250620345,
+    "max": 0.42266335814722916,
+    "sets": 10,
+    "pair_means": [
+     0.3774193548387097,
+     0.42133995037220845,
+     0.4290322580645161
+    ]
+   },
+   "ratio_atlas_over_open": 0.9776045050898853,
+   "ratio_atlas_over_closed": 0.8451484851889299,
+   "ratio_open_over_closed_implicit": 0.864509605662285,
+   "label_vs_open": "overlapping",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.02,
+   "share_below_open_median": 0.76,
+   "share_of_atlas_sets_below_lowest_closed_set": 1.0,
+   "share_below_closed_median": 1.0
+  },
+  "P10:flip3": {
+   "atlas": {
+    "median": 0.8362139917695474,
+    "min": 0.8074074074074075,
+    "max": 0.8633744855967077,
+    "sets": 100,
+    "pair_means": [
+     0.8387160493827159,
+     0.8464691358024692,
+     0.8209629629629629
+    ]
+   },
+   "implicit_open": {
+    "median": 0.8647642679900744,
+    "min": 0.8444995864350703,
+    "max": 0.8734491315136476,
+    "sets": 10,
+    "pair_means": [
+     0.8555831265508684,
+     0.8652605459057071,
+     0.864516129032258
+    ]
+   },
+   "implicit_closed": {
+    "median": 0.8937138130686517,
+    "min": 0.880066170388751,
+    "max": 0.9073614557485525,
+    "sets": 10,
+    "pair_means": [
+     0.8749379652605459,
+     0.9153846153846154,
+     0.896774193548387
+    ]
+   },
+   "ratio_atlas_over_open": 0.9669849029644981,
+   "ratio_atlas_over_closed": 0.9356619306333945,
+   "ratio_open_over_closed_implicit": 0.9676075890791301,
+   "label_vs_open": "below",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.85,
+   "share_below_open_median": 1.0,
+   "share_of_atlas_sets_below_lowest_closed_set": 1.0,
+   "share_below_closed_median": 1.0
+  },
+  "P10:latent": {
+   "atlas": {
+    "median": 1.8746985594615524,
+    "min": 1.7832133498456741,
+    "max": 1.9672338039541437,
+    "sets": 100,
+    "pair_means": [
+     1.9267516687902404,
+     1.9426448013973825,
+     1.769308325630279
+    ]
+   },
+   "implicit_open": {
+    "median": 1.9684911843195152,
+    "min": 1.9214134164049765,
+    "max": 1.9869238662019655,
+    "sets": 10,
+    "pair_means": [
+     1.953744678151223,
+     2.0078556939626746,
+     1.9225092643395842
+    ]
+   },
+   "implicit_closed": {
+    "median": 2.2372817101189675,
+    "min": 2.1905555682945486,
+    "max": 2.2800628829337626,
+    "sets": 10,
+    "pair_means": [
+     2.089673328902526,
+     2.336399012907563,
+     2.273689251568714
+    ]
+   },
+   "ratio_atlas_over_open": 0.9523530378977105,
+   "ratio_atlas_over_closed": 0.8379358535773599,
+   "ratio_open_over_closed_implicit": 0.8798584350894464,
+   "label_vs_open": "overlapping",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.91,
+   "share_below_open_median": 1.0,
+   "share_of_atlas_sets_below_lowest_closed_set": 1.0,
+   "share_below_closed_median": 1.0
+  },
+  "P10:z_pool": {
+   "atlas": {
+    "median": 1.266061746767519,
+    "min": 1.2034822099983937,
+    "max": 1.3232863712825893,
+    "sets": 100,
+    "pair_means": [
+     1.2995901264437923,
+     1.3244237034547108,
+     1.175888253497121
+    ]
+   },
+   "implicit_open": {
+    "median": 1.3191355514171401,
+    "min": 1.2716113552512758,
+    "max": 1.3380462505336237,
+    "sets": 10,
+    "pair_means": [
+     1.3060551644628753,
+     1.3512135323978238,
+     1.2861524220731655
+    ]
+   },
+   "implicit_closed": {
+    "median": 1.5244656370827934,
+    "min": 1.4759018579921612,
+    "max": 1.544569262080788,
+    "sets": 10,
+    "pair_means": [
+     1.3937416976941726,
+     1.612259756254203,
+     1.5541764203431292
+    ]
+   },
+   "ratio_atlas_over_open": 0.9597662237268914,
+   "ratio_atlas_over_closed": 0.8304954312976486,
+   "ratio_open_over_closed_implicit": 0.8653101252852301,
+   "label_vs_open": "overlapping",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.6,
+   "share_below_open_median": 0.98,
+   "share_of_atlas_sets_below_lowest_closed_set": 1.0,
+   "share_below_closed_median": 1.0
+  },
+  "P10:jaccard": {
+   "atlas": {
+    "median": 0.06693158369195532,
+    "min": 0.06327982759127548,
+    "max": 0.06987353459935512,
+    "sets": 100,
+    "pair_means": [
+     0.06793687491577882,
+     0.07039126452115754,
+     0.06246416423482035
+    ]
+   },
+   "implicit_open": {
+    "median": 0.07541275724323596,
+    "min": 0.07289874647930522,
+    "max": 0.07744973750656725,
+    "sets": 10,
+    "pair_means": [
+     0.07620475880791568,
+     0.07689137045417899,
+     0.07190655102368503
+    ]
+   },
+   "implicit_closed": {
+    "median": 0.08248420808460358,
+    "min": 0.07926124813384729,
+    "max": 0.08493081880314209,
+    "sets": 10,
+    "pair_means": [
+     0.07707934127622636,
+     0.0845601933994515,
+     0.08510625934727868
+    ]
+   },
+   "ratio_atlas_over_open": 0.8875366203104668,
+   "ratio_atlas_over_closed": 0.8114472484636571,
+   "ratio_open_over_closed_implicit": 0.9142690339693329,
+   "label_vs_open": "below",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 1.0,
+   "share_below_open_median": 1.0,
+   "share_of_atlas_sets_below_lowest_closed_set": 1.0,
+   "share_below_closed_median": 1.0
+  },
+  "P5:flip": {
+   "atlas": {
+    "median": 0.3925925925925926,
+    "min": 0.3522633744855967,
+    "max": 0.43292181069958846,
+    "sets": 200,
+    "pair_means": [
+     0.4012222222222222,
+     0.40264197530864193,
+     0.37497530864197537
+    ]
+   },
+   "implicit_open": {
+    "median": 0.4057071960297767,
+    "min": 0.38047973531844503,
+    "max": 0.43341604631927216,
+    "sets": 20,
+    "pair_means": [
+     0.40198511166253104,
+     0.41104218362282874,
+     0.4007444168734491
+    ]
+   },
+   "implicit_closed": {
+    "median": 0.44416873449131516,
+    "min": 0.4110835401157982,
+    "max": 0.47559966914805624,
+    "sets": 20,
+    "pair_means": [
+     0.413151364764268,
+     0.4560794044665012,
+     0.4604218362282878
+    ]
+   },
+   "ratio_atlas_over_open": 0.9676747083474913,
+   "ratio_atlas_over_closed": 0.8838816470101386,
+   "ratio_open_over_closed_implicit": 0.9134078212290502,
+   "label_vs_open": "overlapping",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.185,
+   "share_below_open_median": 0.835,
+   "share_of_atlas_sets_below_lowest_closed_set": 0.895,
+   "share_below_closed_median": 1.0
+  },
+  "P5:flip3": {
+   "atlas": {
+    "median": 0.8954732510288066,
+    "min": 0.8732510288065843,
+    "max": 0.9152263374485597,
+    "sets": 200,
+    "pair_means": [
+     0.8978271604938272,
+     0.9013827160493827,
+     0.8871728395061729
+    ]
+   },
+   "implicit_open": {
+    "median": 0.9135649296939621,
+    "min": 0.8933002481389578,
+    "max": 0.9305210918114145,
+    "sets": 20,
+    "pair_means": [
+     0.9069478908188586,
+     0.9191066997518611,
+     0.9188585607940448
+    ]
+   },
+   "implicit_closed": {
+    "median": 0.9280397022332506,
+    "min": 0.9131513647642681,
+    "max": 0.9396195202646815,
+    "sets": 20,
+    "pair_means": [
+     0.9132754342431761,
+     0.934863523573201,
+     0.9374689826302729
+    ]
+   },
+   "ratio_atlas_over_open": 0.9801966142995265,
+   "ratio_atlas_over_closed": 0.9649083426861205,
+   "ratio_open_over_closed_implicit": 0.9844028520499111,
+   "label_vs_open": "below",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.43,
+   "share_below_open_median": 0.98,
+   "share_of_atlas_sets_below_lowest_closed_set": 0.98,
+   "share_below_closed_median": 1.0
+  },
+  "P5:latent": {
+   "atlas": {
+    "median": 2.211181898543864,
+    "min": 2.1134082267313827,
+    "max": 2.303810116096779,
+    "sets": 200,
+    "pair_means": [
+     2.2567388106867856,
+     2.2607868077111095,
+     2.120471468321519
+    ]
+   },
+   "implicit_open": {
+    "median": 2.309369643627858,
+    "min": 2.218868497041161,
+    "max": 2.3818407292401527,
+    "sets": 20,
+    "pair_means": [
+     2.295684763201265,
+     2.3461216989765985,
+     2.2647757049086072
+    ]
+   },
+   "implicit_closed": {
+    "median": 2.532528008849686,
+    "min": 2.3939663497646353,
+    "max": 2.6178945494743293,
+    "sets": 20,
+    "pair_means": [
+     2.396490189651254,
+     2.6141554662518707,
+     2.5537601788567548
+    ]
+   },
+   "ratio_atlas_over_open": 0.9574828805103076,
+   "ratio_atlas_over_closed": 0.8731125147746017,
+   "ratio_open_over_closed_implicit": 0.911883160051134,
+   "label_vs_open": "below",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.56,
+   "share_below_open_median": 1.0,
+   "share_of_atlas_sets_below_lowest_closed_set": 1.0,
+   "share_below_closed_median": 1.0
+  },
+  "P5:z_pool": {
+   "atlas": {
+    "median": 1.5976932392137533,
+    "min": 1.5232530900480326,
+    "max": 1.6609482629186332,
+    "sets": 200,
+    "pair_means": [
+     1.629185950281627,
+     1.6459716497082033,
+     1.5194086852066309
+    ]
+   },
+   "implicit_open": {
+    "median": 1.6605853378107176,
+    "min": 1.5825827792718254,
+    "max": 1.7043197228949951,
+    "sets": 20,
+    "pair_means": [
+     1.6558253500065199,
+     1.6934742444798019,
+     1.625657858542414
+    ]
+   },
+   "implicit_closed": {
+    "median": 1.8368797918259359,
+    "min": 1.7131812483491338,
+    "max": 1.8945759111342102,
+    "sets": 20,
+    "pair_means": [
+     1.7164701775012183,
+     1.916461722086884,
+     1.859770307007706
+    ]
+   },
+   "ratio_atlas_over_open": 0.9621265482929772,
+   "ratio_atlas_over_closed": 0.8697864968211005,
+   "ratio_open_over_closed_implicit": 0.904025045732593,
+   "label_vs_open": "overlapping",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.31,
+   "share_below_open_median": 0.995,
+   "share_of_atlas_sets_below_lowest_closed_set": 1.0,
+   "share_below_closed_median": 1.0
+  },
+  "P5:jaccard": {
+   "atlas": {
+    "median": 0.07926980140130357,
+    "min": 0.07480068644583214,
+    "max": 0.08435244741789338,
+    "sets": 200,
+    "pair_means": [
+     0.08062715763959631,
+     0.08249493149118774,
+     0.07537090454270845
+    ]
+   },
+   "implicit_open": {
+    "median": 0.08841992776057153,
+    "min": 0.08376587925544408,
+    "max": 0.09175589170577626,
+    "sets": 20,
+    "pair_means": [
+     0.08913335905464034,
+     0.08997453377410211,
+     0.08544429822755457
+    ]
+   },
+   "implicit_closed": {
+    "median": 0.09456501256140158,
+    "min": 0.0886504241919443,
+    "max": 0.09803338190563073,
+    "sets": 20,
+    "pair_means": [
+     0.08967792925920615,
+     0.09654750610236218,
+     0.09683700013181513
+    ]
+   },
+   "ratio_atlas_over_open": 0.8965151115702652,
+   "ratio_atlas_over_closed": 0.8382571868198426,
+   "ratio_open_over_closed_implicit": 0.9350173533066469,
+   "label_vs_open": "below",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.995,
+   "share_below_open_median": 1.0,
+   "share_of_atlas_sets_below_lowest_closed_set": 1.0,
+   "share_below_closed_median": 1.0
+  },
+  "P1:flip": {
+   "atlas": {
+    "median": 0.5440329218106996,
+    "min": 0.4732510288065844,
+    "max": 0.5925925925925927,
+    "sets": 1000,
+    "pair_means": [
+     0.5456123456790124,
+     0.550404938271605,
+     0.5339432098765433
+    ]
+   },
+   "implicit_open": {
+    "median": 0.5632754342431762,
+    "min": 0.5078577336641853,
+    "max": 0.6269644334160464,
+    "sets": 100,
+    "pair_means": [
+     0.5619354838709678,
+     0.5640942928039702,
+     0.5630272952853597
+    ]
+   },
+   "implicit_closed": {
+    "median": 0.5802315963606286,
+    "min": 0.5359801488833748,
+    "max": 0.6244830438378826,
+    "sets": 100,
+    "pair_means": [
+     0.566575682382134,
+     0.5868486352357319,
+     0.5861538461538461
+    ]
+   },
+   "ratio_atlas_over_open": 0.9658381827740614,
+   "ratio_atlas_over_closed": 0.9376134033772429,
+   "ratio_open_over_closed_implicit": 0.9707769066286529,
+   "label_vs_open": "below",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.025,
+   "share_below_open_median": 0.889,
+   "share_of_atlas_sets_below_lowest_closed_set": 0.321,
+   "share_below_closed_median": 0.989
+  },
+  "P1:flip3": {
+   "atlas": {
+    "median": 0.9695473251028807,
+    "min": 0.9481481481481482,
+    "max": 0.9860082304526748,
+    "sets": 1000,
+    "pair_means": [
+     0.9700024691358025,
+     0.9706222222222223,
+     0.967237037037037
+    ]
+   },
+   "implicit_open": {
+    "median": 0.9776674937965261,
+    "min": 0.9669148056244831,
+    "max": 0.989247311827957,
+    "sets": 100,
+    "pair_means": [
+     0.9771215880893303,
+     0.9780645161290323,
+     0.9785359801488833
+    ]
+   },
+   "implicit_closed": {
+    "median": 0.9793217535153018,
+    "min": 0.9627791563275435,
+    "max": 0.989247311827957,
+    "sets": 100,
+    "pair_means": [
+     0.9785856079404465,
+     0.9801488833746899,
+     0.9786104218362283
+    ]
+   },
+   "ratio_atlas_over_open": 0.9916943452194439,
+   "ratio_atlas_over_closed": 0.9900191858525192,
+   "ratio_open_over_closed_implicit": 0.9983108108108109,
+   "label_vs_open": "below",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.317,
+   "share_below_open_median": 0.936,
+   "share_of_atlas_sets_below_lowest_closed_set": 0.122,
+   "share_below_closed_median": 0.971
+  },
+  "P1:latent": {
+   "atlas": {
+    "median": 3.2053563346956,
+    "min": 2.9019382564128673,
+    "max": 3.4194856739829107,
+    "sets": 1000,
+    "pair_means": [
+     3.2298023917562433,
+     3.2487912525567006,
+     3.142047340441412
+    ]
+   },
+   "implicit_open": {
+    "median": 3.3514447806047154,
+    "min": 3.1563190494419824,
+    "max": 3.5163832447369106,
+    "sets": 100,
+    "pair_means": [
+     3.341340356492079,
+     3.3584971629863345,
+     3.3282199002584214
+    ]
+   },
+   "implicit_closed": {
+    "median": 3.475172080167371,
+    "min": 3.2298005519078923,
+    "max": 3.6353374205412603,
+    "sets": 100,
+    "pair_means": [
+     3.38417736451546,
+     3.529157864762003,
+     3.508543483591997
+    ]
+   },
+   "ratio_atlas_over_open": 0.9564103079500073,
+   "ratio_atlas_over_closed": 0.9223590258992942,
+   "ratio_open_over_closed_implicit": 0.9643967847610306,
+   "label_vs_open": "below",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.24,
+   "share_below_open_median": 0.979,
+   "share_of_atlas_sets_below_lowest_closed_set": 0.619,
+   "share_below_closed_median": 1.0
+  },
+  "P1:z_pool": {
+   "atlas": {
+    "median": 3.2053563346956,
+    "min": 2.9019382564128673,
+    "max": 3.4194856739829107,
+    "sets": 1000,
+    "pair_means": [
+     3.2298023917562433,
+     3.2487912525567006,
+     3.142047340441412
+    ]
+   },
+   "implicit_open": {
+    "median": 3.3514447806047154,
+    "min": 3.1563190494419824,
+    "max": 3.5163832447369106,
+    "sets": 100,
+    "pair_means": [
+     3.341340356492079,
+     3.3584971629863345,
+     3.3282199002584214
+    ]
+   },
+   "implicit_closed": {
+    "median": 3.475172080167371,
+    "min": 3.2298005519078923,
+    "max": 3.6353374205412603,
+    "sets": 100,
+    "pair_means": [
+     3.38417736451546,
+     3.529157864762003,
+     3.508543483591997
+    ]
+   },
+   "ratio_atlas_over_open": 0.9564103079500073,
+   "ratio_atlas_over_closed": 0.9223590258992942,
+   "ratio_open_over_closed_implicit": 0.9643967847610306,
+   "label_vs_open": "below",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.24,
+   "share_below_open_median": 0.979,
+   "share_of_atlas_sets_below_lowest_closed_set": 0.619,
+   "share_below_closed_median": 1.0
+  },
+  "P1:jaccard": {
+   "atlas": {
+    "median": 0.11643326018588795,
+    "min": 0.09688004405429779,
+    "max": 0.13246092939706058,
+    "sets": 1000,
+    "pair_means": [
+     0.11705791420165103,
+     0.11893237272763077,
+     0.11302004688483146
+    ]
+   },
+   "implicit_open": {
+    "median": 0.12823018018264198,
+    "min": 0.11338251725747982,
+    "max": 0.14456383820210847,
+    "sets": 100,
+    "pair_means": [
+     0.1275885784488601,
+     0.13051579187482515,
+     0.12749273082589335
+    ]
+   },
+   "implicit_closed": {
+    "median": 0.13248270939272638,
+    "min": 0.11716756820122447,
+    "max": 0.1468076936767639,
+    "sets": 100,
+    "pair_means": [
+     0.12868187779752313,
+     0.13320512841575463,
+     0.13370001244541732
+    ]
+   },
+   "ratio_atlas_over_open": 0.9080020009333892,
+   "ratio_atlas_over_closed": 0.878856272789062,
+   "ratio_open_over_closed_implicit": 0.9679012511928755,
+   "label_vs_open": "below",
+   "label_vs_closed": "below",
+   "share_of_atlas_sets_below_lowest_open_set": 0.252,
+   "share_below_open_median": 0.994,
+   "share_of_atlas_sets_below_lowest_closed_set": 0.575,
+   "share_below_closed_median": 1.0
+  }
+ },
+ "atlas_P1_floor_by_100ns_decile": {
+  "flip": [
+   0.5329218106995884,
+   0.5304526748971193,
+   0.5432098765432098,
+   0.5423868312757202,
+   0.5489711934156379,
+   0.5539094650205761,
+   0.545679012345679,
+   0.5436213991769547,
+   0.542798353909465,
+   0.548559670781893
+  ],
+  "latent": [
+   3.147864351866177,
+   3.1361835947007304,
+   3.1809266731326966,
+   3.1823307244252765,
+   3.2680228142949286,
+   3.275966385485214,
+   3.239344505861463,
+   3.1995486157175934,
+   3.1999451039872544,
+   3.2322492267859815
+  ]
+ },
+ "not_shown": "no p-value: sets share replicas and frames; 10 implicit sets at P=10; implicit sets span 0.2 ns, ATLAS sets span 100 ns"
+}

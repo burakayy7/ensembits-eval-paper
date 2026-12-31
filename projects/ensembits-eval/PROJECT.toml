@@ -1,0 +1,49 @@
+# What this project is, to the platform and to whoever opens it next.
+# tools/check_layout.py reads this file: every key below is required.
+name = "ensembits-eval"
+summary = "How well does the Ensembits tokenizer represent multi-conformation ensembles from molecular dynamics?"
+
+# scaffold, active, finished or abandoned. A project past `scaffold` has at
+# least one check in checks/.
+status = "active"
+
+# The interpreter .venvs/ensembits-eval is built with.
+python = "3.11"
+
+# Third-party modules this project's code may import, by import name. Pin the
+# packages in env/requirements.txt. Anything imported and not listed here is a
+# violation: the point is that the environment can be rebuilt from this file.
+#
+# `ensembits` is the tokenizer's own package, imported from vendor/Ensembits
+# (pinned by commit and by checkpoint hash in ensembits_eval/vendor.py); it is
+# not on PyPI and is not in requirements.txt. `scipy` is what its loss needs
+# for the Hungarian matching.
+#
+# Added for experiment 09 (Part 2, other tokenizers): `esm` (ESM3's structure encoder), `vqvae_model` (AminoAseed's, from StructTokenBench), `byprot` (DPLM-2's)
+# are the authors' own packages, cloned at a pinned commit under vendor/ and put on sys.path by an adapter (experiments/09-arxiv-closure/tokenizers/);
+# `omegaconf` is read by the AminoAseed adapter. They are imported only by those adapters, which run in their own interpreters
+# (.venvs/ensembits-eval-{esm3,aminoaseed,dplm2}), whose pins are in env/requirements-tokenizers.txt; none is installed into .venvs/ensembits-eval.
+#
+# Added for experiment 12 (explicit-solvent AdK on a rented GPU): `openmm` and `pdbfixer` are imported by experiments/12-adk-explicit-validation/ and
+# experiments/13-adk-1ake-largebox/ (experiment "12b", the apo 1AKE rerun in a larger box) only
+# (build_systems.py runs here on a CPU; md/run_explicit.py runs on the rented instance, in a venv made there from env/requirements-md.txt). They are
+# not installed into .venvs/ensembits-eval; the checks look for them in the platform's engine interpreter .venvs/openmm, where they are present.
+#
+# Added for experiment 14 (StructTokenBench sensitivity): `biotite` (the benchmark's own global alignment), `tmtools` (its TM-score) and
+# `torchmetrics` (its Spearman, held equal to ours by a check) are imported only by experiments/14-structtokenbench-sensitivity/ (score.py
+# and reference/), which run in .venvs/ensembits-eval-aminoaseed, where all three are pinned (env/requirements-tokenizers.txt). `pandas` is
+# read by reference/ for the benchmark's CSVs. None is installed into .venvs/ensembits-eval.
+imports = ["numpy", "mdtraj", "torch", "scipy", "matplotlib", "ensembits",
+           "esm", "omegaconf", "vqvae_model", "byprot", "openmm", "pdbfixer",
+           "biotite", "tmtools", "torchmetrics", "pandas"]
+
+# The platform protocols this project's plans ask for. This list is how a
+# change to a protocol finds the projects it affects.
+consumes = ["openmm.sample"]
+
+[platform]
+# The ensemble manifest format this project was written against
+# (assay/ensembles.py: FORMAT). When the platform moves to a new format the
+# layout check fails here, on purpose, until somebody has read what changed and
+# updated the project and then this number.
+ensemble_format = 1

@@ -1,0 +1,136 @@
+{
+  "experiment": "14-structtokenbench-sensitivity",
+  "ensembles": [],
+  "no_frames_because": "this experiment reads deposited structures (RCSB mmCIF) through the benchmark's own loader, not frames from a run of the platform: its inputs are named by hash below",
+  "readme_sha256_above_the_changes_heading": "3ff1522baafe2cdc185ee19a87865a26cb68ea64152b48e6a7497afa70673085",
+  "gates": {
+    "G1a": true,
+    "G1b": true,
+    "G2": true,
+    "G3": true,
+    "G4": true
+  },
+  "all_gates_pass": true,
+  "on_published_scale": true,
+  "n_pairs": {
+    "fold_switching": 74,
+    "apo_holo": 90
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261228,
+    "interval": "95% percentile, paired draws shared by every row of a split"
+  },
+  "frames_per_structure": 1,
+  "model": {
+    "best_pt_sha256": "f2023eb670c8d230",
+    "chain_break_cutoff": 2.5,
+    "checkpoint": "bioemu_cath_misato_lam10",
+    "codebook_sizes": [
+      2048,
+      128,
+      128
+    ],
+    "commit": "99ce2047dbee8f752b50439a29ea6095c93be320",
+    "decoded_slots": 10,
+    "descriptor_dim": 256,
+    "device": "cpu",
+    "dihedral_convention": "iupac",
+    "latent_dim": 128,
+    "parameters": 3885440,
+    "pinned_checkpoint": true,
+    "repo": "https://github.com/OliverLaboratory/Ensembits.git"
+  },
+  "inputs_sha256": {
+    "chains.npz": "c19c4587228c5d79b940108bd65437b7dc7b4fe1f3a032954adc675106a1f8f0",
+    "targets.json": "bd9a07b53fdddb2ac1f5d9033c1759a33de65b5effd6a4731fd00dd5afc4349c",
+    "ensembits.npz": "cc7ef829a47dd77da6c8b29a680b633fe38ebc2c803bc68b2730d897aa405e36",
+    "reference_scores.json": "36c6febbbd8cf6ceae11a0aa1d2701d17f1b5d27d3f7db661fce1f8a8dbf14f1",
+    "published_sensitivity.json": "6b93527d3f0d37622df8277800e5f3a9b6c8842ede38a6ee5a49d70adab3edcf"
+  },
+  "reproduction_of_published_table_3": {
+    "AminoAseed/fold_switching": {
+      "this_experiment": 0.758904,
+      "published": 0.7589,
+      "difference": 4e-06
+    },
+    "AminoAseed/apo_holo": {
+      "this_experiment": 0.548323,
+      "published": 0.5488,
+      "difference": -0.000477
+    },
+    "ESM3/fold_switching": {
+      "this_experiment": 0.622629,
+      "published": 0.6223,
+      "difference": 0.000329
+    },
+    "ESM3/apo_holo": {
+      "this_experiment": 0.509684,
+      "published": 0.5097,
+      "difference": -1.6e-05
+    }
+  },
+  "rho": {
+    "E-latent/fold_switching": 0.5226064420584968,
+    "E-latent/apo_holo": 0.40230646708356993,
+    "E-L0/fold_switching": 0.5228137726767864,
+    "E-L0/apo_holo": 0.4045849281804338,
+    "E-L0-vec/fold_switching": 0.5228137726767864,
+    "E-L0-vec/apo_holo": 0.40308680083960985,
+    "E-RVQ2/fold_switching": 0.5230803406145872,
+    "E-RVQ2/apo_holo": 0.4019508581306334,
+    "E-RVQ3/fold_switching": 0.5230803406145872,
+    "E-RVQ3/apo_holo": 0.40251059801621597,
+    "AminoAseed-discrete/fold_switching": 0.7589041095890411,
+    "AminoAseed-discrete/apo_holo": 0.5483228382104787,
+    "AminoAseed-continuous/fold_switching": 0.6338837467604591,
+    "AminoAseed-continuous/apo_holo": 0.5162859612297814,
+    "ESM3-discrete/fold_switching": 0.6226286560533136,
+    "ESM3-discrete/apo_holo": 0.5096843231674693,
+    "ESM3-continuous/fold_switching": 0.623843021103295,
+    "ESM3-continuous/apo_holo": 0.5106062476848994,
+    "E-latent+S1/fold_switching": 0.6266567937800814,
+    "E-latent+S1/apo_holo": 0.4857142857142857,
+    "E-L0+S1/fold_switching": 0.6189559422436135,
+    "E-L0+S1/apo_holo": 0.48129596780243755,
+    "E-L0-vec+S1/fold_switching": 0.6186301369863013,
+    "E-L0-vec+S1/apo_holo": 0.4805284603037412,
+    "E-RVQ2+S1/fold_switching": 0.6191928915216587,
+    "E-RVQ2+S1/apo_holo": 0.4832777709182204,
+    "E-RVQ3+S1/fold_switching": 0.6198445020362828,
+    "E-RVQ3+S1/apo_holo": 0.48256986459233653,
+    "AminoAseed-discrete+S1/fold_switching": 0.7592002961865976,
+    "AminoAseed-discrete+S1/apo_holo": 0.5475984689467835,
+    "AminoAseed-continuous+S1/fold_switching": 0.6338837467604591,
+    "AminoAseed-continuous+S1/apo_holo": 0.5171914228094003,
+    "ESM3-discrete+S1/fold_switching": 0.6306553128470936,
+    "ESM3-discrete+S1/apo_holo": 0.5138823723093386,
+    "ESM3-continuous+S1/fold_switching": 0.6353054424287301,
+    "ESM3-continuous+S1/apo_holo": 0.5167139976128741,
+    "S2-length/fold_switching": 0.49648268019349834,
+    "S2-length/apo_holo": 0.3993842343968499
+  },
+  "files": [
+    "rho_table.csv",
+    "paired_table.csv",
+    "published_table.csv",
+    "partial_table.csv",
+    "partial_paired_table.csv",
+    "substitution_scores.csv",
+    "gates.json",
+    "partial_by_length_summary.csv",
+    "training_overlap.csv",
+    "rho_without_training_overlap.csv",
+    "report.md",
+    "fig_sensitivity.png",
+    "fig_sensitivity.svg"
+  ],
+  "post_hoc": [
+    "partial_table.csv",
+    "partial_paired_table.csv",
+    "substitution_scores.csv",
+    "partial_by_length_summary.csv",
+    "training_overlap.csv",
+    "rho_without_training_overlap.csv"
+  ]
+}

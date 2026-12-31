@@ -1,0 +1,2947 @@
+{
+ "experiment": "03-baselines-and-hinge-panel",
+ "stage": "adk-md",
+ "env": "f84fec3e96ab",
+ "model": {
+  "repo": "https://github.com/OliverLaboratory/Ensembits.git",
+  "commit": "99ce2047dbee8f752b50439a29ea6095c93be320",
+  "checkpoint": "bioemu_cath_misato_lam10",
+  "best_pt_sha256": "f2023eb670c8d230"
+ },
+ "device": "cpu",
+ "ensembles": [
+  {
+   "run": "run_0118_4ake_sample",
+   "label": "4ake",
+   "spec_hash": "71b4bb8fdbc783b3dd9e011a82c2d1851852c8367b4661b9fbd15cf4ff0ae7ee",
+   "code_rev": "4a25171+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "e1c7584d208eadec"
+  },
+  {
+   "run": "run_0119_1ake_sample",
+   "label": "1ake",
+   "spec_hash": "8ad6d5239a1a49371f376ae33d66e9d8cb80395e466d5440450e365bd70671cd",
+   "code_rev": "4a25171+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "493fe4d63fd3ab00"
+  }
+ ],
+ "frames": {
+  "scheme": "even",
+  "p_values": [
+   1,
+   10
+  ],
+  "replicas_per_state": 3,
+  "past_trained_p": false,
+  "chosen": {
+   "1": {
+    "open_r1": [
+     50
+    ],
+    "open_r2": [
+     50
+    ],
+    "open_r3": [
+     50
+    ],
+    "closed_r1": [
+     50
+    ],
+    "closed_r2": [
+     50
+    ],
+    "closed_r3": [
+     50
+    ]
+   },
+   "10": {
+    "open_r1": [
+     0,
+     11,
+     22,
+     33,
+     44,
+     55,
+     66,
+     77,
+     88,
+     99
+    ],
+    "open_r2": [
+     0,
+     11,
+     22,
+     33,
+     44,
+     55,
+     66,
+     77,
+     88,
+     99
+    ],
+    "open_r3": [
+     0,
+     11,
+     22,
+     33,
+     44,
+     55,
+     66,
+     77,
+     88,
+     99
+    ],
+    "closed_r1": [
+     0,
+     11,
+     22,
+     33,
+     44,
+     55,
+     66,
+     77,
+     88,
+     99
+    ],
+    "closed_r2": [
+     0,
+     11,
+     22,
+     33,
+     44,
+     55,
+     66,
+     77,
+     88,
+     99
+    ],
+    "closed_r3": [
+     0,
+     11,
+     22,
+     33,
+     44,
+     55,
+     66,
+     77,
+     88,
+     99
+    ]
+   }
+  }
+ },
+ "definitions": {
+  "threshold_deg": 30.0,
+  "margin": 0.05,
+  "masks": "the residue classes of the 4AKE/1AKE crystal pair, applied to MD frames"
+ },
+ "reproduces_experiment_02": {
+  "md_p1": {
+   "held-out latent": {
+    "now": 0.6195482866043612,
+    "experiment_02": 0.6195482866043615
+   },
+   "held-out decoder": {
+    "now": 0.5430944963655245,
+    "experiment_02": 0.5430944963655243
+   },
+   "same-state flips": {
+    "now": 0.6230529595015576,
+    "experiment_02": 0.6230529595015576
+   },
+   "between-state flips": {
+    "now": 0.7014537902388369,
+    "experiment_02": 0.7014537902388369
+   },
+   "triples": {
+    "now": 36.0,
+    "experiment_02": 36.0
+   },
+   "largest_difference": 2.220446049250313e-16,
+   "against": "md.p1-even.result.json"
+  },
+  "md_p10": {
+   "held-out latent": {
+    "now": 0.7527258566978193,
+    "experiment_02": 0.7527258566978194
+   },
+   "held-out decoder": {
+    "now": 0.6064382139148494,
+    "experiment_02": 0.6064382139148494
+   },
+   "same-state flips": {
+    "now": 0.471183800623053,
+    "experiment_02": 0.471183800623053
+   },
+   "between-state flips": {
+    "now": 0.6396677050882659,
+    "experiment_02": 0.6396677050882659
+   },
+   "triples": {
+    "now": 36.0,
+    "experiment_02": 36.0
+   },
+   "largest_difference": 1.1102230246251565e-16,
+   "against": "md.result.json"
+  }
+ },
+ "results": {
+  "P=1": {
+   "pairs": {
+    "same_state": 6,
+    "between_state": 9
+   },
+   "triples": 36,
+   "measures_between_vs_same": {
+    "flip": {
+     "between_mean": 0.7014537902388369,
+     "same_mean": 0.6230529595015576,
+     "ratio_between_over_same": 1.1258333333333332,
+     "auc_between_vs_same": 0.5392004153686397
+    },
+    "latent": {
+     "between_mean": 4.706383228302002,
+     "same_mean": 3.9733433723449707,
+     "ratio_between_over_same": 1.1844894886016846,
+     "auc_between_vs_same": 0.6010321943045325
+    },
+    "codeword": {
+     "between_mean": 3.7542357444763184,
+     "same_mean": 3.0252420902252197,
+     "ratio_between_over_same": 1.2409703731536865,
+     "auc_between_vs_same": 0.5727746317808768
+    },
+    "jaccard": {
+     "between_mean": 0.23385195885837268,
+     "same_mean": 0.17137703377395516,
+     "ratio_between_over_same": 1.3645466589579407,
+     "auc_between_vs_same": 0.6242600032996575
+    },
+    "descriptor": {
+     "between_mean": 8.637561579731024,
+     "same_mean": 8.419747920144014,
+     "ratio_between_over_same": 1.0258693801349916,
+     "auc_between_vs_same": 0.5539481856736639
+    }
+   },
+   "held_out": {
+    "token": {
+     "score": 0.5392004153686396,
+     "range": [
+      0.5070093457943925,
+      0.5771028037383178
+     ],
+     "decided": 0.2808930425752856,
+     "triples": 36,
+     "residues": 214
+    },
+    "latent": {
+     "score": 0.6195482866043612,
+     "range": [
+      0.5420560747663551,
+      0.677570093457944
+     ],
+     "decided": 1.0,
+     "triples": 36,
+     "residues": 214
+    },
+    "codeword": {
+     "score": 0.5860591900311527,
+     "range": [
+      0.5327102803738317,
+      0.6518691588785047
+     ],
+     "decided": 0.7014537902388369,
+     "triples": 36,
+     "residues": 214
+    },
+    "decoder": {
+     "score": 0.5430944963655245,
+     "range": [
+      0.4205607476635514,
+      0.6635514018691588
+     ],
+     "decided": 1.0,
+     "triples": 36,
+     "residues": 214
+    },
+    "jaccard": {
+     "score": 0.6508956386292835,
+     "range": [
+      0.5654205607476636,
+      0.7406542056074766
+     ],
+     "decided": 0.6678348909657321,
+     "triples": 36,
+     "residues": 214
+    },
+    "descriptor": {
+     "score": 0.5619158878504673,
+     "range": [
+      0.4719626168224299,
+      0.6495327102803738
+     ],
+     "decided": 1.0,
+     "triples": 36,
+     "residues": 214
+    }
+   },
+   "paired_latent_minus": {
+    "token": {
+     "mean": 0.08034787123572168,
+     "min": 0.002336448598130758,
+     "max": 0.14252336448598135,
+     "triples": 36
+    },
+    "codeword": {
+     "mean": 0.03348909657320871,
+     "min": -0.014018691588785104,
+     "max": 0.07943925233644855,
+     "triples": 36
+    },
+    "decoder": {
+     "mean": 0.07645379023883697,
+     "min": -0.08411214953271029,
+     "max": 0.21962616822429903,
+     "triples": 36
+    },
+    "jaccard": {
+     "mean": -0.031347352024922136,
+     "min": -0.11214953271028039,
+     "max": 0.05607476635514019,
+     "triples": 36
+    },
+    "descriptor": {
+     "mean": 0.05763239875389408,
+     "min": -0.04672897196261683,
+     "max": 0.1448598130841121,
+     "triples": 36
+    }
+   },
+   "verdict_latent_vs": {
+    "token": "adds",
+    "codeword": "reflects",
+    "decoder": "reflects",
+    "jaccard": "reflects",
+    "descriptor": "reflects"
+   },
+   "post_hoc_paired_quantised_minus_raw": {
+    "token": {
+     "jaccard": {
+      "mean": -0.11169522326064382,
+      "min": -0.17056074766355134,
+      "max": -0.032710280373831835,
+      "triples": 36
+     },
+     "descriptor": {
+      "mean": -0.022715472481827606,
+      "min": -0.09112149532710279,
+      "max": 0.03504672897196259,
+      "triples": 36
+     }
+    },
+    "codeword": {
+     "jaccard": {
+      "mean": -0.06483644859813084,
+      "min": -0.1378504672897196,
+      "max": 0.014018691588784993,
+      "triples": 36
+     },
+     "descriptor": {
+      "mean": 0.024143302180685375,
+      "min": -0.08411214953271029,
+      "max": 0.10514018691588789,
+      "triples": 36
+     }
+    },
+    "decoder": {
+     "jaccard": {
+      "mean": -0.1078011422637591,
+      "min": -0.19859813084112155,
+      "max": -0.004672897196261738,
+      "triples": 36
+     },
+     "descriptor": {
+      "mean": -0.018821391484942888,
+      "min": -0.09813084112149528,
+      "max": 0.07476635514018692,
+      "triples": 36
+     }
+    }
+   },
+   "post_hoc_split_by_jaccard_decision": {
+    "measure": "jaccard",
+    "cells_decided": 5145,
+    "cells_tied": 2559,
+    "where_decided": {
+     "latent": 0.6623906705539359,
+     "descriptor": 0.5871720116618075,
+     "token": 0.5514091350826045,
+     "jaccard": 0.7259475218658892
+    },
+    "where_tied": {
+     "latent": 0.5334114888628371,
+     "descriptor": 0.511137162954279,
+     "token": 0.5146541617819461,
+     "jaccard": 0.5
+    }
+   },
+   "held_out_by_reference": {
+    "open_r1": {
+     "triples": 6,
+     "latent": 0.6105919003115264,
+     "descriptor": 0.5919003115264797,
+     "jaccard": 0.69898753894081
+    },
+    "open_r2": {
+     "triples": 6,
+     "latent": 0.6105919003115264,
+     "descriptor": 0.5887850467289719,
+     "jaccard": 0.6740654205607477
+    },
+    "open_r3": {
+     "triples": 6,
+     "latent": 0.6144859813084113,
+     "descriptor": 0.5957943925233645,
+     "jaccard": 0.6690031152647975
+    },
+    "closed_r1": {
+     "triples": 6,
+     "latent": 0.6495327102803738,
+     "descriptor": 0.5475077881619937,
+     "jaccard": 0.6518691588785047
+    },
+    "closed_r2": {
+     "triples": 6,
+     "latent": 0.5996884735202492,
+     "descriptor": 0.5179127725856698,
+     "jaccard": 0.6051401869158879
+    },
+    "closed_r3": {
+     "triples": 6,
+     "latent": 0.632398753894081,
+     "descriptor": 0.5295950155763239,
+     "jaccard": 0.6063084112149533
+    }
+   }
+  },
+  "P=10": {
+   "pairs": {
+    "same_state": 6,
+    "between_state": 9
+   },
+   "triples": 36,
+   "measures_between_vs_same": {
+    "flip": {
+     "between_mean": 0.6396677050882659,
+     "same_mean": 0.471183800623053,
+     "ratio_between_over_same": 1.3575757575757577,
+     "auc_between_vs_same": 0.5842419522326064
+    },
+    "latent": {
+     "between_mean": 4.182176113128662,
+     "same_mean": 2.81445050239563,
+     "ratio_between_over_same": 1.485965371131897,
+     "auc_between_vs_same": 0.6899814151648374
+    },
+    "codeword": {
+     "between_mean": 3.281376361846924,
+     "same_mean": 2.1532256603240967,
+     "ratio_between_over_same": 1.5239351987838745,
+     "auc_between_vs_same": 0.6094341896267829
+    },
+    "jaccard": {
+     "between_mean": 0.20061262776947267,
+     "same_mean": 0.1209235830117556,
+     "ratio_between_over_same": 1.6590033372561421,
+     "auc_between_vs_same": 0.7003401558602886
+    },
+    "descriptor": {
+     "between_mean": 7.677742220778579,
+     "same_mean": 7.1852110158245885,
+     "ratio_between_over_same": 1.0685479109617306,
+     "auc_between_vs_same": 0.6558050921477858
+    }
+   },
+   "held_out": {
+    "token": {
+     "score": 0.5842419522326064,
+     "range": [
+      0.5397196261682243,
+      0.6285046728971962
+     ],
+     "decided": 0.3382658359293873,
+     "triples": 36,
+     "residues": 214
+    },
+    "latent": {
+     "score": 0.7527258566978193,
+     "range": [
+      0.6635514018691588,
+      0.8644859813084113
+     ],
+     "decided": 1.0,
+     "triples": 36,
+     "residues": 214
+    },
+    "codeword": {
+     "score": 0.6305815160955348,
+     "range": [
+      0.5911214953271028,
+      0.7032710280373832
+     ],
+     "decided": 0.6396677050882659,
+     "triples": 36,
+     "residues": 214
+    },
+    "decoder": {
+     "score": 0.6064382139148494,
+     "range": [
+      0.4392523364485981,
+      0.7663551401869159
+     ],
+     "decided": 1.0,
+     "triples": 36,
+     "residues": 214
+    },
+    "jaccard": {
+     "score": 0.7819963655244029,
+     "range": [
+      0.6705607476635514,
+      0.8995327102803738
+     ],
+     "decided": 0.9396417445482866,
+     "triples": 36,
+     "residues": 214
+    },
+    "descriptor": {
+     "score": 0.7505192107995847,
+     "range": [
+      0.6121495327102804,
+      0.883177570093458
+     ],
+     "decided": 1.0,
+     "triples": 36,
+     "residues": 214
+    }
+   },
+   "paired_latent_minus": {
+    "token": {
+     "mean": 0.16848390446521289,
+     "min": 0.07943925233644866,
+     "max": 0.2570093457943926,
+     "triples": 36
+    },
+    "codeword": {
+     "mean": 0.12214434060228453,
+     "min": 0.053738317757009324,
+     "max": 0.2079439252336448,
+     "triples": 36
+    },
+    "decoder": {
+     "mean": 0.1462876427829699,
+     "min": -0.004672897196261738,
+     "max": 0.31775700934579443,
+     "triples": 36
+    },
+    "jaccard": {
+     "mean": -0.0292705088265836,
+     "min": -0.10981308411214952,
+     "max": 0.025700934579439227,
+     "triples": 36
+    },
+    "descriptor": {
+     "mean": 0.002206645898234679,
+     "min": -0.06542056074766356,
+     "max": 0.09813084112149528,
+     "triples": 36
+    }
+   },
+   "verdict_latent_vs": {
+    "token": "adds",
+    "codeword": "adds",
+    "decoder": "reflects",
+    "jaccard": "reflects",
+    "descriptor": "reflects"
+   },
+   "post_hoc_paired_quantised_minus_raw": {
+    "token": {
+     "jaccard": {
+      "mean": -0.19775441329179644,
+      "min": -0.2920560747663552,
+      "max": -0.11214953271028039,
+      "triples": 36
+     },
+     "descriptor": {
+      "mean": -0.1662772585669782,
+      "min": -0.27570093457943934,
+      "max": -0.05607476635514019,
+      "triples": 36
+     }
+    },
+    "codeword": {
+     "jaccard": {
+      "mean": -0.15141484942886813,
+      "min": -0.2429906542056075,
+      "max": -0.0490654205607477,
+      "triples": 36
+     },
+     "descriptor": {
+      "mean": -0.11993769470404986,
+      "min": -0.2289719626168225,
+      "max": -0.011682242990654235,
+      "triples": 36
+     }
+    },
+    "decoder": {
+     "jaccard": {
+      "mean": -0.17555815160955351,
+      "min": -0.30841121495327106,
+      "max": -0.0700934579439253,
+      "triples": 36
+     },
+     "descriptor": {
+      "mean": -0.14408099688473525,
+      "min": -0.2990654205607477,
+      "max": 0.004672897196261627,
+      "triples": 36
+     }
+    }
+   },
+   "post_hoc_split_by_jaccard_decision": {
+    "measure": "jaccard",
+    "cells_decided": 7239,
+    "cells_tied": 465,
+    "where_decided": {
+     "latent": 0.7610167150158862,
+     "descriptor": 0.760326011880094,
+     "token": 0.589238845144357,
+     "jaccard": 0.8001105125017267
+    },
+    "where_tied": {
+     "latent": 0.6236559139784946,
+     "descriptor": 0.5978494623655914,
+     "token": 0.5064516129032258,
+     "jaccard": 0.5
+    }
+   },
+   "held_out_by_reference": {
+    "open_r1": {
+     "triples": 6,
+     "latent": 0.7305295950155763,
+     "descriptor": 0.7507788161993769,
+     "jaccard": 0.8006230529595015
+    },
+    "open_r2": {
+     "triples": 6,
+     "latent": 0.7515576323987538,
+     "descriptor": 0.7858255451713395,
+     "jaccard": 0.807632398753894
+    },
+    "open_r3": {
+     "triples": 6,
+     "latent": 0.778816199376947,
+     "descriptor": 0.7998442367601246,
+     "jaccard": 0.8216510903426791
+    },
+    "closed_r1": {
+     "triples": 6,
+     "latent": 0.780373831775701,
+     "descriptor": 0.7398753894080997,
+     "jaccard": 0.7951713395638629
+    },
+    "closed_r2": {
+     "triples": 6,
+     "latent": 0.7110591900311527,
+     "descriptor": 0.6791277258566978,
+     "jaccard": 0.7083333333333334
+    },
+    "closed_r3": {
+     "triples": 6,
+     "latent": 0.764018691588785,
+     "descriptor": 0.7476635514018691,
+     "jaccard": 0.7585669781931464
+    }
+   }
+  }
+ },
+ "strain_ablation_with_crystal_masks": {
+  "P=1": {
+   "all residues": {
+    "residues": 214,
+    "score": {
+     "token": {
+      "score": 0.5392004153686396,
+      "range": [
+       0.5070093457943925,
+       0.5771028037383178
+      ],
+      "decided": 0.2808930425752856,
+      "triples": 36,
+      "residues": 214
+     },
+     "latent": {
+      "score": 0.6195482866043612,
+      "range": [
+       0.5420560747663551,
+       0.677570093457944
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 214
+     },
+     "codeword": {
+      "score": 0.5860591900311527,
+      "range": [
+       0.5327102803738317,
+       0.6518691588785047
+      ],
+      "decided": 0.7014537902388369,
+      "triples": 36,
+      "residues": 214
+     },
+     "decoder": {
+      "score": 0.5430944963655245,
+      "range": [
+       0.4205607476635514,
+       0.6635514018691588
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 214
+     },
+     "jaccard": {
+      "score": 0.6508956386292835,
+      "range": [
+       0.5654205607476636,
+       0.7406542056074766
+      ],
+      "decided": 0.6678348909657321,
+      "triples": 36,
+      "residues": 214
+     },
+     "descriptor": {
+      "score": 0.5619158878504673,
+      "range": [
+       0.4719626168224299,
+       0.6495327102803738
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 214
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": 0.05763239875389408,
+      "min": -0.04672897196261683,
+      "max": 0.1448598130841121,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": -0.031347352024922136,
+      "min": -0.11214953271028039,
+      "max": 0.05607476635514019,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.08034787123572168,
+      "min": 0.002336448598130758,
+      "max": 0.14252336448598135,
+      "triples": 36
+     }
+    }
+   },
+   "without hinge": {
+    "residues": 186,
+    "score": {
+     "token": {
+      "score": 0.5379330943847074,
+      "range": [
+       0.5134408602150538,
+       0.5779569892473119
+      ],
+      "decided": 0.27001194743130225,
+      "triples": 36,
+      "residues": 186
+     },
+     "latent": {
+      "score": 0.6154420549581839,
+      "range": [
+       0.5376344086021505,
+       0.6720430107526881
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 186
+     },
+     "codeword": {
+      "score": 0.5857228195937875,
+      "range": [
+       0.5241935483870968,
+       0.6559139784946236
+      ],
+      "decided": 0.7120669056152927,
+      "triples": 36,
+      "residues": 186
+     },
+     "decoder": {
+      "score": 0.5358422939068102,
+      "range": [
+       0.3924731182795699,
+       0.6612903225806451
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 186
+     },
+     "jaccard": {
+      "score": 0.6534498207885304,
+      "range": [
+       0.5779569892473119,
+       0.7365591397849462
+      ],
+      "decided": 0.6638291517323776,
+      "triples": 36,
+      "residues": 186
+     },
+     "descriptor": {
+      "score": 0.564516129032258,
+      "range": [
+       0.4838709677419355,
+       0.6397849462365591
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 186
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5392943548387097,
+      "p2.5": 0.5323999402628435,
+      "p97.5": 0.545403972520908
+     },
+     "latent": {
+      "mean": 0.6190934886499403,
+      "p2.5": 0.6079711768219833,
+      "p97.5": 0.629043458781362
+     },
+     "codeword": {
+      "mean": 0.5860356929510155,
+      "p2.5": 0.577206541218638,
+      "p97.5": 0.5955794504181601
+     },
+     "decoder": {
+      "mean": 0.542982377538829,
+      "p2.5": 0.5368839605734766,
+      "p97.5": 0.5483945639187574
+     },
+     "jaccard": {
+      "mean": 0.6508579749103943,
+      "p2.5": 0.641724537037037,
+      "p97.5": 0.6614415322580646
+     },
+     "descriptor": {
+      "mean": 0.562069145758662,
+      "p2.5": 0.5530129928315412,
+      "p97.5": 0.5703517025089606
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.7120669056152927,
+      "same_mean": 0.6362007168458781,
+      "ratio_between_over_same": 1.11924882629108,
+      "auc_between_vs_same": 0.5379330943847073
+     },
+     "latent": {
+      "between_mean": 4.651208877563477,
+      "same_mean": 3.9615859985351562,
+      "ratio_between_over_same": 1.1740775108337402,
+      "auc_between_vs_same": 0.5967939988780548
+     },
+     "codeword": {
+      "between_mean": 3.7645745277404785,
+      "same_mean": 3.084895372390747,
+      "ratio_between_over_same": 1.2203248739242554,
+      "auc_between_vs_same": 0.5684159054996724
+     },
+     "jaccard": {
+      "between_mean": 0.2327118338791666,
+      "same_mean": 0.16964627882101832,
+      "ratio_between_over_same": 1.3717473527650097,
+      "auc_between_vs_same": 0.6273493403219383
+     },
+     "descriptor": {
+      "between_mean": 8.58741736525988,
+      "same_mean": 8.373479903919295,
+      "ratio_between_over_same": 1.0255494088234987,
+      "auc_between_vs_same": 0.5545010555705434
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": 0.050925925925925916,
+      "min": -0.032258064516129115,
+      "max": 0.13440860215053763,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": -0.03800776583034648,
+      "min": -0.12096774193548387,
+      "max": 0.051075268817204256,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.07750896057347673,
+      "min": 0.008064516129032251,
+      "max": 0.13978494623655913,
+      "triples": 36
+     }
+    }
+   },
+   "without NN-changed": {
+    "residues": 57,
+    "score": {
+     "token": {
+      "score": 0.5229044834307994,
+      "range": [
+       0.4473684210526316,
+       0.5614035087719298
+      ],
+      "decided": 0.24853801169590642,
+      "triples": 36,
+      "residues": 57
+     },
+     "latent": {
+      "score": 0.5297270955165693,
+      "range": [
+       0.38596491228070173,
+       0.6491228070175439
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 57
+     },
+     "codeword": {
+      "score": 0.5131578947368421,
+      "range": [
+       0.40350877192982454,
+       0.6491228070175439
+      ],
+      "decided": 0.5107212475633528,
+      "triples": 36,
+      "residues": 57
+     },
+     "decoder": {
+      "score": 0.5019493177387914,
+      "range": [
+       0.3508771929824561,
+       0.631578947368421
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 57
+     },
+     "jaccard": {
+      "score": 0.5392300194931773,
+      "range": [
+       0.4473684210526316,
+       0.6491228070175439
+      ],
+      "decided": 0.5277777777777778,
+      "triples": 36,
+      "residues": 57
+     },
+     "descriptor": {
+      "score": 0.5326510721247564,
+      "range": [
+       0.38596491228070173,
+       0.6491228070175439
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 57
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5401535087719299,
+      "p2.5": 0.5150706627680312,
+      "p97.5": 0.5726364522417153
+     },
+     "latent": {
+      "mean": 0.6203094541910332,
+      "p2.5": 0.581846978557505,
+      "p97.5": 0.6691764132553606
+     },
+     "codeword": {
+      "mean": 0.5865960038986355,
+      "p2.5": 0.5442982456140352,
+      "p97.5": 0.633053118908382
+     },
+     "decoder": {
+      "mean": 0.5431846978557505,
+      "p2.5": 0.5190058479532164,
+      "p97.5": 0.5677631578947369
+     },
+     "jaccard": {
+      "mean": 0.6516959064327484,
+      "p2.5": 0.6062073586744638,
+      "p97.5": 0.6956810428849902
+     },
+     "descriptor": {
+      "mean": 0.5635964912280701,
+      "p2.5": 0.5209429824561402,
+      "p97.5": 0.6043006822612086
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.5107212475633528,
+      "same_mean": 0.4649122807017544,
+      "ratio_between_over_same": 1.0985324947589097,
+      "auc_between_vs_same": 0.5229044834307992
+     },
+     "latent": {
+      "between_mean": 3.7666149139404297,
+      "same_mean": 3.546069860458374,
+      "ratio_between_over_same": 1.0621942281723022,
+      "auc_between_vs_same": 0.5292226668034609
+     },
+     "codeword": {
+      "between_mean": 2.426011562347412,
+      "same_mean": 2.174966812133789,
+      "ratio_between_over_same": 1.115424633026123,
+      "auc_between_vs_same": 0.5211261584761123
+     },
+     "jaccard": {
+      "between_mean": 0.14624035809921063,
+      "same_mean": 0.13260228888929124,
+      "ratio_between_over_same": 1.1028494253316075,
+      "auc_between_vs_same": 0.5296643981623975
+     },
+     "descriptor": {
+      "between_mean": 8.324035027338516,
+      "same_mean": 8.252436927884643,
+      "ratio_between_over_same": 1.0086759947491324,
+      "auc_between_vs_same": 0.5229814301836463
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": -0.0029239766081871343,
+      "min": -0.17543859649122806,
+      "max": 0.1403508771929825,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": -0.00950292397660821,
+      "min": -0.1578947368421053,
+      "max": 0.12280701754385964,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.006822612085769968,
+      "min": -0.11403508771929827,
+      "max": 0.13157894736842102,
+      "triples": 36
+     }
+    }
+   },
+   "without hinge or NN-changed": {
+    "residues": 54,
+    "score": {
+     "token": {
+      "score": 0.5180041152263376,
+      "range": [
+       0.4444444444444444,
+       0.5555555555555556
+      ],
+      "decided": 0.24382716049382716,
+      "triples": 36,
+      "residues": 54
+     },
+     "latent": {
+      "score": 0.5221193415637859,
+      "range": [
+       0.3888888888888889,
+       0.6296296296296297
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 54
+     },
+     "codeword": {
+      "score": 0.5046296296296297,
+      "range": [
+       0.3888888888888889,
+       0.6481481481481481
+      ],
+      "decided": 0.51440329218107,
+      "triples": 36,
+      "residues": 54
+     },
+     "decoder": {
+      "score": 0.4917695473251029,
+      "range": [
+       0.35185185185185186,
+       0.6296296296296297
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 54
+     },
+     "jaccard": {
+      "score": 0.5342078189300411,
+      "range": [
+       0.42592592592592593,
+       0.6481481481481481
+      ],
+      "decided": 0.522119341563786,
+      "triples": 36,
+      "residues": 54
+     },
+     "descriptor": {
+      "score": 0.522633744855967,
+      "range": [
+       0.37037037037037035,
+       0.6296296296296297
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 54
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5392078189300411,
+      "p2.5": 0.5122556584362139,
+      "p97.5": 0.5704989711934157
+     },
+     "latent": {
+      "mean": 0.6208719135802468,
+      "p2.5": 0.5760545267489712,
+      "p97.5": 0.670820473251029
+     },
+     "codeword": {
+      "mean": 0.5870704732510288,
+      "p2.5": 0.541113683127572,
+      "p97.5": 0.6389017489711933
+     },
+     "decoder": {
+      "mean": 0.54372170781893,
+      "p2.5": 0.5149176954732512,
+      "p97.5": 0.5735725308641975
+     },
+     "jaccard": {
+      "mean": 0.6517258230452674,
+      "p2.5": 0.6113361625514403,
+      "p97.5": 0.6908500514403292
+     },
+     "descriptor": {
+      "mean": 0.5634567901234567,
+      "p2.5": 0.5267361111111113,
+      "p97.5": 0.6061085390946502
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.51440329218107,
+      "same_mean": 0.4783950617283951,
+      "ratio_between_over_same": 1.075268817204301,
+      "auc_between_vs_same": 0.5180041152263375
+     },
+     "latent": {
+      "between_mean": 3.650101661682129,
+      "same_mean": 3.5236032009124756,
+      "ratio_between_over_same": 1.035900354385376,
+      "auc_between_vs_same": 0.5240372402580907
+     },
+     "codeword": {
+      "between_mean": 2.3679656982421875,
+      "same_mean": 2.232985496520996,
+      "ratio_between_over_same": 1.0604482889175415,
+      "auc_between_vs_same": 0.5121107046690037
+     },
+     "jaccard": {
+      "between_mean": 0.14632264809232284,
+      "same_mean": 0.13432073284154467,
+      "ratio_between_over_same": 1.0893526635604094,
+      "auc_between_vs_same": 0.5243484224965707
+     },
+     "descriptor": {
+      "between_mean": 8.32407746982182,
+      "same_mean": 8.29709897659443,
+      "ratio_between_over_same": 1.0032515573579988,
+      "auc_between_vs_same": 0.5169372046944063
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": -0.0005144032921810707,
+      "min": -0.1481481481481482,
+      "max": 0.16666666666666674,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": -0.012088477366255145,
+      "min": -0.15740740740740744,
+      "max": 0.12037037037037035,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.004115226337448553,
+      "min": -0.10185185185185186,
+      "max": 0.12962962962962965,
+      "triples": 36
+     }
+    }
+   },
+   "strictly rigid only": {
+    "residues": 28,
+    "score": {
+     "token": {
+      "score": 0.5228174603174603,
+      "range": [
+       0.39285714285714285,
+       0.6071428571428571
+      ],
+      "decided": 0.20436507936507936,
+      "triples": 36,
+      "residues": 28
+     },
+     "latent": {
+      "score": 0.515873015873016,
+      "range": [
+       0.35714285714285715,
+       0.6785714285714286
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 28
+     },
+     "codeword": {
+      "score": 0.5128968253968254,
+      "range": [
+       0.35714285714285715,
+       0.6785714285714286
+      ],
+      "decided": 0.503968253968254,
+      "triples": 36,
+      "residues": 28
+     },
+     "decoder": {
+      "score": 0.49900793650793646,
+      "range": [
+       0.35714285714285715,
+       0.6785714285714286
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 28
+     },
+     "jaccard": {
+      "score": 0.5629960317460319,
+      "range": [
+       0.44642857142857145,
+       0.6607142857142857
+      ],
+      "decided": 0.5248015873015873,
+      "triples": 36,
+      "residues": 28
+     },
+     "descriptor": {
+      "score": 0.5218253968253967,
+      "range": [
+       0.35714285714285715,
+       0.6785714285714286
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 28
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.537529761904762,
+      "p2.5": 0.503968253968254,
+      "p97.5": 0.5753968253968254
+     },
+     "latent": {
+      "mean": 0.6211259920634921,
+      "p2.5": 0.5575148809523811,
+      "p97.5": 0.6925099206349208
+     },
+     "codeword": {
+      "mean": 0.5863095238095238,
+      "p2.5": 0.5257936507936508,
+      "p97.5": 0.6498015873015872
+     },
+     "decoder": {
+      "mean": 0.5408928571428572,
+      "p2.5": 0.5029265873015873,
+      "p97.5": 0.5783730158730159
+     },
+     "jaccard": {
+      "mean": 0.6524900793650794,
+      "p2.5": 0.5852926587301588,
+      "p97.5": 0.7118675595238095
+     },
+     "descriptor": {
+      "mean": 0.5590873015873016,
+      "p2.5": 0.498983134920635,
+      "p97.5": 0.6201140873015873
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.503968253968254,
+      "same_mean": 0.4583333333333333,
+      "ratio_between_over_same": 1.0995670995670996,
+      "auc_between_vs_same": 0.5228174603174603
+     },
+     "latent": {
+      "between_mean": 3.612065315246582,
+      "same_mean": 3.488611936569214,
+      "ratio_between_over_same": 1.0353875160217285,
+      "auc_between_vs_same": 0.5256991685563114
+     },
+     "codeword": {
+      "between_mean": 2.3394510746002197,
+      "same_mean": 2.1188173294067383,
+      "ratio_between_over_same": 1.1041306257247925,
+      "auc_between_vs_same": 0.5222151360544217
+     },
+     "jaccard": {
+      "between_mean": 0.13687613624219847,
+      "same_mean": 0.1166592952970662,
+      "ratio_between_over_same": 1.173298157627742,
+      "auc_between_vs_same": 0.5424933862433863
+     },
+     "descriptor": {
+      "between_mean": 8.28086551030477,
+      "same_mean": 8.236809094746908,
+      "ratio_between_over_same": 1.0053487236442034,
+      "auc_between_vs_same": 0.5215183295540439
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": -0.0059523809523809555,
+      "min": -0.14285714285714285,
+      "max": 0.24999999999999994,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": -0.04712301587301588,
+      "min": -0.24999999999999994,
+      "max": 0.125,
+      "triples": 36
+     },
+     "token": {
+      "mean": -0.00694444444444446,
+      "min": -0.16071428571428575,
+      "max": 0.1607142857142857,
+      "triples": 36
+     }
+    }
+   },
+   "hinge only": {
+    "residues": 28,
+    "score": {
+     "token": {
+      "score": 0.5476190476190477,
+      "range": [
+       0.44642857142857145,
+       0.6964285714285714
+      ],
+      "decided": 0.3531746031746032,
+      "triples": 36,
+      "residues": 28
+     },
+     "latent": {
+      "score": 0.6468253968253969,
+      "range": [
+       0.5357142857142857,
+       0.7857142857142857
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 28
+     },
+     "codeword": {
+      "score": 0.5882936507936508,
+      "range": [
+       0.4642857142857143,
+       0.7678571428571429
+      ],
+      "decided": 0.6309523809523809,
+      "triples": 36,
+      "residues": 28
+     },
+     "decoder": {
+      "score": 0.5912698412698412,
+      "range": [
+       0.39285714285714285,
+       0.8571428571428571
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 28
+     },
+     "jaccard": {
+      "score": 0.6339285714285715,
+      "range": [
+       0.48214285714285715,
+       0.7678571428571429
+      ],
+      "decided": 0.6944444444444444,
+      "triples": 36,
+      "residues": 28
+     },
+     "descriptor": {
+      "score": 0.5446428571428571,
+      "range": [
+       0.2857142857142857,
+       0.75
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 28
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5395783730158731,
+      "p2.5": 0.49799107142857135,
+      "p97.5": 0.5813492063492064
+     },
+     "latent": {
+      "mean": 0.6209275793650794,
+      "p2.5": 0.5484374999999999,
+      "p97.5": 0.6846230158730159
+     },
+     "codeword": {
+      "mean": 0.5882936507936507,
+      "p2.5": 0.5296378968253969,
+      "p97.5": 0.654811507936508
+     },
+     "decoder": {
+      "mean": 0.542078373015873,
+      "p2.5": 0.5039434523809523,
+      "p97.5": 0.5863095238095238
+     },
+     "jaccard": {
+      "mean": 0.6547643849206349,
+      "p2.5": 0.5862599206349206,
+      "p97.5": 0.7272569444444444
+     },
+     "descriptor": {
+      "mean": 0.563735119047619,
+      "p2.5": 0.5078621031746031,
+      "p97.5": 0.6210565476190476
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.6309523809523809,
+      "same_mean": 0.5357142857142857,
+      "ratio_between_over_same": 1.1777777777777778,
+      "auc_between_vs_same": 0.5476190476190477
+     },
+     "latent": {
+      "between_mean": 5.072897434234619,
+      "same_mean": 4.051445960998535,
+      "ratio_between_over_same": 1.2521202564239502,
+      "auc_between_vs_same": 0.631401171579743
+     },
+     "codeword": {
+      "between_mean": 3.6855552196502686,
+      "same_mean": 2.6289727687835693,
+      "ratio_between_over_same": 1.4018993377685547,
+      "auc_between_vs_same": 0.5975292894935752
+     },
+     "jaccard": {
+      "between_mean": 0.2414256462202414,
+      "same_mean": 0.182874191675607,
+      "ratio_between_over_same": 1.3201734154401426,
+      "auc_between_vs_same": 0.6038714096749811
+     },
+     "descriptor": {
+      "between_mean": 8.970662433003623,
+      "same_mean": 8.727099742208209,
+      "ratio_between_over_same": 1.0279087781725966,
+      "auc_between_vs_same": 0.545115268329554
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": 0.1021825396825397,
+      "min": -0.2142857142857143,
+      "max": 0.35714285714285715,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": 0.012896825396825405,
+      "min": -0.1428571428571429,
+      "max": 0.1607142857142857,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.0992063492063492,
+      "min": -0.0357142857142857,
+      "max": 0.2678571428571428,
+      "triples": 36
+     }
+    }
+   },
+   "NN-changed only": {
+    "residues": 157,
+    "score": {
+     "token": {
+      "score": 0.5451167728237791,
+      "range": [
+       0.5,
+       0.589171974522293
+      ],
+      "decided": 0.2926397735314933,
+      "triples": 36,
+      "residues": 157
+     },
+     "latent": {
+      "score": 0.6521585279547063,
+      "range": [
+       0.5477707006369427,
+       0.7197452229299363
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 157
+     },
+     "codeword": {
+      "score": 0.6125265392781316,
+      "range": [
+       0.5414012738853503,
+       0.6878980891719745
+      ],
+      "decided": 0.7707006369426752,
+      "triples": 36,
+      "residues": 157
+     },
+     "decoder": {
+      "score": 0.5580325548478414,
+      "range": [
+       0.4012738853503185,
+       0.7133757961783439
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 157
+     },
+     "jaccard": {
+      "score": 0.6914366595895258,
+      "range": [
+       0.6019108280254777,
+       0.7802547770700637
+      ],
+      "decided": 0.7186836518046709,
+      "triples": 36,
+      "residues": 157
+     },
+     "descriptor": {
+      "score": 0.5725406935598017,
+      "range": [
+       0.445859872611465,
+       0.7006369426751592
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 157
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5394276362349611,
+      "p2.5": 0.5288393489030432,
+      "p97.5": 0.548478414720453
+     },
+     "latent": {
+      "mean": 0.6195320240622789,
+      "p2.5": 0.606329617834395,
+      "p97.5": 0.6337668082094835
+     },
+     "codeword": {
+      "mean": 0.5864428520877566,
+      "p2.5": 0.5721824133050248,
+      "p97.5": 0.6008625265392781
+     },
+     "decoder": {
+      "mean": 0.5434660297239915,
+      "p2.5": 0.5339570063694268,
+      "p97.5": 0.5514861995753716
+     },
+     "jaccard": {
+      "mean": 0.6506298655343242,
+      "p2.5": 0.6344546178343949,
+      "p97.5": 0.6654281670205237
+     },
+     "descriptor": {
+      "mean": 0.5620523708421797,
+      "p2.5": 0.5491728591648974,
+      "p97.5": 0.575375973106865
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.7707006369426752,
+      "same_mean": 0.6804670912951167,
+      "ratio_between_over_same": 1.1326053042121687,
+      "auc_between_vs_same": 0.5451167728237792
+     },
+     "latent": {
+      "between_mean": 5.047573089599609,
+      "same_mean": 4.128468036651611,
+      "ratio_between_over_same": 1.2226262092590332,
+      "auc_between_vs_same": 0.6300120356471527
+     },
+     "codeword": {
+      "between_mean": 4.236457347869873,
+      "same_mean": 3.3339407444000244,
+      "ratio_between_over_same": 1.2707056999206543,
+      "auc_between_vs_same": 0.594844956522915
+     },
+     "jaccard": {
+      "between_mean": 0.2656599922550111,
+      "same_mean": 0.18545448892316438,
+      "ratio_between_over_same": 1.4324807870521625,
+      "auc_between_vs_same": 0.6639879463219153
+     },
+     "descriptor": {
+      "between_mean": 8.751389691109194,
+      "same_mean": 8.480491401410154,
+      "ratio_between_over_same": 1.0319437019479785,
+      "auc_between_vs_same": 0.564758843796533
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": 0.07961783439490444,
+      "min": -0.05095541401273884,
+      "max": 0.197452229299363,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": -0.03927813163481954,
+      "min": -0.143312101910828,
+      "max": 0.05414012738853502,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.10704175513092709,
+      "min": -0.009554140127388533,
+      "max": 0.197452229299363,
+      "triples": 36
+     }
+    }
+   },
+   "hinge or NN-changed only": {
+    "residues": 160,
+    "score": {
+     "token": {
+      "score": 0.5463541666666667,
+      "range": [
+       0.496875,
+       0.590625
+      ],
+      "decided": 0.2934027777777778,
+      "triples": 36,
+      "residues": 160
+     },
+     "latent": {
+      "score": 0.6524305555555555,
+      "range": [
+       0.55625,
+       0.71875
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 160
+     },
+     "codeword": {
+      "score": 0.6135416666666668,
+      "range": [
+       0.540625,
+       0.690625
+      ],
+      "decided": 0.7645833333333333,
+      "triples": 36,
+      "residues": 160
+     },
+     "decoder": {
+      "score": 0.5604166666666667,
+      "range": [
+       0.4125,
+       0.7125
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 160
+     },
+     "jaccard": {
+      "score": 0.6902777777777778,
+      "range": [
+       0.60625,
+       0.784375
+      ],
+      "decided": 0.7170138888888888,
+      "triples": 36,
+      "residues": 160
+     },
+     "descriptor": {
+      "score": 0.575173611111111,
+      "range": [
+       0.45,
+       0.69375
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 160
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5391119791666666,
+      "p2.5": 0.5298350694444445,
+      "p97.5": 0.547578125
+     },
+     "latent": {
+      "mean": 0.6194001736111111,
+      "p2.5": 0.6046614583333334,
+      "p97.5": 0.6362977430555556
+     },
+     "codeword": {
+      "mean": 0.5862769097222222,
+      "p2.5": 0.5720269097222221,
+      "p97.5": 0.6000173611111111
+     },
+     "decoder": {
+      "mean": 0.5432178819444444,
+      "p2.5": 0.5343706597222223,
+      "p97.5": 0.5526171874999999
+     },
+     "jaccard": {
+      "mean": 0.6505707465277777,
+      "p2.5": 0.6379166666666667,
+      "p97.5": 0.6638042534722223
+     },
+     "descriptor": {
+      "mean": 0.56203125,
+      "p2.5": 0.5493055555555555,
+      "p97.5": 0.5743272569444444
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.7645833333333333,
+      "same_mean": 0.671875,
+      "ratio_between_over_same": 1.1379844961240309,
+      "auc_between_vs_same": 0.5463541666666667
+     },
+     "latent": {
+      "between_mean": 5.062878608703613,
+      "same_mean": 4.125130653381348,
+      "ratio_between_over_same": 1.227325677871704,
+      "auc_between_vs_same": 0.630382667824074
+     },
+     "codeword": {
+      "between_mean": 4.222102165222168,
+      "same_mean": 3.292628765106201,
+      "ratio_between_over_same": 1.2822891473770142,
+      "auc_between_vs_same": 0.5965259693287037
+     },
+     "jaccard": {
+      "between_mean": 0.26339310124191445,
+      "same_mean": 0.18388353533864374,
+      "ratio_between_over_same": 1.4323908921853403,
+      "auc_between_vs_same": 0.6618706597222223
+     },
+     "descriptor": {
+      "between_mean": 8.74336246682538,
+      "same_mean": 8.461141938591997,
+      "ratio_between_over_same": 1.0333548982255163,
+      "auc_between_vs_same": 0.5655678530092593
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": 0.07725694444444442,
+      "min": -0.050000000000000044,
+      "max": 0.2,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": -0.03784722222222223,
+      "min": -0.13124999999999998,
+      "max": 0.050000000000000044,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.10607638888888887,
+      "min": -0.0031249999999999334,
+      "max": 0.19687500000000002,
+      "triples": 36
+     }
+    }
+   }
+  },
+  "P=10": {
+   "all residues": {
+    "residues": 214,
+    "score": {
+     "token": {
+      "score": 0.5842419522326064,
+      "range": [
+       0.5397196261682243,
+       0.6285046728971962
+      ],
+      "decided": 0.3382658359293873,
+      "triples": 36,
+      "residues": 214
+     },
+     "latent": {
+      "score": 0.7527258566978193,
+      "range": [
+       0.6635514018691588,
+       0.8644859813084113
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 214
+     },
+     "codeword": {
+      "score": 0.6305815160955348,
+      "range": [
+       0.5911214953271028,
+       0.7032710280373832
+      ],
+      "decided": 0.6396677050882659,
+      "triples": 36,
+      "residues": 214
+     },
+     "decoder": {
+      "score": 0.6064382139148494,
+      "range": [
+       0.4392523364485981,
+       0.7663551401869159
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 214
+     },
+     "jaccard": {
+      "score": 0.7819963655244029,
+      "range": [
+       0.6705607476635514,
+       0.8995327102803738
+      ],
+      "decided": 0.9396417445482866,
+      "triples": 36,
+      "residues": 214
+     },
+     "descriptor": {
+      "score": 0.7505192107995847,
+      "range": [
+       0.6121495327102804,
+       0.883177570093458
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 214
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": 0.002206645898234679,
+      "min": -0.06542056074766356,
+      "max": 0.09813084112149528,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": -0.0292705088265836,
+      "min": -0.10981308411214952,
+      "max": 0.025700934579439227,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.16848390446521289,
+      "min": 0.07943925233644866,
+      "max": 0.2570093457943926,
+      "triples": 36
+     }
+    }
+   },
+   "without hinge": {
+    "residues": 186,
+    "score": {
+     "token": {
+      "score": 0.583183990442055,
+      "range": [
+       0.5483870967741935,
+       0.6263440860215054
+      ],
+      "decided": 0.3246714456391876,
+      "triples": 36,
+      "residues": 186
+     },
+     "latent": {
+      "score": 0.7452210274790921,
+      "range": [
+       0.6344086021505376,
+       0.8655913978494624
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 186
+     },
+     "codeword": {
+      "score": 0.6305256869772999,
+      "range": [
+       0.5806451612903226,
+       0.706989247311828
+      ],
+      "decided": 0.6439665471923537,
+      "triples": 36,
+      "residues": 186
+     },
+     "decoder": {
+      "score": 0.6034946236559139,
+      "range": [
+       0.43548387096774194,
+       0.7903225806451613
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 186
+     },
+     "jaccard": {
+      "score": 0.7736708482676224,
+      "range": [
+       0.6693548387096774,
+       0.8951612903225806
+      ],
+      "decided": 0.9365292712066906,
+      "triples": 36,
+      "residues": 186
+     },
+     "descriptor": {
+      "score": 0.7462664277180404,
+      "range": [
+       0.5967741935483871,
+       0.8709677419354839
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 186
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5844250298685784,
+      "p2.5": 0.5786887694145759,
+      "p97.5": 0.5911066308243728
+     },
+     "latent": {
+      "mean": 0.752458183990442,
+      "p2.5": 0.7429696833930706,
+      "p97.5": 0.7621042413381123
+     },
+     "codeword": {
+      "mean": 0.6303561827956989,
+      "p2.5": 0.6223006272401433,
+      "p97.5": 0.6391913082437276
+     },
+     "decoder": {
+      "mean": 0.6067861409796893,
+      "p2.5": 0.5996005077658303,
+      "p97.5": 0.6133512544802867
+     },
+     "jaccard": {
+      "mean": 0.7818391577060934,
+      "p2.5": 0.7718021953405017,
+      "p97.5": 0.7911495669056152
+     },
+     "descriptor": {
+      "mean": 0.7503121266427718,
+      "p2.5": 0.7413194444444445,
+      "p97.5": 0.7601665173237754
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.6439665471923537,
+      "same_mean": 0.4775985663082437,
+      "ratio_between_over_same": 1.3483427141963729,
+      "auc_between_vs_same": 0.5831839904420549
+     },
+     "latent": {
+      "between_mean": 4.106044769287109,
+      "same_mean": 2.828354597091675,
+      "ratio_between_over_same": 1.451743245124817,
+      "auc_between_vs_same": 0.6791927347627429
+     },
+     "codeword": {
+      "between_mean": 3.270242929458618,
+      "same_mean": 2.2082371711730957,
+      "ratio_between_over_same": 1.4809292554855347,
+      "auc_between_vs_same": 0.6036075675629381
+     },
+     "jaccard": {
+      "between_mean": 0.19615468649932877,
+      "same_mean": 0.11992305738368507,
+      "ratio_between_over_same": 1.6356711609823802,
+      "auc_between_vs_same": 0.694146561580658
+     },
+     "descriptor": {
+      "between_mean": 7.60382302915466,
+      "same_mean": 7.125847552625936,
+      "ratio_between_over_same": 1.0670762983629345,
+      "auc_between_vs_same": 0.6508408700641907
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": -0.0010454002389486251,
+      "min": -0.06451612903225812,
+      "max": 0.11290322580645162,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": -0.02844982078853047,
+      "min": -0.09946236559139787,
+      "max": 0.040322580645161255,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.162037037037037,
+      "min": 0.05913978494623651,
+      "max": 0.25806451612903225,
+      "triples": 36
+     }
+    }
+   },
+   "without NN-changed": {
+    "residues": 57,
+    "score": {
+     "token": {
+      "score": 0.5282651072124757,
+      "range": [
+       0.49122807017543857,
+       0.5964912280701754
+      ],
+      "decided": 0.24951267056530213,
+      "triples": 36,
+      "residues": 57
+     },
+     "latent": {
+      "score": 0.6773879142300195,
+      "range": [
+       0.49122807017543857,
+       0.8070175438596491
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 57
+     },
+     "codeword": {
+      "score": 0.551169590643275,
+      "range": [
+       0.4824561403508772,
+       0.6140350877192983
+      ],
+      "decided": 0.4191033138401559,
+      "triples": 36,
+      "residues": 57
+     },
+     "decoder": {
+      "score": 0.5599415204678362,
+      "range": [
+       0.42105263157894735,
+       0.7017543859649122
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 57
+     },
+     "jaccard": {
+      "score": 0.6471734892787526,
+      "range": [
+       0.5087719298245614,
+       0.7982456140350878
+      ],
+      "decided": 0.8752436647173489,
+      "triples": 36,
+      "residues": 57
+     },
+     "descriptor": {
+      "score": 0.679337231968811,
+      "range": [
+       0.5087719298245614,
+       0.8771929824561403
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 57
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5833138401559453,
+      "p2.5": 0.5511452241715401,
+      "p97.5": 0.6159844054580896
+     },
+     "latent": {
+      "mean": 0.7523659844054581,
+      "p2.5": 0.7139254385964913,
+      "p97.5": 0.796369395711501
+     },
+     "codeword": {
+      "mean": 0.6306627680311891,
+      "p2.5": 0.5911184210526315,
+      "p97.5": 0.6754995126705653
+     },
+     "decoder": {
+      "mean": 0.6059965886939571,
+      "p2.5": 0.5745370370370371,
+      "p97.5": 0.6403874269005848
+     },
+     "jaccard": {
+      "mean": 0.7832699805068226,
+      "p2.5": 0.7402473196881091,
+      "p97.5": 0.8271381578947369
+     },
+     "descriptor": {
+      "mean": 0.7515034113060429,
+      "p2.5": 0.7144005847953216,
+      "p97.5": 0.7915448343079923
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.4191033138401559,
+      "same_mean": 0.36257309941520466,
+      "ratio_between_over_same": 1.1559139784946237,
+      "auc_between_vs_same": 0.5282651072124757
+     },
+     "latent": {
+      "between_mean": 2.8583824634552,
+      "same_mean": 2.262752056121826,
+      "ratio_between_over_same": 1.263232707977295,
+      "auc_between_vs_same": 0.6102903457474095
+     },
+     "codeword": {
+      "between_mean": 1.8722535371780396,
+      "same_mean": 1.5200576782226562,
+      "ratio_between_over_same": 1.231698989868164,
+      "auc_between_vs_same": 0.5364955598873727
+     },
+     "jaccard": {
+      "between_mean": 0.10964607678411784,
+      "same_mean": 0.0858042262369399,
+      "ratio_between_over_same": 1.2778633593331525,
+      "auc_between_vs_same": 0.5985516911186348
+     },
+     "descriptor": {
+      "between_mean": 7.153022243730273,
+      "same_mean": 6.861053427060445,
+      "ratio_between_over_same": 1.042554517287139,
+      "auc_between_vs_same": 0.585935273531457
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": -0.001949317738791429,
+      "min": -0.1228070175438597,
+      "max": 0.17543859649122806,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": 0.030214424951267034,
+      "min": -0.052631578947368474,
+      "max": 0.16666666666666663,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.14912280701754385,
+      "min": -0.026315789473684292,
+      "max": 0.3157894736842105,
+      "triples": 36
+     }
+    }
+   },
+   "without hinge or NN-changed": {
+    "residues": 54,
+    "score": {
+     "token": {
+      "score": 0.5205761316872429,
+      "range": [
+       0.48148148148148145,
+       0.5925925925925926
+      ],
+      "decided": 0.2448559670781893,
+      "triples": 36,
+      "residues": 54
+     },
+     "latent": {
+      "score": 0.6697530864197532,
+      "range": [
+       0.5,
+       0.7962962962962963
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 54
+     },
+     "codeword": {
+      "score": 0.5447530864197531,
+      "range": [
+       0.4722222222222222,
+       0.6111111111111112
+      ],
+      "decided": 0.42386831275720166,
+      "triples": 36,
+      "residues": 54
+     },
+     "decoder": {
+      "score": 0.5524691358024691,
+      "range": [
+       0.4074074074074074,
+       0.7037037037037037
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 54
+     },
+     "jaccard": {
+      "score": 0.637860082304527,
+      "range": [
+       0.49074074074074076,
+       0.7870370370370371
+      ],
+      "decided": 0.8734567901234568,
+      "triples": 36,
+      "residues": 54
+     },
+     "descriptor": {
+      "score": 0.6769547325102881,
+      "range": [
+       0.5185185185185185,
+       0.8888888888888888
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 54
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5823508230452674,
+      "p2.5": 0.548829732510288,
+      "p97.5": 0.6178755144032921
+     },
+     "latent": {
+      "mean": 0.7530529835390944,
+      "p2.5": 0.7010416666666666,
+      "p97.5": 0.7994084362139918
+     },
+     "codeword": {
+      "mean": 0.6281738683127572,
+      "p2.5": 0.5843621399176955,
+      "p97.5": 0.669238683127572
+     },
+     "decoder": {
+      "mean": 0.6049948559670782,
+      "p2.5": 0.5745884773662552,
+      "p97.5": 0.6348636831275722
+     },
+     "jaccard": {
+      "mean": 0.7818569958847735,
+      "p2.5": 0.7381108539094648,
+      "p97.5": 0.8256815843621399
+     },
+     "descriptor": {
+      "mean": 0.7510288065843622,
+      "p2.5": 0.705761316872428,
+      "p97.5": 0.794753086419753
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.42386831275720166,
+      "same_mean": 0.38271604938271603,
+      "ratio_between_over_same": 1.1075268817204302,
+      "auc_between_vs_same": 0.5205761316872428
+     },
+     "latent": {
+      "between_mean": 2.7508199214935303,
+      "same_mean": 2.287245750427246,
+      "ratio_between_over_same": 1.202677845954895,
+      "auc_between_vs_same": 0.6035220748869583
+     },
+     "codeword": {
+      "between_mean": 1.8167388439178467,
+      "same_mean": 1.6045054197311401,
+      "ratio_between_over_same": 1.1322734355926514,
+      "auc_between_vs_same": 0.5262028146115938
+     },
+     "jaccard": {
+      "between_mean": 0.10842619385083774,
+      "same_mean": 0.08680206841009622,
+      "ratio_between_over_same": 1.249119932702276,
+      "auc_between_vs_same": 0.5879502616471066
+     },
+     "descriptor": {
+      "between_mean": 7.152692963556988,
+      "same_mean": 6.877962035161477,
+      "ratio_between_over_same": 1.039943652929608,
+      "auc_between_vs_same": 0.5784179240969365
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": -0.00720164609053499,
+      "min": -0.12962962962962965,
+      "max": 0.16666666666666663,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": 0.03189300411522633,
+      "min": -0.05555555555555558,
+      "max": 0.15740740740740744,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.14917695473251025,
+      "min": -0.02777777777777779,
+      "max": 0.3148148148148148,
+      "triples": 36
+     }
+    }
+   },
+   "strictly rigid only": {
+    "residues": 28,
+    "score": {
+     "token": {
+      "score": 0.5198412698412698,
+      "range": [
+       0.44642857142857145,
+       0.6071428571428571
+      ],
+      "decided": 0.20634920634920634,
+      "triples": 36,
+      "residues": 28
+     },
+     "latent": {
+      "score": 0.689484126984127,
+      "range": [
+       0.42857142857142855,
+       0.8571428571428571
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 28
+     },
+     "codeword": {
+      "score": 0.5545634920634921,
+      "range": [
+       0.44642857142857145,
+       0.6607142857142857
+      ],
+      "decided": 0.38492063492063494,
+      "triples": 36,
+      "residues": 28
+     },
+     "decoder": {
+      "score": 0.5704365079365079,
+      "range": [
+       0.42857142857142855,
+       0.6785714285714286
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 28
+     },
+     "jaccard": {
+      "score": 0.6502976190476191,
+      "range": [
+       0.4107142857142857,
+       0.8214285714285714
+      ],
+      "decided": 0.8640873015873016,
+      "triples": 36,
+      "residues": 28
+     },
+     "descriptor": {
+      "score": 0.6765873015873015,
+      "range": [
+       0.5,
+       0.8928571428571429
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 28
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5803621031746031,
+      "p2.5": 0.5356894841269842,
+      "p97.5": 0.6270089285714286
+     },
+     "latent": {
+      "mean": 0.7489087301587302,
+      "p2.5": 0.6844742063492063,
+      "p97.5": 0.8145585317460319
+     },
+     "codeword": {
+      "mean": 0.6258482142857142,
+      "p2.5": 0.5684275793650795,
+      "p97.5": 0.689732142857143
+     },
+     "decoder": {
+      "mean": 0.6028621031746032,
+      "p2.5": 0.5565476190476192,
+      "p97.5": 0.6498263888888889
+     },
+     "jaccard": {
+      "mean": 0.7810540674603175,
+      "p2.5": 0.715612599206349,
+      "p97.5": 0.8354414682539683
+     },
+     "descriptor": {
+      "mean": 0.7501041666666666,
+      "p2.5": 0.6894097222222221,
+      "p97.5": 0.8028273809523809
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.38492063492063494,
+      "same_mean": 0.34523809523809523,
+      "ratio_between_over_same": 1.1149425287356323,
+      "auc_between_vs_same": 0.5198412698412699
+     },
+     "latent": {
+      "between_mean": 2.94295072555542,
+      "same_mean": 2.397542715072632,
+      "ratio_between_over_same": 1.227486252784729,
+      "auc_between_vs_same": 0.6114181783824642
+     },
+     "codeword": {
+      "between_mean": 1.7506226301193237,
+      "same_mean": 1.5219942331314087,
+      "ratio_between_over_same": 1.1502163410186768,
+      "auc_between_vs_same": 0.5279195011337868
+     },
+     "jaccard": {
+      "between_mean": 0.1036895434981039,
+      "same_mean": 0.07925127843795374,
+      "ratio_between_over_same": 1.308364300763716,
+      "auc_between_vs_same": 0.5874196900982616
+     },
+     "descriptor": {
+      "between_mean": 7.159784967937167,
+      "same_mean": 6.845101153566723,
+      "ratio_between_over_same": 1.0459721203983192,
+      "auc_between_vs_same": 0.5905612244897959
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": 0.012896825396825398,
+      "min": -0.1428571428571428,
+      "max": 0.25,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": 0.039186507936507936,
+      "min": -0.17857142857142855,
+      "max": 0.30357142857142855,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.16964285714285712,
+      "min": -0.08928571428571436,
+      "max": 0.3214285714285714,
+      "triples": 36
+     }
+    }
+   },
+   "hinge only": {
+    "residues": 28,
+    "score": {
+     "token": {
+      "score": 0.5912698412698413,
+      "range": [
+       0.4642857142857143,
+       0.6964285714285714
+      ],
+      "decided": 0.42857142857142855,
+      "triples": 36,
+      "residues": 28
+     },
+     "latent": {
+      "score": 0.8025793650793651,
+      "range": [
+       0.6071428571428571,
+       0.9642857142857143
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 28
+     },
+     "codeword": {
+      "score": 0.6309523809523809,
+      "range": [
+       0.48214285714285715,
+       0.7321428571428571
+      ],
+      "decided": 0.6111111111111112,
+      "triples": 36,
+      "residues": 28
+     },
+     "decoder": {
+      "score": 0.6259920634920635,
+      "range": [
+       0.42857142857142855,
+       0.75
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 28
+     },
+     "jaccard": {
+      "score": 0.8373015873015872,
+      "range": [
+       0.6607142857142857,
+       0.9642857142857143
+      ],
+      "decided": 0.9603174603174603,
+      "triples": 36,
+      "residues": 28
+     },
+     "descriptor": {
+      "score": 0.7787698412698414,
+      "range": [
+       0.5357142857142857,
+       0.9642857142857143
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 28
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5826934523809524,
+      "p2.5": 0.5347222222222222,
+      "p97.5": 0.6389136904761903
+     },
+     "latent": {
+      "mean": 0.7527281746031746,
+      "p2.5": 0.6934523809523812,
+      "p97.5": 0.8075396825396826
+     },
+     "codeword": {
+      "mean": 0.6295932539682539,
+      "p2.5": 0.569295634920635,
+      "p97.5": 0.6938740079365081
+     },
+     "decoder": {
+      "mean": 0.6048164682539682,
+      "p2.5": 0.555530753968254,
+      "p97.5": 0.6577628968253968
+     },
+     "jaccard": {
+      "mean": 0.7782911706349206,
+      "p2.5": 0.714781746031746,
+      "p97.5": 0.8405009920634922
+     },
+     "descriptor": {
+      "mean": 0.7492013888888889,
+      "p2.5": 0.6963789682539683,
+      "p97.5": 0.8017361111111112
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.6111111111111112,
+      "same_mean": 0.42857142857142855,
+      "ratio_between_over_same": 1.425925925925926,
+      "auc_between_vs_same": 0.5912698412698413
+     },
+     "latent": {
+      "between_mean": 4.6879048347473145,
+      "same_mean": 2.7220876216888428,
+      "ratio_between_over_same": 1.7221726179122925,
+      "auc_between_vs_same": 0.7719198790627362
+     },
+     "codeword": {
+      "between_mean": 3.3553311824798584,
+      "same_mean": 1.787793517112732,
+      "ratio_between_over_same": 1.8768001794815063,
+      "auc_between_vs_same": 0.6469907407407407
+     },
+     "jaccard": {
+      "between_mean": 0.23022609477828562,
+      "same_mean": 0.12756993182679557,
+      "ratio_between_over_same": 1.804705007531622,
+      "auc_between_vs_same": 0.7449215797430083
+     },
+     "descriptor": {
+      "between_mean": 8.168776850851755,
+      "same_mean": 7.57955402135849,
+      "ratio_between_over_same": 1.0777384563567842,
+      "auc_between_vs_same": 0.7084278155706727
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": 0.02380952380952382,
+      "min": -0.1071428571428572,
+      "max": 0.1785714285714286,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": -0.034722222222222224,
+      "min": -0.1964285714285714,
+      "max": 0.0892857142857143,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.21130952380952384,
+      "min": 0.0714285714285714,
+      "max": 0.3928571428571429,
+      "triples": 36
+     }
+    }
+   },
+   "NN-changed only": {
+    "residues": 157,
+    "score": {
+     "token": {
+      "score": 0.6045647558386411,
+      "range": [
+       0.5509554140127388,
+       0.6624203821656051
+      ],
+      "decided": 0.37048832271762205,
+      "triples": 36,
+      "residues": 157
+     },
+     "latent": {
+      "score": 0.7800778485491863,
+      "range": [
+       0.7070063694267515,
+       0.9044585987261147
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 157
+     },
+     "codeword": {
+      "score": 0.6594125973106864,
+      "range": [
+       0.60828025477707,
+       0.7388535031847133
+      ],
+      "decided": 0.7197452229299363,
+      "triples": 36,
+      "residues": 157
+     },
+     "decoder": {
+      "score": 0.6233191790516631,
+      "range": [
+       0.4267515923566879,
+       0.802547770700637
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 157
+     },
+     "jaccard": {
+      "score": 0.8309447983014863,
+      "range": [
+       0.7133757961783439,
+       0.9490445859872612
+      ],
+      "decided": 0.9630219391365888,
+      "triples": 36,
+      "residues": 157
+     },
+     "descriptor": {
+      "score": 0.7763623496107572,
+      "range": [
+       0.6369426751592356,
+       0.8853503184713376
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 157
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5839720452937014,
+      "p2.5": 0.572885704175513,
+      "p97.5": 0.5946567586694975
+     },
+     "latent": {
+      "mean": 0.7516870134465676,
+      "p2.5": 0.7361597664543524,
+      "p97.5": 0.7671709129511678
+     },
+     "codeword": {
+      "mean": 0.6299133050247699,
+      "p2.5": 0.6130352087756546,
+      "p97.5": 0.6429670912951169
+     },
+     "decoder": {
+      "mean": 0.6059023354564755,
+      "p2.5": 0.5950017692852089,
+      "p97.5": 0.6158881811748053
+     },
+     "jaccard": {
+      "mean": 0.7817060332625619,
+      "p2.5": 0.7657466383581034,
+      "p97.5": 0.7970696213729653
+     },
+     "descriptor": {
+      "mean": 0.7498717268223638,
+      "p2.5": 0.7346027954706299,
+      "p97.5": 0.763154635527247
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.7197452229299363,
+      "same_mean": 0.5106157112526539,
+      "ratio_between_over_same": 1.4095634095634095,
+      "auc_between_vs_same": 0.6045647558386412
+     },
+     "latent": {
+      "between_mean": 4.6627888679504395,
+      "same_mean": 3.0147485733032227,
+      "ratio_between_over_same": 1.546659231185913,
+      "auc_between_vs_same": 0.7292047006639891
+     },
+     "codeword": {
+      "between_mean": 3.7929680347442627,
+      "same_mean": 2.38310170173645,
+      "ratio_between_over_same": 1.5916098356246948,
+      "auc_between_vs_same": 0.6369160044055577
+     },
+     "jaccard": {
+      "between_mean": 0.23363870042020657,
+      "same_mean": 0.13367392273254855,
+      "ratio_between_over_same": 1.7478255716910849,
+      "auc_between_vs_same": 0.76057514165551
+     },
+     "descriptor": {
+      "between_mean": 7.8682456519362445,
+      "same_mean": 7.302898802828131,
+      "ratio_between_over_same": 1.0774140330260604,
+      "auc_between_vs_same": 0.6857711904772638
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": 0.003715498938428877,
+      "min": -0.08917197452229297,
+      "max": 0.1146496815286625,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": -0.05086694975230008,
+      "min": -0.1433121019108281,
+      "max": 0.02547770700636942,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.175513092710545,
+      "min": 0.10191082802547768,
+      "max": 0.2738853503184714,
+      "triples": 36
+     }
+    }
+   },
+   "hinge or NN-changed only": {
+    "residues": 160,
+    "score": {
+     "token": {
+      "score": 0.6057291666666667,
+      "range": [
+       0.553125,
+       0.6625
+      ],
+      "decided": 0.3697916666666667,
+      "triples": 36,
+      "residues": 160
+     },
+     "latent": {
+      "score": 0.7807291666666667,
+      "range": [
+       0.7,
+       0.90625
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 160
+     },
+     "codeword": {
+      "score": 0.6595486111111112,
+      "range": [
+       0.609375,
+       0.7375
+      ],
+      "decided": 0.7125,
+      "triples": 36,
+      "residues": 160
+     },
+     "decoder": {
+      "score": 0.6246527777777777,
+      "range": [
+       0.4375,
+       0.79375
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 160
+     },
+     "jaccard": {
+      "score": 0.830642361111111,
+      "range": [
+       0.71875,
+       0.94375
+      ],
+      "decided": 0.9619791666666667,
+      "triples": 36,
+      "residues": 160
+     },
+     "descriptor": {
+      "score": 0.7753472222222224,
+      "range": [
+       0.6375,
+       0.8875
+      ],
+      "decided": 1.0,
+      "triples": 36,
+      "residues": 160
+     }
+    },
+    "random_subsets_of_the_same_size": {
+     "token": {
+      "mean": 0.5848741319444444,
+      "p2.5": 0.5753168402777776,
+      "p97.5": 0.5949739583333333
+     },
+     "latent": {
+      "mean": 0.7527769097222222,
+      "p2.5": 0.7383680555555555,
+      "p97.5": 0.7666883680555555
+     },
+     "codeword": {
+      "mean": 0.6311545138888889,
+      "p2.5": 0.6185503472222222,
+      "p97.5": 0.6456684027777777
+     },
+     "decoder": {
+      "mean": 0.6066987847222223,
+      "p2.5": 0.5963107638888889,
+      "p97.5": 0.6186067708333334
+     },
+     "jaccard": {
+      "mean": 0.7813285590277778,
+      "p2.5": 0.7695203993055556,
+      "p97.5": 0.7956445312500001
+     },
+     "descriptor": {
+      "mean": 0.7510694444444446,
+      "p2.5": 0.7390277777777777,
+      "p97.5": 0.7658029513888888
+     }
+    },
+    "same_vs_between": {
+     "flip": {
+      "between_mean": 0.7125,
+      "same_mean": 0.5010416666666667,
+      "ratio_between_over_same": 1.422037422037422,
+      "auc_between_vs_same": 0.6057291666666667
+     },
+     "latent": {
+      "between_mean": 4.665258407592773,
+      "same_mean": 2.992382287979126,
+      "ratio_between_over_same": 1.5590449571609497,
+      "auc_between_vs_same": 0.7286856192129629
+     },
+     "codeword": {
+      "between_mean": 3.775691032409668,
+      "same_mean": 2.338418483734131,
+      "ratio_between_over_same": 1.614634394645691,
+      "auc_between_vs_same": 0.6383597366898148
+     },
+     "jaccard": {
+      "between_mean": 0.23172554921701197,
+      "same_mean": 0.13243959418981566,
+      "ratio_between_over_same": 1.749669731582666,
+      "auc_between_vs_same": 0.7590223524305556
+     },
+     "descriptor": {
+      "between_mean": 7.854946345090866,
+      "same_mean": 7.288907546798388,
+      "ratio_between_over_same": 1.077657563175034,
+      "auc_between_vs_same": 0.6859686053240741
+     }
+    },
+    "paired_latent_minus": {
+     "descriptor": {
+      "mean": 0.00538194444444445,
+      "min": -0.08125000000000004,
+      "max": 0.11250000000000004,
+      "triples": 36
+     },
+     "jaccard": {
+      "mean": -0.04991319444444445,
+      "min": -0.1468750000000001,
+      "max": 0.025000000000000022,
+      "triples": 36
+     },
+     "token": {
+      "mean": 0.17500000000000004,
+      "min": 0.09375,
+      "max": 0.275,
+      "triples": 36
+     }
+    }
+   }
+  }
+ },
+ "not_shown": [
+  "anything about the transition between the states: the replicas start from one structure per state",
+  "that implicit solvent, 310 K and 0.2 ns resemble Ensembits' training data",
+  "that these masks are the right ones for the MD frames: they come from the crystals"
+ ]
+}

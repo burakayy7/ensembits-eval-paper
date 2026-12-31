@@ -1,0 +1,9 @@
+{
+ "experiment": "09-arxiv-closure",
+ "stage": "atlas",
+ "status": "not done",
+ "ensembles": [],
+ "readme_sha256": "13f2bae7cae6f4f082877fad75f33a4203463b937cb3e42ed4999d3474e65830",
+ "reason": "no ATLAS trajectories were in hand: the host's robots.txt disallows the agent that prepared this step, so nothing was fetched and no chain was chosen (atlas_prep/README.md section 1). No floor was computed; no sentence of the report rests on this part.",
+ "no_frames_because": "nothing was fetched"
+}

@@ -1,0 +1,384 @@
+{
+ "experiment": "08-more-movers",
+ "stage": "separation",
+ "ensembles": [
+  {
+   "run": "run_0128_livbp_open_sample",
+   "label": "livbp_open",
+   "spec_hash": "7f6ba2474735cdb3e770fb9f8128c20122c97d8ce4b21864b9c8da71583da367",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "9764d7de8d77530b"
+  },
+  {
+   "run": "run_0129_livbp_closed_sample",
+   "label": "livbp_closed",
+   "spec_hash": "5aa2c3a02772771af53a96ab5c4d22f2cff84232309fc9d6265ea47de25fab73",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "8046287867e7d273"
+  },
+  {
+   "run": "run_0130_eftu_open_sample",
+   "label": "eftu_open",
+   "spec_hash": "73675219d22db88869f8e8d13f39f5c5d0bc0b85220a07ad6ba6a96198863780",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "bc061473906210af"
+  },
+  {
+   "run": "run_0131_eftu_closed_sample",
+   "label": "eftu_closed",
+   "spec_hash": "87922dc2759e19c636d2aea1d8a0d35557bb43665c48341069b62999e58d93e1",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "e7a1278765bd0e06"
+  },
+  {
+   "run": "run_0132_argk_open_sample",
+   "label": "argk_open",
+   "spec_hash": "49d00ececde609561f2bf3fcf438591eb1e47e6941d9e499bd9055d9d8224560",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "1d5653e5b96a5711"
+  },
+  {
+   "run": "run_0133_argk_closed_sample",
+   "label": "argk_closed",
+   "spec_hash": "6fa92f8b4a8a3539dcba21f85caf32a9c84384aeb7eeb63b43a037fae84609d4",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "edfeb6f852dbea54"
+  },
+  {
+   "run": "run_0134_pgk_open_sample",
+   "label": "pgk_open",
+   "spec_hash": "d3f90c718ae8e8d3c08de611dea309142266c70dbd0c74325d483ed8aee31a25",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "53a73e5a7f823f48"
+  },
+  {
+   "run": "run_0135_pgk_closed_sample",
+   "label": "pgk_closed",
+   "spec_hash": "af7f91620c828c4401723f54916ee4bad8a80f86db5ce4cb0c50f8ee5c97e59d",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "64d5335289195649"
+  }
+ ],
+ "definition": "README, 'Did the two states stay two states?': experiment 05's rule unchanged (multiframe.stay_apart): Ca RMSD without the first and last 5 residues; C1 own side >= 90% of every replica's frames, C2 between >= 1.25 x within and >= 0.5 x the start RMSD (all 10 x 10 frame pairs of each replica pair), C3 platform verdict pass",
+ "thresholds": {
+  "own": 0.9,
+  "gap": 1.25,
+  "start": 0.5,
+  "trim_residues_each_end": 5
+ },
+ "proteins": {
+  "livbp": {
+   "status": "stayed apart",
+   "c1_own_side": true,
+   "c2_gap_kept": true,
+   "c3_platform_pass": true,
+   "between_median_A": 6.213373239140149,
+   "within_median_A": 1.6559610261103686,
+   "between_over_within": 3.752125286266268,
+   "start_rmsd_A": 6.444027871987715,
+   "between_over_start": 0.9642064501536027,
+   "replicas": {
+    "open_r1": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.841061591294615,
+     "median_from_other_start_A": 7.684888608053578,
+     "first_frame_from_own_A": 1.245356587894223,
+     "last_frame_from_own_A": 2.2548730054548254
+    },
+    "open_r2": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.8882804867426564,
+     "median_from_other_start_A": 6.323658907500009,
+     "first_frame_from_own_A": 1.1266028420253638,
+     "last_frame_from_own_A": 2.735846702561175
+    },
+    "open_r3": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.8758317151563864,
+     "median_from_other_start_A": 6.310055874429629,
+     "first_frame_from_own_A": 1.2515335285100364,
+     "last_frame_from_own_A": 2.7151884543536378
+    },
+    "closed_r1": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.5644953012087832,
+     "median_from_other_start_A": 5.743895257562011,
+     "first_frame_from_own_A": 1.2475359148788714,
+     "last_frame_from_own_A": 1.4867211614216667
+    },
+    "closed_r2": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.59078629678236,
+     "median_from_other_start_A": 5.969138825059651,
+     "first_frame_from_own_A": 1.239158527044759,
+     "last_frame_from_own_A": 1.6999051517716153
+    },
+    "closed_r3": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.3330198081919749,
+     "median_from_other_start_A": 6.128982824732889,
+     "first_frame_from_own_A": 1.2209700014714282,
+     "last_frame_from_own_A": 1.433534604102898
+    }
+   },
+   "verdicts": {
+    "open": "pass",
+    "closed": "pass"
+   },
+   "thresholds": {
+    "own": 0.9,
+    "gap": 1.25,
+    "start": 0.5,
+    "trim_residues_each_end": 5
+   }
+  },
+  "eftu": {
+   "status": "stayed apart",
+   "c1_own_side": true,
+   "c2_gap_kept": true,
+   "c3_platform_pass": true,
+   "between_median_A": 11.49231045757266,
+   "within_median_A": 1.9394770676441202,
+   "between_over_within": 5.925468596301761,
+   "start_rmsd_A": 11.260210284330736,
+   "between_over_start": 1.0206124190739942,
+   "replicas": {
+    "open_r1": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 2.092639398760439,
+     "median_from_other_start_A": 10.898405339356207,
+     "first_frame_from_own_A": 1.6923058083957165,
+     "last_frame_from_own_A": 2.6359063661553215
+    },
+    "open_r2": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 2.076388386394284,
+     "median_from_other_start_A": 11.208010477096316,
+     "first_frame_from_own_A": 1.6731024672655352,
+     "last_frame_from_own_A": 1.9683853158984632
+    },
+    "open_r3": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.9657463195767197,
+     "median_from_other_start_A": 12.00870316453177,
+     "first_frame_from_own_A": 1.391449860262303,
+     "last_frame_from_own_A": 2.1415891004214047
+    },
+    "closed_r1": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 2.060536577728822,
+     "median_from_other_start_A": 11.455398747088015,
+     "first_frame_from_own_A": 1.5799444871181751,
+     "last_frame_from_own_A": 2.6404330643897853
+    },
+    "closed_r2": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.5505953784176065,
+     "median_from_other_start_A": 11.623910638158716,
+     "first_frame_from_own_A": 1.5325919176503964,
+     "last_frame_from_own_A": 1.5351265779281096
+    },
+    "closed_r3": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.7243842731490746,
+     "median_from_other_start_A": 11.44630545702563,
+     "first_frame_from_own_A": 1.411173402291688,
+     "last_frame_from_own_A": 1.7229801023788505
+    }
+   },
+   "verdicts": {
+    "open": "pass",
+    "closed": "pass"
+   },
+   "thresholds": {
+    "own": 0.9,
+    "gap": 1.25,
+    "start": 0.5,
+    "trim_residues_each_end": 5
+   }
+  },
+  "argk": {
+   "status": "incomplete \u2014 did not stay apart",
+   "c1_own_side": false,
+   "c2_gap_kept": true,
+   "c3_platform_pass": true,
+   "between_median_A": 2.234961117636967,
+   "within_median_A": 1.5164163594791273,
+   "between_over_within": 1.4738439767325195,
+   "start_rmsd_A": 3.0232126334584883,
+   "between_over_start": 0.7392669284661665,
+   "replicas": {
+    "open_r1": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.4624591018292634,
+     "median_from_other_start_A": 2.823217229074715,
+     "first_frame_from_own_A": 1.5006748764086555,
+     "last_frame_from_own_A": 1.9521681104508966
+    },
+    "open_r2": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.5811903976545274,
+     "median_from_other_start_A": 2.666884548755035,
+     "first_frame_from_own_A": 1.4342344093465842,
+     "last_frame_from_own_A": 2.0065355748419895
+    },
+    "open_r3": {
+     "closer_to_own_start": 0.4,
+     "median_from_own_start_A": 2.0756682597139693,
+     "median_from_other_start_A": 1.927457542222335,
+     "first_frame_from_own_A": 1.4272136796642056,
+     "last_frame_from_own_A": 1.7118775454811024
+    },
+    "closed_r1": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.4133961823028947,
+     "median_from_other_start_A": 2.922204135014442,
+     "first_frame_from_own_A": 1.1888252202270169,
+     "last_frame_from_own_A": 1.4844421163599029
+    },
+    "closed_r2": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.4892585219878693,
+     "median_from_other_start_A": 3.093535802033643,
+     "first_frame_from_own_A": 1.4774553712479142,
+     "last_frame_from_own_A": 1.626609826006767
+    },
+    "closed_r3": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.5548592952771325,
+     "median_from_other_start_A": 2.6208958022902236,
+     "first_frame_from_own_A": 1.5546184333522137,
+     "last_frame_from_own_A": 1.436424198606776
+    }
+   },
+   "verdicts": {
+    "open": "pass",
+    "closed": "pass"
+   },
+   "thresholds": {
+    "own": 0.9,
+    "gap": 1.25,
+    "start": 0.5,
+    "trim_residues_each_end": 5
+   }
+  },
+  "pgk": {
+   "status": "stayed apart",
+   "c1_own_side": true,
+   "c2_gap_kept": true,
+   "c3_platform_pass": true,
+   "between_median_A": 4.4400864653127865,
+   "within_median_A": 1.5617383078676061,
+   "between_over_within": 2.843041271988308,
+   "start_rmsd_A": 3.783486629486668,
+   "between_over_start": 1.1735435856199137,
+   "replicas": {
+    "open_r1": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.8674939232525283,
+     "median_from_other_start_A": 4.4137925307417305,
+     "first_frame_from_own_A": 1.6457281184885941,
+     "last_frame_from_own_A": 2.048306713467814
+    },
+    "open_r2": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.5319606959394272,
+     "median_from_other_start_A": 4.38840990388832,
+     "first_frame_from_own_A": 1.7429617849185985,
+     "last_frame_from_own_A": 1.293578002095967
+    },
+    "open_r3": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.700553819795287,
+     "median_from_other_start_A": 4.221377331239964,
+     "first_frame_from_own_A": 1.2940799673593586,
+     "last_frame_from_own_A": 1.8765655143014086
+    },
+    "closed_r1": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.8169223376981494,
+     "median_from_other_start_A": 4.292939463682229,
+     "first_frame_from_own_A": 1.478362655899232,
+     "last_frame_from_own_A": 1.4342650801680557
+    },
+    "closed_r2": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.5676875640214885,
+     "median_from_other_start_A": 3.5055718200094304,
+     "first_frame_from_own_A": 1.6296008077204855,
+     "last_frame_from_own_A": 2.3022691984912806
+    },
+    "closed_r3": {
+     "closer_to_own_start": 1.0,
+     "median_from_own_start_A": 1.5541153348826913,
+     "median_from_other_start_A": 4.234638111633437,
+     "first_frame_from_own_A": 1.2234547441749781,
+     "last_frame_from_own_A": 1.918005373655295
+    }
+   },
+   "verdicts": {
+    "open": "pass",
+    "closed": "pass"
+   },
+   "thresholds": {
+    "own": 0.9,
+    "gap": 1.25,
+    "start": 0.5,
+    "trim_residues_each_end": 5
+   }
+  }
+ },
+ "not_shown": [
+  "that a state that stayed apart for 0.2 ns would for longer",
+  "anything about the open-closed transition",
+  "that a built loop is right"
+ ]
+}

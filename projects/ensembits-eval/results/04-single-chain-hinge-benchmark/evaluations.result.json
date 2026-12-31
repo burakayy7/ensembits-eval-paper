@@ -1,0 +1,7425 @@
+{
+ "experiment": "04-single-chain-hinge-benchmark",
+ "stage": "report",
+ "ensembles": [],
+ "no_frames_because": "static structures from the PDB, one frame each; not frames of a simulation",
+ "manifest_sha256": "4e428666b42750b724efcef6b5527309bd2c1b83cc1ab32b8b248b9192b05de3",
+ "model": {
+  "repo": "https://github.com/OliverLaboratory/Ensembits.git",
+  "commit": "99ce2047dbee8f752b50439a29ea6095c93be320",
+  "checkpoint": "bioemu_cath_misato_lam10",
+  "best_pt_sha256": "f2023eb670c8d230"
+ },
+ "floors": {
+  "control / X-ray": {
+   "flip": {
+    "n": 35,
+    "median": 0.2565789473684211,
+    "q1": 0.1761831768538034,
+    "q3": 0.33257799358913326,
+    "min": 0.0392156862745098,
+    "max": 0.50920245398773
+   },
+   "latent": {
+    "n": 35,
+    "median": 1.6703941230032895,
+    "q1": 1.285755484656889,
+    "q3": 2.0015688650972367,
+    "min": 0.6712543423654456,
+    "max": 3.017595552502234
+   },
+   "codeword": {
+    "n": 35,
+    "median": 1.2198365973037424,
+    "q1": 0.7527271617750353,
+    "q3": 1.4515596874573262,
+    "min": 0.1537223825267717,
+    "max": 2.6875257444527985
+   },
+   "jaccard": {
+    "n": 35,
+    "median": 0.03973847156591169,
+    "q1": 0.031445780926749795,
+    "q3": 0.050755903367612404,
+    "min": 0.012834224598930483,
+    "max": 0.08606941240350192
+   },
+   "descriptor": {
+    "n": 35,
+    "median": 4.924487927337972,
+    "q1": 4.063424374533553,
+    "q3": 5.551976442461621,
+    "min": 2.065035805015853,
+    "max": 6.553517729493694
+   },
+   "rmsd": {
+    "n": 35,
+    "median": 0.45199272493133535,
+    "q1": 0.3340925022377201,
+    "q3": 0.7385948204029241,
+    "min": 0.08667167409534758,
+    "max": 2.363955646207246
+   }
+  },
+  "control / cryo-EM": {
+   "flip": {
+    "n": 12,
+    "median": 0.482453130231001,
+    "q1": 0.40975187372246197,
+    "q3": 0.570252779561353,
+    "min": 0.3596425912137007,
+    "max": 0.720754716981132
+   },
+   "latent": {
+    "n": 12,
+    "median": 2.495257374095903,
+    "q1": 2.052676516550236,
+    "q3": 2.977659981022863,
+    "min": 1.727767213438915,
+    "max": 4.075198403506909
+   },
+   "codeword": {
+    "n": 12,
+    "median": 2.139049142753256,
+    "q1": 1.7195183539523229,
+    "q3": 2.5828368889466886,
+    "min": 1.4406273893962633,
+    "max": 3.6614815541033474
+   },
+   "jaccard": {
+    "n": 12,
+    "median": 0.07303508941386598,
+    "q1": 0.06333283065057185,
+    "q3": 0.08984588433950987,
+    "min": 0.05120547115093279,
+    "max": 0.1420608311725987
+   },
+   "descriptor": {
+    "n": 12,
+    "median": 6.050767085900987,
+    "q1": 5.590654654733958,
+    "q3": 6.569608757844341,
+    "min": 4.713138797820009,
+    "max": 7.702911277986923
+   },
+   "rmsd": {
+    "n": 12,
+    "median": 0.8165219388927212,
+    "q1": 0.5087048281223716,
+    "q3": 1.3267325635392342,
+    "min": 0.3171019550628575,
+    "max": 2.3349836332121505
+   }
+  },
+  "control / X-ray + cryo-EM": {
+   "flip": {
+    "n": 47,
+    "median": 0.3225806451612903,
+    "q1": 0.22217987804878048,
+    "q3": 0.421767355590885,
+    "min": 0.0392156862745098,
+    "max": 0.720754716981132
+   },
+   "latent": {
+    "n": 47,
+    "median": 1.8129843206159653,
+    "q1": 1.4367772544491082,
+    "q3": 2.3995646204248238,
+    "min": 0.6712543423654456,
+    "max": 4.075198403506909
+   },
+   "codeword": {
+    "n": 47,
+    "median": 1.4350974524462665,
+    "q1": 0.9230588456898872,
+    "q3": 1.7460918286651335,
+    "min": 0.1537223825267717,
+    "max": 3.6614815541033474
+   },
+   "jaccard": {
+    "n": 47,
+    "median": 0.04599397811559081,
+    "q1": 0.03380581618029933,
+    "q3": 0.06311707739728528,
+    "min": 0.012834224598930483,
+    "max": 0.1420608311725987
+   },
+   "descriptor": {
+    "n": 47,
+    "median": 5.240279994832659,
+    "q1": 4.519738779698799,
+    "q3": 5.966071808929108,
+    "min": 2.065035805015853,
+    "max": 7.702911277986923
+   },
+   "rmsd": {
+    "n": 47,
+    "median": 0.5351213192356145,
+    "q1": 0.3792434855872562,
+    "q3": 0.8474292454366881,
+    "min": 0.08667167409534758,
+    "max": 2.363955646207246
+   }
+  },
+  "control / X-ray, only proteins that have both a mover and a control": {
+   "flip": {
+    "n": 17,
+    "median": 0.3256150506512301,
+    "q1": 0.2548262548262548,
+    "q3": 0.3720316622691293,
+    "min": 0.17647058823529413,
+    "max": 0.50920245398773
+   },
+   "latent": {
+    "n": 17,
+    "median": 1.9571134278150362,
+    "q1": 1.5877300125399703,
+    "q3": 2.370406416852502,
+    "min": 1.3305588350631297,
+    "max": 3.017595552502234
+   },
+   "codeword": {
+    "n": 17,
+    "median": 1.4094321276539954,
+    "q1": 1.1156056763436557,
+    "q3": 1.6221323529145333,
+    "min": 0.7374148809609293,
+    "max": 2.6875257444527985
+   },
+   "jaccard": {
+    "n": 17,
+    "median": 0.05032828374958282,
+    "q1": 0.0420720130382916,
+    "q3": 0.057232854260718044,
+    "min": 0.025986676721970844,
+    "max": 0.08606941240350192
+   },
+   "descriptor": {
+    "n": 17,
+    "median": 5.511686318637779,
+    "q1": 4.762596443246462,
+    "q3": 6.0978705694316435,
+    "min": 3.816861152720566,
+    "max": 6.553517729493694
+   },
+   "rmsd": {
+    "n": 17,
+    "median": 0.7288325252890131,
+    "q1": 0.4752733255459612,
+    "q3": 0.9963373249962134,
+    "min": 0.27565769496071985,
+    "max": 2.363955646207246
+   }
+  },
+  "control / X-ray, controls from different papers only": {
+   "flip": {
+    "n": 33,
+    "median": 0.2621359223300971,
+    "q1": 0.1758957654723127,
+    "q3": 0.33676092544987146,
+    "min": 0.0392156862745098,
+    "max": 0.50920245398773
+   },
+   "latent": {
+    "n": 33,
+    "median": 1.74206281813883,
+    "q1": 1.2409521342506484,
+    "q3": 2.046024302379437,
+    "min": 0.6712543423654456,
+    "max": 3.017595552502234
+   },
+   "codeword": {
+    "n": 33,
+    "median": 1.2282850070349498,
+    "q1": 0.7522084479709323,
+    "q3": 1.4596405317706447,
+    "min": 0.1537223825267717,
+    "max": 2.6875257444527985
+   },
+   "jaccard": {
+    "n": 33,
+    "median": 0.039850244304841693,
+    "q1": 0.030647553138902623,
+    "q3": 0.05118352298564198,
+    "min": 0.012834224598930483,
+    "max": 0.08606941240350192
+   },
+   "descriptor": {
+    "n": 33,
+    "median": 5.024803963006663,
+    "q1": 3.972538000326368,
+    "q3": 5.592266566285463,
+    "min": 2.065035805015853,
+    "max": 6.553517729493694
+   },
+   "rmsd": {
+    "n": 33,
+    "median": 0.4752733255459612,
+    "q1": 0.31963034735503143,
+    "q3": 0.7483571155168351,
+    "min": 0.08667167409534758,
+    "max": 2.363955646207246
+   }
+  },
+  "control / cryo-EM, controls from different papers only": {
+   "flip": {
+    "n": 5,
+    "median": 0.6535433070866141,
+    "q1": 0.542489270386266,
+    "q3": 0.6564705882352941,
+    "min": 0.4818965517241379,
+    "max": 0.720754716981132
+   },
+   "latent": {
+    "n": 5,
+    "median": 3.356699168962591,
+    "q1": 2.8513135850429534,
+    "q3": 3.513116948873665,
+    "min": 2.5533389227015193,
+    "max": 4.075198403506909
+   },
+   "codeword": {
+    "n": 5,
+    "median": 3.036353359222412,
+    "q1": 2.431664732188114,
+    "q3": 3.122551202774048,
+    "min": 2.2401612404091606,
+    "max": 3.6614815541033474
+   },
+   "jaccard": {
+    "n": 5,
+    "median": 0.08912190510879275,
+    "q1": 0.07833291889152319,
+    "q3": 0.09837671219890085,
+    "min": 0.07222674671804596,
+    "max": 0.1420608311725987
+   },
+   "descriptor": {
+    "n": 5,
+    "median": 6.871210672875843,
+    "q1": 6.428265890864765,
+    "q3": 7.0437224167851324,
+    "min": 5.746303396466478,
+    "max": 7.702911277986923
+   },
+   "rmsd": {
+    "n": 5,
+    "median": 1.1401763017735176,
+    "q1": 0.8240852542580501,
+    "q3": 1.3250224229391565,
+    "min": 0.8089586235273923,
+    "max": 1.3318629853394672
+   }
+  },
+  "mover / X-ray": {
+   "flip": {
+    "n": 32,
+    "median": 0.4103100904728939,
+    "q1": 0.36566291300980897,
+    "q3": 0.49468518798127736,
+    "min": 0.22957198443579765,
+    "max": 0.7623456790123457
+   },
+   "latent": {
+    "n": 32,
+    "median": 2.6182394701264577,
+    "q1": 2.2893387140029473,
+    "q3": 3.255379865864416,
+    "min": 1.800287099402459,
+    "max": 4.738044179067379
+   },
+   "codeword": {
+    "n": 32,
+    "median": 2.0234398853403226,
+    "q1": 1.70613305425511,
+    "q3": 2.4891647754875255,
+    "min": 0.9969046384907883,
+    "max": 4.066142825432766
+   },
+   "jaccard": {
+    "n": 32,
+    "median": 0.09204878296363819,
+    "q1": 0.08160566847461147,
+    "q3": 0.1277542249694588,
+    "min": 0.06110686552446691,
+    "max": 0.23977727449034686
+   },
+   "descriptor": {
+    "n": 32,
+    "median": 6.67255009823748,
+    "q1": 6.002184428842167,
+    "q3": 6.897974589130623,
+    "min": 5.172330596603331,
+    "max": 8.722411865069542
+   },
+   "rmsd": {
+    "n": 32,
+    "median": 4.125526483597577,
+    "q1": 2.725375763176662,
+    "q3": 6.617344409499268,
+    "min": 1.5856989646862407,
+    "max": 22.863342156942373
+   }
+  },
+  "mover / cryo-EM": {
+   "flip": {
+    "n": 13,
+    "median": 0.6695515342250197,
+    "q1": 0.6304347826086957,
+    "q3": 0.7195121951219512,
+    "min": 0.5558659217877095,
+    "max": 0.8691275167785235
+   },
+   "latent": {
+    "n": 13,
+    "median": 4.114073764620803,
+    "q1": 3.811894050127925,
+    "q3": 4.326967785462089,
+    "min": 3.222783301029098,
+    "max": 5.191300964595487
+   },
+   "codeword": {
+    "n": 13,
+    "median": 3.600546547747034,
+    "q1": 3.253140529513359,
+    "q3": 3.7862541489484833,
+    "min": 2.67568483710067,
+    "max": 4.8324964950548726
+   },
+   "jaccard": {
+    "n": 13,
+    "median": 0.17107746351757136,
+    "q1": 0.15368126098706306,
+    "q3": 0.18856416508583224,
+    "min": 0.10382833648422285,
+    "max": 0.25046337985436623
+   },
+   "descriptor": {
+    "n": 13,
+    "median": 7.480036849911149,
+    "q1": 6.970933508000723,
+    "q3": 7.834762148027835,
+    "min": 6.326859047447425,
+    "max": 8.233718014403477
+   },
+   "rmsd": {
+    "n": 13,
+    "median": 5.252507661403209,
+    "q1": 4.141193517618984,
+    "q3": 6.8580285685387326,
+    "min": 1.6564239116713062,
+    "max": 11.244034526668237
+   }
+  },
+  "mover / X-ray + cryo-EM": {
+   "flip": {
+    "n": 45,
+    "median": 0.48823529411764705,
+    "q1": 0.38902147971360385,
+    "q3": 0.6304347826086957,
+    "min": 0.22957198443579765,
+    "max": 0.8691275167785235
+   },
+   "latent": {
+    "n": 45,
+    "median": 2.909792839939701,
+    "q1": 2.4296210350810874,
+    "q3": 4.114073764620803,
+    "min": 1.800287099402459,
+    "max": 5.191300964595487
+   },
+   "codeword": {
+    "n": 45,
+    "median": 2.392492113499668,
+    "q1": 1.769390224946612,
+    "q3": 3.415986175669564,
+    "min": 0.9969046384907883,
+    "max": 4.8324964950548726
+   },
+   "jaccard": {
+    "n": 45,
+    "median": 0.1066358348024205,
+    "q1": 0.08850125619228512,
+    "q3": 0.17107746351757136,
+    "min": 0.06110686552446691,
+    "max": 0.25046337985436623
+   },
+   "descriptor": {
+    "n": 45,
+    "median": 6.852107670258832,
+    "q1": 6.228016409854047,
+    "q3": 7.496267373453061,
+    "min": 5.172330596603331,
+    "max": 8.722411865069542
+   },
+   "rmsd": {
+    "n": 45,
+    "median": 4.280325904111729,
+    "q1": 3.038137397660299,
+    "q3": 6.8580285685387326,
+    "min": 1.5856989646862407,
+    "max": 22.863342156942373
+   }
+  },
+  "mover / X-ray, only proteins that have both a mover and a control": {
+   "flip": {
+    "n": 17,
+    "median": 0.38902147971360385,
+    "q1": 0.341645885286783,
+    "q3": 0.5478260869565217,
+    "min": 0.22957198443579765,
+    "max": 0.696319018404908
+   },
+   "latent": {
+    "n": 17,
+    "median": 2.46718121190202,
+    "q1": 2.293385973622819,
+    "q3": 3.1252967129582943,
+    "min": 1.800287099402459,
+    "max": 4.285013458297296
+   },
+   "codeword": {
+    "n": 17,
+    "median": 1.7938458081092228,
+    "q1": 1.6492555750547535,
+    "q3": 2.6502791004595547,
+    "min": 0.9969046384907883,
+    "max": 3.8656054033092193
+   },
+   "jaccard": {
+    "n": 17,
+    "median": 0.08863391871431002,
+    "q1": 0.08172918165558961,
+    "q3": 0.11011213553597982,
+    "min": 0.06110686552446691,
+    "max": 0.19256968272013722
+   },
+   "descriptor": {
+    "n": 17,
+    "median": 6.296430815808504,
+    "q1": 5.999823872217409,
+    "q3": 6.899542866841607,
+    "min": 5.172330596603331,
+    "max": 7.880705971027089
+   },
+   "rmsd": {
+    "n": 17,
+    "median": 3.7286935496449316,
+    "q1": 2.49849433851112,
+    "q3": 4.698819889956496,
+    "min": 1.7612894178403755,
+    "max": 14.117620107311314
+   }
+  },
+  "mover / X-ray, controls from different papers only": {
+   "flip": {
+    "n": 32,
+    "median": 0.4103100904728939,
+    "q1": 0.36566291300980897,
+    "q3": 0.49468518798127736,
+    "min": 0.22957198443579765,
+    "max": 0.7623456790123457
+   },
+   "latent": {
+    "n": 32,
+    "median": 2.6182394701264577,
+    "q1": 2.2893387140029473,
+    "q3": 3.255379865864416,
+    "min": 1.800287099402459,
+    "max": 4.738044179067379
+   },
+   "codeword": {
+    "n": 32,
+    "median": 2.0234398853403226,
+    "q1": 1.70613305425511,
+    "q3": 2.4891647754875255,
+    "min": 0.9969046384907883,
+    "max": 4.066142825432766
+   },
+   "jaccard": {
+    "n": 32,
+    "median": 0.09204878296363819,
+    "q1": 0.08160566847461147,
+    "q3": 0.1277542249694588,
+    "min": 0.06110686552446691,
+    "max": 0.23977727449034686
+   },
+   "descriptor": {
+    "n": 32,
+    "median": 6.67255009823748,
+    "q1": 6.002184428842167,
+    "q3": 6.897974589130623,
+    "min": 5.172330596603331,
+    "max": 8.722411865069542
+   },
+   "rmsd": {
+    "n": 32,
+    "median": 4.125526483597577,
+    "q1": 2.725375763176662,
+    "q3": 6.617344409499268,
+    "min": 1.5856989646862407,
+    "max": 22.863342156942373
+   }
+  },
+  "mover / cryo-EM, controls from different papers only": {
+   "flip": {
+    "n": 13,
+    "median": 0.6695515342250197,
+    "q1": 0.6304347826086957,
+    "q3": 0.7195121951219512,
+    "min": 0.5558659217877095,
+    "max": 0.8691275167785235
+   },
+   "latent": {
+    "n": 13,
+    "median": 4.114073764620803,
+    "q1": 3.811894050127925,
+    "q3": 4.326967785462089,
+    "min": 3.222783301029098,
+    "max": 5.191300964595487
+   },
+   "codeword": {
+    "n": 13,
+    "median": 3.600546547747034,
+    "q1": 3.253140529513359,
+    "q3": 3.7862541489484833,
+    "min": 2.67568483710067,
+    "max": 4.8324964950548726
+   },
+   "jaccard": {
+    "n": 13,
+    "median": 0.17107746351757136,
+    "q1": 0.15368126098706306,
+    "q3": 0.18856416508583224,
+    "min": 0.10382833648422285,
+    "max": 0.25046337985436623
+   },
+   "descriptor": {
+    "n": 13,
+    "median": 7.480036849911149,
+    "q1": 6.970933508000723,
+    "q3": 7.834762148027835,
+    "min": 6.326859047447425,
+    "max": 8.233718014403477
+   },
+   "rmsd": {
+    "n": 13,
+    "median": 5.252507661403209,
+    "q1": 4.141193517618984,
+    "q3": 6.8580285685387326,
+    "min": 1.6564239116713062,
+    "max": 11.244034526668237
+   }
+  }
+ },
+ "separation": {
+  "auc": [
+   {
+    "group": "X-ray",
+    "statistic": "mean",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.8642857142857143,
+    "interval": [
+     0.7660714285714286,
+     0.9410937500000001
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "mean",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9151785714285714,
+    "interval": [
+     0.8410491071428572,
+     0.9723214285714286
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "mean",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9008928571428572,
+    "interval": [
+     0.8160491071428572,
+     0.9660714285714286
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "mean",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9821428571428571,
+    "interval": [
+     0.9517857142857142,
+     1.0
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "mean",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9125,
+    "interval": [
+     0.8392857142857143,
+     0.9669642857142857
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "mean",
+    "measure": "rmsd",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.99375,
+    "interval": [
+     0.9785714285714285,
+     1.0
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "median",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.6107142857142858,
+    "interval": [
+     0.5339285714285714,
+     0.6888392857142858
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "median",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.8973214285714286,
+    "interval": [
+     0.8151785714285714,
+     0.9589285714285715
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "median",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.6142857142857143,
+    "interval": [
+     0.5375,
+     0.6946428571428571
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "median",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.8008928571428572,
+    "interval": [
+     0.7071428571428572,
+     0.8919642857142858
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "median",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9053571428571429,
+    "interval": [
+     0.8294642857142858,
+     0.9625
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "p90",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.5285714285714286,
+    "interval": [
+     0.5,
+     0.5714285714285714
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "p90",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9383928571428571,
+    "interval": [
+     0.8741071428571429,
+     0.9848214285714286
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "p90",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9294642857142857,
+    "interval": [
+     0.8589285714285714,
+     0.9830357142857142
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "p90",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9491071428571428,
+    "interval": [
+     0.8959821428571428,
+     0.9910714285714286
+    ]
+   },
+   {
+    "group": "X-ray",
+    "statistic": "p90",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9571428571428572,
+    "interval": [
+     0.9053571428571429,
+     0.9928571428571429
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "mean",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.8653846153846154,
+    "interval": [
+     0.6794871794871795,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "mean",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9358974358974359,
+    "interval": [
+     0.8205128205128205,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "mean",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9166666666666666,
+    "interval": [
+     0.782051282051282,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "mean",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9807692307692307,
+    "interval": [
+     0.9230769230769231,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "mean",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.8910256410256411,
+    "interval": [
+     0.7371794871794872,
+     0.9935897435897436
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "mean",
+    "measure": "rmsd",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9871794871794872,
+    "interval": [
+     0.9423076923076923,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "median",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.7916666666666666,
+    "interval": [
+     0.6666666666666666,
+     0.9166666666666666
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "median",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9230769230769231,
+    "interval": [
+     0.7884615384615384,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "median",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9166666666666666,
+    "interval": [
+     0.7756410256410257,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "median",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.7307692307692307,
+    "interval": [
+     0.5833333333333334,
+     0.8589743589743589
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "median",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9166666666666666,
+    "interval": [
+     0.7692307692307693,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "p90",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.5,
+    "interval": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "p90",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9423076923076923,
+    "interval": [
+     0.8397435897435898,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "p90",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9423076923076923,
+    "interval": [
+     0.8333333333333334,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "p90",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9807692307692307,
+    "interval": [
+     0.9326923076923077,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM",
+    "statistic": "p90",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9294871794871795,
+    "interval": [
+     0.8076923076923077,
+     1.0
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "mean",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.8009456264775414,
+    "interval": [
+     0.7087470449172577,
+     0.8851063829787233
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "mean",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.8761229314420804,
+    "interval": [
+     0.8033096926713948,
+     0.9380614657210402
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "mean",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.8444444444444444,
+    "interval": [
+     0.7626477541371158,
+     0.9186761229314421
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "mean",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.9446808510638298,
+    "interval": [
+     0.8988179669030733,
+     0.9810874704491725
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "mean",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.8808510638297873,
+    "interval": [
+     0.8085106382978723,
+     0.9427895981087471
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "mean",
+    "measure": "rmsd",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.9905437352245863,
+    "interval": [
+     0.9754137115839243,
+     0.9995271867612293
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "median",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.6695035460992907,
+    "interval": [
+     0.5815602836879432,
+     0.7574468085106383
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "median",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.8491725768321513,
+    "interval": [
+     0.7683096926713948,
+     0.9177304964539007
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "median",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.6874704491725768,
+    "interval": [
+     0.5990543735224586,
+     0.7735224586288416
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "median",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.7848699763593381,
+    "interval": [
+     0.7030732860520095,
+     0.8621749408983451
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "median",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.8780141843971632,
+    "interval": [
+     0.8047281323877069,
+     0.9394917257683216
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "p90",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.5212765957446809,
+    "interval": [
+     0.5,
+     0.5531914893617021
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "p90",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.8964539007092198,
+    "interval": [
+     0.8302600472813239,
+     0.9517730496453901
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "p90",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.8860520094562647,
+    "interval": [
+     0.8156028368794326,
+     0.9465839243498819
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "p90",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.933806146572104,
+    "interval": [
+     0.8860520094562647,
+     0.9742375886524823
+    ]
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "statistic": "p90",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.9451536643026005,
+    "interval": [
+     0.8983451536643026,
+     0.9810874704491725
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "mean",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.7474048442906575,
+    "interval": [
+     0.5743944636678201,
+     0.8927335640138409
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "mean",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.8166089965397924,
+    "interval": [
+     0.6678200692041523,
+     0.9446366782006921
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "mean",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.7785467128027682,
+    "interval": [
+     0.6124567474048442,
+     0.9204152249134948
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "mean",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.9653979238754326,
+    "interval": [
+     0.903114186851211,
+     1.0
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "mean",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.8027681660899654,
+    "interval": [
+     0.6470588235294118,
+     0.9273356401384083
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "mean",
+    "measure": "rmsd",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.9896193771626297,
+    "interval": [
+     0.9584775086505191,
+     1.0
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "median",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.6176470588235294,
+    "interval": [
+     0.5,
+     0.7352941176470589
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "median",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.7958477508650519,
+    "interval": [
+     0.6332179930795848,
+     0.9273356401384083
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "median",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.6262975778546713,
+    "interval": [
+     0.5069204152249135,
+     0.7508650519031141
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "median",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.7352941176470589,
+    "interval": [
+     0.5882352941176471,
+     0.8823529411764706
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "median",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.7923875432525952,
+    "interval": [
+     0.629757785467128,
+     0.9204152249134948
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "p90",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.5,
+    "interval": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "p90",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.8823529411764706,
+    "interval": [
+     0.7612456747404844,
+     0.9757785467128027
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "p90",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.8512110726643599,
+    "interval": [
+     0.7093425605536332,
+     0.9688581314878892
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "p90",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.9290657439446367,
+    "interval": [
+     0.8407871972318339,
+     1.0
+    ]
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "statistic": "p90",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.9100346020761245,
+    "interval": [
+     0.8096885813148789,
+     0.9826989619377162
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "mean",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.8579545454545454,
+    "interval": [
+     0.7623106060606061,
+     0.9393939393939394
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "mean",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.9100378787878788,
+    "interval": [
+     0.834280303030303,
+     0.9706439393939394
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "mean",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.896780303030303,
+    "interval": [
+     0.8134469696969697,
+     0.9640151515151515
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "mean",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.9810606060606061,
+    "interval": [
+     0.9488636363636364,
+     1.0
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "mean",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.9071969696969697,
+    "interval": [
+     0.8323626893939394,
+     0.9640151515151515
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "mean",
+    "measure": "rmsd",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.9933712121212122,
+    "interval": [
+     0.9772727272727273,
+     1.0
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "median",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.6098484848484849,
+    "interval": [
+     0.5317234848484849,
+     0.6884469696969697
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "median",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.8910984848484849,
+    "interval": [
+     0.8087121212121212,
+     0.9564393939393939
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "median",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.6136363636363636,
+    "interval": [
+     0.5331439393939394,
+     0.7017045454545454
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "median",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.7982954545454546,
+    "interval": [
+     0.7045454545454546,
+     0.890625
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "median",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.8996212121212122,
+    "interval": [
+     0.8209990530303031,
+     0.9602272727272727
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "p90",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.5303030303030303,
+    "interval": [
+     0.5,
+     0.5757575757575758
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "p90",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.9346590909090909,
+    "interval": [
+     0.8683712121212122,
+     0.9848484848484849
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "p90",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.9270833333333334,
+    "interval": [
+     0.8541666666666666,
+     0.9810606060606061
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "p90",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.9479166666666666,
+    "interval": [
+     0.8901515151515151,
+     0.990530303030303
+    ]
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "statistic": "p90",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.9545454545454546,
+    "interval": [
+     0.9014914772727273,
+     0.990530303030303
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "mean",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.676923076923077,
+    "interval": [
+     0.35384615384615387,
+     0.9384615384615385
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "mean",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.8461538461538461,
+    "interval": [
+     0.6,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "mean",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.8,
+    "interval": [
+     0.5384615384615384,
+     0.9846153846153847
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "mean",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.9538461538461539,
+    "interval": [
+     0.8153846153846154,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "mean",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.7538461538461538,
+    "interval": [
+     0.47692307692307695,
+     0.9692307692307692
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "mean",
+    "measure": "rmsd",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "median",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.6,
+    "interval": [
+     0.5,
+     0.8
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "median",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.8153846153846154,
+    "interval": [
+     0.5384615384615384,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "median",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.8,
+    "interval": [
+     0.5230769230769231,
+     0.9846153846153847
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "median",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.6307692307692307,
+    "interval": [
+     0.5,
+     0.8153846153846154
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "median",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.8153846153846154,
+    "interval": [
+     0.5230769230769231,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "p90",
+    "measure": "flip",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.5,
+    "interval": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "p90",
+    "measure": "latent",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.8615384615384616,
+    "interval": [
+     0.6307692307692307,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "p90",
+    "measure": "codeword",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.8615384615384616,
+    "interval": [
+     0.6307692307692307,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "p90",
+    "measure": "jaccard",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.9615384615384616,
+    "interval": [
+     0.8846153846153846,
+     1.0
+    ]
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "statistic": "p90",
+    "measure": "descriptor",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.8615384615384616,
+    "interval": [
+     0.6615384615384615,
+     1.0
+    ]
+   }
+  ],
+  "verdicts": [
+   {
+    "group": "X-ray",
+    "versus": "flip",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9151785714285714,
+    "auc_other": 0.8642857142857143,
+    "difference": 0.05089285714285707,
+    "interval": [
+     0.8410491071428572,
+     0.9723214285714286
+    ],
+    "interval_other": [
+     0.7660714285714286,
+     0.9410937500000001
+    ],
+    "difference_interval": [
+     0.004464285714285698,
+     0.10446428571428579
+    ],
+    "verdict": "adds"
+   },
+   {
+    "group": "X-ray",
+    "versus": "codeword",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9151785714285714,
+    "auc_other": 0.9008928571428572,
+    "difference": 0.014285714285714235,
+    "interval": [
+     0.8410491071428572,
+     0.9723214285714286
+    ],
+    "interval_other": [
+     0.8160491071428572,
+     0.9660714285714286
+    ],
+    "difference_interval": [
+     -0.024107142857142883,
+     0.05535714285714288
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "X-ray",
+    "versus": "jaccard",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9151785714285714,
+    "auc_other": 0.9821428571428571,
+    "difference": -0.0669642857142857,
+    "interval": [
+     0.8410491071428572,
+     0.9723214285714286
+    ],
+    "interval_other": [
+     0.9517857142857142,
+     1.0
+    ],
+    "difference_interval": [
+     -0.12232142857142858,
+     -0.023214285714285743
+    ],
+    "verdict": "loses"
+   },
+   {
+    "group": "X-ray",
+    "versus": "descriptor",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 32,
+    "controls": 35,
+    "auc": 0.9151785714285714,
+    "auc_other": 0.9125,
+    "difference": 0.002678571428571419,
+    "interval": [
+     0.8410491071428572,
+     0.9723214285714286
+    ],
+    "interval_other": [
+     0.8392857142857143,
+     0.9669642857142857
+    ],
+    "difference_interval": [
+     -0.0267857142857143,
+     0.03214285714285714
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "cryo-EM",
+    "versus": "flip",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9358974358974359,
+    "auc_other": 0.8653846153846154,
+    "difference": 0.07051282051282048,
+    "interval": [
+     0.8205128205128205,
+     1.0
+    ],
+    "interval_other": [
+     0.6794871794871795,
+     1.0
+    ],
+    "difference_interval": [
+     0.0,
+     0.1858974358974359
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "cryo-EM",
+    "versus": "codeword",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9358974358974359,
+    "auc_other": 0.9166666666666666,
+    "difference": 0.019230769230769273,
+    "interval": [
+     0.8205128205128205,
+     1.0
+    ],
+    "interval_other": [
+     0.782051282051282,
+     1.0
+    ],
+    "difference_interval": [
+     0.0,
+     0.07051282051282048
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "cryo-EM",
+    "versus": "jaccard",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9358974358974359,
+    "auc_other": 0.9807692307692307,
+    "difference": -0.04487179487179482,
+    "interval": [
+     0.8205128205128205,
+     1.0
+    ],
+    "interval_other": [
+     0.9230769230769231,
+     1.0
+    ],
+    "difference_interval": [
+     -0.1217948717948718,
+     0.0
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "cryo-EM",
+    "versus": "descriptor",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 13,
+    "controls": 12,
+    "auc": 0.9358974358974359,
+    "auc_other": 0.8910256410256411,
+    "difference": 0.04487179487179482,
+    "interval": [
+     0.8205128205128205,
+     1.0
+    ],
+    "interval_other": [
+     0.7371794871794872,
+     0.9935897435897436
+    ],
+    "difference_interval": [
+     -0.012820512820512886,
+     0.1346153846153847
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "versus": "flip",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.8761229314420804,
+    "auc_other": 0.8009456264775414,
+    "difference": 0.075177304964539,
+    "interval": [
+     0.8033096926713948,
+     0.9380614657210402
+    ],
+    "interval_other": [
+     0.7087470449172577,
+     0.8851063829787233
+    ],
+    "difference_interval": [
+     0.037352245862884104,
+     0.11725768321513008
+    ],
+    "verdict": "adds"
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "versus": "codeword",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.8761229314420804,
+    "auc_other": 0.8444444444444444,
+    "difference": 0.03167848699763598,
+    "interval": [
+     0.8033096926713948,
+     0.9380614657210402
+    ],
+    "interval_other": [
+     0.7626477541371158,
+     0.9186761229314421
+    ],
+    "difference_interval": [
+     0.004728132387706863,
+     0.06241134751773059
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "versus": "jaccard",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.8761229314420804,
+    "auc_other": 0.9446808510638298,
+    "difference": -0.0685579196217494,
+    "interval": [
+     0.8033096926713948,
+     0.9380614657210402
+    ],
+    "interval_other": [
+     0.8988179669030733,
+     0.9810874704491725
+    ],
+    "difference_interval": [
+     -0.11016548463356979,
+     -0.03498817966903067
+    ],
+    "verdict": "loses"
+   },
+   {
+    "group": "X-ray + cryo-EM",
+    "versus": "descriptor",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 45,
+    "controls": 47,
+    "auc": 0.8761229314420804,
+    "auc_other": 0.8808510638297873,
+    "difference": -0.004728132387706863,
+    "interval": [
+     0.8033096926713948,
+     0.9380614657210402
+    ],
+    "interval_other": [
+     0.8085106382978723,
+     0.9427895981087471
+    ],
+    "difference_interval": [
+     -0.03546099290780147,
+     0.022222222222222254
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "versus": "flip",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.8166089965397924,
+    "auc_other": 0.7474048442906575,
+    "difference": 0.0692041522491349,
+    "interval": [
+     0.6678200692041523,
+     0.9446366782006921
+    ],
+    "interval_other": [
+     0.5743944636678201,
+     0.8927335640138409
+    ],
+    "difference_interval": [
+     -0.02768166089965396,
+     0.18685121107266434
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "versus": "codeword",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.8166089965397924,
+    "auc_other": 0.7785467128027682,
+    "difference": 0.03806228373702414,
+    "interval": [
+     0.6678200692041523,
+     0.9446366782006921
+    ],
+    "interval_other": [
+     0.6124567474048442,
+     0.9204152249134948
+    ],
+    "difference_interval": [
+     -0.04498269896193774,
+     0.1384083044982699
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "versus": "jaccard",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.8166089965397924,
+    "auc_other": 0.9653979238754326,
+    "difference": -0.1487889273356402,
+    "interval": [
+     0.6678200692041523,
+     0.9446366782006921
+    ],
+    "interval_other": [
+     0.903114186851211,
+     1.0
+    ],
+    "difference_interval": [
+     -0.2698961937716263,
+     -0.04844290657439443
+    ],
+    "verdict": "loses"
+   },
+   {
+    "group": "X-ray, only proteins that have both a mover and a control",
+    "versus": "descriptor",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 17,
+    "controls": 17,
+    "auc": 0.8166089965397924,
+    "auc_other": 0.8027681660899654,
+    "difference": 0.01384083044982698,
+    "interval": [
+     0.6678200692041523,
+     0.9446366782006921
+    ],
+    "interval_other": [
+     0.6470588235294118,
+     0.9273356401384083
+    ],
+    "difference_interval": [
+     -0.03806228373702425,
+     0.07612456747404839
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "versus": "flip",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.9100378787878788,
+    "auc_other": 0.8579545454545454,
+    "difference": 0.05208333333333337,
+    "interval": [
+     0.834280303030303,
+     0.9706439393939394
+    ],
+    "interval_other": [
+     0.7623106060606061,
+     0.9393939393939394
+    ],
+    "difference_interval": [
+     0.0018939393939394478,
+     0.1070075757575758
+    ],
+    "verdict": "adds"
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "versus": "codeword",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.9100378787878788,
+    "auc_other": 0.896780303030303,
+    "difference": 0.013257575757575801,
+    "interval": [
+     0.834280303030303,
+     0.9706439393939394
+    ],
+    "interval_other": [
+     0.8134469696969697,
+     0.9640151515151515
+    ],
+    "difference_interval": [
+     -0.02651515151515149,
+     0.055871212121212155
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "versus": "jaccard",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.9100378787878788,
+    "auc_other": 0.9810606060606061,
+    "difference": -0.07102272727272729,
+    "interval": [
+     0.834280303030303,
+     0.9706439393939394
+    ],
+    "interval_other": [
+     0.9488636363636364,
+     1.0
+    ],
+    "difference_interval": [
+     -0.12594696969696972,
+     -0.025568181818181768
+    ],
+    "verdict": "loses"
+   },
+   {
+    "group": "X-ray, controls from different papers only",
+    "versus": "descriptor",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 32,
+    "controls": 33,
+    "auc": 0.9100378787878788,
+    "auc_other": 0.9071969696969697,
+    "difference": 0.0028409090909090606,
+    "interval": [
+     0.834280303030303,
+     0.9706439393939394
+    ],
+    "interval_other": [
+     0.8323626893939394,
+     0.9640151515151515
+    ],
+    "difference_interval": [
+     -0.029356060606060552,
+     0.03409090909090906
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "versus": "flip",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.8461538461538461,
+    "auc_other": 0.676923076923077,
+    "difference": 0.16923076923076918,
+    "interval": [
+     0.6,
+     1.0
+    ],
+    "interval_other": [
+     0.35384615384615387,
+     0.9384615384615385
+    ],
+    "difference_interval": [
+     0.03076923076923077,
+     0.36923076923076925
+    ],
+    "verdict": "adds"
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "versus": "codeword",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.8461538461538461,
+    "auc_other": 0.8,
+    "difference": 0.0461538461538461,
+    "interval": [
+     0.6,
+     1.0
+    ],
+    "interval_other": [
+     0.5384615384615384,
+     0.9846153846153847
+    ],
+    "difference_interval": [
+     0.0,
+     0.15384615384615385
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "versus": "jaccard",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.8461538461538461,
+    "auc_other": 0.9538461538461539,
+    "difference": -0.10769230769230775,
+    "interval": [
+     0.6,
+     1.0
+    ],
+    "interval_other": [
+     0.8153846153846154,
+     1.0
+    ],
+    "difference_interval": [
+     -0.2615384615384615,
+     0.0
+    ],
+    "verdict": "reflects"
+   },
+   {
+    "group": "cryo-EM, controls from different papers only",
+    "versus": "descriptor",
+    "statistic": "mean",
+    "estimable": true,
+    "movers": 13,
+    "controls": 5,
+    "auc": 0.8461538461538461,
+    "auc_other": 0.7538461538461538,
+    "difference": 0.09230769230769231,
+    "interval": [
+     0.6,
+     1.0
+    ],
+    "interval_other": [
+     0.47692307692307695,
+     0.9692307692307692
+    ],
+    "difference_interval": [
+     -0.04615384615384621,
+     0.27692307692307694
+    ],
+    "verdict": "reflects"
+   }
+  ]
+ },
+ "localisation": {
+  "hinge_vs_unchanged": {
+   "X-ray": {
+    "per_protein": {
+     "flip": [
+      0.5618131868131868,
+      0.6733716475095786,
+      0.662595785440613,
+      0.7451380944598791,
+      0.7532075006168271,
+      0.70453934998657,
+      0.6103047895500726,
+      0.6460146078120038,
+      0.6903192046049189,
+      0.6351012145748988,
+      0.5266128247543057,
+      0.5818181818181818,
+      0.7076845806127574,
+      0.6529330093717459,
+      0.5745557201036653,
+      0.5911899006177813,
+      0.799764673311185,
+      0.7356241234221599,
+      0.6516858603916351,
+      0.7328088578088578,
+      0.6919378698224852,
+      0.6500488758553274,
+      0.7070791995964352,
+      0.5669856459330144,
+      0.6510703363914373,
+      0.6410999951669808,
+      0.7470340604668962,
+      0.5188356164383562,
+      0.823566763425254
+     ],
+     "latent": [
+      0.6643772893772893,
+      0.8272030651340996,
+      0.8929597701149425,
+      0.8838045432260173,
+      0.9517641253392549,
+      0.9296266451786194,
+      0.7828374455732946,
+      0.770720863766275,
+      0.8530612244897959,
+      0.814412955465587,
+      0.7696798676656612,
+      0.790340909090909,
+      0.8920140632847815,
+      0.816036098576883,
+      0.7721214365049982,
+      0.7808219178082192,
+      0.980343300110742,
+      0.9228611500701263,
+      0.8471292562258346,
+      0.8959790209790209,
+      0.8724112426035503,
+      0.8957966764418377,
+      0.9371111484782243,
+      0.7334928229665072,
+      0.7412844036697248,
+      0.8034572197251623,
+      0.8988391376451078,
+      0.6242865296803652,
+      0.9383164005805515
+     ],
+     "codeword": [
+      0.6430860805860806,
+      0.7616858237547893,
+      0.7784961685823755,
+      0.8419676417715313,
+      0.8663952627683198,
+      0.7620198764437282,
+      0.711840832123851,
+      0.6875833597967609,
+      0.773207744636316,
+      0.7150202429149798,
+      0.5793519509584509,
+      0.646875,
+      0.7287795077850326,
+      0.8001388406803194,
+      0.6035264716771566,
+      0.625839376846629,
+      0.8908499446290143,
+      0.8221131369798972,
+      0.7417369974639338,
+      0.8484848484848485,
+      0.7781065088757396,
+      0.7466275659824047,
+      0.7556751303178073,
+      0.6976874003189792,
+      0.7357798165137615,
+      0.7475875179224462,
+      0.8140068886337543,
+      0.5836187214611872,
+      0.9387699564586357
+     ],
+     "jaccard": [
+      0.6389652014652014,
+      0.6896551724137931,
+      0.7962164750957854,
+      0.7752900800784442,
+      0.9445472489513941,
+      0.8306473274241203,
+      0.7376935171746493,
+      0.6315020641473483,
+      0.7634222919937206,
+      0.6957894736842105,
+      0.5859200155687457,
+      0.6964488636363636,
+      0.47614264188849825,
+      0.6763970843457133,
+      0.6253933728248797,
+      0.6377921031426269,
+      0.9428986710963455,
+      0.821645628798504,
+      0.7493451960254438,
+      0.763986013986014,
+      0.7756410256410257,
+      0.7644183773216031,
+      0.859593072137212,
+      0.6359649122807017,
+      0.7351681957186544,
+      0.7481835902888534,
+      0.8041842071692819,
+      0.6222888127853882,
+      0.857855587808418
+     ],
+     "descriptor": [
+      0.7266483516483516,
+      0.7973180076628352,
+      0.7844827586206896,
+      0.915509070109495,
+      0.9417715272637552,
+      0.9341928552242815,
+      0.7588896952104499,
+      0.7620196887900921,
+      0.8288854003139717,
+      0.7931174089068825,
+      0.6890143037851513,
+      0.7380681818181818,
+      0.8111501757910597,
+      0.798542172856647,
+      0.7542576823398741,
+      0.7297878055331721,
+      0.9836655592469546,
+      0.9404706249026025,
+      0.8315386854030682,
+      0.8936480186480187,
+      0.9023668639053254,
+      0.8375366568914956,
+      0.9554397175046242,
+      0.7511961722488039,
+      0.8238532110091743,
+      0.8261724099044673,
+      0.8755581069013905,
+      0.6700913242009132,
+      0.9448476052249637
+     ]
+    },
+    "families": [
+     "adk_classic",
+     "arf6",
+     "argk",
+     "bgt",
+     "crl",
+     "dapf",
+     "dpp3",
+     "eef2",
+     "eftu",
+     "erap1",
+     "fluc",
+     "fpgs",
+     "glua2",
+     "hsa",
+     "lactoferrin",
+     "mbp",
+     "mura",
+     "murd",
+     "myosin2",
+     "p450cam",
+     "pai1",
+     "pepck_ec",
+     "pgk",
+     "rhodopsin",
+     "rml",
+     "serca",
+     "src",
+     "tgak",
+     "usha"
+    ],
+    "summary": {
+     "flip": {
+      "n": 29,
+      "median_auc": 0.6529330093717459,
+      "mean_auc": 0.6632669474716211,
+      "q1": 0.6103047895500726,
+      "q3": 0.7076845806127574,
+      "median_ratio": 1.7816265060240963
+     },
+     "latent": {
+      "n": 29,
+      "median_auc": 0.8471292562258346,
+      "mean_auc": 0.8373479493025303,
+      "q1": 0.7808219178082192,
+      "q3": 0.8959790209790209,
+      "median_ratio": 2.284647923274429
+     },
+     "codeword": {
+      "n": 29,
+      "median_auc": 0.7475875179224462,
+      "mean_auc": 0.7457537453575425,
+      "q1": 0.6976874003189792,
+      "q3": 0.8001388406803194,
+      "median_ratio": 2.5529223313158114
+     },
+     "jaccard": {
+      "n": 29,
+      "median_auc": 0.7481835902888534,
+      "mean_auc": 0.7338964215480325,
+      "q1": 0.6389652014652014,
+      "q3": 0.7962164750957854,
+      "median_ratio": 2.4304534720048108
+     },
+     "descriptor": {
+      "n": 29,
+      "median_auc": 0.8238532110091743,
+      "mean_auc": 0.8275875876505755,
+      "q1": 0.7588896952104499,
+      "q3": 0.9023668639053254,
+      "median_ratio": 1.3410264792412352
+     }
+    },
+    "verdicts": {
+     "flip": {
+      "estimable": true,
+      "proteins": 29,
+      "mean": 0.17408100183090938,
+      "interval": [
+       0.1591963529317598,
+       0.18834060673731504
+      ],
+      "verdict": "adds"
+     },
+     "codeword": {
+      "estimable": true,
+      "proteins": 29,
+      "mean": 0.09159420394498799,
+      "interval": [
+       0.07237212958131202,
+       0.1106030951910326
+      ],
+      "verdict": "adds"
+     },
+     "jaccard": {
+      "estimable": true,
+      "proteins": 29,
+      "mean": 0.10345152775449802,
+      "interval": [
+       0.08024316028312409,
+       0.13392481770050246
+      ],
+      "verdict": "adds"
+     },
+     "descriptor": {
+      "estimable": true,
+      "proteins": 29,
+      "mean": 0.009760361651954834,
+      "interval": [
+       -0.005484410363648801,
+       0.025251341153679243
+      ],
+      "verdict": "reflects"
+     }
+    },
+    "n": 29,
+    "movers": 32
+   },
+   "cryo-EM": {
+    "per_protein": {
+     "flip": [
+      0.4893075674325674,
+      0.5363832709610638,
+      0.49180055769486125,
+      0.5690119171897666,
+      0.5106442577030812,
+      0.627466415675537,
+      0.5863709907680594,
+      0.573523664785063,
+      0.532254016064257,
+      0.5604538690476191,
+      0.5523201606540916,
+      0.45988574267262794,
+      0.5577906096175691
+     ],
+     "latent": [
+      0.6316027722277723,
+      0.735050561350426,
+      0.7082724737750631,
+      0.7922016296316382,
+      0.6525490196078432,
+      0.808727646102507,
+      0.7621585609593604,
+      0.6693877551020408,
+      0.6911395582329317,
+      0.7654389880952381,
+      0.6973391666068995,
+      0.6659215101838053,
+      0.7712671967689007
+     ],
+     "codeword": [
+      0.5918456543456544,
+      0.6529232024842743,
+      0.6257690435090515,
+      0.6935289252836941,
+      0.6360224089635854,
+      0.7359202532728673,
+      0.6686834627255299,
+      0.6427214502822406,
+      0.6540537148594378,
+      0.6899181547619048,
+      0.6824930072437783,
+      0.5541480377545951,
+      0.6994825192477597
+     ],
+     "jaccard": [
+      0.5798108141858141,
+      0.6292847758579505,
+      0.586835524277431,
+      0.6557335376021909,
+      0.5825770308123249,
+      0.6333704115684093,
+      0.6535235013392432,
+      0.5763135041250543,
+      0.6540537148594378,
+      0.7717168898809523,
+      0.6344043606110593,
+      0.6115561351217089,
+      0.7255616559384072
+     ],
+     "descriptor": [
+      0.7525599400599401,
+      0.8686599251532765,
+      0.8254658522551233,
+      0.8212896053362979,
+      0.7732212885154062,
+      0.8248994609395054,
+      0.8021727011924024,
+      0.7642531480677377,
+      0.7520080321285141,
+      0.8526785714285714,
+      0.80463314925052,
+      0.745963735717834,
+      0.8474378392023224
+     ]
+    },
+    "families": [
+     "ABC exporter, ABCB (P-gp)",
+     "ABC, ABCC1 (MRP1)",
+     "ABC, ABCC7 (CFTR)",
+     "ABC, ABCG full transporter (Pdr5)",
+     "MFS (Spns2)",
+     "P2A-ATPase (SERCA2b)",
+     "P5A-ATPase (Spf1)",
+     "P5B-ATPase (ATP13A2)",
+     "SLC10 (NTCP)",
+     "SLC18 (VMAT2)",
+     "SLC22 (OCT1)",
+     "SLC40 (ferroportin)",
+     "SLC6/LeuT fold (SERT)"
+    ],
+    "summary": {
+     "flip": {
+      "n": 13,
+      "median_auc": 0.5523201606540916,
+      "mean_auc": 0.542093310789705,
+      "q1": 0.5106442577030812,
+      "q3": 0.5690119171897666,
+      "median_ratio": 1.145885411458854
+     },
+     "latent": {
+      "n": 13,
+      "median_auc": 0.7082724737750631,
+      "mean_auc": 0.7193120645111096,
+      "q1": 0.6693877551020408,
+      "q3": 0.7654389880952381,
+      "median_ratio": 1.5927163122185974
+     },
+     "codeword": {
+      "n": 13,
+      "median_auc": 0.6540537148594378,
+      "mean_auc": 0.6559622949795672,
+      "q1": 0.6360224089635854,
+      "q3": 0.6899181547619048,
+      "median_ratio": 1.5356012244382728
+     },
+     "jaccard": {
+      "n": 13,
+      "median_auc": 0.6333704115684093,
+      "mean_auc": 0.6380570658599988,
+      "q1": 0.586835524277431,
+      "q3": 0.6540537148594378,
+      "median_ratio": 1.4387786728164393
+     },
+     "descriptor": {
+      "n": 13,
+      "median_auc": 0.80463314925052,
+      "mean_auc": 0.8027110191728811,
+      "q1": 0.7642531480677377,
+      "q3": 0.8254658522551233,
+      "median_ratio": 1.26649723383295
+     }
+    },
+    "verdicts": {
+     "flip": {
+      "estimable": true,
+      "proteins": 13,
+      "mean": 0.17721875372140475,
+      "interval": [
+       0.15645108376003292,
+       0.19632861785301195
+      ],
+      "verdict": "adds"
+     },
+     "codeword": {
+      "estimable": true,
+      "proteins": 13,
+      "mean": 0.06334976953154256,
+      "interval": [
+       0.045860048580439565,
+       0.08002622339727293
+      ],
+      "verdict": "adds"
+     },
+     "jaccard": {
+      "estimable": true,
+      "proteins": 13,
+      "mean": 0.08125499865111098,
+      "interval": [
+       0.057658996590174545,
+       0.10764147031553678
+      ],
+      "verdict": "adds"
+     },
+     "descriptor": {
+      "estimable": true,
+      "proteins": 13,
+      "mean": -0.08339895466177114,
+      "interval": [
+       -0.10247961874352647,
+       -0.06336977347415886
+      ],
+      "verdict": "loses"
+     }
+    },
+    "n": 13,
+    "movers": 13
+   },
+   "X-ray + cryo-EM": {
+    "per_protein": {
+     "flip": [
+      0.4893075674325674,
+      0.5363832709610638,
+      0.49180055769486125,
+      0.5690119171897666,
+      0.5106442577030812,
+      0.627466415675537,
+      0.5863709907680594,
+      0.573523664785063,
+      0.532254016064257,
+      0.5604538690476191,
+      0.5523201606540916,
+      0.45988574267262794,
+      0.5577906096175691,
+      0.5618131868131868,
+      0.6733716475095786,
+      0.662595785440613,
+      0.7451380944598791,
+      0.7532075006168271,
+      0.70453934998657,
+      0.6103047895500726,
+      0.6460146078120038,
+      0.6903192046049189,
+      0.6351012145748988,
+      0.5266128247543057,
+      0.5818181818181818,
+      0.7076845806127574,
+      0.6529330093717459,
+      0.5745557201036653,
+      0.5911899006177813,
+      0.799764673311185,
+      0.7356241234221599,
+      0.6516858603916351,
+      0.7328088578088578,
+      0.6919378698224852,
+      0.6500488758553274,
+      0.7070791995964352,
+      0.5669856459330144,
+      0.6510703363914373,
+      0.6410999951669808,
+      0.7470340604668962,
+      0.5188356164383562,
+      0.823566763425254
+     ],
+     "latent": [
+      0.6316027722277723,
+      0.735050561350426,
+      0.7082724737750631,
+      0.7922016296316382,
+      0.6525490196078432,
+      0.808727646102507,
+      0.7621585609593604,
+      0.6693877551020408,
+      0.6911395582329317,
+      0.7654389880952381,
+      0.6973391666068995,
+      0.6659215101838053,
+      0.7712671967689007,
+      0.6643772893772893,
+      0.8272030651340996,
+      0.8929597701149425,
+      0.8838045432260173,
+      0.9517641253392549,
+      0.9296266451786194,
+      0.7828374455732946,
+      0.770720863766275,
+      0.8530612244897959,
+      0.814412955465587,
+      0.7696798676656612,
+      0.790340909090909,
+      0.8920140632847815,
+      0.816036098576883,
+      0.7721214365049982,
+      0.7808219178082192,
+      0.980343300110742,
+      0.9228611500701263,
+      0.8471292562258346,
+      0.8959790209790209,
+      0.8724112426035503,
+      0.8957966764418377,
+      0.9371111484782243,
+      0.7334928229665072,
+      0.7412844036697248,
+      0.8034572197251623,
+      0.8988391376451078,
+      0.6242865296803652,
+      0.9383164005805515
+     ],
+     "codeword": [
+      0.5918456543456544,
+      0.6529232024842743,
+      0.6257690435090515,
+      0.6935289252836941,
+      0.6360224089635854,
+      0.7359202532728673,
+      0.6686834627255299,
+      0.6427214502822406,
+      0.6540537148594378,
+      0.6899181547619048,
+      0.6824930072437783,
+      0.5541480377545951,
+      0.6994825192477597,
+      0.6430860805860806,
+      0.7616858237547893,
+      0.7784961685823755,
+      0.8419676417715313,
+      0.8663952627683198,
+      0.7620198764437282,
+      0.711840832123851,
+      0.6875833597967609,
+      0.773207744636316,
+      0.7150202429149798,
+      0.5793519509584509,
+      0.646875,
+      0.7287795077850326,
+      0.8001388406803194,
+      0.6035264716771566,
+      0.625839376846629,
+      0.8908499446290143,
+      0.8221131369798972,
+      0.7417369974639338,
+      0.8484848484848485,
+      0.7781065088757396,
+      0.7466275659824047,
+      0.7556751303178073,
+      0.6976874003189792,
+      0.7357798165137615,
+      0.7475875179224462,
+      0.8140068886337543,
+      0.5836187214611872,
+      0.9387699564586357
+     ],
+     "jaccard": [
+      0.5798108141858141,
+      0.6292847758579505,
+      0.586835524277431,
+      0.6557335376021909,
+      0.5825770308123249,
+      0.6333704115684093,
+      0.6535235013392432,
+      0.5763135041250543,
+      0.6540537148594378,
+      0.7717168898809523,
+      0.6344043606110593,
+      0.6115561351217089,
+      0.7255616559384072,
+      0.6389652014652014,
+      0.6896551724137931,
+      0.7962164750957854,
+      0.7752900800784442,
+      0.9445472489513941,
+      0.8306473274241203,
+      0.7376935171746493,
+      0.6315020641473483,
+      0.7634222919937206,
+      0.6957894736842105,
+      0.5859200155687457,
+      0.6964488636363636,
+      0.47614264188849825,
+      0.6763970843457133,
+      0.6253933728248797,
+      0.6377921031426269,
+      0.9428986710963455,
+      0.821645628798504,
+      0.7493451960254438,
+      0.763986013986014,
+      0.7756410256410257,
+      0.7644183773216031,
+      0.859593072137212,
+      0.6359649122807017,
+      0.7351681957186544,
+      0.7481835902888534,
+      0.8041842071692819,
+      0.6222888127853882,
+      0.857855587808418
+     ],
+     "descriptor": [
+      0.7525599400599401,
+      0.8686599251532765,
+      0.8254658522551233,
+      0.8212896053362979,
+      0.7732212885154062,
+      0.8248994609395054,
+      0.8021727011924024,
+      0.7642531480677377,
+      0.7520080321285141,
+      0.8526785714285714,
+      0.80463314925052,
+      0.745963735717834,
+      0.8474378392023224,
+      0.7266483516483516,
+      0.7973180076628352,
+      0.7844827586206896,
+      0.915509070109495,
+      0.9417715272637552,
+      0.9341928552242815,
+      0.7588896952104499,
+      0.7620196887900921,
+      0.8288854003139717,
+      0.7931174089068825,
+      0.6890143037851513,
+      0.7380681818181818,
+      0.8111501757910597,
+      0.798542172856647,
+      0.7542576823398741,
+      0.7297878055331721,
+      0.9836655592469546,
+      0.9404706249026025,
+      0.8315386854030682,
+      0.8936480186480187,
+      0.9023668639053254,
+      0.8375366568914956,
+      0.9554397175046242,
+      0.7511961722488039,
+      0.8238532110091743,
+      0.8261724099044673,
+      0.8755581069013905,
+      0.6700913242009132,
+      0.9448476052249637
+     ]
+    },
+    "families": [
+     "ABC exporter, ABCB (P-gp)",
+     "ABC, ABCC1 (MRP1)",
+     "ABC, ABCC7 (CFTR)",
+     "ABC, ABCG full transporter (Pdr5)",
+     "MFS (Spns2)",
+     "P2A-ATPase (SERCA2b)",
+     "P5A-ATPase (Spf1)",
+     "P5B-ATPase (ATP13A2)",
+     "SLC10 (NTCP)",
+     "SLC18 (VMAT2)",
+     "SLC22 (OCT1)",
+     "SLC40 (ferroportin)",
+     "SLC6/LeuT fold (SERT)",
+     "adk_classic",
+     "arf6",
+     "argk",
+     "bgt",
+     "crl",
+     "dapf",
+     "dpp3",
+     "eef2",
+     "eftu",
+     "erap1",
+     "fluc",
+     "fpgs",
+     "glua2",
+     "hsa",
+     "lactoferrin",
+     "mbp",
+     "mura",
+     "murd",
+     "myosin2",
+     "p450cam",
+     "pai1",
+     "pepck_ec",
+     "pgk",
+     "rhodopsin",
+     "rml",
+     "serca",
+     "src",
+     "tgak",
+     "usha"
+    ],
+    "summary": {
+     "flip": {
+      "n": 42,
+      "median_auc": 0.6312838151252178,
+      "mean_auc": 0.6257608218319805,
+      "q1": 0.560793698489011,
+      "q3": 0.6915332035180937,
+      "median_ratio": 1.5201543061022345
+     },
+     "latent": {
+      "n": 42,
+      "median_auc": 0.7912712693612736,
+      "mean_auc": 0.8008130325813765,
+      "q1": 0.7366090219302507,
+      "q3": 0.8899616832700905,
+      "median_ratio": 1.9366993578464289
+     },
+     "codeword": {
+      "n": 42,
+      "median_auc": 0.7134305375194154,
+      "mean_auc": 0.7179611535738833,
+      "q1": 0.6483870506210685,
+      "q3": 0.770410777588169,
+      "median_ratio": 2.1747552868606848
+     },
+     "jaccard": {
+      "n": 42,
+      "median_auc": 0.6927223230490018,
+      "mean_auc": 0.7042318590731649,
+      "q1": 0.6319691510026135,
+      "q3": 0.769892261741115,
+      "median_ratio": 2.0449136021600127
+     },
+     "descriptor": {
+      "n": 42,
+      "median_auc": 0.8162198905636788,
+      "mean_auc": 0.8198876974074797,
+      "q1": 0.7596721936053604,
+      "q3": 0.8646645867221002,
+      "median_ratio": 1.3027399900811631
+     }
+    },
+    "verdicts": {
+     "flip": {
+      "estimable": true,
+      "proteins": 42,
+      "mean": 0.17505221074939603,
+      "interval": [
+       0.16296080414180192,
+       0.1868397845891383
+      ],
+      "verdict": "adds"
+     },
+     "codeword": {
+      "estimable": true,
+      "proteins": 42,
+      "mean": 0.082851879007493,
+      "interval": [
+       0.06783872050363468,
+       0.09863258012541268
+      ],
+      "verdict": "adds"
+     },
+     "jaccard": {
+      "estimable": true,
+      "proteins": 42,
+      "mean": 0.09658117350821153,
+      "interval": [
+       0.07788816889701743,
+       0.11942922783313886
+      ],
+      "verdict": "adds"
+     },
+     "descriptor": {
+      "estimable": true,
+      "proteins": 42,
+      "mean": -0.019074664826103208,
+      "interval": [
+       -0.0369199847158547,
+       -0.0009086496173360292
+      ],
+      "verdict": "reflects"
+     }
+    },
+    "n": 42,
+    "movers": 45
+   }
+  },
+  "moving_vs_rigid": {
+   "X-ray": {
+    "per_protein": {
+     "flip": [
+      0.6269549843601251,
+      0.589628681177977,
+      0.5569457871644233,
+      0.6147857833136476,
+      0.6333893263881397,
+      0.6084935897435897,
+      0.5883519003931847,
+      0.583943833943834,
+      0.612151964610981,
+      0.589169677436124,
+      0.5470581623149308,
+      0.5823479490806224,
+      0.5981111111111111,
+      0.5515264797507788,
+      0.5976842791911285,
+      0.5924177469293321,
+      0.6159604519774011,
+      0.5826363792806746,
+      0.6289780763790664,
+      0.6256410256410256,
+      0.6462428407789232,
+      0.614264812257513,
+      0.5893011216566005,
+      0.6257501363884342,
+      0.5569195233506188,
+      0.6049776007964162,
+      0.6069165308709035,
+      0.5567854260348207,
+      0.6256239904915735,
+      0.6740317662585901,
+      0.5415239726027398,
+      0.5975940787698948
+     ],
+     "latent": [
+      0.7928736570107439,
+      0.7282330345710627,
+      0.7604670186658734,
+      0.762697304842693,
+      0.7601750681933764,
+      0.8541132478632478,
+      0.7352965268676278,
+      0.7112393162393162,
+      0.7848035389018996,
+      0.7192576612169573,
+      0.658573401419533,
+      0.6981329561527582,
+      0.7399555555555556,
+      0.6881619937694704,
+      0.7137899543378995,
+      0.7276121942091116,
+      0.7564971751412429,
+      0.7478575116159009,
+      0.7616395568128241,
+      0.7595080635804617,
+      0.7981672394043529,
+      0.7554004734661669,
+      0.738803043375951,
+      0.813920712856883,
+      0.7481070166582534,
+      0.7852165256346441,
+      0.7162170318063854,
+      0.7090971982013144,
+      0.7960503458994911,
+      0.834387657579757,
+      0.6845034246575342,
+      0.7892500674399784
+     ],
+     "codeword": [
+      0.6768665850673194,
+      0.6507682458386683,
+      0.574551944671674,
+      0.653172984000859,
+      0.658116167609302,
+      0.6299679487179487,
+      0.6113941677588467,
+      0.5987210012210012,
+      0.6524525110590684,
+      0.6109576846099862,
+      0.5649388187686675,
+      0.5895049504950495,
+      0.6011555555555556,
+      0.5511526479750779,
+      0.6270515329419439,
+      0.6101697798645844,
+      0.6222457627118644,
+      0.5997418688693856,
+      0.6308787128712872,
+      0.6360830722821673,
+      0.6602061855670103,
+      0.6482951930032222,
+      0.5983998744999608,
+      0.6764639025277324,
+      0.5654857509981185,
+      0.6162767546042808,
+      0.6459351801557125,
+      0.5837657096737,
+      0.6596257580836864,
+      0.688777135575479,
+      0.6095355308219178,
+      0.6104835446452657
+     ],
+     "jaccard": [
+      0.9970760233918129,
+      0.9753521126760564,
+      1.0,
+      0.9925373134328358,
+      0.9973262032085561,
+      0.9884615384615385,
+      0.9919724770642202,
+      0.9615384615384616,
+      0.9897540983606558,
+      0.9804928131416838,
+      0.9781931464174455,
+      0.9828571428571429,
+      1.0,
+      0.9626168224299065,
+      0.9849315068493151,
+      0.9716494845360825,
+      1.0,
+      0.9932885906040269,
+      0.9876237623762376,
+      0.9974358974358974,
+      0.9933333333333333,
+      0.9878345498783455,
+      0.9952153110047847,
+      0.9929078014184397,
+      0.9946996466431095,
+      0.9974489795918368,
+      0.9828897338403042,
+      0.9897959183673469,
+      0.9904458598726115,
+      0.9883720930232558,
+      0.9708904109589042,
+      0.9943181818181818
+     ],
+     "descriptor": [
+      0.7134502923976608,
+      0.7935339308578745,
+      0.7254034357105674,
+      0.75661262035148,
+      0.7427607144508315,
+      0.7660256410256411,
+      0.7109354521625164,
+      0.6928876678876679,
+      0.7762815508717148,
+      0.6935513217061315,
+      0.6347432315251951,
+      0.6687411598302687,
+      0.7148,
+      0.6358878504672897,
+      0.7281409001956947,
+      0.695927324691232,
+      0.7331214689265537,
+      0.7521596971261401,
+      0.7498526638378123,
+      0.7342847198050818,
+      0.7757159221076747,
+      0.7594528835404748,
+      0.7255732475749732,
+      0.7825059101654847,
+      0.7327031037278388,
+      0.7832254853160776,
+      0.6780735107731305,
+      0.6409546869595296,
+      0.7692012312193338,
+      0.8148181859554908,
+      0.6803296232876712,
+      0.752377259239277
+     ]
+    },
+    "families": [
+     "adk_classic",
+     "arf6",
+     "argk",
+     "bgt",
+     "crl",
+     "dapf",
+     "dpp3",
+     "eef2",
+     "eftu",
+     "erap1",
+     "fluc",
+     "fpgs",
+     "ggbp",
+     "glua2",
+     "hsa",
+     "lactoferrin",
+     "lao",
+     "livbp",
+     "mbp",
+     "mura",
+     "murd",
+     "myosin2",
+     "p450cam",
+     "pai1",
+     "pepck_ec",
+     "pgk",
+     "rhodopsin",
+     "rml",
+     "serca",
+     "src",
+     "tgak",
+     "usha"
+    ],
+    "summary": {
+     "flip": {
+      "n": 32,
+      "median_auc": 0.5978976951511199,
+      "mean_auc": 0.5989409059514101,
+      "q1": 0.5836169702780442,
+      "q3": 0.6183763366059443,
+      "median_ratio": 1.605912930474334
+     },
+     "latent": {
+      "n": 32,
+      "median_auc": 0.7517537450622102,
+      "mean_auc": 0.7509376710608833,
+      "q1": 0.7184975038643143,
+      "q3": 0.7849067855850858,
+      "median_ratio": 1.7358489894249156
+     },
+     "codeword": {
+      "n": 32,
+      "median_auc": 0.6192612586580726,
+      "mean_auc": 0.6222857019701982,
+      "q1": 0.5994866519572896,
+      "q3": 0.6511893121437684,
+      "median_ratio": 1.963031351817392
+     },
+     "jaccard": {
+      "n": 32,
+      "median_auc": 0.9901208891199792,
+      "mean_auc": 0.9878518504541354,
+      "q1": 0.9828815860945139,
+      "q3": 0.9948285627335283,
+      "median_ratio": null
+     },
+     "descriptor": {
+      "n": 32,
+      "median_auc": 0.7329122863271962,
+      "mean_auc": 0.7285635216779471,
+      "q1": 0.6953333239449568,
+      "q3": 0.7610960729117664,
+      "median_ratio": 1.311381144393618
+     }
+    },
+    "verdicts": {
+     "flip": {
+      "estimable": true,
+      "proteins": 32,
+      "mean": 0.1519967651094732,
+      "interval": [
+       0.14242805504549202,
+       0.16245694230687527
+      ],
+      "verdict": "adds"
+     },
+     "codeword": {
+      "estimable": true,
+      "proteins": 32,
+      "mean": 0.12865196909068513,
+      "interval": [
+       0.11754898409474489,
+       0.14038693492716667
+      ],
+      "verdict": "adds"
+     },
+     "jaccard": {
+      "estimable": true,
+      "proteins": 32,
+      "mean": -0.2369141793932519,
+      "interval": [
+       -0.2496924815936856,
+       -0.22359459701599851
+      ],
+      "verdict": "by construction, not decided"
+     },
+     "descriptor": {
+      "estimable": true,
+      "proteins": 32,
+      "mean": 0.02237414938293617,
+      "interval": [
+       0.012930539941749005,
+       0.031747483382431586
+      ],
+      "verdict": "by construction, not decided"
+     }
+    },
+    "n": 32,
+    "movers": 32
+   },
+   "cryo-EM": {
+    "per_protein": {
+     "flip": [
+      0.5888975155279503,
+      0.5795568822130349,
+      0.5639149290176474,
+      0.5924501424501425,
+      0.6619791666666667,
+      0.609820788530466,
+      0.6384593503811223,
+      0.5813763343175108,
+      0.5875,
+      0.5852469135802469,
+      0.5471002710027101,
+      0.5435450158697391,
+      0.6207566727131382
+     ],
+     "latent": [
+      0.7444076874606175,
+      0.7338499848356665,
+      0.6749986519900478,
+      0.7267265317898229,
+      0.7608333333333334,
+      0.7593003584229391,
+      0.7544491761243007,
+      0.696939586645469,
+      0.6430555555555556,
+      0.7793415637860083,
+      0.7313459801264679,
+      0.7059066394859753,
+      0.8089919668307852
+     ],
+     "codeword": [
+      0.6609196372310739,
+      0.6345255957986815,
+      0.6045323946048791,
+      0.6430343683508241,
+      0.7335243055555556,
+      0.643552688172043,
+      0.6548667823706678,
+      0.6141068589598001,
+      0.7107638888888889,
+      0.6648765432098765,
+      0.6301174345076784,
+      0.6024565840063995,
+      0.7216506867064006
+     ],
+     "jaccard": [
+      0.9917184265010351,
+      0.9907497565725414,
+      0.986377396569122,
+      0.9814995131450828,
+      0.996875,
+      0.9825806451612903,
+      0.9833555259653795,
+      0.9695945945945946,
+      0.9947916666666666,
+      0.995,
+      0.989159891598916,
+      0.9630996309963099,
+      0.987885462555066
+     ],
+     "descriptor": [
+      0.7023190656224683,
+      0.7024797675866362,
+      0.6701227074202171,
+      0.7388077464026831,
+      0.718125,
+      0.7563870967741936,
+      0.7300482741277884,
+      0.726061776061776,
+      0.5378472222222223,
+      0.78440329218107,
+      0.7294670280036134,
+      0.7424715505896318,
+      0.7681523710805909
+     ]
+    },
+    "families": [
+     "ABC exporter, ABCB (P-gp)",
+     "ABC, ABCC1 (MRP1)",
+     "ABC, ABCC7 (CFTR)",
+     "ABC, ABCG full transporter (Pdr5)",
+     "MFS (Spns2)",
+     "P2A-ATPase (SERCA2b)",
+     "P5A-ATPase (Spf1)",
+     "P5B-ATPase (ATP13A2)",
+     "SLC10 (NTCP)",
+     "SLC18 (VMAT2)",
+     "SLC22 (OCT1)",
+     "SLC40 (ferroportin)",
+     "SLC6/LeuT fold (SERT)"
+    ],
+    "summary": {
+     "flip": {
+      "n": 13,
+      "median_auc": 0.5875,
+      "mean_auc": 0.5923541524823366,
+      "q1": 0.5795568822130349,
+      "q3": 0.609820788530466,
+      "median_ratio": 1.3368292682926828
+     },
+     "latent": {
+      "n": 13,
+      "median_auc": 0.7338499848356665,
+      "mean_auc": 0.7323190012605376,
+      "q1": 0.7059066394859753,
+      "q3": 0.7593003584229391,
+      "median_ratio": 1.6141308801158736
+     },
+     "codeword": {
+      "n": 13,
+      "median_auc": 0.643552688172043,
+      "mean_auc": 0.6553021360279053,
+      "q1": 0.6301174345076784,
+      "q3": 0.6648765432098765,
+      "median_ratio": 1.6859344411016128
+     },
+     "jaccard": {
+      "n": 13,
+      "median_auc": 0.987885462555066,
+      "mean_auc": 0.9855913469481542,
+      "q1": 0.9825806451612903,
+      "q3": 0.9917184265010351,
+      "median_ratio": null
+     },
+     "descriptor": {
+      "n": 13,
+      "median_auc": 0.7294670280036134,
+      "mean_auc": 0.7158994536979146,
+      "q1": 0.7024797675866362,
+      "q3": 0.7424715505896318,
+      "median_ratio": 1.230869986706283
+     }
+    },
+    "verdicts": {
+     "flip": {
+      "estimable": true,
+      "proteins": 13,
+      "mean": 0.13996484877820106,
+      "interval": [
+       0.11795555214848104,
+       0.16016880698963068
+      ],
+      "verdict": "adds"
+     },
+     "codeword": {
+      "estimable": true,
+      "proteins": 13,
+      "mean": 0.07701686523263232,
+      "interval": [
+       0.04876636241749047,
+       0.09773397612435569
+      ],
+      "verdict": "adds"
+     },
+     "jaccard": {
+      "estimable": true,
+      "proteins": 13,
+      "mean": -0.2532723456876166,
+      "interval": [
+       -0.2773015394967532,
+       -0.23155490232156534
+      ],
+      "verdict": "by construction, not decided"
+     },
+     "descriptor": {
+      "estimable": true,
+      "proteins": 13,
+      "mean": 0.016419547562622948,
+      "interval": [
+       -0.002004006198910978,
+       0.036464111416429794
+      ],
+      "verdict": "by construction, not decided"
+     }
+    },
+    "n": 13,
+    "movers": 13
+   },
+   "X-ray + cryo-EM": {
+    "per_protein": {
+     "flip": [
+      0.5888975155279503,
+      0.5795568822130349,
+      0.5639149290176474,
+      0.5924501424501425,
+      0.6619791666666667,
+      0.609820788530466,
+      0.6384593503811223,
+      0.5813763343175108,
+      0.5875,
+      0.5852469135802469,
+      0.5471002710027101,
+      0.5435450158697391,
+      0.6207566727131382,
+      0.6269549843601251,
+      0.589628681177977,
+      0.5569457871644233,
+      0.6147857833136476,
+      0.6333893263881397,
+      0.6084935897435897,
+      0.5883519003931847,
+      0.583943833943834,
+      0.612151964610981,
+      0.589169677436124,
+      0.5470581623149308,
+      0.5823479490806224,
+      0.5981111111111111,
+      0.5515264797507788,
+      0.5976842791911285,
+      0.5924177469293321,
+      0.6159604519774011,
+      0.5826363792806746,
+      0.6289780763790664,
+      0.6256410256410256,
+      0.6462428407789232,
+      0.614264812257513,
+      0.5893011216566005,
+      0.6257501363884342,
+      0.5569195233506188,
+      0.6049776007964162,
+      0.6069165308709035,
+      0.5567854260348207,
+      0.6256239904915735,
+      0.6740317662585901,
+      0.5415239726027398,
+      0.5975940787698948
+     ],
+     "latent": [
+      0.7444076874606175,
+      0.7338499848356665,
+      0.6749986519900478,
+      0.7267265317898229,
+      0.7608333333333334,
+      0.7593003584229391,
+      0.7544491761243007,
+      0.696939586645469,
+      0.6430555555555556,
+      0.7793415637860083,
+      0.7313459801264679,
+      0.7059066394859753,
+      0.8089919668307852,
+      0.7928736570107439,
+      0.7282330345710627,
+      0.7604670186658734,
+      0.762697304842693,
+      0.7601750681933764,
+      0.8541132478632478,
+      0.7352965268676278,
+      0.7112393162393162,
+      0.7848035389018996,
+      0.7192576612169573,
+      0.658573401419533,
+      0.6981329561527582,
+      0.7399555555555556,
+      0.6881619937694704,
+      0.7137899543378995,
+      0.7276121942091116,
+      0.7564971751412429,
+      0.7478575116159009,
+      0.7616395568128241,
+      0.7595080635804617,
+      0.7981672394043529,
+      0.7554004734661669,
+      0.738803043375951,
+      0.813920712856883,
+      0.7481070166582534,
+      0.7852165256346441,
+      0.7162170318063854,
+      0.7090971982013144,
+      0.7960503458994911,
+      0.834387657579757,
+      0.6845034246575342,
+      0.7892500674399784
+     ],
+     "codeword": [
+      0.6609196372310739,
+      0.6345255957986815,
+      0.6045323946048791,
+      0.6430343683508241,
+      0.7335243055555556,
+      0.643552688172043,
+      0.6548667823706678,
+      0.6141068589598001,
+      0.7107638888888889,
+      0.6648765432098765,
+      0.6301174345076784,
+      0.6024565840063995,
+      0.7216506867064006,
+      0.6768665850673194,
+      0.6507682458386683,
+      0.574551944671674,
+      0.653172984000859,
+      0.658116167609302,
+      0.6299679487179487,
+      0.6113941677588467,
+      0.5987210012210012,
+      0.6524525110590684,
+      0.6109576846099862,
+      0.5649388187686675,
+      0.5895049504950495,
+      0.6011555555555556,
+      0.5511526479750779,
+      0.6270515329419439,
+      0.6101697798645844,
+      0.6222457627118644,
+      0.5997418688693856,
+      0.6308787128712872,
+      0.6360830722821673,
+      0.6602061855670103,
+      0.6482951930032222,
+      0.5983998744999608,
+      0.6764639025277324,
+      0.5654857509981185,
+      0.6162767546042808,
+      0.6459351801557125,
+      0.5837657096737,
+      0.6596257580836864,
+      0.688777135575479,
+      0.6095355308219178,
+      0.6104835446452657
+     ],
+     "jaccard": [
+      0.9917184265010351,
+      0.9907497565725414,
+      0.986377396569122,
+      0.9814995131450828,
+      0.996875,
+      0.9825806451612903,
+      0.9833555259653795,
+      0.9695945945945946,
+      0.9947916666666666,
+      0.995,
+      0.989159891598916,
+      0.9630996309963099,
+      0.987885462555066,
+      0.9970760233918129,
+      0.9753521126760564,
+      1.0,
+      0.9925373134328358,
+      0.9973262032085561,
+      0.9884615384615385,
+      0.9919724770642202,
+      0.9615384615384616,
+      0.9897540983606558,
+      0.9804928131416838,
+      0.9781931464174455,
+      0.9828571428571429,
+      1.0,
+      0.9626168224299065,
+      0.9849315068493151,
+      0.9716494845360825,
+      1.0,
+      0.9932885906040269,
+      0.9876237623762376,
+      0.9974358974358974,
+      0.9933333333333333,
+      0.9878345498783455,
+      0.9952153110047847,
+      0.9929078014184397,
+      0.9946996466431095,
+      0.9974489795918368,
+      0.9828897338403042,
+      0.9897959183673469,
+      0.9904458598726115,
+      0.9883720930232558,
+      0.9708904109589042,
+      0.9943181818181818
+     ],
+     "descriptor": [
+      0.7023190656224683,
+      0.7024797675866362,
+      0.6701227074202171,
+      0.7388077464026831,
+      0.718125,
+      0.7563870967741936,
+      0.7300482741277884,
+      0.726061776061776,
+      0.5378472222222223,
+      0.78440329218107,
+      0.7294670280036134,
+      0.7424715505896318,
+      0.7681523710805909,
+      0.7134502923976608,
+      0.7935339308578745,
+      0.7254034357105674,
+      0.75661262035148,
+      0.7427607144508315,
+      0.7660256410256411,
+      0.7109354521625164,
+      0.6928876678876679,
+      0.7762815508717148,
+      0.6935513217061315,
+      0.6347432315251951,
+      0.6687411598302687,
+      0.7148,
+      0.6358878504672897,
+      0.7281409001956947,
+      0.695927324691232,
+      0.7331214689265537,
+      0.7521596971261401,
+      0.7498526638378123,
+      0.7342847198050818,
+      0.7757159221076747,
+      0.7594528835404748,
+      0.7255732475749732,
+      0.7825059101654847,
+      0.7327031037278388,
+      0.7832254853160776,
+      0.6780735107731305,
+      0.6409546869595296,
+      0.7692012312193338,
+      0.8148181859554908,
+      0.6803296232876712,
+      0.752377259239277
+     ]
+    },
+    "families": [
+     "ABC exporter, ABCB (P-gp)",
+     "ABC, ABCC1 (MRP1)",
+     "ABC, ABCC7 (CFTR)",
+     "ABC, ABCG full transporter (Pdr5)",
+     "MFS (Spns2)",
+     "P2A-ATPase (SERCA2b)",
+     "P5A-ATPase (Spf1)",
+     "P5B-ATPase (ATP13A2)",
+     "SLC10 (NTCP)",
+     "SLC18 (VMAT2)",
+     "SLC22 (OCT1)",
+     "SLC40 (ferroportin)",
+     "SLC6/LeuT fold (SERT)",
+     "adk_classic",
+     "arf6",
+     "argk",
+     "bgt",
+     "crl",
+     "dapf",
+     "dpp3",
+     "eef2",
+     "eftu",
+     "erap1",
+     "fluc",
+     "fpgs",
+     "ggbp",
+     "glua2",
+     "hsa",
+     "lactoferrin",
+     "lao",
+     "livbp",
+     "mbp",
+     "mura",
+     "murd",
+     "myosin2",
+     "p450cam",
+     "pai1",
+     "pepck_ec",
+     "pgk",
+     "rhodopsin",
+     "rml",
+     "serca",
+     "src",
+     "tgak",
+     "usha"
+    ],
+    "summary": {
+     "flip": {
+      "n": 45,
+      "median_auc": 0.5924501424501425,
+      "mean_auc": 0.5970380660603445,
+      "q1": 0.5823479490806224,
+      "q3": 0.6159604519774011,
+      "median_ratio": 1.5198094825719854
+     },
+     "latent": {
+      "n": 45,
+      "median_auc": 0.7478575116159009,
+      "mean_auc": 0.7455589442296724,
+      "q1": 0.7162170318063854,
+      "q3": 0.762697304842693,
+      "median_ratio": 1.6874128369340744
+     },
+     "codeword": {
+      "n": 45,
+      "median_auc": 0.6301174345076784,
+      "mean_auc": 0.6318237829202025,
+      "q1": 0.6045323946048791,
+      "q3": 0.6548667823706678,
+      "median_ratio": 1.814788941151889
+     },
+     "jaccard": {
+      "n": 45,
+      "median_auc": 0.9897540983606558,
+      "mean_auc": 0.9871988161079629,
+      "q1": 0.9828571428571429,
+      "q3": 0.9946996466431095,
+      "median_ratio": null
+     },
+     "descriptor": {
+      "n": 45,
+      "median_auc": 0.7300482741277884,
+      "mean_auc": 0.7249050131503824,
+      "q1": 0.7023190656224683,
+      "q3": 0.75661262035148,
+      "median_ratio": 1.2815454524235181
+     }
+    },
+    "verdicts": {
+     "flip": {
+      "estimable": true,
+      "proteins": 45,
+      "mean": 0.14852087816932788,
+      "interval": [
+       0.13878259142582955,
+       0.15813489686838864
+      ],
+      "verdict": "adds"
+     },
+     "codeword": {
+      "estimable": true,
+      "proteins": 45,
+      "mean": 0.11373516130946984,
+      "interval": [
+       0.09966518291069722,
+       0.1263731617394067
+      ],
+      "verdict": "adds"
+     },
+     "jaccard": {
+      "estimable": true,
+      "proteins": 45,
+      "mean": -0.24163987187829059,
+      "interval": [
+       -0.2534000824067418,
+       -0.2297013055214871
+      ],
+      "verdict": "by construction, not decided"
+     },
+     "descriptor": {
+      "estimable": true,
+      "proteins": 45,
+      "mean": 0.020653931079290127,
+      "interval": [
+       0.01213023422729829,
+       0.029179541305865482
+      ],
+      "verdict": "by construction, not decided"
+     }
+    },
+    "n": 45,
+    "movers": 45
+   }
+  }
+ },
+ "rigid_cores": [
+  {
+   "group": "X-ray",
+   "movers": 32,
+   "controls": 35,
+   "measures": {
+    "flip": {
+     "estimable": true,
+     "movers": 32,
+     "controls": 35,
+     "auc": 0.7607142857142857,
+     "interval": [
+      0.6383928571428571,
+      0.8660937500000001
+     ],
+     "median_movers": 0.3289068771742039,
+     "median_controls": 0.21428571428571427
+    },
+    "latent": {
+     "estimable": true,
+     "movers": 32,
+     "controls": 35,
+     "auc": 0.80625,
+     "interval": [
+      0.6928571428571428,
+      0.9008928571428572
+     ],
+     "median_movers": 1.9260242569632782,
+     "median_controls": 1.4335105324636643
+    },
+    "codeword": {
+     "estimable": true,
+     "movers": 32,
+     "controls": 35,
+     "auc": 0.7580357142857143,
+     "interval": [
+      0.6365848214285714,
+      0.8633928571428572
+     ],
+     "median_movers": 1.43257125703599,
+     "median_controls": 0.9019328186588903
+    },
+    "jaccard": {
+     "estimable": true,
+     "movers": 32,
+     "controls": 35,
+     "auc": 0.5,
+     "interval": [
+      0.5,
+      0.5
+     ],
+     "median_movers": 0.0,
+     "median_controls": 0.0
+    },
+    "descriptor": {
+     "estimable": true,
+     "movers": 32,
+     "controls": 35,
+     "auc": 0.825,
+     "interval": [
+      0.7178348214285715,
+      0.9116071428571428
+     ],
+     "median_movers": 5.6155496525921835,
+     "median_controls": 4.368461300475257
+    }
+   },
+   "verdicts": {
+    "flip": {
+     "estimable": true,
+     "movers": 32,
+     "controls": 35,
+     "auc": 0.80625,
+     "auc_other": 0.7607142857142857,
+     "difference": 0.045535714285714346,
+     "interval": [
+      0.6928571428571428,
+      0.9008928571428572
+     ],
+     "interval_other": [
+      0.6383928571428571,
+      0.8660937500000001
+     ],
+     "difference_interval": [
+      -0.024107142857142883,
+      0.11877232142857153
+     ],
+     "verdict": "reflects"
+    },
+    "codeword": {
+     "estimable": true,
+     "movers": 32,
+     "controls": 35,
+     "auc": 0.80625,
+     "auc_other": 0.7580357142857143,
+     "difference": 0.048214285714285765,
+     "interval": [
+      0.6928571428571428,
+      0.9008928571428572
+     ],
+     "interval_other": [
+      0.6365848214285714,
+      0.8633928571428572
+     ],
+     "difference_interval": [
+      -0.018750000000000044,
+      0.12142857142857144
+     ],
+     "verdict": "reflects"
+    },
+    "descriptor": {
+     "estimable": true,
+     "movers": 32,
+     "controls": 35,
+     "auc": 0.80625,
+     "auc_other": 0.825,
+     "difference": -0.018749999999999933,
+     "interval": [
+      0.6928571428571428,
+      0.9008928571428572
+     ],
+     "interval_other": [
+      0.7178348214285715,
+      0.9116071428571428
+     ],
+     "difference_interval": [
+      -0.05892857142857144,
+      0.015178571428571375
+     ],
+     "verdict": "reflects"
+    }
+   }
+  },
+  {
+   "group": "cryo-EM",
+   "movers": 13,
+   "controls": 12,
+   "measures": {
+    "flip": {
+     "estimable": true,
+     "movers": 13,
+     "controls": 12,
+     "auc": 0.7115384615384616,
+     "interval": [
+      0.4807692307692308,
+      0.9230769230769231
+     ],
+     "median_movers": 0.5271739130434783,
+     "median_controls": 0.37745805334542604
+    },
+    "latent": {
+     "estimable": true,
+     "movers": 13,
+     "controls": 12,
+     "auc": 0.782051282051282,
+     "interval": [
+      0.5639423076923077,
+      0.9551282051282052
+     ],
+     "median_movers": 2.6341705339926262,
+     "median_controls": 2.0221361216994516
+    },
+    "codeword": {
+     "estimable": true,
+     "movers": 13,
+     "controls": 12,
+     "auc": 0.7628205128205128,
+     "interval": [
+      0.532051282051282,
+      0.9423076923076923
+     ],
+     "median_movers": 2.1510235759947034,
+     "median_controls": 1.5683429912433688
+    },
+    "jaccard": {
+     "estimable": true,
+     "movers": 13,
+     "controls": 12,
+     "auc": 0.5,
+     "interval": [
+      0.5,
+      0.5
+     ],
+     "median_movers": 0.0,
+     "median_controls": 0.0
+    },
+    "descriptor": {
+     "estimable": true,
+     "movers": 13,
+     "controls": 12,
+     "auc": 0.7756410256410257,
+     "interval": [
+      0.5641025641025641,
+      0.9487179487179487
+     ],
+     "median_movers": 6.394736178716024,
+     "median_controls": 5.410447119628895
+    }
+   },
+   "verdicts": {
+    "flip": {
+     "estimable": true,
+     "movers": 13,
+     "controls": 12,
+     "auc": 0.782051282051282,
+     "auc_other": 0.7115384615384616,
+     "difference": 0.07051282051282048,
+     "interval": [
+      0.5639423076923077,
+      0.9551282051282052
+     ],
+     "interval_other": [
+      0.4807692307692308,
+      0.9230769230769231
+     ],
+     "difference_interval": [
+      -0.012820512820512775,
+      0.1794871794871794
+     ],
+     "verdict": "reflects"
+    },
+    "codeword": {
+     "estimable": true,
+     "movers": 13,
+     "controls": 12,
+     "auc": 0.782051282051282,
+     "auc_other": 0.7628205128205128,
+     "difference": 0.019230769230769273,
+     "interval": [
+      0.5639423076923077,
+      0.9551282051282052
+     ],
+     "interval_other": [
+      0.532051282051282,
+      0.9423076923076923
+     ],
+     "difference_interval": [
+      -0.05128205128205121,
+      0.10256410256410253
+     ],
+     "verdict": "reflects"
+    },
+    "descriptor": {
+     "estimable": true,
+     "movers": 13,
+     "controls": 12,
+     "auc": 0.782051282051282,
+     "auc_other": 0.7756410256410257,
+     "difference": 0.0064102564102563875,
+     "interval": [
+      0.5639423076923077,
+      0.9551282051282052
+     ],
+     "interval_other": [
+      0.5641025641025641,
+      0.9487179487179487
+     ],
+     "difference_interval": [
+      -0.09615384615384615,
+      0.10897435897435892
+     ],
+     "verdict": "reflects"
+    }
+   }
+  },
+  {
+   "group": "X-ray + cryo-EM",
+   "movers": 45,
+   "controls": 47,
+   "measures": {
+    "flip": {
+     "estimable": true,
+     "movers": 45,
+     "controls": 47,
+     "auc": 0.7163120567375887,
+     "interval": [
+      0.6108628841607565,
+      0.8217494089834515
+     ],
+     "median_movers": 0.37628865979381443,
+     "median_controls": 0.27927927927927926
+    },
+    "latent": {
+     "estimable": true,
+     "movers": 45,
+     "controls": 47,
+     "auc": 0.7664302600472813,
+     "interval": [
+      0.6671276595744681,
+      0.8586406619385344
+     ],
+     "median_movers": 2.0379916788675847,
+     "median_controls": 1.5321149033846828
+    },
+    "codeword": {
+     "estimable": true,
+     "movers": 45,
+     "controls": 47,
+     "auc": 0.7224586288416076,
+     "interval": [
+      0.6174822695035461,
+      0.8264775413711584
+     ],
+     "median_movers": 1.610285202252496,
+     "median_controls": 1.1972931673996465
+    },
+    "jaccard": {
+     "estimable": true,
+     "movers": 45,
+     "controls": 47,
+     "auc": 0.5,
+     "interval": [
+      0.5,
+      0.5
+     ],
+     "median_movers": 0.0,
+     "median_controls": 0.0
+    },
+    "descriptor": {
+     "estimable": true,
+     "movers": 45,
+     "controls": 47,
+     "auc": 0.7995271867612294,
+     "interval": [
+      0.7035342789598109,
+      0.885130023640662
+     ],
+     "median_movers": 5.824985971621104,
+     "median_controls": 4.831160913401753
+    }
+   },
+   "verdicts": {
+    "flip": {
+     "estimable": true,
+     "movers": 45,
+     "controls": 47,
+     "auc": 0.7664302600472813,
+     "auc_other": 0.7163120567375887,
+     "difference": 0.05011820330969263,
+     "interval": [
+      0.6671276595744681,
+      0.8586406619385344
+     ],
+     "interval_other": [
+      0.6108628841607565,
+      0.8217494089834515
+     ],
+     "difference_interval": [
+      0.001891252955082745,
+      0.10070921985815606
+     ],
+     "verdict": "adds"
+    },
+    "codeword": {
+     "estimable": true,
+     "movers": 45,
+     "controls": 47,
+     "auc": 0.7664302600472813,
+     "auc_other": 0.7224586288416076,
+     "difference": 0.04397163120567371,
+     "interval": [
+      0.6671276595744681,
+      0.8586406619385344
+     ],
+     "interval_other": [
+      0.6174822695035461,
+      0.8264775413711584
+     ],
+     "difference_interval": [
+      0.00047281323877068626,
+      0.0921985815602836
+     ],
+     "verdict": "reflects"
+    },
+    "descriptor": {
+     "estimable": true,
+     "movers": 45,
+     "controls": 47,
+     "auc": 0.7664302600472813,
+     "auc_other": 0.7995271867612294,
+     "difference": -0.03309692671394804,
+     "interval": [
+      0.6671276595744681,
+      0.8586406619385344
+     ],
+     "interval_other": [
+      0.7035342789598109,
+      0.885130023640662
+     ],
+     "difference_interval": [
+      -0.07518912529550838,
+      0.0028368794326241176
+     ],
+     "verdict": "reflects"
+    }
+   }
+  }
+ ],
+ "types": {
+  "entries": [
+   {
+    "grouping": "rotation angle",
+    "category": "large (>45\u00b0)",
+    "subgroup": "all movers",
+    "n": 16,
+    "measures": {
+     "flip": {
+      "median": 0.4765606483428265,
+      "mean": 0.49024236672679367,
+      "q1": 0.38940653271909864,
+      "q3": 0.6163899283551778,
+      "min": 0.28654970760233917,
+      "max": 0.6695515342250197
+     },
+     "latent": {
+      "median": 3.225567040637273,
+      "mean": 3.1633173504495367,
+      "q1": 2.5651577571688144,
+      "q3": 3.8157704013486664,
+      "min": 2.032990661193753,
+      "max": 4.23912410451987
+     },
+     "codeword": {
+      "median": 2.4139760569982585,
+      "mean": 2.510156420674684,
+      "q1": 1.9684310635664761,
+      "q3": 3.2591997555600445,
+      "min": 1.4247300083897694,
+      "max": 3.4449653470731927
+     },
+     "jaccard": {
+      "median": 0.1258331403395339,
+      "mean": 0.12812325544561307,
+      "q1": 0.09202118184778996,
+      "q3": 0.16632246661678055,
+      "min": 0.06750979301258396,
+      "max": 0.19256968272013722
+     },
+     "descriptor": {
+      "median": 6.874779750076231,
+      "mean": 6.8675163784649875,
+      "q1": 6.52377893076586,
+      "q3": 7.461375096199197,
+      "min": 5.346733915701247,
+      "max": 7.880705971027089
+     },
+     "rmsd": {
+      "median": 9.409746067091628,
+      "mean": 9.900415678053617,
+      "q1": 6.385364135193129,
+      "q3": 11.826669194634354,
+      "min": 4.698819889956496,
+      "max": 22.863342156942373
+     }
+    }
+   },
+   {
+    "grouping": "rotation angle",
+    "category": "large (>45\u00b0)",
+    "subgroup": "X-ray",
+    "n": 12,
+    "measures": {
+     "flip": {
+      "median": 0.4254511882780392,
+      "mean": 0.4405141971238773,
+      "q1": 0.3846072730961648,
+      "q3": 0.49468518798127736,
+      "min": 0.28654970760233917,
+      "max": 0.6214953271028038
+     },
+     "latent": {
+      "median": 2.7856425447620956,
+      "mean": 2.9529614270297926,
+      "q1": 2.4237324023322198,
+      "q3": 3.6626496421864148,
+      "min": 2.032990661193753,
+      "max": 4.23912410451987
+     },
+     "codeword": {
+      "median": 2.181425659531006,
+      "mean": 2.2668854082649923,
+      "q1": 1.7973715773385446,
+      "q3": 2.5569290280882684,
+      "min": 1.4247300083897694,
+      "max": 3.349719596800403
+     },
+     "jaccard": {
+      "median": 0.10051697865772363,
+      "mean": 0.11861549872605996,
+      "q1": 0.08877307441785288,
+      "q3": 0.1594891038398937,
+      "min": 0.06750979301258396,
+      "max": 0.19256968272013722
+     },
+     "descriptor": {
+      "median": 6.759109602946663,
+      "mean": 6.652999811633079,
+      "q1": 6.201582384059499,
+      "q3": 6.936099879471161,
+      "min": 5.346733915701247,
+      "max": 7.880705971027089
+     },
+     "rmsd": {
+      "median": 9.409746067091628,
+      "mean": 10.333317537925316,
+      "q1": 6.385364135193129,
+      "q3": 13.57858871508288,
+      "min": 4.698819889956496,
+      "max": 22.863342156942373
+     }
+    }
+   },
+   {
+    "grouping": "rotation angle",
+    "category": "large (>45\u00b0)",
+    "subgroup": "cryo-EM",
+    "n": 4,
+    "measures": {
+     "flip": {
+      "median": 0.6409082498072475,
+      "mean": 0.6394268755355433,
+      "q1": 0.6225848670756646,
+      "q3": 0.6577502582671262,
+      "min": 0.6063394683026585,
+      "max": 0.6695515342250197
+     },
+     "latent": {
+      "median": 3.819646752569408,
+      "mean": 3.7943851207087667,
+      "q1": 3.7442558479296553,
+      "q3": 3.8697760253485196,
+      "min": 3.541341241334845,
+      "max": 3.996905736361405
+     },
+     "codeword": {
+      "median": 3.2710255406635858,
+      "mean": 3.239969457903757,
+      "q1": 3.183070747938685,
+      "q3": 3.3279242506286577,
+      "min": 2.9728614032146634,
+      "max": 3.4449653470731927
+     },
+     "jaccard": {
+      "median": 0.15915094334455782,
+      "mean": 0.15664652560427236,
+      "q1": 0.14855189719798384,
+      "q3": 0.16724557175084634,
+      "min": 0.13316380583074616,
+      "max": 0.1751204098972276
+     },
+     "descriptor": {
+      "median": 7.4730058552838186,
+      "mean": 7.51106607896071,
+      "q1": 7.448378962012294,
+      "q3": 7.535692972232235,
+      "min": 7.4442828367054465,
+      "max": 7.653969768569758
+     },
+     "rmsd": {
+      "median": 8.955149102841334,
+      "mean": 8.601710098438529,
+      "q1": 6.4566483417548515,
+      "q3": 11.10021085952501,
+      "min": 5.252507661403209,
+      "max": 11.244034526668237
+     }
+    }
+   },
+   {
+    "grouping": "rotation angle",
+    "category": "medium (20\u201345\u00b0)",
+    "subgroup": "all movers",
+    "n": 14,
+    "measures": {
+     "flip": {
+      "median": 0.4676593210244193,
+      "mean": 0.49535128113803034,
+      "q1": 0.3741580944185865,
+      "q3": 0.6192814410768487,
+      "min": 0.22957198443579765,
+      "max": 0.7623456790123457
+     },
+     "latent": {
+      "median": 2.787137461652221,
+      "mean": 3.067218264815101,
+      "q1": 2.347843092777762,
+      "q3": 3.891251148722877,
+      "min": 1.800287099402459,
+      "max": 4.702178000667949
+     },
+     "codeword": {
+      "median": 2.1586305620450563,
+      "mean": 2.43890316986825,
+      "q1": 1.7478387700996134,
+      "q3": 3.3693311200854428,
+      "min": 0.9969046384907883,
+      "max": 4.066142825432766
+     },
+     "jaccard": {
+      "median": 0.10408365978223233,
+      "mean": 0.11768961994761676,
+      "q1": 0.0881807674233779,
+      "q3": 0.15835512843483981,
+      "min": 0.06110686552446691,
+      "max": 0.19138221504500497
+     },
+     "descriptor": {
+      "median": 6.785056588487966,
+      "mean": 6.740108579035591,
+      "q1": 6.353269467350671,
+      "q3": 6.940155685529337,
+      "min": 5.172330596603331,
+      "max": 8.722411865069542
+     },
+     "rmsd": {
+      "median": 3.7515780195708768,
+      "mean": 4.294128707933108,
+      "q1": 3.137315873460104,
+      "q3": 5.290940169523887,
+      "min": 2.350196494562552,
+      "max": 7.5143572099479075
+     }
+    }
+   },
+   {
+    "grouping": "rotation angle",
+    "category": "medium (20\u201345\u00b0)",
+    "subgroup": "X-ray",
+    "n": 10,
+    "measures": {
+     "flip": {
+      "median": 0.39119135972790803,
+      "mean": 0.42802606914805513,
+      "q1": 0.3494776572083305,
+      "q3": 0.4686122692078618,
+      "min": 0.22957198443579765,
+      "max": 0.7623456790123457
+     },
+     "latent": {
+      "median": 2.5620849389186695,
+      "mean": 2.7020541783845777,
+      "q1": 2.2367821760509328,
+      "q3": 2.8063050322675287,
+      "min": 1.800287099402459,
+      "max": 4.702178000667949
+     },
+     "codeword": {
+      "median": 1.7816180165279174,
+      "mean": 2.0245453387597556,
+      "q1": 1.6526323753607004,
+      "q3": 2.166680379514971,
+      "min": 0.9969046384907883,
+      "max": 4.066142825432766
+     },
+     "jaccard": {
+      "median": 0.08940251875886915,
+      "mean": 0.09551448687497745,
+      "q1": 0.08294483115719332,
+      "q3": 0.10535974729232642,
+      "min": 0.06110686552446691,
+      "max": 0.16397818229030248
+     },
+     "descriptor": {
+      "median": 6.6051070590248955,
+      "mean": 6.550673232365236,
+      "q1": 6.073975608115182,
+      "q3": 6.818878324068249,
+      "min": 5.172330596603331,
+      "max": 8.722411865069542
+     },
+     "rmsd": {
+      "median": 3.653053270268402,
+      "mean": 3.813308874727545,
+      "q1": 3.02569545952954,
+      "q3": 4.005474482807843,
+      "min": 2.350196494562552,
+      "max": 6.433853267782446
+     }
+    }
+   },
+   {
+    "grouping": "rotation angle",
+    "category": "medium (20\u201345\u00b0)",
+    "subgroup": "cryo-EM",
+    "n": 4,
+    "measures": {
+     "flip": {
+      "median": 0.6799660713142565,
+      "mean": 0.6636643111129683,
+      "q1": 0.6192814410768487,
+      "q3": 0.7243489413503761,
+      "min": 0.5558659217877095,
+      "max": 0.7388591800356507
+     },
+     "latent": {
+      "median": 4.137435575991165,
+      "mean": 3.980128480891411,
+      "q1": 3.891251148722877,
+      "q3": 4.226312908159699,
+      "min": 3.222783301029098,
+      "max": 4.422859470554214
+     },
+     "codeword": {
+      "median": 3.6934003483477587,
+      "mean": 3.474797747639485,
+      "q1": 3.3693311200854428,
+      "q3": 3.7988669759018006,
+      "min": 2.67568483710067,
+      "max": 3.8367054567617527
+     },
+     "jaccard": {
+      "median": 0.1798208143017018,
+      "mean": 0.17312745262921508,
+      "q1": 0.16367958935529148,
+      "q3": 0.18926867757562543,
+      "min": 0.1414859668684518,
+      "max": 0.19138221504500497
+     },
+     "descriptor": {
+      "median": 6.962313399879652,
+      "mean": 7.213696945711481,
+      "q1": 6.930882683425569,
+      "q3": 7.245127662165565,
+      "min": 6.8624508584265325,
+      "max": 8.06771012466009
+     },
+     "rmsd": {
+      "median": 5.517752326490319,
+      "mean": 5.496178290947016,
+      "q1": 4.068957253298676,
+      "q3": 6.94497336413866,
+      "min": 3.434851300859518,
+      "max": 7.5143572099479075
+     }
+    }
+   },
+   {
+    "grouping": "rotation angle",
+    "category": "none found",
+    "subgroup": "all movers",
+    "n": 9,
+    "measures": {
+     "flip": {
+      "median": 0.6304347826086957,
+      "mean": 0.6206936016713175,
+      "q1": 0.5944444444444444,
+      "q3": 0.696319018404908,
+      "min": 0.32397003745318353,
+      "max": 0.8691275167785235
+     },
+     "latent": {
+      "median": 4.285013458297296,
+      "mean": 3.9163320738092864,
+      "q1": 3.255373909349603,
+      "q3": 4.500515111523347,
+      "min": 2.198105032077889,
+      "max": 5.191300964595487
+     },
+     "codeword": {
+      "median": 3.7042923588338104,
+      "mean": 3.371994318277517,
+      "q1": 2.852427451506905,
+      "q3": 3.8656054033092193,
+      "min": 1.6982711102632102,
+      "max": 4.8324964950548726
+     },
+     "jaccard": {
+      "median": 0.1856206227909912,
+      "mean": 0.16638878327295537,
+      "q1": 0.10382833648422285,
+      "q3": 0.19435323591977832,
+      "min": 0.07685762809433937,
+      "max": 0.25046337985436623
+     },
+     "descriptor": {
+      "median": 7.579917183682962,
+      "mean": 7.302838150053186,
+      "q1": 6.752662367190955,
+      "q3": 7.8805111273984965,
+      "min": 5.425420492050353,
+      "max": 8.233718014403477
+     },
+     "rmsd": {
+      "median": 4.141193517618984,
+      "mean": 3.701861593834699,
+      "q1": 2.8010029047318423,
+      "q3": 4.222117407564684,
+      "min": 1.5856989646862407,
+      "max": 6.818486915677133
+     }
+    }
+   },
+   {
+    "grouping": "rotation angle",
+    "category": "none found",
+    "subgroup": "X-ray",
+    "n": 5,
+    "measures": {
+     "flip": {
+      "median": 0.5944444444444444,
+      "mean": 0.5354639573085513,
+      "q1": 0.4528301886792453,
+      "q3": 0.6097560975609756,
+      "min": 0.32397003745318353,
+      "max": 0.696319018404908
+     },
+     "latent": {
+      "median": 4.1377466229928865,
+      "mean": 3.5945661786706102,
+      "q1": 2.6139216009176,
+      "q3": 4.285013458297296,
+      "min": 2.198105032077889,
+      "max": 4.738044179067379
+     },
+     "codeword": {
+      "median": 3.415986175669564,
+      "mean": 2.9951456787220243,
+      "q1": 2.197665185748406,
+      "q3": 3.7982005186197236,
+      "min": 1.6982711102632102,
+      "max": 3.8656054033092193
+     },
+     "jaccard": {
+      "median": 0.16573892966078457,
+      "mean": 0.15217799347737795,
+      "q1": 0.0928955123504277,
+      "q3": 0.1856206227909912,
+      "min": 0.07685762809433937,
+      "max": 0.23977727449034686
+     },
+     "descriptor": {
+      "median": 7.514427541361915,
+      "mean": 7.089938602640288,
+      "q1": 6.752662367190955,
+      "q3": 7.579917183682962,
+      "min": 5.425420492050353,
+      "max": 8.177265428915256
+     },
+     "rmsd": {
+      "median": 3.623135388780126,
+      "mean": 3.2801058304759727,
+      "q1": 2.8010029047318423,
+      "q3": 4.168574486616971,
+      "min": 1.5856989646862407,
+      "max": 4.222117407564684
+     }
+    }
+   },
+   {
+    "grouping": "rotation angle",
+    "category": "none found",
+    "subgroup": "cryo-EM",
+    "n": 4,
+    "measures": {
+     "flip": {
+      "median": 0.704680164555941,
+      "mean": 0.7272306571247753,
+      "q1": 0.665,
+      "q3": 0.7669108216807162,
+      "min": 0.6304347826086957,
+      "max": 0.8691275167785235
+     },
+     "latent": {
+      "median": 4.413741448492718,
+      "mean": 4.318539442732631,
+      "q1": 4.059069316433967,
+      "q3": 4.673211574791382,
+      "min": 3.255373909349603,
+      "max": 5.191300964595487
+     },
+     "codeword": {
+      "median": 3.8436482621628763,
+      "mean": 3.843055117721883,
+      "q1": 3.491326132002084,
+      "q3": 4.195377247882675,
+      "min": 2.852427451506905,
+      "max": 4.8324964950548726
+     },
+     "jaccard": {
+      "median": 0.19115868286555962,
+      "mean": 0.18415227051742708,
+      "q1": 0.1669301814795614,
+      "q3": 0.2083807719034253,
+      "min": 0.10382833648422285,
+      "max": 0.25046337985436623
+     },
+     "descriptor": {
+      "median": 7.857636637713165,
+      "mean": 7.5689625843193085,
+      "q1": 7.457786372882732,
+      "q3": 7.968812849149741,
+      "min": 6.326859047447425,
+      "max": 8.233718014403477
+     },
+     "rmsd": {
+      "median": 4.220657182391994,
+      "mean": 4.2290562980331075,
+      "q1": 3.520001116132064,
+      "q3": 4.929712364293037,
+      "min": 1.6564239116713062,
+      "max": 6.818486915677133
+     }
+    }
+   },
+   {
+    "grouping": "rotation angle",
+    "category": "small (<20\u00b0)",
+    "subgroup": "all movers",
+    "n": 6,
+    "measures": {
+     "flip": {
+      "median": 0.39674457316082934,
+      "mean": 0.44455897933718685,
+      "q1": 0.35899479984301413,
+      "q3": 0.466972226556405,
+      "min": 0.33211678832116787,
+      "max": 0.704954954954955
+     },
+     "latent": {
+      "median": 2.377776476872829,
+      "mean": 2.7229588431514173,
+      "q1": 2.2893806810236415,
+      "q3": 2.7318942532056245,
+      "min": 2.2364823438155534,
+      "max": 4.235868833623491
+     },
+     "codeword": {
+      "median": 1.8168936093292813,
+      "mean": 2.1743187123201557,
+      "q1": 1.6829397789392848,
+      "q3": 2.2528852499511633,
+      "min": 1.6492555750547535,
+      "max": 3.7263651812398755
+     },
+     "jaccard": {
+      "median": 0.0830441747905932,
+      "mean": 0.09357617368427479,
+      "q1": 0.079678287043632,
+      "q3": 0.08949133216403572,
+      "min": 0.06200517155999168,
+      "max": 0.16316681188130913
+     },
+     "descriptor": {
+      "median": 6.11132949176773,
+      "mean": 6.269892596595753,
+      "q1": 5.863080721186483,
+      "q3": 6.548925550923014,
+      "min": 5.441537711160401,
+      "max": 7.480036849911149
+     },
+     "rmsd": {
+      "median": 2.0322185883921127,
+      "mean": 2.2324820137142707,
+      "q1": 1.792768790036039,
+      "q3": 2.3840963149250585,
+      "min": 1.7452820300221306,
+      "max": 3.370831794459213
+     }
+    }
+   },
+   {
+    "grouping": "rotation angle",
+    "category": "small (<20\u00b0)",
+    "subgroup": "X-ray",
+    "n": 5,
+    "measures": {
+     "flip": {
+      "median": 0.3903061224489796,
+      "mean": 0.39247978421363316,
+      "q1": 0.3485576923076923,
+      "q3": 0.40318302387267907,
+      "min": 0.33211678832116787,
+      "max": 0.48823529411764705
+     },
+     "latent": {
+      "median": 2.3259319186645704,
+      "mean": 2.4203768450570022,
+      "q1": 2.2771969351433317,
+      "q3": 2.4296210350810874,
+      "min": 2.2364823438155534,
+      "max": 2.83265199258047
+     },
+     "codeword": {
+      "median": 1.7691632019113799,
+      "mean": 1.863909418536212,
+      "q1": 1.6541986379485865,
+      "q3": 1.8646240167471828,
+      "min": 1.6492555750547535,
+      "max": 2.382305661019157
+     },
+     "jaccard": {
+      "median": 0.08172918165558961,
+      "mean": 0.07965804604486791,
+      "q1": 0.07899465550631281,
+      "q3": 0.08435916792559678,
+      "min": 0.06200517155999168,
+      "max": 0.0912020535768487
+     },
+     "descriptor": {
+      "median": 6.002971281050419,
+      "mean": 6.027863745932675,
+      "q1": 5.8164505345651705,
+      "q3": 6.219687702485041,
+      "min": 5.441537711160401,
+      "max": 6.658671500402338
+     },
+     "rmsd": {
+      "median": 1.8872069066230293,
+      "mean": 2.004812057565282,
+      "q1": 1.7612894178403755,
+      "q3": 2.1772302701611963,
+      "min": 1.7452820300221306,
+      "max": 2.453051663179679
+     }
+    }
+   },
+   {
+    "grouping": "rotation angle",
+    "category": "small (<20\u00b0)",
+    "subgroup": "cryo-EM",
+    "n": 1,
+    "measures": {
+     "flip": {
+      "median": 0.704954954954955,
+      "mean": 0.704954954954955,
+      "q1": 0.704954954954955,
+      "q3": 0.704954954954955,
+      "min": 0.704954954954955,
+      "max": 0.704954954954955
+     },
+     "latent": {
+      "median": 4.235868833623491,
+      "mean": 4.235868833623491,
+      "q1": 4.235868833623491,
+      "q3": 4.235868833623491,
+      "min": 4.235868833623491,
+      "max": 4.235868833623491
+     },
+     "codeword": {
+      "median": 3.7263651812398755,
+      "mean": 3.7263651812398755,
+      "q1": 3.7263651812398755,
+      "q3": 3.7263651812398755,
+      "min": 3.7263651812398755,
+      "max": 3.7263651812398755
+     },
+     "jaccard": {
+      "median": 0.16316681188130913,
+      "mean": 0.16316681188130913,
+      "q1": 0.16316681188130913,
+      "q3": 0.16316681188130913,
+      "min": 0.16316681188130913,
+      "max": 0.16316681188130913
+     },
+     "descriptor": {
+      "median": 7.480036849911149,
+      "mean": 7.480036849911149,
+      "q1": 7.480036849911149,
+      "q3": 7.480036849911149,
+      "min": 7.480036849911149,
+      "max": 7.480036849911149
+     },
+     "rmsd": {
+      "median": 3.370831794459213,
+      "mean": 3.370831794459213,
+      "q1": 3.370831794459213,
+      "q3": 3.370831794459213,
+      "min": 3.370831794459213,
+      "max": 3.370831794459213
+     }
+    }
+   },
+   {
+    "grouping": "closure or twist",
+    "category": "closure-dominated",
+    "subgroup": "all movers",
+    "n": 31,
+    "measures": {
+     "flip": {
+      "median": 0.46956521739130436,
+      "mean": 0.4889961284780531,
+      "q1": 0.37534321586419994,
+      "q3": 0.6180917279377198,
+      "min": 0.22957198443579765,
+      "max": 0.7623456790123457
+     },
+     "latent": {
+      "median": 2.8254726028828365,
+      "mean": 3.0451156151862553,
+      "q1": 2.294986292246247,
+      "q3": 3.8677744341335054,
+      "min": 1.800287099402459,
+      "max": 4.702178000667949
+     },
+     "codeword": {
+      "median": 2.174730196984886,
+      "mean": 2.4351731455470285,
+      "q1": 1.7247043270348454,
+      "q3": 3.2831439927569566,
+      "min": 0.9969046384907883,
+      "max": 4.066142825432766
+     },
+     "jaccard": {
+      "median": 0.10153148476204414,
+      "mean": 0.11719941214423421,
+      "q1": 0.0830441747905932,
+      "q3": 0.15933814360708964,
+      "min": 0.06110686552446691,
+      "max": 0.19256968272013722
+     },
+     "descriptor": {
+      "median": 6.717413117327399,
+      "mean": 6.697373395511484,
+      "q1": 6.062625793863137,
+      "q3": 7.21033892255765,
+      "min": 5.172330596603331,
+      "max": 8.722411865069542
+     },
+     "rmsd": {
+      "median": 4.280325904111729,
+      "mean": 5.552164578893401,
+      "q1": 3.0298427722397934,
+      "q3": 6.99436439570845,
+      "min": 1.7452820300221306,
+      "max": 13.590635264733416
+     }
+    }
+   },
+   {
+    "grouping": "closure or twist",
+    "category": "closure-dominated",
+    "subgroup": "X-ray",
+    "n": 23,
+    "measures": {
+     "flip": {
+      "median": 0.40318302387267907,
+      "mean": 0.42911131657698476,
+      "q1": 0.34510178879723763,
+      "q3": 0.4887122416534181,
+      "min": 0.22957198443579765,
+      "max": 0.7623456790123457
+     },
+     "latent": {
+      "median": 2.501612538502023,
+      "mean": 2.7344374037287205,
+      "q1": 2.2568396394794425,
+      "q3": 2.8712224162600855,
+      "min": 1.800287099402459,
+      "max": 4.702178000667949
+     },
+     "codeword": {
+      "median": 1.7938458081092228,
+      "mean": 2.0938293060025392,
+      "q1": 1.6517271065016699,
+      "q3": 2.3873988872594127,
+      "min": 0.9969046384907883,
+      "max": 4.066142825432766
+     },
+     "jaccard": {
+      "median": 0.08863391871431002,
+      "mean": 0.10067563814600237,
+      "q1": 0.08011489221899493,
+      "q3": 0.10837398516920016,
+      "min": 0.06110686552446691,
+      "max": 0.19256968272013722
+     },
+     "descriptor": {
+      "median": 6.523785421977172,
+      "mean": 6.464511702128763,
+      "q1": 5.90813720339129,
+      "q3": 6.852403864953683,
+      "min": 5.172330596603331,
+      "max": 8.722411865069542
+     },
+     "rmsd": {
+      "median": 3.774462489496822,
+      "mean": 5.3738587443635755,
+      "q1": 2.4757730008453995,
+      "q3": 6.788463013958902,
+      "min": 1.7452820300221306,
+      "max": 13.590635264733416
+     }
+    }
+   },
+   {
+    "grouping": "closure or twist",
+    "category": "closure-dominated",
+    "subgroup": "cryo-EM",
+    "n": 8,
+    "measures": {
+     "flip": {
+      "median": 0.6616840169197573,
+      "mean": 0.6611649626936251,
+      "q1": 0.631899827705586,
+      "q3": 0.7085942649967041,
+      "min": 0.5558659217877095,
+      "max": 0.7388591800356507
+     },
+     "latent": {
+      "median": 4.0554897504911045,
+      "mean": 3.9383154731266634,
+      "q1": 3.7442558479296553,
+      "q3": 4.179565248927018,
+      "min": 3.222783301029098,
+      "max": 4.422859470554214
+     },
+     "codeword": {
+      "median": 3.522755947410113,
+      "mean": 3.4165366842374354,
+      "q1": 3.2098982646640253,
+      "q3": 3.7413374231670273,
+      "min": 2.67568483710067,
+      "max": 3.8367054567617527
+     },
+     "jaccard": {
+      "median": 0.16712213769944023,
+      "mean": 0.16470526238915079,
+      "q1": 0.15063243745741023,
+      "q3": 0.17848134869437876,
+      "min": 0.13316380583074616,
+      "max": 0.19138221504500497
+     },
+     "descriptor": {
+      "median": 7.464890593512862,
+      "mean": 7.366850763986809,
+      "q1": 6.966623453940187,
+      "q3": 7.535692972232235,
+      "min": 6.8624508584265325,
+      "max": 8.06771012466009
+     },
+     "rmsd": {
+      "median": 6.003843205136059,
+      "mean": 6.064793853166645,
+      "q1": 4.068957253298676,
+      "q3": 7.022110728891026,
+      "min": 3.370831794459213,
+      "max": 11.052269637143935
+     }
+    }
+   },
+   {
+    "grouping": "closure or twist",
+    "category": "none found",
+    "subgroup": "all movers",
+    "n": 9,
+    "measures": {
+     "flip": {
+      "median": 0.6304347826086957,
+      "mean": 0.6206936016713175,
+      "q1": 0.5944444444444444,
+      "q3": 0.696319018404908,
+      "min": 0.32397003745318353,
+      "max": 0.8691275167785235
+     },
+     "latent": {
+      "median": 4.285013458297296,
+      "mean": 3.9163320738092864,
+      "q1": 3.255373909349603,
+      "q3": 4.500515111523347,
+      "min": 2.198105032077889,
+      "max": 5.191300964595487
+     },
+     "codeword": {
+      "median": 3.7042923588338104,
+      "mean": 3.371994318277517,
+      "q1": 2.852427451506905,
+      "q3": 3.8656054033092193,
+      "min": 1.6982711102632102,
+      "max": 4.8324964950548726
+     },
+     "jaccard": {
+      "median": 0.1856206227909912,
+      "mean": 0.16638878327295537,
+      "q1": 0.10382833648422285,
+      "q3": 0.19435323591977832,
+      "min": 0.07685762809433937,
+      "max": 0.25046337985436623
+     },
+     "descriptor": {
+      "median": 7.579917183682962,
+      "mean": 7.302838150053186,
+      "q1": 6.752662367190955,
+      "q3": 7.8805111273984965,
+      "min": 5.425420492050353,
+      "max": 8.233718014403477
+     },
+     "rmsd": {
+      "median": 4.141193517618984,
+      "mean": 3.701861593834699,
+      "q1": 2.8010029047318423,
+      "q3": 4.222117407564684,
+      "min": 1.5856989646862407,
+      "max": 6.818486915677133
+     }
+    }
+   },
+   {
+    "grouping": "closure or twist",
+    "category": "none found",
+    "subgroup": "X-ray",
+    "n": 5,
+    "measures": {
+     "flip": {
+      "median": 0.5944444444444444,
+      "mean": 0.5354639573085513,
+      "q1": 0.4528301886792453,
+      "q3": 0.6097560975609756,
+      "min": 0.32397003745318353,
+      "max": 0.696319018404908
+     },
+     "latent": {
+      "median": 4.1377466229928865,
+      "mean": 3.5945661786706102,
+      "q1": 2.6139216009176,
+      "q3": 4.285013458297296,
+      "min": 2.198105032077889,
+      "max": 4.738044179067379
+     },
+     "codeword": {
+      "median": 3.415986175669564,
+      "mean": 2.9951456787220243,
+      "q1": 2.197665185748406,
+      "q3": 3.7982005186197236,
+      "min": 1.6982711102632102,
+      "max": 3.8656054033092193
+     },
+     "jaccard": {
+      "median": 0.16573892966078457,
+      "mean": 0.15217799347737795,
+      "q1": 0.0928955123504277,
+      "q3": 0.1856206227909912,
+      "min": 0.07685762809433937,
+      "max": 0.23977727449034686
+     },
+     "descriptor": {
+      "median": 7.514427541361915,
+      "mean": 7.089938602640288,
+      "q1": 6.752662367190955,
+      "q3": 7.579917183682962,
+      "min": 5.425420492050353,
+      "max": 8.177265428915256
+     },
+     "rmsd": {
+      "median": 3.623135388780126,
+      "mean": 3.2801058304759727,
+      "q1": 2.8010029047318423,
+      "q3": 4.168574486616971,
+      "min": 1.5856989646862407,
+      "max": 4.222117407564684
+     }
+    }
+   },
+   {
+    "grouping": "closure or twist",
+    "category": "none found",
+    "subgroup": "cryo-EM",
+    "n": 4,
+    "measures": {
+     "flip": {
+      "median": 0.704680164555941,
+      "mean": 0.7272306571247753,
+      "q1": 0.665,
+      "q3": 0.7669108216807162,
+      "min": 0.6304347826086957,
+      "max": 0.8691275167785235
+     },
+     "latent": {
+      "median": 4.413741448492718,
+      "mean": 4.318539442732631,
+      "q1": 4.059069316433967,
+      "q3": 4.673211574791382,
+      "min": 3.255373909349603,
+      "max": 5.191300964595487
+     },
+     "codeword": {
+      "median": 3.8436482621628763,
+      "mean": 3.843055117721883,
+      "q1": 3.491326132002084,
+      "q3": 4.195377247882675,
+      "min": 2.852427451506905,
+      "max": 4.8324964950548726
+     },
+     "jaccard": {
+      "median": 0.19115868286555962,
+      "mean": 0.18415227051742708,
+      "q1": 0.1669301814795614,
+      "q3": 0.2083807719034253,
+      "min": 0.10382833648422285,
+      "max": 0.25046337985436623
+     },
+     "descriptor": {
+      "median": 7.857636637713165,
+      "mean": 7.5689625843193085,
+      "q1": 7.457786372882732,
+      "q3": 7.968812849149741,
+      "min": 6.326859047447425,
+      "max": 8.233718014403477
+     },
+     "rmsd": {
+      "median": 4.220657182391994,
+      "mean": 4.2290562980331075,
+      "q1": 3.520001116132064,
+      "q3": 4.929712364293037,
+      "min": 1.6564239116713062,
+      "max": 6.818486915677133
+     }
+    }
+   },
+   {
+    "grouping": "closure or twist",
+    "category": "twist-dominated",
+    "subgroup": "all movers",
+    "n": 5,
+    "measures": {
+     "flip": {
+      "median": 0.4349514563106796,
+      "mean": 0.457453939352919,
+      "q1": 0.38902147971360385,
+      "q3": 0.4639321074964639,
+      "min": 0.3713646532438479,
+      "max": 0.628
+     },
+     "latent": {
+      "median": 2.887194435237321,
+      "mean": 3.098660460547724,
+      "q1": 2.5978166055910794,
+      "q3": 3.71371059499731,
+      "min": 2.46718121190202,
+      "max": 3.827399455010891
+     },
+     "codeword": {
+      "median": 2.331576010125361,
+      "mean": 2.3725383741826973,
+      "q1": 2.015604461743994,
+      "q3": 2.435460000496849,
+      "min": 1.8269108690339226,
+      "max": 3.253140529513359
+     },
+     "jaccard": {
+      "median": 0.10381055455563504,
+      "mean": 0.1251804064061663,
+      "q1": 0.09722340275981223,
+      "q3": 0.16462062570205258,
+      "min": 0.08881945965236718,
+      "max": 0.17142798936096443
+     },
+     "descriptor": {
+      "median": 6.764169827942709,
+      "mean": 6.848512496131316,
+      "q1": 6.754049377950617,
+      "q3": 7.05204402820376,
+      "min": 6.228016409854047,
+      "max": 7.4442828367054465
+     },
+     "rmsd": {
+      "median": 11.244034526668237,
+      "mean": 11.960448579302325,
+      "q1": 6.20277912565361,
+      "q3": 14.117620107311314,
+      "min": 5.374466979936084,
+      "max": 22.863342156942373
+     }
+    }
+   },
+   {
+    "grouping": "closure or twist",
+    "category": "twist-dominated",
+    "subgroup": "X-ray",
+    "n": 4,
+    "measures": {
+     "flip": {
+      "median": 0.4119864680121417,
+      "mean": 0.4148174241911488,
+      "q1": 0.3846072730961648,
+      "q3": 0.4421966191071257,
+      "min": 0.3713646532438479,
+      "max": 0.4639321074964639
+     },
+     "latent": {
+      "median": 2.7425055204142,
+      "mean": 2.9164757119319322,
+      "q1": 2.5651577571688144,
+      "q3": 3.0938234751773184,
+      "min": 2.46718121190202,
+      "max": 3.71371059499731
+     },
+     "codeword": {
+      "median": 2.1735902359346775,
+      "mean": 2.152387835350032,
+      "q1": 1.9684310635664761,
+      "q3": 2.357547007718233,
+      "min": 1.8269108690339226,
+      "max": 2.435460000496849
+     },
+     "jaccard": {
+      "median": 0.10051697865772363,
+      "mean": 0.11532035158219471,
+      "q1": 0.09512241698295096,
+      "q3": 0.12071491325696738,
+      "min": 0.08881945965236718,
+      "max": 0.17142798936096443
+     },
+     "descriptor": {
+      "median": 6.759109602946663,
+      "mean": 6.699569910987783,
+      "q1": 6.6225411359264745,
+      "q3": 6.836138378007972,
+      "min": 6.228016409854047,
+      "max": 7.05204402820376
+     },
+     "rmsd": {
+      "median": 10.160199616482462,
+      "mean": 12.139552092460846,
+      "q1": 5.995701089224228,
+      "q3": 16.304050619719078,
+      "min": 5.374466979936084,
+      "max": 22.863342156942373
+     }
+    }
+   },
+   {
+    "grouping": "closure or twist",
+    "category": "twist-dominated",
+    "subgroup": "cryo-EM",
+    "n": 1,
+    "measures": {
+     "flip": {
+      "median": 0.628,
+      "mean": 0.628,
+      "q1": 0.628,
+      "q3": 0.628,
+      "min": 0.628,
+      "max": 0.628
+     },
+     "latent": {
+      "median": 3.827399455010891,
+      "mean": 3.827399455010891,
+      "q1": 3.827399455010891,
+      "q3": 3.827399455010891,
+      "min": 3.827399455010891,
+      "max": 3.827399455010891
+     },
+     "codeword": {
+      "median": 3.253140529513359,
+      "mean": 3.253140529513359,
+      "q1": 3.253140529513359,
+      "q3": 3.253140529513359,
+      "min": 3.253140529513359,
+      "max": 3.253140529513359
+     },
+     "jaccard": {
+      "median": 0.16462062570205258,
+      "mean": 0.16462062570205258,
+      "q1": 0.16462062570205258,
+      "q3": 0.16462062570205258,
+      "min": 0.16462062570205258,
+      "max": 0.16462062570205258
+     },
+     "descriptor": {
+      "median": 7.4442828367054465,
+      "mean": 7.4442828367054465,
+      "q1": 7.4442828367054465,
+      "q3": 7.4442828367054465,
+      "min": 7.4442828367054465,
+      "max": 7.4442828367054465
+     },
+     "rmsd": {
+      "median": 11.244034526668237,
+      "mean": 11.244034526668237,
+      "q1": 11.244034526668237,
+      "q3": 11.244034526668237,
+      "min": 11.244034526668237,
+      "max": 11.244034526668237
+     }
+    }
+   },
+   {
+    "grouping": "NN-changed fraction",
+    "category": "high (\u22650.60)",
+    "subgroup": "all movers",
+    "n": 23,
+    "measures": {
+     "flip": {
+      "median": 0.6304347826086957,
+      "mean": 0.6349233118316121,
+      "q1": 0.6003919563735515,
+      "q3": 0.7006369866799315,
+      "min": 0.3713646532438479,
+      "max": 0.8691275167785235
+     },
+     "latent": {
+      "median": 4.114073764620803,
+      "mean": 3.994229615113008,
+      "q1": 3.679669959790046,
+      "q3": 4.305990621879692,
+      "min": 2.7488023204216057,
+      "max": 5.191300964595487
+     },
+     "codeword": {
+      "median": 3.415986175669564,
+      "mean": 3.386099676815491,
+      "q1": 2.9470987570385945,
+      "q3": 3.7922273337841035,
+      "min": 2.142530927105226,
+      "max": 4.8324964950548726
+     },
+     "jaccard": {
+      "median": 0.17107746351757136,
+      "mean": 0.1688772236816482,
+      "q1": 0.1545953681599666,
+      "q3": 0.18826414744858658,
+      "min": 0.10382833648422285,
+      "max": 0.25046337985436623
+     },
+     "descriptor": {
+      "median": 7.496267373453061,
+      "mean": 7.463827030049022,
+      "q1": 6.962313399879652,
+      "q3": 7.857636637713165,
+      "min": 6.326859047447425,
+      "max": 8.722411865069542
+     },
+     "rmsd": {
+      "median": 4.300120847165005,
+      "mean": 6.641836544191091,
+      "q1": 3.7586648907188507,
+      "q3": 7.3225287164130375,
+      "min": 1.6564239116713062,
+      "max": 22.863342156942373
+     }
+    }
+   },
+   {
+    "grouping": "NN-changed fraction",
+    "category": "high (\u22650.60)",
+    "subgroup": "X-ray",
+    "n": 10,
+    "measures": {
+     "flip": {
+      "median": 0.60210027100271,
+      "mean": 0.5776993842078977,
+      "q1": 0.5038484136310223,
+      "q3": 0.6197935275202617,
+      "min": 0.3713646532438479,
+      "max": 0.7623456790123457
+     },
+     "latent": {
+      "median": 4.030700720565986,
+      "mean": 3.925920013664446,
+      "q1": 3.6626496421864148,
+      "q3": 4.27354111985294,
+      "min": 2.7488023204216057,
+      "max": 4.738044179067379
+     },
+     "codeword": {
+      "median": 3.313548515250252,
+      "mean": 3.1922638092455933,
+      "q1": 2.718043353060297,
+      "q3": 3.7026469328821836,
+      "min": 2.142530927105226,
+      "max": 4.066142825432766
+     },
+     "jaccard": {
+      "median": 0.1685834595108745,
+      "mean": 0.1665304337792941,
+      "q1": 0.1576266520722282,
+      "q3": 0.18269901979527936,
+      "min": 0.1066358348024205,
+      "max": 0.23977727449034686
+     },
+     "descriptor": {
+      "median": 7.5471723625224385,
+      "mean": 7.501308240525034,
+      "q1": 6.937668157182145,
+      "q3": 7.822587266724508,
+      "min": 6.68642869607262,
+      "max": 8.722411865069542
+     },
+     "rmsd": {
+      "median": 4.195345947090828,
+      "mean": 7.608362997226122,
+      "q1": 3.2992226683897705,
+      "q3": 10.168541733172079,
+      "min": 2.8010029047318423,
+      "max": 22.863342156942373
+     }
+    }
+   },
+   {
+    "grouping": "NN-changed fraction",
+    "category": "high (\u22650.60)",
+    "subgroup": "cryo-EM",
+    "n": 13,
+    "measures": {
+     "flip": {
+      "median": 0.6695515342250197,
+      "mean": 0.678941717696008,
+      "q1": 0.6304347826086957,
+      "q3": 0.7195121951219512,
+      "min": 0.5558659217877095,
+      "max": 0.8691275167785235
+     },
+     "latent": {
+      "median": 4.114073764620803,
+      "mean": 4.046775462381133,
+      "q1": 3.811894050127925,
+      "q3": 4.326967785462089,
+      "min": 3.222783301029098,
+      "max": 5.191300964595487
+     },
+     "codeword": {
+      "median": 3.600546547747034,
+      "mean": 3.535204190330798,
+      "q1": 3.253140529513359,
+      "q3": 3.7862541489484833,
+      "min": 2.67568483710067,
+      "max": 4.8324964950548726
+     },
+     "jaccard": {
+      "median": 0.17107746351757136,
+      "mean": 0.17068244668345903,
+      "q1": 0.15368126098706306,
+      "q3": 0.18856416508583224,
+      "min": 0.10382833648422285,
+      "max": 0.25046337985436623
+     },
+     "descriptor": {
+      "median": 7.480036849911149,
+      "mean": 7.434995329682857,
+      "q1": 6.970933508000723,
+      "q3": 7.834762148027835,
+      "min": 6.326859047447425,
+      "max": 8.233718014403477
+     },
+     "rmsd": {
+      "median": 5.252507661403209,
+      "mean": 5.898354657241063,
+      "q1": 4.141193517618984,
+      "q3": 6.8580285685387326,
+      "min": 1.6564239116713062,
+      "max": 11.244034526668237
+     }
+    }
+   },
+   {
+    "grouping": "NN-changed fraction",
+    "category": "mid (0.30\u20130.60)",
+    "subgroup": "all movers",
+    "n": 22,
+    "measures": {
+     "flip": {
+      "median": 0.389278181717267,
+      "mean": 0.38314345102268293,
+      "q1": 0.33449906256257167,
+      "q3": 0.43020132229435937,
+      "min": 0.22957198443579765,
+      "max": 0.5111731843575419
+     },
+     "latent": {
+      "median": 2.377776476872829,
+      "mean": 2.4214360859180406,
+      "q1": 2.2217561092874023,
+      "q3": 2.620398404730887,
+      "min": 1.800287099402459,
+      "max": 2.909792839939701
+     },
+     "codeword": {
+      "median": 1.769276713428996,
+      "mean": 1.8100325309369416,
+      "q1": 1.6504913407782118,
+      "q3": 2.027357597138487,
+      "min": 0.9969046384907883,
+      "max": 2.392492113499668
+     },
+     "jaccard": {
+      "median": 0.08828759701301364,
+      "mean": 0.08510939605821738,
+      "q1": 0.07739188494733273,
+      "q3": 0.09247214765703295,
+      "min": 0.06110686552446691,
+      "max": 0.11850247484832169
+     },
+     "descriptor": {
+      "median": 6.2238520561695445,
+      "mean": 6.178120881857445,
+      "q1": 5.7049932415432565,
+      "q3": 6.702727713096134,
+      "min": 5.172330596603331,
+      "max": 6.897451829893629
+     },
+     "rmsd": {
+      "median": 3.7515780195708768,
+      "mean": 5.112448121378377,
+      "q1": 2.375910286716834,
+      "q3": 6.376084732250237,
+      "min": 1.5856989646862407,
+      "max": 14.117620107311314
+     }
+    }
+   },
+   {
+    "grouping": "NN-changed fraction",
+    "category": "mid (0.30\u20130.60)",
+    "subgroup": "X-ray",
+    "n": 22,
+    "measures": {
+     "flip": {
+      "median": 0.389278181717267,
+      "mean": 0.38314345102268293,
+      "q1": 0.33449906256257167,
+      "q3": 0.43020132229435937,
+      "min": 0.22957198443579765,
+      "max": 0.5111731843575419
+     },
+     "latent": {
+      "median": 2.377776476872829,
+      "mean": 2.4214360859180406,
+      "q1": 2.2217561092874023,
+      "q3": 2.620398404730887,
+      "min": 1.800287099402459,
+      "max": 2.909792839939701
+     },
+     "codeword": {
+      "median": 1.769276713428996,
+      "mean": 1.8100325309369416,
+      "q1": 1.6504913407782118,
+      "q3": 2.027357597138487,
+      "min": 0.9969046384907883,
+      "max": 2.392492113499668
+     },
+     "jaccard": {
+      "median": 0.08828759701301364,
+      "mean": 0.08510939605821738,
+      "q1": 0.07739188494733273,
+      "q3": 0.09247214765703295,
+      "min": 0.06110686552446691,
+      "max": 0.11850247484832169
+     },
+     "descriptor": {
+      "median": 6.2238520561695445,
+      "mean": 6.178120881857445,
+      "q1": 5.7049932415432565,
+      "q3": 6.702727713096134,
+      "min": 5.172330596603331,
+      "max": 6.897451829893629
+     },
+     "rmsd": {
+      "median": 3.7515780195708768,
+      "mean": 5.112448121378377,
+      "q1": 2.375910286716834,
+      "q3": 6.376084732250237,
+      "min": 1.5856989646862407,
+      "max": 14.117620107311314
+     }
+    }
+   },
+   {
+    "grouping": "overall",
+    "category": "movers",
+    "subgroup": "X-ray",
+    "n": 32,
+    "measures": {
+     "flip": {
+      "median": 0.4103100904728939,
+      "mean": 0.4439421801430625,
+      "q1": 0.36566291300980897,
+      "q3": 0.49468518798127736,
+      "min": 0.22957198443579765,
+      "max": 0.7623456790123457
+     },
+     "latent": {
+      "median": 2.6182394701264577,
+      "mean": 2.891587313338792,
+      "q1": 2.2893387140029473,
+      "q3": 3.255379865864416,
+      "min": 1.800287099402459,
+      "max": 4.738044179067379
+     },
+     "codeword": {
+      "median": 2.0234398853403226,
+      "mean": 2.2419798054083953,
+      "q1": 1.70613305425511,
+      "q3": 2.4891647754875255,
+      "min": 0.9969046384907883,
+      "max": 4.066142825432766
+     },
+     "jaccard": {
+      "median": 0.09204878296363819,
+      "mean": 0.11055347034605384,
+      "q1": 0.08160566847461147,
+      "q3": 0.1277542249694588,
+      "min": 0.06110686552446691,
+      "max": 0.23977727449034686
+     },
+     "descriptor": {
+      "median": 6.67255009823748,
+      "mean": 6.591616931441067,
+      "q1": 6.002184428842167,
+      "q3": 6.897974589130623,
+      "min": 5.172330596603331,
+      "max": 8.722411865069542
+     },
+     "rmsd": {
+      "median": 4.125526483597577,
+      "mean": 5.892421520080797,
+      "q1": 2.725375763176662,
+      "q3": 6.617344409499268,
+      "min": 1.5856989646862407,
+      "max": 22.863342156942373
+     }
+    }
+   },
+   {
+    "grouping": "overall",
+    "category": "same-state controls",
+    "subgroup": "X-ray",
+    "n": 35,
+    "measures": {
+     "flip": {
+      "median": 0.2565789473684211,
+      "mean": 0.26801171549732,
+      "q1": 0.1761831768538034,
+      "q3": 0.33257799358913326,
+      "min": 0.0392156862745098,
+      "max": 0.50920245398773
+     },
+     "latent": {
+      "median": 1.6703941230032895,
+      "mean": 1.67994005769684,
+      "q1": 1.285755484656889,
+      "q3": 2.0015688650972367,
+      "min": 0.6712543423654456,
+      "max": 3.017595552502234
+     },
+     "codeword": {
+      "median": 1.2198365973037424,
+      "mean": 1.1771616056563332,
+      "q1": 0.7527271617750353,
+      "q3": 1.4515596874573262,
+      "min": 0.1537223825267717,
+      "max": 2.6875257444527985
+     },
+     "jaccard": {
+      "median": 0.03973847156591169,
+      "mean": 0.04092272914560263,
+      "q1": 0.031445780926749795,
+      "q3": 0.050755903367612404,
+      "min": 0.012834224598930483,
+      "max": 0.08606941240350192
+     },
+     "descriptor": {
+      "median": 4.924487927337972,
+      "mean": 4.82341846154891,
+      "q1": 4.063424374533553,
+      "q3": 5.551976442461621,
+      "min": 2.065035805015853,
+      "max": 6.553517729493694
+     },
+     "rmsd": {
+      "median": 0.45199272493133535,
+      "mean": 0.60951769347351,
+      "q1": 0.3340925022377201,
+      "q3": 0.7385948204029241,
+      "min": 0.08667167409534758,
+      "max": 2.363955646207246
+     }
+    }
+   },
+   {
+    "grouping": "overall",
+    "category": "movers",
+    "subgroup": "cryo-EM",
+    "n": 13,
+    "measures": {
+     "flip": {
+      "median": 0.6695515342250197,
+      "mean": 0.678941717696008,
+      "q1": 0.6304347826086957,
+      "q3": 0.7195121951219512,
+      "min": 0.5558659217877095,
+      "max": 0.8691275167785235
+     },
+     "latent": {
+      "median": 4.114073764620803,
+      "mean": 4.046775462381133,
+      "q1": 3.811894050127925,
+      "q3": 4.326967785462089,
+      "min": 3.222783301029098,
+      "max": 5.191300964595487
+     },
+     "codeword": {
+      "median": 3.600546547747034,
+      "mean": 3.535204190330798,
+      "q1": 3.253140529513359,
+      "q3": 3.7862541489484833,
+      "min": 2.67568483710067,
+      "max": 4.8324964950548726
+     },
+     "jaccard": {
+      "median": 0.17107746351757136,
+      "mean": 0.17068244668345903,
+      "q1": 0.15368126098706306,
+      "q3": 0.18856416508583224,
+      "min": 0.10382833648422285,
+      "max": 0.25046337985436623
+     },
+     "descriptor": {
+      "median": 7.480036849911149,
+      "mean": 7.434995329682857,
+      "q1": 6.970933508000723,
+      "q3": 7.834762148027835,
+      "min": 6.326859047447425,
+      "max": 8.233718014403477
+     },
+     "rmsd": {
+      "median": 5.252507661403209,
+      "mean": 5.898354657241063,
+      "q1": 4.141193517618984,
+      "q3": 6.8580285685387326,
+      "min": 1.6564239116713062,
+      "max": 11.244034526668237
+     }
+    }
+   },
+   {
+    "grouping": "overall",
+    "category": "same-state controls",
+    "subgroup": "cryo-EM",
+    "n": 12,
+    "measures": {
+     "flip": {
+      "median": 0.482453130231001,
+      "mean": 0.5017371510076423,
+      "q1": 0.40975187372246197,
+      "q3": 0.570252779561353,
+      "min": 0.3596425912137007,
+      "max": 0.720754716981132
+     },
+     "latent": {
+      "median": 2.495257374095903,
+      "mean": 2.6475620207100055,
+      "q1": 2.052676516550236,
+      "q3": 2.977659981022863,
+      "min": 1.727767213438915,
+      "max": 4.075198403506909
+     },
+     "codeword": {
+      "median": 2.139049142753256,
+      "mean": 2.2736863225112987,
+      "q1": 1.7195183539523229,
+      "q3": 2.5828368889466886,
+      "min": 1.4406273893962633,
+      "max": 3.6614815541033474
+     },
+     "jaccard": {
+      "median": 0.07303508941386598,
+      "mean": 0.07817155322491746,
+      "q1": 0.06333283065057185,
+      "q3": 0.08984588433950987,
+      "min": 0.05120547115093279,
+      "max": 0.1420608311725987
+     },
+     "descriptor": {
+      "median": 6.050767085900987,
+      "mean": 6.111411452850205,
+      "q1": 5.590654654733958,
+      "q3": 6.569608757844341,
+      "min": 4.713138797820009,
+      "max": 7.702911277986923
+     },
+     "rmsd": {
+      "median": 0.8165219388927212,
+      "mean": 1.011231986525989,
+      "q1": 0.5087048281223716,
+      "q3": 1.3267325635392342,
+      "min": 0.3171019550628575,
+      "max": 2.3349836332121505
+     }
+    }
+   },
+   {
+    "grouping": "overall",
+    "category": "movers",
+    "subgroup": "X-ray + cryo-EM",
+    "n": 45,
+    "measures": {
+     "flip": {
+      "median": 0.48823529411764705,
+      "mean": 0.5118309354361356,
+      "q1": 0.38902147971360385,
+      "q3": 0.6304347826086957,
+      "min": 0.22957198443579765,
+      "max": 0.8691275167785235
+     },
+     "latent": {
+      "median": 2.909792839939701,
+      "mean": 3.2253083341732465,
+      "q1": 2.4296210350810874,
+      "q3": 4.114073764620803,
+      "min": 1.800287099402459,
+      "max": 5.191300964595487
+     },
+     "codeword": {
+      "median": 2.392492113499668,
+      "mean": 2.6155779610526446,
+      "q1": 1.769390224946612,
+      "q3": 3.415986175669564,
+      "min": 0.9969046384907883,
+      "max": 4.8324964950548726
+     },
+     "jaccard": {
+      "median": 0.1066358348024205,
+      "mean": 0.1279240635101931,
+      "q1": 0.08850125619228512,
+      "q3": 0.17107746351757136,
+      "min": 0.06110686552446691,
+      "max": 0.25046337985436623
+     },
+     "descriptor": {
+      "median": 6.852107670258832,
+      "mean": 6.8352595798220275,
+      "q1": 6.228016409854047,
+      "q3": 7.496267373453061,
+      "min": 5.172330596603331,
+      "max": 8.722411865069542
+     },
+     "rmsd": {
+      "median": 4.280325904111729,
+      "mean": 5.8941355374826525,
+      "q1": 3.038137397660299,
+      "q3": 6.8580285685387326,
+      "min": 1.5856989646862407,
+      "max": 22.863342156942373
+     }
+    }
+   },
+   {
+    "grouping": "overall",
+    "category": "same-state controls",
+    "subgroup": "X-ray + cryo-EM",
+    "n": 47,
+    "measures": {
+     "flip": {
+      "median": 0.3225806451612903,
+      "mean": 0.32768629477655126,
+      "q1": 0.22217987804878048,
+      "q3": 0.421767355590885,
+      "min": 0.0392156862745098,
+      "max": 0.720754716981132
+     },
+     "latent": {
+      "median": 1.8129843206159653,
+      "mean": 1.926992473785308,
+      "q1": 1.4367772544491082,
+      "q3": 2.3995646204248238,
+      "min": 0.6712543423654456,
+      "max": 4.075198403506909
+     },
+     "codeword": {
+      "median": 1.4350974524462665,
+      "mean": 1.4571253631512182,
+      "q1": 0.9230588456898872,
+      "q3": 1.7460918286651335,
+      "min": 0.1537223825267717,
+      "max": 3.6614815541033474
+     },
+     "jaccard": {
+      "median": 0.04599397811559081,
+      "mean": 0.050433067208406415,
+      "q1": 0.03380581618029933,
+      "q3": 0.06311707739728528,
+      "min": 0.012834224598930483,
+      "max": 0.1420608311725987
+     },
+     "descriptor": {
+      "median": 5.240279994832659,
+      "mean": 5.152267735923709,
+      "q1": 4.519738779698799,
+      "q3": 5.966071808929108,
+      "min": 2.065035805015853,
+      "max": 7.702911277986923
+     },
+     "rmsd": {
+      "median": 0.5351213192356145,
+      "mean": 0.712083044891164,
+      "q1": 0.3792434855872562,
+      "q3": 0.8474292454366881,
+      "min": 0.08667167409534758,
+      "max": 2.363955646207246
+     }
+    }
+   }
+  ],
+  "macro": {
+   "X-ray": {
+    "flip": {
+     "per_family": 0.4439421801430625,
+     "per_fold_group": 0.47175637031506684,
+     "families": 32,
+     "fold_groups": 24
+    },
+    "latent": {
+     "per_family": 2.891587313338792,
+     "per_fold_group": 3.057832219836628,
+     "families": 32,
+     "fold_groups": 24
+    },
+    "codeword": {
+     "per_family": 2.2419798054083953,
+     "per_fold_group": 2.4191902482243006,
+     "families": 32,
+     "fold_groups": 24
+    },
+    "jaccard": {
+     "per_family": 0.11055347034605384,
+     "per_fold_group": 0.11911846657247914,
+     "families": 32,
+     "fold_groups": 24
+    },
+    "descriptor": {
+     "per_family": 6.591616931441067,
+     "per_fold_group": 6.733304599025462,
+     "families": 32,
+     "fold_groups": 24
+    }
+   },
+   "cryo-EM": {
+    "flip": {
+     "per_family": 0.678941717696008,
+     "per_fold_group": 0.7003531594741131,
+     "families": 13,
+     "fold_groups": 6
+    },
+    "latent": {
+     "per_family": 4.046775462381133,
+     "per_fold_group": 4.131266901181399,
+     "families": 13,
+     "fold_groups": 6
+    },
+    "codeword": {
+     "per_family": 3.535204190330798,
+     "per_fold_group": 3.651377348321509,
+     "families": 13,
+     "fold_groups": 6
+    },
+    "jaccard": {
+     "per_family": 0.17068244668345903,
+     "per_fold_group": 0.17363631840068625,
+     "families": 13,
+     "fold_groups": 6
+    },
+    "descriptor": {
+     "per_family": 7.434995329682857,
+     "per_fold_group": 7.43188546170546,
+     "families": 13,
+     "fold_groups": 6
+    }
+   },
+   "X-ray + cryo-EM": {
+    "flip": {
+     "per_family": 0.5118309354361356,
+     "per_fold_group": 0.5142783436316991,
+     "families": 45,
+     "fold_groups": 29
+    },
+    "latent": {
+     "per_family": 3.2253083341732465,
+     "per_fold_group": 3.253455398957997,
+     "families": 45,
+     "fold_groups": 29
+    },
+    "codeword": {
+     "per_family": 2.6155779610526446,
+     "per_fold_group": 2.6472065428006255,
+     "families": 45,
+     "fold_groups": 29
+    },
+    "jaccard": {
+     "per_family": 0.1279240635101931,
+     "per_fold_group": 0.1282630337782785,
+     "families": 45,
+     "fold_groups": 29
+    },
+    "descriptor": {
+     "per_family": 6.8352595798220275,
+     "per_fold_group": 6.849441600322404,
+     "families": 45,
+     "fold_groups": 29
+    }
+   }
+  },
+  "categories": {
+   "ABC exporter, ABCB (P-gp)": {
+    "rotation angle": "none found",
+    "closure or twist": "none found",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "ABC, ABCC1 (MRP1)": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "ABC, ABCC7 (CFTR)": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "ABC, ABCG full transporter (Pdr5)": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "MFS (Spns2)": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "P2A-ATPase (SERCA2b)": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "twist-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "P5A-ATPase (Spf1)": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "P5B-ATPase (ATP13A2)": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "SLC10 (NTCP)": {
+    "rotation angle": "none found",
+    "closure or twist": "none found",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "SLC18 (VMAT2)": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "SLC22 (OCT1)": {
+    "rotation angle": "small (<20\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "SLC40 (ferroportin)": {
+    "rotation angle": "none found",
+    "closure or twist": "none found",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "SLC6/LeuT fold (SERT)": {
+    "rotation angle": "none found",
+    "closure or twist": "none found",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "adk_classic": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "arf6": {
+    "rotation angle": "none found",
+    "closure or twist": "none found",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "argk": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "bgt": {
+    "rotation angle": "small (<20\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "crl": {
+    "rotation angle": "none found",
+    "closure or twist": "none found",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "dapf": {
+    "rotation angle": "small (<20\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "dpp3": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "eef2": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "eftu": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "erap1": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "fluc": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "twist-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "fpgs": {
+    "rotation angle": "small (<20\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "ggbp": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "glua2": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "hsa": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "lactoferrin": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "lao": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "livbp": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "mbp": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "mura": {
+    "rotation angle": "small (<20\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "murd": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "twist-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "myosin2": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "twist-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "p450cam": {
+    "rotation angle": "small (<20\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "pai1": {
+    "rotation angle": "none found",
+    "closure or twist": "none found",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "pepck_ec": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "pgk": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "rhodopsin": {
+    "rotation angle": "none found",
+    "closure or twist": "none found",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "rml": {
+    "rotation angle": "none found",
+    "closure or twist": "none found",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   },
+   "serca": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "src": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "twist-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "tgak": {
+    "rotation angle": "medium (20\u201345\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "high (\u22650.60)"
+   },
+   "usha": {
+    "rotation angle": "large (>45\u00b0)",
+    "closure or twist": "closure-dominated",
+    "NN-changed fraction": "mid (0.30\u20130.60)"
+   }
+  }
+ },
+ "correlations": [
+  {
+   "against": "global C\u03b1 RMSD",
+   "set": "movers",
+   "n": 45,
+   "estimable": true,
+   "flip": {
+    "rho": 0.1048748353096179,
+    "p": 0.49295342723009294
+   },
+   "latent": {
+    "rho": 0.22213438735177862,
+    "p": 0.1424892042360448
+   },
+   "codeword": {
+    "rho": 0.17707509881422925,
+    "p": 0.24456467495041287
+   },
+   "jaccard": {
+    "rho": 0.36600790513833986,
+    "p": 0.013412287925959408
+   },
+   "descriptor": {
+    "rho": 0.3043478260869565,
+    "p": 0.042085105486846824
+   }
+  },
+  {
+   "against": "global C\u03b1 RMSD",
+   "set": "X-ray movers",
+   "n": 32,
+   "estimable": true,
+   "flip": {
+    "rho": 0.09054252199413489,
+    "p": 0.6221380952492982
+   },
+   "latent": {
+    "rho": 0.249633431085044,
+    "p": 0.16823861835999765
+   },
+   "codeword": {
+    "rho": 0.20857771260997066,
+    "p": 0.2519584167650263
+   },
+   "jaccard": {
+    "rho": 0.3988269794721407,
+    "p": 0.023753821252808144
+   },
+   "descriptor": {
+    "rho": 0.2697947214076246,
+    "p": 0.13535379741358847
+   }
+  },
+  {
+   "against": "global C\u03b1 RMSD",
+   "set": "cryo-EM movers",
+   "n": 13,
+   "estimable": true,
+   "flip": {
+    "rho": -0.19230769230769232,
+    "p": 0.5290679872349875
+   },
+   "latent": {
+    "rho": -0.09890109890109891,
+    "p": 0.7478683035983906
+   },
+   "codeword": {
+    "rho": -0.1758241758241758,
+    "p": 0.5655798619595344
+   },
+   "jaccard": {
+    "rho": 0.06593406593406594,
+    "p": 0.830542385756094
+   },
+   "descriptor": {
+    "rho": 0.2857142857142857,
+    "p": 0.34400021825866994
+   }
+  },
+  {
+   "against": "global C\u03b1 RMSD",
+   "set": "movers + controls",
+   "n": 92,
+   "estimable": true,
+   "flip": {
+    "rho": 0.6437279410631445,
+    "p": 4.477119711102737e-12
+   },
+   "latent": {
+    "rho": 0.770109273615585,
+    "p": 2.8996582351757516e-19
+   },
+   "codeword": {
+    "rho": 0.712312932509286,
+    "p": 1.6948345815062752e-15
+   },
+   "jaccard": {
+    "rho": 0.8546306428494366,
+    "p": 2.360324814518309e-27
+   },
+   "descriptor": {
+    "rho": 0.7778616895026431,
+    "p": 7.466981928351923e-20
+   }
+  },
+  {
+   "against": "rotation angle",
+   "set": "movers",
+   "n": 36,
+   "estimable": true,
+   "flip": {
+    "rho": 0.031402831402831406,
+    "p": 0.8557301949329058
+   },
+   "latent": {
+    "rho": 0.1474903474903475,
+    "p": 0.3906607823136149
+   },
+   "codeword": {
+    "rho": 0.12149292149292151,
+    "p": 0.4802797099014092
+   },
+   "jaccard": {
+    "rho": 0.30682110682110686,
+    "p": 0.06873775655385696
+   },
+   "descriptor": {
+    "rho": 0.2604890604890605,
+    "p": 0.12493053998679259
+   }
+  },
+  {
+   "against": "rotation angle",
+   "set": "X-ray movers",
+   "n": 27,
+   "estimable": true,
+   "flip": {
+    "rho": 0.13919413919413917,
+    "p": 0.4886660254540454
+   },
+   "latent": {
+    "rho": 0.3345543345543345,
+    "p": 0.08806664397070825
+   },
+   "codeword": {
+    "rho": 0.31868131868131866,
+    "p": 0.10520583172423682
+   },
+   "jaccard": {
+    "rho": 0.4902319902319902,
+    "p": 0.009433794214766119
+   },
+   "descriptor": {
+    "rho": 0.40109890109890106,
+    "p": 0.03812308913869301
+   }
+  },
+  {
+   "against": "rotation angle",
+   "set": "cryo-EM movers",
+   "n": 9,
+   "estimable": true,
+   "flip": {
+    "rho": -0.41666666666666663,
+    "p": 0.26458604674749636
+   },
+   "latent": {
+    "rho": -0.6333333333333333,
+    "p": 0.06708578689234572
+   },
+   "codeword": {
+    "rho": -0.6,
+    "p": 0.08762282904140249
+   },
+   "jaccard": {
+    "rho": -0.35,
+    "p": 0.35581957250178897
+   },
+   "descriptor": {
+    "rho": 0.18333333333333335,
+    "p": 0.6368198117628943
+   }
+  },
+  {
+   "against": "NN-changed fraction",
+   "set": "movers",
+   "n": 45,
+   "estimable": true,
+   "flip": {
+    "rho": 0.9274044795783924,
+    "p": 5.627724984165966e-20
+   },
+   "latent": {
+    "rho": 0.9740447957839261,
+    "p": 2.2365762469047236e-29
+   },
+   "codeword": {
+    "rho": 0.961923583662714,
+    "p": 7.508185094100608e-26
+   },
+   "jaccard": {
+    "rho": 0.9470355731225295,
+    "p": 7.805707763753555e-23
+   },
+   "descriptor": {
+    "rho": 0.9503293807641633,
+    "p": 2.028801561828416e-23
+   }
+  },
+  {
+   "against": "NN-changed fraction",
+   "set": "X-ray movers",
+   "n": 32,
+   "estimable": true,
+   "flip": {
+    "rho": 0.879765395894428,
+    "p": 3.3381728622821695e-11
+   },
+   "latent": {
+    "rho": 0.9501466275659823,
+    "p": 9.929953009221808e-17
+   },
+   "codeword": {
+    "rho": 0.9281524926686217,
+    "p": 2.05721827404138e-14
+   },
+   "jaccard": {
+    "rho": 0.9343841642228737,
+    "p": 5.502420855384512e-15
+   },
+   "descriptor": {
+    "rho": 0.9428152492668621,
+    "p": 7.401662904850196e-16
+   }
+  },
+  {
+   "against": "NN-changed fraction",
+   "set": "cryo-EM movers",
+   "n": 13,
+   "estimable": true,
+   "flip": {
+    "rho": 0.8791208791208791,
+    "p": 7.54456235935913e-05
+   },
+   "latent": {
+    "rho": 0.9505494505494506,
+    "p": 6.363704773478593e-07
+   },
+   "codeword": {
+    "rho": 0.901098901098901,
+    "p": 2.613862202954824e-05
+   },
+   "jaccard": {
+    "rho": 0.8736263736263737,
+    "p": 9.528897290370496e-05
+   },
+   "descriptor": {
+    "rho": 0.8296703296703297,
+    "p": 0.0004502862955462129
+   }
+  },
+  {
+   "against": "NN-changed fraction",
+   "set": "movers + controls",
+   "n": 92,
+   "estimable": true,
+   "flip": {
+    "rho": 0.9433287610005702,
+    "p": 6.827652780955546e-45
+   },
+   "latent": {
+    "rho": 0.9715179631028158,
+    "p": 4.545811887027209e-58
+   },
+   "codeword": {
+    "rho": 0.9583249849729513,
+    "p": 9.352010306826188e-51
+   },
+   "jaccard": {
+    "rho": 0.9713176024536473,
+    "p": 6.204560518642074e-58
+   },
+   "descriptor": {
+    "rho": 0.9639504955072976,
+    "p": 1.5507485935078413e-53
+   }
+  }
+ ],
+ "post_hoc": {
+  "resolution": {
+   "xray control": {
+    "n": 35,
+    "median": 1.77,
+    "range": [
+     1.27,
+     2.72
+    ]
+   },
+   "xray mover": {
+    "n": 32,
+    "median": 2.1500000000000004,
+    "range": [
+     1.5,
+     2.95
+    ]
+   },
+   "em control": {
+    "n": 12,
+    "median": 3.2800000000000002,
+    "range": [
+     2.7,
+     3.9
+    ]
+   },
+   "em mover": {
+    "n": 13,
+    "median": 3.47,
+    "range": [
+     2.9,
+     3.9
+    ]
+   }
+  },
+  "spearman": [
+   {
+    "set": "X-ray controls: latent z against resolution",
+    "n": 35,
+    "rho": 0.617164984594783,
+    "p": 7.848754265019439e-05
+   },
+   {
+    "set": "X-ray controls: L0 token flip against resolution",
+    "n": 35,
+    "rho": 0.534567807606297,
+    "p": 0.0009392971742741282
+   },
+   {
+    "set": "X-ray controls: 16-NN Jaccard against resolution",
+    "n": 35,
+    "rho": 0.6090314765042361,
+    "p": 0.00010335992468632936
+   },
+   {
+    "set": "X-ray controls: raw descriptor against resolution",
+    "n": 35,
+    "rho": 0.6135189292438482,
+    "p": 8.887931830852217e-05
+   },
+   {
+    "set": "X-ray movers: latent z against resolution",
+    "n": 32,
+    "rho": 0.6321778480432031,
+    "p": 0.00010386797619960654
+   },
+   {
+    "set": "X-ray movers: L0 token flip against resolution",
+    "n": 32,
+    "rho": 0.6235555732730259,
+    "p": 0.0001374368128094211
+   },
+   {
+    "set": "X-ray movers: 16-NN Jaccard against resolution",
+    "n": 32,
+    "rho": 0.5472392689242237,
+    "p": 0.001189623368076307
+   },
+   {
+    "set": "X-ray movers: raw descriptor against resolution",
+    "n": 32,
+    "rho": 0.6057606657686178,
+    "p": 0.00023881728461851027
+   },
+   {
+    "set": "X-ray movers: C\u03b1 RMSD against resolution",
+    "n": 32,
+    "rho": 0.18785551839705167,
+    "p": 0.3032003733770937
+   },
+   {
+    "set": "X-ray movers: NN-changed fraction against resolution",
+    "n": 32,
+    "rho": 0.5173364862106306,
+    "p": 0.0024281164081630595
+   },
+   {
+    "set": "X-ray movers: NN-changed fraction against C\u03b1 RMSD",
+    "n": 32,
+    "rho": 0.21517595307917886,
+    "p": 0.23692521159752994
+   },
+   {
+    "set": "X-ray movers: latent z against C\u03b1 RMSD",
+    "n": 32,
+    "rho": 0.249633431085044,
+    "p": 0.16823861835999765
+   }
+  ],
+  "strata": [
+   {
+    "set": "X-ray, all",
+    "movers": 32,
+    "controls": 35,
+    "auc": {
+     "flip": {
+      "estimable": true,
+      "movers": 32,
+      "controls": 35,
+      "auc": 0.8642857142857143,
+      "interval": [
+       0.7660714285714286,
+       0.9410937500000001
+      ]
+     },
+     "latent": {
+      "estimable": true,
+      "movers": 32,
+      "controls": 35,
+      "auc": 0.9151785714285714,
+      "interval": [
+       0.8410491071428572,
+       0.9723214285714286
+      ]
+     },
+     "codeword": {
+      "estimable": true,
+      "movers": 32,
+      "controls": 35,
+      "auc": 0.9008928571428572,
+      "interval": [
+       0.8160491071428572,
+       0.9660714285714286
+      ]
+     },
+     "jaccard": {
+      "estimable": true,
+      "movers": 32,
+      "controls": 35,
+      "auc": 0.9821428571428571,
+      "interval": [
+       0.9517857142857142,
+       1.0
+      ]
+     },
+     "descriptor": {
+      "estimable": true,
+      "movers": 32,
+      "controls": 35,
+      "auc": 0.9125,
+      "interval": [
+       0.8392857142857143,
+       0.9669642857142857
+      ]
+     },
+     "rmsd": {
+      "estimable": true,
+      "movers": 32,
+      "controls": 35,
+      "auc": 0.99375,
+      "interval": [
+       0.9785714285714285,
+       1.0
+      ]
+     }
+    }
+   },
+   {
+    "set": "X-ray, both entries at 2.2 \u00c5 or better",
+    "movers": 18,
+    "controls": 29,
+    "auc": {
+     "flip": {
+      "estimable": true,
+      "movers": 18,
+      "controls": 29,
+      "auc": 0.8716475095785441,
+      "interval": [
+       0.764367816091954,
+       0.9578544061302682
+      ]
+     },
+     "latent": {
+      "estimable": true,
+      "movers": 18,
+      "controls": 29,
+      "auc": 0.9674329501915708,
+      "interval": [
+       0.9176245210727969,
+       1.0
+      ]
+     },
+     "codeword": {
+      "estimable": true,
+      "movers": 18,
+      "controls": 29,
+      "auc": 0.9272030651340997,
+      "interval": [
+       0.8371647509578544,
+       0.9904214559386973
+      ]
+     },
+     "jaccard": {
+      "estimable": true,
+      "movers": 18,
+      "controls": 29,
+      "auc": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "descriptor": {
+      "estimable": true,
+      "movers": 18,
+      "controls": 29,
+      "auc": 0.946360153256705,
+      "interval": [
+       0.8773946360153256,
+       0.9885057471264368
+      ]
+     },
+     "rmsd": {
+      "estimable": true,
+      "movers": 18,
+      "controls": 29,
+      "auc": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   {
+    "set": "X-ray, both entries at 2.0 \u00c5 or better",
+    "movers": 14,
+    "controls": 25,
+    "auc": {
+     "flip": {
+      "estimable": true,
+      "movers": 14,
+      "controls": 25,
+      "auc": 0.8685714285714285,
+      "interval": [
+       0.7457142857142857,
+       0.9685714285714285
+      ]
+     },
+     "latent": {
+      "estimable": true,
+      "movers": 14,
+      "controls": 25,
+      "auc": 0.9657142857142857,
+      "interval": [
+       0.9085714285714286,
+       1.0
+      ]
+     },
+     "codeword": {
+      "estimable": true,
+      "movers": 14,
+      "controls": 25,
+      "auc": 0.9142857142857143,
+      "interval": [
+       0.8085714285714286,
+       0.9885714285714285
+      ]
+     },
+     "jaccard": {
+      "estimable": true,
+      "movers": 14,
+      "controls": 25,
+      "auc": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "descriptor": {
+      "estimable": true,
+      "movers": 14,
+      "controls": 25,
+      "auc": 0.9428571428571428,
+      "interval": [
+       0.8628571428571429,
+       0.9942857142857143
+      ]
+     },
+     "rmsd": {
+      "estimable": true,
+      "movers": 14,
+      "controls": 25,
+      "auc": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   {
+    "set": "X-ray, each mover with the control nearest in resolution (within 0.3 \u00c5, one control used once)",
+    "movers": 23,
+    "controls": 23,
+    "auc": {
+     "flip": {
+      "estimable": true,
+      "movers": 23,
+      "controls": 23,
+      "auc": 0.7901701323251418,
+      "interval": [
+       0.6483931947069943,
+       0.9111531190926276
+      ]
+     },
+     "latent": {
+      "estimable": true,
+      "movers": 23,
+      "controls": 23,
+      "auc": 0.8487712665406427,
+      "interval": [
+       0.723960302457467,
+       0.945179584120983
+      ]
+     },
+     "codeword": {
+      "estimable": true,
+      "movers": 23,
+      "controls": 23,
+      "auc": 0.8374291115311909,
+      "interval": [
+       0.7107750472589792,
+       0.943289224952741
+      ]
+     },
+     "jaccard": {
+      "estimable": true,
+      "movers": 23,
+      "controls": 23,
+      "auc": 0.9621928166351607,
+      "interval": [
+       0.9054820415879017,
+       1.0
+      ]
+     },
+     "descriptor": {
+      "estimable": true,
+      "movers": 23,
+      "controls": 23,
+      "auc": 0.8355387523629489,
+      "interval": [
+       0.7051039697542533,
+       0.9319470699432892
+      ]
+     },
+     "rmsd": {
+      "estimable": true,
+      "movers": 23,
+      "controls": 23,
+      "auc": 0.9924385633270322,
+      "interval": [
+       0.9716446124763705,
+       1.0
+      ]
+     }
+    },
+    "wins": {
+     "flip": 20,
+     "latent": 22,
+     "codeword": 20,
+     "jaccard": 22,
+     "descriptor": 22,
+     "rmsd": 23
+    }
+   }
+  ],
+  "detection": [
+   {
+    "set": "X-ray",
+    "measure": "flip",
+    "movers": 32,
+    "controls": 35,
+    "control_max": 0.50920245398773,
+    "above_max": 8,
+    "control_p90": 0.43137254901960786,
+    "above_p90": 15
+   },
+   {
+    "set": "X-ray",
+    "measure": "latent",
+    "movers": 32,
+    "controls": 35,
+    "control_max": 3.017595552502234,
+    "above_max": 9,
+    "control_p90": 2.436601083644115,
+    "above_p90": 20
+   },
+   {
+    "set": "X-ray",
+    "measure": "codeword",
+    "movers": 32,
+    "controls": 35,
+    "control_max": 2.6875257444527985,
+    "above_max": 7,
+    "control_p90": 1.7704517736922216,
+    "above_p90": 20
+   },
+   {
+    "set": "X-ray",
+    "measure": "jaccard",
+    "movers": 32,
+    "controls": 35,
+    "control_max": 0.08606941240350192,
+    "above_max": 22,
+    "control_p90": 0.05977188260925287,
+    "above_p90": 32
+   },
+   {
+    "set": "X-ray",
+    "measure": "descriptor",
+    "movers": 32,
+    "controls": 35,
+    "control_max": 6.553517729493694,
+    "above_max": 18,
+    "control_p90": 6.3081236609652,
+    "above_p90": 19
+   },
+   {
+    "set": "X-ray",
+    "measure": "rmsd",
+    "movers": 32,
+    "controls": 35,
+    "control_max": 2.363955646207246,
+    "above_max": 26,
+    "control_p90": 1.1621177376175926,
+    "above_p90": 32
+   },
+   {
+    "set": "cryo-EM",
+    "measure": "flip",
+    "movers": 13,
+    "controls": 12,
+    "control_max": 0.720754716981132,
+    "above_max": 3,
+    "control_p90": 0.6564705882352941,
+    "above_p90": 7
+   },
+   {
+    "set": "cryo-EM",
+    "measure": "latent",
+    "movers": 13,
+    "controls": 12,
+    "control_max": 4.075198403506909,
+    "above_max": 7,
+    "control_p90": 3.513116948873665,
+    "above_p90": 11
+   },
+   {
+    "set": "cryo-EM",
+    "measure": "codeword",
+    "movers": 13,
+    "controls": 12,
+    "control_max": 3.6614815541033474,
+    "above_max": 6,
+    "control_p90": 3.122551202774048,
+    "above_p90": 10
+   },
+   {
+    "set": "cryo-EM",
+    "measure": "jaccard",
+    "movers": 13,
+    "controls": 12,
+    "control_max": 0.1420608311725987,
+    "above_max": 10,
+    "control_p90": 0.09837671219890085,
+    "above_p90": 13
+   },
+   {
+    "set": "cryo-EM",
+    "measure": "descriptor",
+    "movers": 13,
+    "controls": 12,
+    "control_max": 7.702911277986923,
+    "above_max": 4,
+    "control_p90": 7.0437224167851324,
+    "above_p90": 9
+   },
+   {
+    "set": "cryo-EM",
+    "measure": "rmsd",
+    "movers": 13,
+    "controls": 12,
+    "control_max": 2.3349836332121505,
+    "above_max": 12,
+    "control_p90": 1.9188248791275127,
+    "above_p90": 12
+   }
+  ]
+ },
+ "incomplete": []
+}

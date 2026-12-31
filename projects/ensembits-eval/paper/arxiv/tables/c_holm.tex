@@ -1,0 +1,32 @@
+\FloatBarrier
+{\scriptsize
+\begin{longtable}{llrrrrl}
+\caption{The fifteen headline contrasts, fixed before the check was run, with Holm-Bonferroni adjustment over all fifteen and within each experiment. The effect is a difference of whole-protein AUCs for the experiment-04 rows (E-\dots, one frame per structure) and the blind macro gap in held-out score at $P=10$ for the MD rows (M1--M7); chance is 0.5 in both cases.}\label{tab:holm}\\
+\toprule
+id & contrast & effect & $p$ & Holm, 15 & Holm, within exp. & survives \\
+\midrule
+\endfirsthead
+\toprule
+id & contrast & effect & $p$ & Holm, 15 & Holm, within exp. & survives \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{E-xray-flip} & latent $-$ flip, X-ray & $+$0.051 & 0.0325 & 0.3249 & 0.2274 & no \\
+\texttt{E-xray-jaccard} & latent $-$ jaccard, X-ray & $-$0.067 & 5.0$\times 10^{-4}$ & 0.0075 & 0.0040 & \textbf{yes} \\
+\texttt{E-xray-descriptor} & latent $-$ descriptor, X-ray & $+$0.003 & 0.8543 & 1.0000 & 1.0000 & no \\
+\texttt{E-xray-codeword} & latent $-$ codeword, X-ray & $+$0.014 & 0.4939 & 1.0000 & 1.0000 & no \\
+\texttt{E-em-flip} & latent $-$ flip, cryo-EM & $+$0.071 & 0.0730 & 0.5839 & 0.4379 & no \\
+\texttt{E-em-jaccard} & latent $-$ jaccard, cryo-EM & $-$0.045 & 0.1545 & 1.0000 & 0.7723 & no \\
+\texttt{E-em-descriptor} & latent $-$ descriptor, cryo-EM & $+$0.045 & 0.2269 & 1.0000 & 0.9078 & no \\
+\texttt{E-em-codeword} & latent $-$ codeword, cryo-EM & $+$0.019 & 0.4789 & 1.0000 & 1.0000 & no \\
+\texttt{M1} & latent $-$ flip & $+$0.143 & 5.3$\times 10^{-4}$ & 0.0075 & 0.0037 & \textbf{yes} \\
+\texttt{M2} & latent $-$ jaccard & $-$0.007 & 0.2180 & 1.0000 & 0.4361 & no \\
+\texttt{M3} & latent $-$ descriptor & $+$0.001 & 0.5280 & 1.0000 & 0.5280 & no \\
+\texttt{M4} & $\Delta_{1 \to 10}$ latent $-$ $\Delta$ flip & $+$0.060 & 0.0013 & 0.0139 & 0.0051 & \textbf{yes} \\
+\texttt{M5} & $\Delta_{1 \to 10}$ latent $-$ $\Delta$ jaccard & $+$0.002 & 0.0477 & 0.4297 & 0.1432 & no \\
+\texttt{M6} & $\Delta_{1 \to 10}$ latent $-$ $\Delta$ descriptor & $-$0.043 & 5.3$\times 10^{-4}$ & 0.0075 & 0.0037 & \textbf{yes} \\
+\texttt{M7} & latent $-$ \M{z_pool} & $-$0.014 & 9.2$\times 10^{-4}$ & 0.0110 & 0.0046 & \textbf{yes} \\
+\end{longtable}
+\par\nopagebreak[4]\smallskip{\footnotesize Sources: \code{holm.result.json}, \code{holm.csv}.}
+}

@@ -1,0 +1,68 @@
+{
+ "cite": {
+  "open": {
+   "run": "run_0128_livbp_open_sample",
+   "label": "livbp_open",
+   "spec_hash": "7f6ba2474735cdb3e770fb9f8128c20122c97d8ce4b21864b9c8da71583da367",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "9764d7de8d77530b"
+  },
+  "closed": {
+   "run": "run_0129_livbp_closed_sample",
+   "label": "livbp_closed",
+   "spec_hash": "5aa2c3a02772771af53a96ab5c4d22f2cff84232309fc9d6265ea47de25fab73",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "8046287867e7d273"
+  }
+ },
+ "shape": {
+  "open_r1": [
+   100,
+   344,
+   3,
+   3
+  ],
+  "open_r2": [
+   100,
+   344,
+   3,
+   3
+  ],
+  "open_r3": [
+   100,
+   344,
+   3,
+   3
+  ],
+  "closed_r1": [
+   100,
+   344,
+   3,
+   3
+  ],
+  "closed_r2": [
+   100,
+   344,
+   3,
+   3
+  ],
+  "closed_r3": [
+   100,
+   344,
+   3,
+   3
+  ]
+ }
+}

@@ -1,0 +1,2595 @@
+{
+ "experiment": "03-baselines-and-hinge-panel",
+ "stage": "panel",
+ "env": "f84fec3e96ab",
+ "model": {
+  "repo": "https://github.com/OliverLaboratory/Ensembits.git",
+  "commit": "99ce2047dbee8f752b50439a29ea6095c93be320",
+  "checkpoint": "bioemu_cath_misato_lam10",
+  "best_pt_sha256": "f2023eb670c8d230"
+ },
+ "device": "cpu",
+ "ensembles": [],
+ "no_frames_because": "static structures from the PDB and from data/inputs, not frames of a simulation",
+ "definitions": {
+  "threshold_deg": 30.0,
+  "margin": 0.05,
+  "neighbours": 16,
+  "frames_per_ensemble": 1
+ },
+ "panel": {
+  "AdK": {
+   "protein": "adenylate kinase, E. coli",
+   "state_a": "open, apo (4AKE)",
+   "state_b": "closed, with Ap5A (1AKE)",
+   "mapping": {
+    "residues_compared": 214,
+    "first": 1,
+    "last": 214,
+    "gaps_in_numbering": [],
+    "structures": [
+     {
+      "state": "A",
+      "file": "4ake.pdb",
+      "sha256_16": "ff798ee8791878eb",
+      "chain": "A",
+      "models": 1,
+      "residues_in_chain": 214,
+      "numbered": [
+       1,
+       214
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "B"
+       ]
+      }
+     },
+     {
+      "state": "A",
+      "file": "4ake.pdb",
+      "sha256_16": "ff798ee8791878eb",
+      "chain": "B",
+      "models": 1,
+      "residues_in_chain": 214,
+      "numbered": [
+       1,
+       214
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "A"
+       ]
+      }
+     },
+     {
+      "state": "B",
+      "file": "1ake.pdb",
+      "sha256_16": "651e952f55f1317f",
+      "chain": "A",
+      "models": 1,
+      "residues_in_chain": 214,
+      "numbered": [
+       1,
+       214
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "B"
+       ]
+      }
+     },
+     {
+      "state": "B",
+      "file": "1ake.pdb",
+      "sha256_16": "651e952f55f1317f",
+      "chain": "B",
+      "models": 1,
+      "residues_in_chain": 214,
+      "numbered": [
+       1,
+       214
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "A"
+       ]
+      }
+     }
+    ],
+    "sequence_differences_from_state_A_first_chain": {
+     "between_states_max": 0,
+     "within_state_A_max": 0,
+     "listed_as_number_first_chain_this_chain": {}
+    },
+    "pdb_records": {
+     "4AKE": {},
+     "1AKE": {}
+    }
+   },
+   "copies": {
+    "A": 2,
+    "B": 2
+   },
+   "global_ca_rmsd_A": {
+    "state_B_copies": [
+     "1ake:A",
+     "1ake:B"
+    ],
+    "state_A_copy_to_each_B_copy": {
+     "4ake:A": [
+      7.130700222878168,
+      7.144384129203441
+     ],
+     "4ake:B": [
+      6.879660591593716,
+      6.897997820666879
+     ]
+    },
+    "cross_state_mean": 7.0131856910855515,
+    "cross_state_range": [
+     6.879660591593716,
+     7.144384129203441
+    ],
+    "same_state_range": {
+     "A": [
+      0.6071651281263317,
+      0.6071651281263317
+     ],
+     "B": [
+      0.3519874122415928,
+      0.3519874122415928
+     ]
+    }
+   },
+   "share_of_residues_with_changed_16_neighbour_set": {
+    "between_states": 0.794392523364486,
+    "same_state": {
+     "A": 0.32242990654205606,
+     "B": 0.3411214953271028
+    }
+   },
+   "classes": {
+    "hinge": 28,
+    "nn_changed": 157,
+    "nn_stable": 30,
+    "mixed": 27,
+    "rigid": 28,
+    "hinge_or_nn_changed": 160,
+    "residues": 214
+   },
+   "same_state_spread": {
+    "A": {
+     "copies": 2,
+     "pairs": 1,
+     "turn_p95_deg": 32.52304819575659,
+     "turn_median_deg": 9.360383730335712,
+     "share_residues_with_changed_neighbour_set": 0.32242990654205606,
+     "share_over_threshold": 0.07009345794392523
+    },
+    "B": {
+     "copies": 2,
+     "pairs": 1,
+     "turn_p95_deg": 26.284455778744558,
+     "turn_median_deg": 8.622447683583275,
+     "share_residues_with_changed_neighbour_set": 0.3411214953271028,
+     "share_over_threshold": 0.03271028037383177
+    }
+   },
+   "result": {
+    "pairs": {
+     "same_state": 2,
+     "between_state": 4
+    },
+    "triples": 8,
+    "measures_between_vs_same": {
+     "flip": {
+      "between_mean": 0.6285046728971962,
+      "same_mean": 0.3060747663551402,
+      "ratio_between_over_same": 2.0534351145038165,
+      "auc_between_vs_same": 0.6612149532710281
+     },
+     "latent": {
+      "between_mean": 4.259340763092041,
+      "same_mean": 1.948929786682129,
+      "ratio_between_over_same": 2.185476779937744,
+      "auc_between_vs_same": 0.8405974320901389
+     },
+     "codeword": {
+      "between_mean": 3.379300355911255,
+      "same_mean": 1.2796217203140259,
+      "ratio_between_over_same": 2.6408588886260986,
+      "auc_between_vs_same": 0.6928075050222727
+     },
+     "jaccard": {
+      "between_mean": 0.17128806976383348,
+      "same_mean": 0.04071705744111058,
+      "ratio_between_over_same": 4.206789010025315,
+      "auc_between_vs_same": 0.7992810507467901
+     },
+     "descriptor": {
+      "between_mean": 7.955160899000747,
+      "same_mean": 5.630777071987357,
+      "ratio_between_over_same": 1.412799831585769,
+      "auc_between_vs_same": 0.8341694689492533
+     }
+    },
+    "held_out": {
+     "token": {
+      "score": 0.6612149532710281,
+      "range": [
+       0.647196261682243,
+       0.6799065420560748
+      ],
+      "decided": 0.4462616822429907,
+      "triples": 8,
+      "residues": 214
+     },
+     "latent": {
+      "score": 0.8662383177570094,
+      "range": [
+       0.8271028037383178,
+       0.8878504672897196
+      ],
+      "decided": 1.0,
+      "triples": 8,
+      "residues": 214
+     },
+     "codeword": {
+      "score": 0.6956775700934579,
+      "range": [
+       0.6799065420560748,
+       0.7102803738317757
+      ],
+      "decided": 0.6285046728971962,
+      "triples": 8,
+      "residues": 214
+     },
+     "decoder": {
+      "score": 0.647196261682243,
+      "range": [
+       0.5327102803738317,
+       0.7242990654205608
+      ],
+      "decided": 1.0,
+      "triples": 8,
+      "residues": 214
+     },
+     "jaccard": {
+      "score": 0.8145443925233644,
+      "range": [
+       0.8060747663551402,
+       0.8247663551401869
+      ],
+      "decided": 0.7085280373831776,
+      "triples": 8,
+      "residues": 214
+     },
+     "descriptor": {
+      "score": 0.875,
+      "range": [
+       0.8504672897196262,
+       0.8925233644859814
+      ],
+      "decided": 1.0,
+      "triples": 8,
+      "residues": 214
+     }
+    },
+    "paired_latent_minus": {
+     "token": {
+      "mean": 0.2050233644859813,
+      "min": 0.15887850467289721,
+      "max": 0.23831775700934577,
+      "triples": 8
+     },
+     "codeword": {
+      "mean": 0.17056074766355145,
+      "min": 0.1261682242990655,
+      "max": 0.19859813084112143,
+      "triples": 8
+     },
+     "decoder": {
+      "mean": 0.2190420560747664,
+      "min": 0.13084112149532712,
+      "max": 0.3457943925233645,
+      "triples": 8
+     },
+     "jaccard": {
+      "mean": 0.05169392523364488,
+      "min": 0.002336448598130869,
+      "max": 0.07943925233644855,
+      "triples": 8
+     },
+     "descriptor": {
+      "mean": -0.008761682242990662,
+      "min": -0.05607476635514019,
+      "max": 0.028037383177570097,
+      "triples": 8
+     }
+    },
+    "verdict_latent_vs": {
+     "token": "adds",
+     "codeword": "adds",
+     "decoder": "adds",
+     "jaccard": "adds",
+     "descriptor": "reflects"
+    },
+    "post_hoc_paired_quantised_minus_raw": {
+     "token": {
+      "jaccard": {
+       "mean": -0.15332943925233644,
+       "min": -0.1728971962616822,
+       "max": -0.12616822429906538,
+       "triples": 8
+      },
+      "descriptor": {
+       "mean": -0.21378504672897197,
+       "min": -0.23364485981308414,
+       "max": -0.2009345794392523,
+       "triples": 8
+      }
+     },
+     "codeword": {
+      "jaccard": {
+       "mean": -0.11886682242990655,
+       "min": -0.14018691588785037,
+       "max": -0.10280373831775702,
+       "triples": 8
+      },
+      "descriptor": {
+       "mean": -0.1793224299065421,
+       "min": -0.20093457943925241,
+       "max": -0.15887850467289721,
+       "triples": 8
+      }
+     },
+     "decoder": {
+      "jaccard": {
+       "mean": -0.1673481308411215,
+       "min": -0.28738317757009346,
+       "max": -0.09345794392523366,
+       "triples": 8
+      },
+      "descriptor": {
+       "mean": -0.22780373831775708,
+       "min": -0.31775700934579443,
+       "max": -0.1448598130841121,
+       "triples": 8
+      }
+     }
+    },
+    "post_hoc_split_by_jaccard_decision": {
+     "measure": "jaccard",
+     "cells_decided": 1213,
+     "cells_tied": 499,
+     "where_decided": {
+      "latent": 0.9060181368507831,
+      "descriptor": 0.8994229183841714,
+      "token": 0.6953833470733718,
+      "jaccard": 0.9439406430338005
+     },
+     "where_tied": {
+      "latent": 0.7695390781563126,
+      "descriptor": 0.8156312625250501,
+      "token": 0.5781563126252505,
+      "jaccard": 0.5
+     }
+    },
+    "held_out_by_reference": {
+     "4ake:A": {
+      "triples": 2,
+      "latent": 0.8411214953271028,
+      "descriptor": 0.8761682242990654,
+      "jaccard": 0.8235981308411215
+     },
+     "4ake:B": {
+      "triples": 2,
+      "latent": 0.866822429906542,
+      "descriptor": 0.8878504672897196,
+      "jaccard": 0.8072429906542056
+     },
+     "1ake:A": {
+      "triples": 2,
+      "latent": 0.8714953271028038,
+      "descriptor": 0.866822429906542,
+      "jaccard": 0.8165887850467289
+     },
+     "1ake:B": {
+      "triples": 2,
+      "latent": 0.8855140186915887,
+      "descriptor": 0.8691588785046729,
+      "jaccard": 0.8107476635514018
+     }
+    }
+   },
+   "enrichment_hinge_or_nn_changed_vs_rigid": {
+    "positive": 160,
+    "negative": 28,
+    "estimable": true,
+    "measures": {
+     "flip": {
+      "auc": 0.6547991071428572,
+      "ratio": 1.5278846153846153,
+      "mean_positive": 0.709375,
+      "mean_negative": 0.4642857142857143
+     },
+     "latent": {
+      "auc": 0.7475446428571428,
+      "ratio": 1.618125535784489,
+      "mean_positive": 4.76952230334282,
+      "mean_negative": 2.947560123034886
+     },
+     "codeword": {
+      "auc": 0.7040178571428571,
+      "ratio": 2.07109509792868,
+      "mean_positive": 3.9822458744049074,
+      "mean_negative": 1.9227730674403054
+     },
+     "jaccard": {
+      "auc": 0.99375,
+      "ratio": null,
+      "mean_positive": 0.21953896977971557,
+      "mean_negative": 0.0
+     },
+     "descriptor": {
+      "auc": 0.6785714285714286,
+      "ratio": 1.1258400960147135,
+      "mean_positive": 8.242291175201535,
+      "mean_negative": 7.321014062634537
+     }
+    },
+    "latent_vs_others": {
+     "flip": "more enriched",
+     "codeword": "similar",
+     "jaccard": "less enriched",
+     "descriptor": "more enriched"
+    }
+   },
+   "one_sided_held_out": false
+  },
+  "MBP": {
+   "protein": "maltodextrin-binding protein, E. coli",
+   "state_a": "open, apo (1OMP)",
+   "state_b": "closed, with maltose (1ANF)",
+   "mapping": {
+    "residues_compared": 370,
+    "first": 1,
+    "last": 370,
+    "gaps_in_numbering": [],
+    "structures": [
+     {
+      "state": "A",
+      "file": "1OMP.pdb",
+      "sha256_16": "847028850318dae7",
+      "chain": "A",
+      "models": 1,
+      "residues_in_chain": 370,
+      "numbered": [
+       1,
+       370
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": []
+      }
+     },
+     {
+      "state": "B",
+      "file": "1ANF.pdb",
+      "sha256_16": "1b9545776b2c1d53",
+      "chain": "A",
+      "models": 1,
+      "residues_in_chain": 370,
+      "numbered": [
+       1,
+       370
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": []
+      }
+     }
+    ],
+    "sequence_differences_from_state_A_first_chain": {
+     "between_states_max": 0,
+     "within_state_A_max": 0,
+     "listed_as_number_first_chain_this_chain": {}
+    },
+    "pdb_records": {
+     "1OMP": {
+      "title": "CRYSTALLOGRAPHIC EVIDENCE OF A LARGE LIGAND-INDUCED HINGE-TWIST MOTION BETWEEN THE TWO DOMAINS OF THE MALTODEXTRIN-BINDING PROTEIN INVOLVED IN ACTIVE TRANSPORT AND CHEMOTAXIS",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": [
+       1.8
+      ]
+     },
+     "1ANF": {
+      "title": "MALTODEXTRIN BINDING PROTEIN WITH BOUND MALTOSE",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": [
+       1.67
+      ]
+     }
+    }
+   },
+   "copies": {
+    "A": 1,
+    "B": 1
+   },
+   "global_ca_rmsd_A": {
+    "state_B_copies": [
+     "1ANF:A"
+    ],
+    "state_A_copy_to_each_B_copy": {
+     "1OMP:A": [
+      3.774462489496822
+     ]
+    },
+    "cross_state_mean": 3.774462489496822,
+    "cross_state_range": [
+     3.774462489496822,
+     3.774462489496822
+    ],
+    "same_state_range": {}
+   },
+   "share_of_residues_with_changed_16_neighbour_set": {
+    "between_states": 0.5324324324324324,
+    "same_state": {}
+   },
+   "classes": {
+    "hinge": 17,
+    "nn_changed": 197,
+    "nn_stable": 173,
+    "mixed": 0,
+    "rigid": 168,
+    "hinge_or_nn_changed": 202,
+    "residues": 370
+   },
+   "same_state_spread": {},
+   "result": {
+    "pairs": {
+     "same_state": 0,
+     "between_state": 1
+    },
+    "triples": 0,
+    "measures_between_vs_same": {
+     "flip": {
+      "between_mean": 0.372972972972973,
+      "same_mean": null
+     },
+     "latent": {
+      "between_mean": 2.501612424850464,
+      "same_mean": null
+     },
+     "codeword": {
+      "between_mean": 1.7406550645828247,
+      "same_mean": null
+     },
+     "jaccard": {
+      "between_mean": 0.09030378132545316,
+      "same_mean": null
+     },
+     "descriptor": {
+      "between_mean": 6.523785421977172,
+      "same_mean": null
+     }
+    },
+    "held_out": {
+     "token": null,
+     "latent": null,
+     "codeword": null,
+     "decoder": null,
+     "jaccard": null,
+     "descriptor": null
+    }
+   },
+   "enrichment_hinge_or_nn_changed_vs_rigid": {
+    "positive": 202,
+    "negative": 168,
+    "estimable": true,
+    "measures": {
+     "flip": {
+      "auc": 0.6289780763790664,
+      "ratio": 2.111195734958111,
+      "mean_positive": 0.4900990099009901,
+      "mean_negative": 0.23214285714285715
+     },
+     "latent": {
+      "auc": 0.7616395568128241,
+      "ratio": 1.7422935550032377,
+      "mean_positive": 3.1016094734763153,
+      "mean_negative": 1.7801876524019808
+     },
+     "codeword": {
+      "auc": 0.6308787128712872,
+      "ratio": 2.2207577539712164,
+      "mean_positive": 2.3196206399709873,
+      "mean_negative": 1.0445176362991333
+     },
+     "jaccard": {
+      "auc": 0.9876237623762376,
+      "ratio": null,
+      "mean_positive": 0.16540791628919635,
+      "mean_negative": 0.0
+     },
+     "descriptor": {
+      "auc": 0.7498526638378123,
+      "ratio": 1.3294508026756884,
+      "mean_positive": 7.3509014945219056,
+      "mean_negative": 5.5292768109412425
+     }
+    },
+    "latent_vs_others": {
+     "flip": "more enriched",
+     "codeword": "more enriched",
+     "jaccard": "less enriched",
+     "descriptor": "similar"
+    }
+   },
+   "one_sided_held_out": false
+  },
+  "LAO": {
+   "protein": "lysine/arginine/ornithine-binding protein, S. typhimurium",
+   "state_a": "open, apo (2LAO)",
+   "state_b": "closed, with lysine (1LST)",
+   "mapping": {
+    "residues_compared": 238,
+    "first": 1,
+    "last": 238,
+    "gaps_in_numbering": [],
+    "structures": [
+     {
+      "state": "A",
+      "file": "2LAO.pdb",
+      "sha256_16": "0bc08612a191121d",
+      "chain": "A",
+      "models": 1,
+      "residues_in_chain": 238,
+      "numbered": [
+       1,
+       238
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": []
+      }
+     },
+     {
+      "state": "B",
+      "file": "1LST.pdb",
+      "sha256_16": "e2486b03a6714f87",
+      "chain": "A",
+      "models": 1,
+      "residues_in_chain": 238,
+      "numbered": [
+       1,
+       238
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [
+        [
+         "A",
+         240,
+         "LYS"
+        ]
+       ],
+       "other_chains_with_protein_atoms": []
+      }
+     }
+    ],
+    "sequence_differences_from_state_A_first_chain": {
+     "between_states_max": 0,
+     "within_state_A_max": 0,
+     "listed_as_number_first_chain_this_chain": {}
+    },
+    "pdb_records": {
+     "2LAO": {
+      "title": "THREE-DIMENSIONAL STRUCTURES OF THE PERIPLASMIC LYSINE-, ARGININE-, ORNITHINE-BINDING PROTEIN WITH AND WITHOUT A LIGAND",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": [
+       1.9
+      ]
+     },
+     "1LST": {
+      "title": "THREE-DIMENSIONAL STRUCTURES OF THE PERIPLASMIC LYSINE-, ARGININE-, ORNITHINE-BINDING PROTEIN WITH AND WITHOUT A LIGAND",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": [
+       1.8
+      ]
+     }
+    }
+   },
+   "copies": {
+    "A": 1,
+    "B": 1
+   },
+   "global_ca_rmsd_A": {
+    "state_B_copies": [
+     "1LST:A"
+    ],
+    "state_A_copy_to_each_B_copy": {
+     "2LAO:A": [
+      4.698819889956496
+     ]
+    },
+    "cross_state_mean": 4.698819889956496,
+    "cross_state_range": [
+     4.698819889956496,
+     4.698819889956496
+    ],
+    "same_state_range": {}
+   },
+   "share_of_residues_with_changed_16_neighbour_set": {
+    "between_states": 0.4957983193277311,
+    "same_state": {}
+   },
+   "classes": {
+    "hinge": 4,
+    "nn_changed": 118,
+    "nn_stable": 120,
+    "mixed": 0,
+    "rigid": 120,
+    "hinge_or_nn_changed": 118,
+    "residues": 238
+   },
+   "same_state_spread": {},
+   "result": {
+    "pairs": {
+     "same_state": 0,
+     "between_state": 1
+    },
+    "triples": 0,
+    "measures_between_vs_same": {
+     "flip": {
+      "between_mean": 0.29831932773109243,
+      "same_mean": null
+     },
+     "latent": {
+      "between_mean": 2.2933857440948486,
+      "same_mean": null
+     },
+     "codeword": {
+      "between_mean": 1.4247300624847412,
+      "same_mean": null
+     },
+     "jaccard": {
+      "between_mean": 0.08863391871431002,
+      "same_mean": null
+     },
+     "descriptor": {
+      "between_mean": 6.122280306675854,
+      "same_mean": null
+     }
+    },
+    "held_out": {
+     "token": null,
+     "latent": null,
+     "codeword": null,
+     "decoder": null,
+     "jaccard": null,
+     "descriptor": null
+    }
+   },
+   "enrichment_hinge_or_nn_changed_vs_rigid": {
+    "positive": 118,
+    "negative": 120,
+    "estimable": true,
+    "measures": {
+     "flip": {
+      "auc": 0.6159604519774011,
+      "ratio": 2.2650231124807396,
+      "mean_positive": 0.4152542372881356,
+      "mean_negative": 0.18333333333333332
+     },
+     "latent": {
+      "auc": 0.7564971751412429,
+      "ratio": 1.7936912105597418,
+      "mean_positive": 2.951987424139249,
+      "mean_negative": 1.6457612139483293
+     },
+     "codeword": {
+      "auc": 0.6222457627118644,
+      "ratio": 2.4558787316607673,
+      "mean_positive": 2.0321285603410106,
+      "mean_negative": 0.8274547656377157
+     },
+     "jaccard": {
+      "auc": 1.0,
+      "ratio": null,
+      "mean_positive": 0.17877010723733713,
+      "mean_negative": 0.0
+     },
+     "descriptor": {
+      "auc": 0.7331214689265537,
+      "ratio": 1.386951351555138,
+      "mean_positive": 7.124475528628139,
+      "mean_negative": 5.136788338422775
+     }
+    },
+    "latent_vs_others": {
+     "flip": "more enriched",
+     "codeword": "more enriched",
+     "jaccard": "less enriched",
+     "descriptor": "similar"
+    }
+   },
+   "one_sided_held_out": false
+  },
+  "calmodulin": {
+   "protein": "calmodulin",
+   "state_a": "Ca-free, 25 NMR models (1CFC)",
+   "state_b": "4 Ca2+, X-ray (1CLL)",
+   "mapping": {
+    "residues_compared": 144,
+    "first": 4,
+    "last": 147,
+    "gaps_in_numbering": [],
+    "structures": [
+     {
+      "state": "A",
+      "file": "1CFC.pdb",
+      "sha256_16": "62e383d3c9a7e551",
+      "chain": "A",
+      "models": 25,
+      "residues_in_chain": 148,
+      "numbered": [
+       1,
+       148
+      ],
+      "left_out_to_match_the_others": 4,
+      "reader_notes": {
+       "models": 25,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": []
+      }
+     },
+     {
+      "state": "B",
+      "file": "1CLL.pdb",
+      "sha256_16": "54c094c7c337d7b5",
+      "chain": "A",
+      "models": 1,
+      "residues_in_chain": 144,
+      "numbered": [
+       4,
+       147
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": []
+      }
+     }
+    ],
+    "sequence_differences_from_state_A_first_chain": {
+     "between_states_max": 0,
+     "within_state_A_max": 0,
+     "listed_as_number_first_chain_this_chain": {}
+    },
+    "pdb_records": {
+     "1CFC": {
+      "title": "CALCIUM-FREE CALMODULIN",
+      "method": "SOLUTION NMR",
+      "resolution_A": null
+     },
+     "1CLL": {
+      "title": "CALMODULIN STRUCTURE REFINED AT 1.7 ANGSTROMS RESOLUTION",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": [
+       1.7
+      ]
+     }
+    }
+   },
+   "copies": {
+    "A": 25,
+    "B": 1
+   },
+   "global_ca_rmsd_A": {
+    "state_B_copies": [
+     "1CLL:A"
+    ],
+    "state_A_copy_to_each_B_copy": {
+     "median": 11.344578761630103,
+     "n_pairs": 25
+    },
+    "cross_state_mean": 10.874119596630466,
+    "cross_state_range": [
+     6.549971788457067,
+     14.007569852029771
+    ],
+    "same_state_range": {
+     "A": [
+      0.8620254584963254,
+      11.768564020034091
+     ]
+    }
+   },
+   "share_of_residues_with_changed_16_neighbour_set": {
+    "between_states": 0.9697222222222222,
+    "same_state": {
+     "A": 0.5221296296296296
+    }
+   },
+   "classes": {
+    "hinge": 32,
+    "nn_changed": 141,
+    "nn_stable": 1,
+    "mixed": 2,
+    "rigid": 1,
+    "hinge_or_nn_changed": 141,
+    "residues": 144
+   },
+   "same_state_spread": {
+    "A": {
+     "copies": 25,
+     "pairs": 300,
+     "turn_p95_deg": 41.26950157485772,
+     "turn_median_deg": 4.005992606240952,
+     "share_residues_with_changed_neighbour_set": 0.5221296296296296,
+     "share_over_threshold": 0.06037037037037037
+    }
+   },
+   "result": {
+    "pairs": {
+     "same_state": 300,
+     "between_state": 25
+    },
+    "triples": 600,
+    "measures_between_vs_same": {
+     "flip": {
+      "between_mean": 0.7822222222222223,
+      "same_mean": 0.38166666666666665,
+      "ratio_between_over_same": 2.049490538573508,
+      "auc_between_vs_same": 0.7002777777777778
+     },
+     "latent": {
+      "between_mean": 5.9154815673828125,
+      "same_mean": 2.1341278553009033,
+      "ratio_between_over_same": 2.7718496322631836,
+      "auc_between_vs_same": 0.906299893904321
+     },
+     "codeword": {
+      "between_mean": 4.82166862487793,
+      "same_mean": 1.7949347496032715,
+      "ratio_between_over_same": 2.6862640380859375,
+      "auc_between_vs_same": 0.7493050733024691
+     },
+     "jaccard": {
+      "between_mean": 0.2689956284486998,
+      "same_mean": 0.0835605570613034,
+      "ratio_between_over_same": 3.2191698800111364,
+      "auc_between_vs_same": 0.8718064686213992
+     },
+     "descriptor": {
+      "between_mean": 8.695255906383197,
+      "same_mean": 5.2164826656915935,
+      "ratio_between_over_same": 1.666881012290375,
+      "auc_between_vs_same": 0.9014033693415637
+     }
+    },
+    "held_out": {
+     "token": {
+      "score": 0.7002777777777777,
+      "range": [
+       0.59375,
+       0.7777777777777778
+      ],
+      "decided": 0.45416666666666666,
+      "triples": 600,
+      "residues": 144
+     },
+     "latent": {
+      "score": 0.9465162037037036,
+      "range": [
+       0.8611111111111112,
+       1.0
+      ],
+      "decided": 1.0,
+      "triples": 600,
+      "residues": 144
+     },
+     "codeword": {
+      "score": 0.7925578703703703,
+      "range": [
+       0.6875,
+       0.8611111111111112
+      ],
+      "decided": 0.7822222222222223,
+      "triples": 600,
+      "residues": 144
+     },
+     "decoder": {
+      "score": 0.6455439814814815,
+      "range": [
+       0.5277777777777778,
+       0.75
+      ],
+      "decided": 1.0,
+      "triples": 600,
+      "residues": 144
+     },
+     "jaccard": {
+      "score": 0.8853587962962962,
+      "range": [
+       0.7777777777777778,
+       0.9652777777777778
+      ],
+      "decided": 0.8570601851851852,
+      "triples": 600,
+      "residues": 144
+     },
+     "descriptor": {
+      "score": 0.9137847222222223,
+      "range": [
+       0.7777777777777778,
+       0.9861111111111112
+      ],
+      "decided": 1.0,
+      "triples": 600,
+      "residues": 144
+     }
+    },
+    "paired_latent_minus": {
+     "token": {
+      "mean": 0.2462384259259259,
+      "min": 0.16666666666666674,
+      "max": 0.3368055555555556,
+      "triples": 600
+     },
+     "codeword": {
+      "mean": 0.15395833333333334,
+      "min": 0.07986111111111105,
+      "max": 0.21875,
+      "triples": 600
+     },
+     "decoder": {
+      "mean": 0.30097222222222225,
+      "min": 0.2152777777777778,
+      "max": 0.39583333333333326,
+      "triples": 600
+     },
+     "jaccard": {
+      "mean": 0.0611574074074074,
+      "min": -0.04166666666666663,
+      "max": 0.1597222222222222,
+      "triples": 600
+     },
+     "descriptor": {
+      "mean": 0.03273148148148148,
+      "min": -0.05555555555555558,
+      "max": 0.11111111111111116,
+      "triples": 600
+     }
+    },
+    "verdict_latent_vs": {
+     "token": "adds",
+     "codeword": "adds",
+     "decoder": "adds",
+     "jaccard": "reflects",
+     "descriptor": "reflects"
+    },
+    "post_hoc_paired_quantised_minus_raw": {
+     "token": {
+      "jaccard": {
+       "mean": -0.18508101851851852,
+       "min": -0.2881944444444444,
+       "max": -0.09722222222222221,
+       "triples": 600
+      },
+      "descriptor": {
+       "mean": -0.21350694444444449,
+       "min": -0.29861111111111116,
+       "max": -0.13194444444444453,
+       "triples": 600
+      }
+     },
+     "codeword": {
+      "jaccard": {
+       "mean": -0.09280092592592593,
+       "min": -0.2152777777777778,
+       "max": -0.006944444444444531,
+       "triples": 600
+      },
+      "descriptor": {
+       "mean": -0.12122685185185186,
+       "min": -0.21875,
+       "max": -0.03125,
+       "triples": 600
+      }
+     },
+     "decoder": {
+      "jaccard": {
+       "mean": -0.23981481481481481,
+       "min": -0.34375,
+       "max": -0.14930555555555558,
+       "triples": 600
+      },
+      "descriptor": {
+       "mean": -0.2682407407407407,
+       "min": -0.375,
+       "max": -0.1597222222222222,
+       "triples": 600
+      }
+     }
+    },
+    "post_hoc_split_by_jaccard_decision": {
+     "measure": "jaccard",
+     "cells_decided": 74050,
+     "cells_tied": 12350,
+     "where_decided": {
+      "latent": 0.9556110735989196,
+      "descriptor": 0.9246995273463876,
+      "token": 0.7085685347738014,
+      "jaccard": 0.949628629304524
+     },
+     "where_tied": {
+      "latent": 0.8919838056680162,
+      "descriptor": 0.8483400809716599,
+      "token": 0.6505668016194331,
+      "jaccard": 0.5
+     }
+    },
+    "held_out_by_reference": {
+     "1CFC:A#1": {
+      "triples": 24,
+      "latent": 0.9606481481481481,
+      "descriptor": 0.9320023148148148,
+      "jaccard": 0.8880208333333334
+     },
+     "1CFC:A#2": {
+      "triples": 24,
+      "latent": 0.9392361111111112,
+      "descriptor": 0.9085648148148148,
+      "jaccard": 0.8959780092592593
+     },
+     "1CFC:A#3": {
+      "triples": 24,
+      "latent": 0.9502314814814815,
+      "descriptor": 0.9320023148148148,
+      "jaccard": 0.8938078703703703
+     },
+     "1CFC:A#4": {
+      "triples": 24,
+      "latent": 0.9522569444444444,
+      "descriptor": 0.9308449074074074,
+      "jaccard": 0.9000289351851852
+     },
+     "1CFC:A#5": {
+      "triples": 24,
+      "latent": 0.9505208333333334,
+      "descriptor": 0.9270833333333334,
+      "jaccard": 0.90234375
+     },
+     "1CFC:A#6": {
+      "triples": 24,
+      "latent": 0.9395254629629629,
+      "descriptor": 0.9131944444444444,
+      "jaccard": 0.8774594907407407
+     },
+     "1CFC:A#7": {
+      "triples": 24,
+      "latent": 0.9412615740740741,
+      "descriptor": 0.9221643518518519,
+      "jaccard": 0.8925057870370371
+     },
+     "1CFC:A#8": {
+      "triples": 24,
+      "latent": 0.9505208333333334,
+      "descriptor": 0.9149305555555556,
+      "jaccard": 0.8885995370370371
+     },
+     "1CFC:A#9": {
+      "triples": 24,
+      "latent": 0.9438657407407407,
+      "descriptor": 0.9221643518518519,
+      "jaccard": 0.8975694444444444
+     },
+     "1CFC:A#10": {
+      "triples": 24,
+      "latent": 0.9467592592592593,
+      "descriptor": 0.9143518518518519,
+      "jaccard": 0.8877314814814815
+     },
+     "1CFC:A#11": {
+      "triples": 24,
+      "latent": 0.9563078703703703,
+      "descriptor": 0.9227430555555556,
+      "jaccard": 0.8936631944444444
+     },
+     "1CFC:A#12": {
+      "triples": 24,
+      "latent": 0.9424189814814815,
+      "descriptor": 0.9088541666666666,
+      "jaccard": 0.8783275462962963
+     },
+     "1CFC:A#13": {
+      "triples": 24,
+      "latent": 0.9444444444444444,
+      "descriptor": 0.9074074074074074,
+      "jaccard": 0.8809317129629629
+     },
+     "1CFC:A#14": {
+      "triples": 24,
+      "latent": 0.9606481481481481,
+      "descriptor": 0.9157986111111112,
+      "jaccard": 0.9010416666666666
+     },
+     "1CFC:A#15": {
+      "triples": 24,
+      "latent": 0.9508101851851852,
+      "descriptor": 0.9184027777777778,
+      "jaccard": 0.8778935185185185
+     },
+     "1CFC:A#16": {
+      "triples": 24,
+      "latent": 0.9392361111111112,
+      "descriptor": 0.9134837962962963,
+      "jaccard": 0.8660300925925926
+     },
+     "1CFC:A#17": {
+      "triples": 24,
+      "latent": 0.9253472222222222,
+      "descriptor": 0.9071180555555556,
+      "jaccard": 0.8612557870370371
+     },
+     "1CFC:A#18": {
+      "triples": 24,
+      "latent": 0.9551504629629629,
+      "descriptor": 0.8912037037037037,
+      "jaccard": 0.8806423611111112
+     },
+     "1CFC:A#19": {
+      "triples": 24,
+      "latent": 0.9299768518518519,
+      "descriptor": 0.8900462962962963,
+      "jaccard": 0.8576388888888888
+     },
+     "1CFC:A#20": {
+      "triples": 24,
+      "latent": 0.9502314814814815,
+      "descriptor": 0.9236111111111112,
+      "jaccard": 0.9014756944444444
+     },
+     "1CFC:A#21": {
+      "triples": 24,
+      "latent": 0.9528356481481481,
+      "descriptor": 0.9227430555555556,
+      "jaccard": 0.8781828703703703
+     },
+     "1CFC:A#22": {
+      "triples": 24,
+      "latent": 0.9357638888888888,
+      "descriptor": 0.9027777777777778,
+      "jaccard": 0.8780381944444444
+     },
+     "1CFC:A#23": {
+      "triples": 24,
+      "latent": 0.9505208333333334,
+      "descriptor": 0.9091435185185185,
+      "jaccard": 0.8715277777777778
+     },
+     "1CFC:A#24": {
+      "triples": 24,
+      "latent": 0.9435763888888888,
+      "descriptor": 0.8819444444444444,
+      "jaccard": 0.8912037037037037
+     },
+     "1CFC:A#25": {
+      "triples": 24,
+      "latent": 0.9508101851851852,
+      "descriptor": 0.9120370370370371,
+      "jaccard": 0.8920717592592593
+     }
+    }
+   },
+   "enrichment_hinge_or_nn_changed_vs_rigid": {
+    "positive": 141,
+    "negative": 1,
+    "estimable": false
+   },
+   "one_sided_held_out": true
+  },
+  "T4L": {
+   "protein": "T4 lysozyme",
+   "state_a": "150L, four chains",
+   "state_b": "148L, one chain (T26E mutant, covalent substrate)",
+   "mapping": {
+    "residues_compared": 162,
+    "first": 1,
+    "last": 162,
+    "gaps_in_numbering": [],
+    "structures": [
+     {
+      "state": "A",
+      "file": "150L.pdb",
+      "sha256_16": "575d975a3aced92c",
+      "chain": "A",
+      "models": 1,
+      "residues_in_chain": 164,
+      "numbered": [
+       1,
+       164
+      ],
+      "left_out_to_match_the_others": 2,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     },
+     {
+      "state": "A",
+      "file": "150L.pdb",
+      "sha256_16": "575d975a3aced92c",
+      "chain": "B",
+      "models": 1,
+      "residues_in_chain": 162,
+      "numbered": [
+       1,
+       162
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "A",
+        "C",
+        "D"
+       ]
+      }
+     },
+     {
+      "state": "A",
+      "file": "150L.pdb",
+      "sha256_16": "575d975a3aced92c",
+      "chain": "C",
+      "models": 1,
+      "residues_in_chain": 162,
+      "numbered": [
+       1,
+       162
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "A",
+        "B",
+        "D"
+       ]
+      }
+     },
+     {
+      "state": "A",
+      "file": "150L.pdb",
+      "sha256_16": "575d975a3aced92c",
+      "chain": "D",
+      "models": 1,
+      "residues_in_chain": 162,
+      "numbered": [
+       1,
+       162
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "A",
+        "B",
+        "C"
+       ]
+      }
+     },
+     {
+      "state": "B",
+      "file": "148L.pdb",
+      "sha256_16": "6ef296636aa26caa",
+      "chain": "E",
+      "models": 1,
+      "residues_in_chain": 162,
+      "numbered": [
+       1,
+       162
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [
+        [
+         163,
+         "ASN"
+        ]
+       ],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "S"
+       ]
+      }
+     }
+    ],
+    "sequence_differences_from_state_A_first_chain": {
+     "between_states_max": 4,
+     "within_state_A_max": 0,
+     "listed_as_number_first_chain_this_chain": {
+      "B:148L:E": [
+       [
+        6,
+        "ILE",
+        "MET"
+       ],
+       [
+        26,
+        "THR",
+        "GLU"
+       ],
+       [
+        54,
+        "CYS",
+        "THR"
+       ],
+       [
+        97,
+        "CYS",
+        "ALA"
+       ]
+      ]
+     }
+    },
+    "pdb_records": {
+     "150L": {
+      "title": "CONSERVATION OF SOLVENT-BINDING SITES IN 10 CRYSTAL FORMS OF T4 LYSOZYME",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": [
+       2.2
+      ]
+     },
+     "148L": {
+      "title": "A COVALENT ENZYME-SUBSTRATE INTERMEDIATE WITH SACCHARIDE DISTORTION IN A MUTANT T4 LYSOZYME",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": [
+       1.9
+      ]
+     }
+    }
+   },
+   "copies": {
+    "A": 4,
+    "B": 1
+   },
+   "global_ca_rmsd_A": {
+    "state_B_copies": [
+     "148L:E"
+    ],
+    "state_A_copy_to_each_B_copy": {
+     "150L:A": [
+      1.0991842683996202
+     ],
+     "150L:B": [
+      2.5726023756315746
+     ],
+     "150L:C": [
+      2.6579104236866566
+     ],
+     "150L:D": [
+      3.02263245164195
+     ]
+    },
+    "cross_state_mean": 2.33808237983995,
+    "cross_state_range": [
+     1.0991842683996202,
+     3.02263245164195
+    ],
+    "same_state_range": {
+     "A": [
+      0.41214520649473085,
+      2.1946141492426836
+     ]
+    }
+   },
+   "share_of_residues_with_changed_16_neighbour_set": {
+    "between_states": 0.6527777777777778,
+    "same_state": {
+     "A": 0.5164609053497943
+    }
+   },
+   "classes": {
+    "hinge": 8,
+    "nn_changed": 100,
+    "nn_stable": 27,
+    "mixed": 35,
+    "rigid": 27,
+    "hinge_or_nn_changed": 102,
+    "residues": 162
+   },
+   "same_state_spread": {
+    "A": {
+     "copies": 4,
+     "pairs": 6,
+     "turn_p95_deg": 36.586318782422495,
+     "turn_median_deg": 13.273701510240585,
+     "share_residues_with_changed_neighbour_set": 0.5164609053497943,
+     "share_over_threshold": 0.09259259259259259
+    }
+   },
+   "result": {
+    "pairs": {
+     "same_state": 6,
+     "between_state": 4
+    },
+    "triples": 12,
+    "measures_between_vs_same": {
+     "flip": {
+      "between_mean": 0.4027777777777778,
+      "same_mean": 0.3477366255144033,
+      "ratio_between_over_same": 1.158284023668639,
+      "auc_between_vs_same": 0.5275205761316872
+     },
+     "latent": {
+      "between_mean": 2.7296881675720215,
+      "same_mean": 2.4509196281433105,
+      "ratio_between_over_same": 1.11374032497406,
+      "auc_between_vs_same": 0.5596739572219682
+     },
+     "codeword": {
+      "between_mean": 1.7501425743103027,
+      "same_mean": 1.477509617805481,
+      "ratio_between_over_same": 1.1845219135284424,
+      "auc_between_vs_same": 0.5313619303459839
+     },
+     "jaccard": {
+      "between_mean": 0.10881726940091807,
+      "same_mean": 0.07490957685507241,
+      "ratio_between_over_same": 1.4526482990478893,
+      "auc_between_vs_same": 0.5895284001422547
+     },
+     "descriptor": {
+      "between_mean": 7.084287198789326,
+      "same_mean": 6.766049012787057,
+      "ratio_between_over_same": 1.0470345670569094,
+      "auc_between_vs_same": 0.54959070009653
+     }
+    },
+    "held_out": {
+     "token": {
+      "score": 0.5275205761316872,
+      "range": [
+       0.46296296296296297,
+       0.5771604938271605
+      ],
+      "decided": 0.2536008230452675,
+      "triples": 12,
+      "residues": 162
+     },
+     "latent": {
+      "score": 0.5787037037037037,
+      "range": [
+       0.36419753086419754,
+       0.691358024691358
+      ],
+      "decided": 1.0,
+      "triples": 12,
+      "residues": 162
+     },
+     "codeword": {
+      "score": 0.547582304526749,
+      "range": [
+       0.4660493827160494,
+       0.595679012345679
+      ],
+      "decided": 0.4027777777777778,
+      "triples": 12,
+      "residues": 162
+     },
+     "decoder": {
+      "score": 0.5036008230452674,
+      "range": [
+       0.41975308641975306,
+       0.5740740740740741
+      ],
+      "decided": 1.0,
+      "triples": 12,
+      "residues": 162
+     },
+     "jaccard": {
+      "score": 0.6041666666666666,
+      "range": [
+       0.4660493827160494,
+       0.6790123456790124
+      ],
+      "decided": 0.48919753086419754,
+      "triples": 12,
+      "residues": 162
+     },
+     "descriptor": {
+      "score": 0.5684156378600823,
+      "range": [
+       0.3888888888888889,
+       0.6975308641975309
+      ],
+      "decided": 1.0,
+      "triples": 12,
+      "residues": 162
+     }
+    },
+    "paired_latent_minus": {
+     "token": {
+      "mean": 0.05118312757201646,
+      "min": -0.09876543209876543,
+      "max": 0.12037037037037035,
+      "triples": 12
+     },
+     "codeword": {
+      "mean": 0.031121399176954726,
+      "min": -0.10185185185185186,
+      "max": 0.10802469135802462,
+      "triples": 12
+     },
+     "decoder": {
+      "mean": 0.07510288065843622,
+      "min": -0.06790123456790126,
+      "max": 0.1790123456790123,
+      "triples": 12
+     },
+     "jaccard": {
+      "mean": -0.025462962962962955,
+      "min": -0.11728395061728392,
+      "max": 0.021604938271605034,
+      "triples": 12
+     },
+     "descriptor": {
+      "mean": 0.010288065843621389,
+      "min": -0.043209876543209846,
+      "max": 0.10493827160493824,
+      "triples": 12
+     }
+    },
+    "verdict_latent_vs": {
+     "token": "reflects",
+     "codeword": "reflects",
+     "decoder": "reflects",
+     "jaccard": "reflects",
+     "descriptor": "reflects"
+    },
+    "post_hoc_paired_quantised_minus_raw": {
+     "token": {
+      "jaccard": {
+       "mean": -0.07664609053497941,
+       "min": -0.11728395061728392,
+       "max": 0.012345679012345678,
+       "triples": 12
+      },
+      "descriptor": {
+       "mean": -0.04089506172839507,
+       "min": -0.12345679012345678,
+       "max": 0.07407407407407407,
+       "triples": 12
+      }
+     },
+     "codeword": {
+      "jaccard": {
+       "mean": -0.05658436213991769,
+       "min": -0.09876543209876543,
+       "max": 0.03703703703703698,
+       "triples": 12
+      },
+      "descriptor": {
+       "mean": -0.02083333333333334,
+       "min": -0.12345679012345678,
+       "max": 0.08641975308641975,
+       "triples": 12
+      }
+     },
+     "decoder": {
+      "jaccard": {
+       "mean": -0.10056584362139918,
+       "min": -0.2006172839506173,
+       "max": 0.0339506172839506,
+       "triples": 12
+      },
+      "descriptor": {
+       "mean": -0.06481481481481481,
+       "min": -0.20370370370370366,
+       "max": 0.09259259259259262,
+       "triples": 12
+      }
+     }
+    },
+    "post_hoc_split_by_jaccard_decision": {
+     "measure": "jaccard",
+     "cells_decided": 951,
+     "cells_tied": 993,
+     "where_decided": {
+      "latent": 0.6256572029442692,
+      "descriptor": 0.594111461619348,
+      "token": 0.5520504731861199,
+      "jaccard": 0.7129337539432177
+     },
+     "where_tied": {
+      "latent": 0.5337361530715005,
+      "descriptor": 0.5438066465256798,
+      "token": 0.5040281973816717,
+      "jaccard": 0.5
+     }
+    },
+    "held_out_by_reference": {
+     "150L:A": {
+      "triples": 3,
+      "latent": 0.4074074074074074,
+      "descriptor": 0.411522633744856,
+      "jaccard": 0.47530864197530864
+     },
+     "150L:B": {
+      "triples": 3,
+      "latent": 0.6440329218106996,
+      "descriptor": 0.6419753086419753,
+      "jaccard": 0.6460905349794238
+     },
+     "150L:C": {
+      "triples": 3,
+      "latent": 0.6337448559670782,
+      "descriptor": 0.5905349794238683,
+      "jaccard": 0.6450617283950617
+     },
+     "150L:D": {
+      "triples": 3,
+      "latent": 0.6296296296296297,
+      "descriptor": 0.6296296296296297,
+      "jaccard": 0.6502057613168725
+     }
+    }
+   },
+   "enrichment_hinge_or_nn_changed_vs_rigid": {
+    "positive": 102,
+    "negative": 27,
+    "estimable": true,
+    "measures": {
+     "flip": {
+      "auc": 0.5951343500363108,
+      "ratio": 1.5050420168067227,
+      "mean_positive": 0.4877450980392157,
+      "mean_negative": 0.32407407407407407
+     },
+     "latent": {
+      "auc": 0.7211328976034859,
+      "ratio": 1.3945153676703765,
+      "mean_positive": 2.979207246911292,
+      "mean_negative": 2.1363746258947582
+     },
+     "codeword": {
+      "auc": 0.590958605664488,
+      "ratio": 1.536522923859955,
+      "mean_positive": 2.127137365878797,
+      "mean_negative": 1.3843837490788213
+     },
+     "jaccard": {
+      "auc": 1.0,
+      "ratio": null,
+      "mean_positive": 0.15905067534096856,
+      "mean_negative": 0.0
+     },
+     "descriptor": {
+      "auc": 0.7080610021786492,
+      "ratio": 1.1478698330861496,
+      "mean_positive": 7.317832359642375,
+      "mean_negative": 6.375141282324438
+     }
+    },
+    "latent_vs_others": {
+     "flip": "more enriched",
+     "codeword": "more enriched",
+     "jaccard": "less enriched",
+     "descriptor": "similar"
+    }
+   },
+   "one_sided_held_out": true
+  },
+  "T4L-regrouped": {
+   "protein": "T4 lysozyme, regrouped by the copies' own C\u03b1 RMSD (post hoc)",
+   "state_a": "150L chains B, C, D",
+   "state_b": "150L chain A and 148L chain E",
+   "mapping": {
+    "residues_compared": 162,
+    "first": 1,
+    "last": 162,
+    "gaps_in_numbering": [],
+    "structures": [
+     {
+      "state": "A",
+      "file": "150L.pdb",
+      "sha256_16": "575d975a3aced92c",
+      "chain": "B",
+      "models": 1,
+      "residues_in_chain": 162,
+      "numbered": [
+       1,
+       162
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "A",
+        "C",
+        "D"
+       ]
+      }
+     },
+     {
+      "state": "A",
+      "file": "150L.pdb",
+      "sha256_16": "575d975a3aced92c",
+      "chain": "C",
+      "models": 1,
+      "residues_in_chain": 162,
+      "numbered": [
+       1,
+       162
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "A",
+        "B",
+        "D"
+       ]
+      }
+     },
+     {
+      "state": "A",
+      "file": "150L.pdb",
+      "sha256_16": "575d975a3aced92c",
+      "chain": "D",
+      "models": 1,
+      "residues_in_chain": 162,
+      "numbered": [
+       1,
+       162
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "A",
+        "B",
+        "C"
+       ]
+      }
+     },
+     {
+      "state": "B",
+      "file": "150L.pdb",
+      "sha256_16": "575d975a3aced92c",
+      "chain": "A",
+      "models": 1,
+      "residues_in_chain": 164,
+      "numbered": [
+       1,
+       164
+      ],
+      "left_out_to_match_the_others": 2,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     },
+     {
+      "state": "B",
+      "file": "148L.pdb",
+      "sha256_16": "6ef296636aa26caa",
+      "chain": "E",
+      "models": 1,
+      "residues_in_chain": 162,
+      "numbered": [
+       1,
+       162
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [
+        [
+         163,
+         "ASN"
+        ]
+       ],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": [
+        "S"
+       ]
+      }
+     }
+    ],
+    "sequence_differences_from_state_A_first_chain": {
+     "between_states_max": 4,
+     "within_state_A_max": 0,
+     "listed_as_number_first_chain_this_chain": {
+      "B:148L:E": [
+       [
+        6,
+        "ILE",
+        "MET"
+       ],
+       [
+        26,
+        "THR",
+        "GLU"
+       ],
+       [
+        54,
+        "CYS",
+        "THR"
+       ],
+       [
+        97,
+        "CYS",
+        "ALA"
+       ]
+      ]
+     }
+    },
+    "pdb_records": {
+     "150L": {
+      "title": "CONSERVATION OF SOLVENT-BINDING SITES IN 10 CRYSTAL FORMS OF T4 LYSOZYME",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": [
+       2.2
+      ]
+     },
+     "148L": {
+      "title": "A COVALENT ENZYME-SUBSTRATE INTERMEDIATE WITH SACCHARIDE DISTORTION IN A MUTANT T4 LYSOZYME",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_A": [
+       1.9
+      ]
+     }
+    }
+   },
+   "copies": {
+    "A": 3,
+    "B": 2
+   },
+   "global_ca_rmsd_A": {
+    "state_B_copies": [
+     "150L:A",
+     "148L:E"
+    ],
+    "state_A_copy_to_each_B_copy": {
+     "150L:B": [
+      1.832524251404887,
+      2.5726023756315746
+     ],
+     "150L:C": [
+      1.9342165901115922,
+      2.6579104236866566
+     ],
+     "150L:D": [
+      2.1946141492426823,
+      3.02263245164195
+     ]
+    },
+    "cross_state_mean": 2.3690833736198904,
+    "cross_state_range": [
+     1.832524251404887,
+     3.02263245164195
+    ],
+    "same_state_range": {
+     "A": [
+      0.41214520649473085,
+      0.6827790404607263
+     ],
+     "B": [
+      1.0991842683996202,
+      1.0991842683996202
+     ]
+    }
+   },
+   "share_of_residues_with_changed_16_neighbour_set": {
+    "between_states": 0.6327160493827161,
+    "same_state": {
+     "A": 0.448559670781893,
+     "B": 0.5679012345679012
+    }
+   },
+   "classes": {
+    "hinge": 6,
+    "nn_changed": 93,
+    "nn_stable": 27,
+    "mixed": 42,
+    "rigid": 26,
+    "hinge_or_nn_changed": 96,
+    "residues": 162
+   },
+   "same_state_spread": {
+    "A": {
+     "copies": 3,
+     "pairs": 3,
+     "turn_p95_deg": 38.63660920681524,
+     "turn_median_deg": 13.16403994475364,
+     "share_residues_with_changed_neighbour_set": 0.448559670781893,
+     "share_over_threshold": 0.10493827160493827
+    },
+    "B": {
+     "copies": 2,
+     "pairs": 1,
+     "turn_p95_deg": 30.39257560447084,
+     "turn_median_deg": 10.46061375842524,
+     "share_residues_with_changed_neighbour_set": 0.5679012345679012,
+     "share_over_threshold": 0.05555555555555555
+    }
+   },
+   "result": {
+    "pairs": {
+     "same_state": 4,
+     "between_state": 6
+    },
+    "triples": 18,
+    "measures_between_vs_same": {
+     "flip": {
+      "between_mean": 0.4176954732510288,
+      "same_mean": 0.2978395061728395,
+      "ratio_between_over_same": 1.4024179620034543,
+      "auc_between_vs_same": 0.5599279835390947
+     },
+     "latent": {
+      "between_mean": 2.7655904293060303,
+      "same_mean": 2.2576820850372314,
+      "ratio_between_over_same": 1.2249689102172852,
+      "auc_between_vs_same": 0.6160519229792206
+     },
+     "codeword": {
+      "between_mean": 1.7921477556228638,
+      "same_mean": 1.2781853675842285,
+      "ratio_between_over_same": 1.4021031856536865,
+      "auc_between_vs_same": 0.5583815983335874
+     },
+     "jaccard": {
+      "between_mean": 0.10535227434283354,
+      "same_mean": 0.06315322316927639,
+      "ratio_between_over_same": 1.668201068066573,
+      "auc_between_vs_same": 0.6106760910430321
+     },
+     "descriptor": {
+      "between_mean": 7.149836878717681,
+      "same_mean": 6.50860539989339,
+      "ratio_between_over_same": 1.0985205646104763,
+      "auc_between_vs_same": 0.6095948915307626
+     }
+    },
+    "held_out": {
+     "token": {
+      "score": 0.5555555555555556,
+      "range": [
+       0.5092592592592593,
+       0.5864197530864198
+      ],
+      "decided": 0.2784636488340192,
+      "triples": 18,
+      "residues": 162
+     },
+     "latent": {
+      "score": 0.6454046639231825,
+      "range": [
+       0.5679012345679012,
+       0.6975308641975309
+      ],
+      "decided": 1.0,
+      "triples": 18,
+      "residues": 162
+     },
+     "codeword": {
+      "score": 0.5658436213991771,
+      "range": [
+       0.4845679012345679,
+       0.595679012345679
+      ],
+      "decided": 0.4176954732510288,
+      "triples": 18,
+      "residues": 162
+     },
+     "decoder": {
+      "score": 0.541838134430727,
+      "range": [
+       0.41358024691358025,
+       0.6358024691358025
+      ],
+      "decided": 1.0,
+      "triples": 18,
+      "residues": 162
+     },
+     "jaccard": {
+      "score": 0.6181412894375857,
+      "range": [
+       0.5185185185185185,
+       0.6790123456790124
+      ],
+      "decided": 0.4825102880658436,
+      "triples": 18,
+      "residues": 162
+     },
+     "descriptor": {
+      "score": 0.6385459533607682,
+      "range": [
+       0.5617283950617284,
+       0.7037037037037037
+      ],
+      "decided": 1.0,
+      "triples": 18,
+      "residues": 162
+     }
+    },
+    "paired_latent_minus": {
+     "token": {
+      "mean": 0.08984910836762688,
+      "min": 0.043209876543209846,
+      "max": 0.1358024691358024,
+      "triples": 18
+     },
+     "codeword": {
+      "mean": 0.07956104252400548,
+      "min": 0.03395061728395066,
+      "max": 0.11111111111111105,
+      "triples": 18
+     },
+     "decoder": {
+      "mean": 0.1035665294924554,
+      "min": 0.024691358024691357,
+      "max": 0.18518518518518517,
+      "triples": 18
+     },
+     "jaccard": {
+      "mean": 0.027263374485596698,
+      "min": -0.030864197530864224,
+      "max": 0.11728395061728403,
+      "triples": 18
+     },
+     "descriptor": {
+      "mean": 0.006858710562414248,
+      "min": -0.04938271604938271,
+      "max": 0.07407407407407407,
+      "triples": 18
+     }
+    },
+    "verdict_latent_vs": {
+     "token": "adds",
+     "codeword": "adds",
+     "decoder": "adds",
+     "jaccard": "reflects",
+     "descriptor": "reflects"
+    },
+    "post_hoc_paired_quantised_minus_raw": {
+     "token": {
+      "jaccard": {
+       "mean": -0.06258573388203018,
+       "min": -0.11728395061728392,
+       "max": 0.0185185185185186,
+       "triples": 18
+      },
+      "descriptor": {
+       "mean": -0.08299039780521261,
+       "min": -0.17901234567901236,
+       "max": -0.006172839506172867,
+       "triples": 18
+      }
+     },
+     "codeword": {
+      "jaccard": {
+       "mean": -0.05229766803840878,
+       "min": -0.09876543209876543,
+       "max": 0.015432098765432167,
+       "triples": 18
+      },
+      "descriptor": {
+       "mean": -0.07270233196159125,
+       "min": -0.12345679012345678,
+       "max": -0.0030864197530864335,
+       "triples": 18
+      }
+     },
+     "decoder": {
+      "jaccard": {
+       "mean": -0.07630315500685869,
+       "min": -0.2160493827160494,
+       "max": 0.06172839506172845,
+       "triples": 18
+      },
+      "descriptor": {
+       "mean": -0.09670781893004116,
+       "min": -0.22222222222222227,
+       "max": 0.006172839506172867,
+       "triples": 18
+      }
+     }
+    },
+    "post_hoc_split_by_jaccard_decision": {
+     "measure": "jaccard",
+     "cells_decided": 1407,
+     "cells_tied": 1509,
+     "where_decided": {
+      "latent": 0.7228144989339019,
+      "descriptor": 0.6808813077469794,
+      "token": 0.5888415067519545,
+      "jaccard": 0.7448471926083866
+     },
+     "where_tied": {
+      "latent": 0.5732273028495692,
+      "descriptor": 0.5990722332670643,
+      "token": 0.524519549370444,
+      "jaccard": 0.5
+     }
+    },
+    "held_out_by_reference": {
+     "150L:B": {
+      "triples": 4,
+      "latent": 0.6851851851851852,
+      "descriptor": 0.6682098765432098,
+      "jaccard": 0.6365740740740741
+     },
+     "150L:C": {
+      "triples": 4,
+      "latent": 0.6574074074074074,
+      "descriptor": 0.6327160493827161,
+      "jaccard": 0.6442901234567902
+     },
+     "150L:D": {
+      "triples": 4,
+      "latent": 0.6419753086419753,
+      "descriptor": 0.6388888888888888,
+      "jaccard": 0.6381172839506173
+     },
+     "150L:A": {
+      "triples": 3,
+      "latent": 0.5925925925925926,
+      "descriptor": 0.588477366255144,
+      "jaccard": 0.5246913580246914
+     },
+     "148L:E": {
+      "triples": 3,
+      "latent": 0.6337448559670782,
+      "descriptor": 0.6563786008230452,
+      "jaccard": 0.6255144032921811
+     }
+    }
+   },
+   "enrichment_hinge_or_nn_changed_vs_rigid": {
+    "positive": 96,
+    "negative": 26,
+    "estimable": true,
+    "measures": {
+     "flip": {
+      "auc": 0.5845352564102564,
+      "ratio": 1.3121408045977017,
+      "mean_positive": 0.4878472222222223,
+      "mean_negative": 0.37179487179487175
+     },
+     "latent": {
+      "auc": 0.7339743589743589,
+      "ratio": 1.4005065899700146,
+      "mean_positive": 3.0646430775523186,
+      "mean_negative": 2.188238955461062
+     },
+     "codeword": {
+      "auc": 0.5769230769230769,
+      "ratio": 1.3443344526963916,
+      "mean_positive": 2.109548037250837,
+      "mean_negative": 1.569213697543511
+     },
+     "jaccard": {
+      "auc": 0.9947916666666666,
+      "ratio": null,
+      "mean_positive": 0.15583661073857155,
+      "mean_negative": 0.0
+     },
+     "descriptor": {
+      "auc": 0.6754807692307693,
+      "ratio": 1.1227474932540076,
+      "mean_positive": 7.467640989977453,
+      "mean_negative": 6.65122036330211
+     }
+    },
+    "latent_vs_others": {
+     "flip": "more enriched",
+     "codeword": "more enriched",
+     "jaccard": "less enriched",
+     "descriptor": "more enriched"
+    }
+   },
+   "one_sided_held_out": false
+  },
+  "designed": {
+   "protein": "designed 146-residue zinc-gated hinge (proteinCAD)",
+   "state_a": "apo design",
+   "state_b": "holo, Zn-bound (a prediction)",
+   "mapping": {
+    "residues_compared": 146,
+    "first": 1,
+    "last": 146,
+    "gaps_in_numbering": [],
+    "structures": [
+     {
+      "state": "A",
+      "file": "hinge_resequenced_apo_full_atom.pdb",
+      "sha256_16": "9079f8c2857c4da0",
+      "chain": "A",
+      "models": 1,
+      "residues_in_chain": 146,
+      "numbered": [
+       1,
+       146
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": []
+      }
+     },
+     {
+      "state": "B",
+      "file": "fixed_hinge_C32_C36_H146_Zn_holo_prediction.pdb",
+      "sha256_16": "a78f100de789afbd",
+      "chain": "A",
+      "models": 1,
+      "residues_in_chain": 146,
+      "numbered": [
+       1,
+       146
+      ],
+      "left_out_to_match_the_others": 0,
+      "reader_notes": {
+       "models": 1,
+       "incomplete_backbone_left_out": [],
+       "hetatm_amino_acids_left_out": [],
+       "other_chains_with_protein_atoms": []
+      }
+     }
+    ],
+    "sequence_differences_from_state_A_first_chain": {
+     "between_states_max": 62,
+     "within_state_A_max": 0,
+     "listed_as_number_first_chain_this_chain": {
+      "B:fixed_hinge_C32_C36_H146_Zn_holo_prediction:A": [
+       [
+        1,
+        "MET",
+        "SER"
+       ],
+       [
+        2,
+        "GLU",
+        "ALA"
+       ],
+       [
+        3,
+        "GLU",
+        "ALA"
+       ],
+       [
+        5,
+        "LYS",
+        "GLU"
+       ],
+       [
+        7,
+        "LYS",
+        "GLU"
+       ],
+       [
+        9,
+        "GLU",
+        "ALA"
+       ],
+       [
+        10,
+        "GLU",
+        "ALA"
+       ],
+       [
+        13,
+        "LYS",
+        "ALA"
+       ],
+       [
+        14,
+        "LYS",
+        "GLU"
+       ],
+       [
+        16,
+        "GLU",
+        "ASP"
+       ],
+       [
+        17,
+        "GLU",
+        "ALA"
+       ],
+       [
+        20,
+        "GLU",
+        "ALA"
+       ]
+      ]
+     }
+    },
+    "pdb_records": {}
+   },
+   "copies": {
+    "A": 1,
+    "B": 1
+   },
+   "global_ca_rmsd_A": {
+    "state_B_copies": [
+     "fixed_hinge_C32_C36_H146_Zn_holo_prediction:A"
+    ],
+    "state_A_copy_to_each_B_copy": {
+     "hinge_resequenced_apo_full_atom:A": [
+      2.230578212939848
+     ]
+    },
+    "cross_state_mean": 2.230578212939848,
+    "cross_state_range": [
+     2.230578212939848,
+     2.230578212939848
+    ],
+    "same_state_range": {}
+   },
+   "share_of_residues_with_changed_16_neighbour_set": {
+    "between_states": 0.3904109589041096,
+    "same_state": {}
+   },
+   "classes": {
+    "hinge": 4,
+    "nn_changed": 57,
+    "nn_stable": 89,
+    "mixed": 0,
+    "rigid": 88,
+    "hinge_or_nn_changed": 58,
+    "residues": 146
+   },
+   "same_state_spread": {},
+   "result": {
+    "pairs": {
+     "same_state": 0,
+     "between_state": 1
+    },
+    "triples": 0,
+    "measures_between_vs_same": {
+     "flip": {
+      "between_mean": 0.3356164383561644,
+      "same_mean": null
+     },
+     "latent": {
+      "between_mean": 1.8807791471481323,
+      "same_mean": null
+     },
+     "codeword": {
+      "between_mean": 1.398761510848999,
+      "same_mean": null
+     },
+     "jaccard": {
+      "between_mean": 0.0662109032405372,
+      "same_mean": null
+     },
+     "descriptor": {
+      "between_mean": 4.917990586222851,
+      "same_mean": null
+     }
+    },
+    "held_out": {
+     "token": null,
+     "latent": null,
+     "codeword": null,
+     "decoder": null,
+     "jaccard": null,
+     "descriptor": null
+    }
+   },
+   "enrichment_hinge_or_nn_changed_vs_rigid": {
+    "positive": 58,
+    "negative": 88,
+    "estimable": true,
+    "measures": {
+     "flip": {
+      "auc": 0.5219435736677116,
+      "ratio": 1.1379310344827587,
+      "mean_positive": 0.3620689655172414,
+      "mean_negative": 0.3181818181818182
+     },
+     "latent": {
+      "auc": 0.6937695924764891,
+      "ratio": 1.4908855221217978,
+      "mean_positive": 2.346447213970382,
+      "mean_negative": 1.5738614260811696
+     },
+     "codeword": {
+      "auc": 0.5400666144200627,
+      "ratio": 1.3277902584538017,
+      "mean_positive": 1.6432774724631474,
+      "mean_negative": 1.2376031997528942
+     },
+     "jaccard": {
+      "auc": 0.9913793103448276,
+      "ratio": null,
+      "mean_positive": 0.16666882539859368,
+      "mean_negative": 0.0
+     },
+     "descriptor": {
+      "auc": 0.7601880877742947,
+      "ratio": 1.531783540979346,
+      "mean_positive": 6.219407028165357,
+      "mean_negative": 4.060238840397108
+     }
+    },
+    "latent_vs_others": {
+     "flip": "more enriched",
+     "codeword": "more enriched",
+     "jaccard": "less enriched",
+     "descriptor": "less enriched"
+    }
+   },
+   "one_sided_held_out": false
+  }
+ },
+ "not_shown": [
+  "anything about molecular dynamics: no frames were simulated for the panel",
+  "that two crystal chains, or NMR models, are independent draws of one state"
+ ]
+}

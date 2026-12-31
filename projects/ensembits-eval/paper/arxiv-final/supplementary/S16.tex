@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{Do the two states stay two states? C1 (every replica keeps at least 0.90 of its frames nearer its own crystal), C2 (the between-state median C$\alpha$ RMSD is at least $1.25\times$ the within-state one and at least half the crystal gap) and the drift label of each replica, for the four horizons and the seven 10~ns blocks of the explicit-solvent AdK set.}\label{tab:explicit-layera}
+\begin{tabular}{lccrrccccccl}
+\toprule
+window & C1 & C2 & \shortstack[r]{betw./\\within} & \shortstack[r]{betw./\\gap} & \shortstack[c]{4AKE\\r1} & r2 & r3 & \shortstack[c]{1AKE\\r1} & r2 & r3 & \shortstack[l]{states\\held} \\
+\midrule
+0.2~ns & yes & yes & 6.260 & 1.020 & h (1.00) & h (1.00) & h (1.00) & h (1.00) & h (1.00) & h (1.00) & 4AKE, 1AKE \\
+10~ns & yes & yes & 2.654 & 0.978 & h (1.00) & h (1.00) & h (1.00) & h (1.00) & h (0.96) & h (1.00) & 4AKE, 1AKE \\
+25~ns & no & yes & 1.918 & 0.823 & h (1.00) & h (1.00) & h (1.00) & m (0.57) & h (0.97) & h (1.00) & 4AKE \\
+70~ns & no & yes & 1.306 & 0.631 & h (1.00) & h (0.96) & h (1.00) & m (0.23) & c (0.49) & c (0.42) & 4AKE \\
+B1 & yes & yes & 2.654 & 0.978 & h (1.00) & h (1.00) & h (1.00) & h (1.00) & h (0.96) & h (1.00) & 4AKE, 1AKE \\
+B2 & no & yes & 1.782 & 0.817 & h (1.00) & h (1.00) & h (1.00) & m (0.38) & h (1.00) & h (1.00) & 4AKE \\
+B3 & no & yes & 1.442 & 0.649 & h (1.00) & h (1.00) & h (1.00) & c (0.10) & h (0.97) & m (0.81) & 4AKE \\
+B4 & no & no & 1.189 & 0.530 & h (1.00) & h (1.00) & h (1.00) & c (0.00) & m (0.49) & c (0.09) & 4AKE \\
+B5 & no & no & 1.119 & 0.518 & h (1.00) & m (0.75) & h (1.00) & c (0.00) & c (0.00) & c (0.02) & neither \\
+B6 & no & yes & 1.276 & 0.530 & h (1.00) & h (1.00) & h (1.00) & c (0.03) & c (0.00) & c (0.00) & 4AKE \\
+B7 & no & no & 1.222 & 0.583 & h (1.00) & h (1.00) & h (1.00) & m (0.12) & c (0.00) & c (0.00) & 4AKE \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Labels: \textbf{h}olds = at least 0.90 of the window's frames are nearer the replica's own crystal; \textbf{c}rosses = at least 0.90 of the frames of the window's \emph{last 10~ns} are nearer the other crystal; \textbf{m}ixed = anything else. The number in brackets is the share of the \emph{whole} window nearer the own crystal, which is given for context and is not the criterion that separates \textbf{c} from \textbf{m}: at 70~ns, 1AKE r1 has 0.23 of the whole window on its own side but only 0.88 of its last 10~ns on the other, just under 0.90, so it is \textbf{m}ixed, while r2 (0.49) and r3 (0.42) have 1.00 of their last 10~ns on the other side and \textbf{c}ross.\par}
+\end{table}

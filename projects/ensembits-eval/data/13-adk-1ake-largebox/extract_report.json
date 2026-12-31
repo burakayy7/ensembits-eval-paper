@@ -1,0 +1,91 @@
+{
+ "experiment": "13-adk-1ake-largebox",
+ "created_utc": "2026-12-28T17:48:28Z",
+ "sequence": "MRIILLGAPGAGKGTQAQFIMEKYGIPQISTGDMLRAAVKSGSELGKQAKDIMDAGKLVTDELVIALVKERIAQEDCRNGFLLDGFPRTIPQADAMKEAGINVDYVLEFDVPDELIVDRIVGRRVHAPSGRVYHVKFNPPKVEGKDDVTGEELTTRKDDQEETVRKRLVEYHQMTAPLIGYYSKEAEAGNTKYAKVDGTKPVAEVRADLEKILG",
+ "test_only": false,
+ "crystal_references": "experiment 12's frozen frames_backbone.npz; input PDB files re-read and identical for ['1AKE']",
+ "replicas": {
+  "1AKE_r1": {
+   "source": "12b",
+   "frames": 7000,
+   "residues": 214,
+   "tar_sha256": "490ceb5bb73694afc0e41a675c549b1ff8feafc193070fa491a41f7f20926f2b",
+   "dcd_segments_sha256": "156510cb4f7d1b2f21711760a49de837eb3e2499a7d7230228466d5e16bc1208",
+   "frame0_pdb_sha256": "cb516ee792e348e4cef35eb2a02f1560437ea7c83dee8af1ed60274d12616c8e",
+   "backbone_bond_ranges": {
+    "N_CA_A": [
+     1.3230034112930298,
+     1.6170037984848022
+    ],
+    "CA_C_A": [
+     1.3871818780899048,
+     1.6851310729980469
+    ],
+    "consecutive_CA_A": [
+     2.8175997734069824,
+     4.142876625061035
+    ]
+   },
+   "box_edge_nm_first_last": [
+    8.892074584960938,
+    8.900360107421875
+   ],
+   "box_edge_nm_production_mean": 8.897948265075684
+  },
+  "1AKE_r2": {
+   "source": "12b",
+   "frames": 7000,
+   "residues": 214,
+   "tar_sha256": "4dff0ae95bfe819691a934640fe6f6c313ab753239e29c4775a2709b8174659b",
+   "dcd_segments_sha256": "513456c5dadb28d6c87a041d9c1940065c90a78636711440b2d18c30f385b8f3",
+   "frame0_pdb_sha256": "a764cc135a65817953bc177f492c154c1b74cf0d101bbbd9c880a5583f7ce344",
+   "backbone_bond_ranges": {
+    "N_CA_A": [
+     1.3251502513885498,
+     1.6166032552719116
+    ],
+    "CA_C_A": [
+     1.3719961643218994,
+     1.699642539024353
+    ],
+    "consecutive_CA_A": [
+     2.808377981185913,
+     4.149087905883789
+    ]
+   },
+   "box_edge_nm_first_last": [
+    8.907115936279297,
+    8.892094612121582
+   ],
+   "box_edge_nm_production_mean": 8.897856712341309
+  },
+  "1AKE_r3": {
+   "source": "12b",
+   "frames": 7000,
+   "residues": 214,
+   "tar_sha256": "f9d75d713fb82ba2015878c46008b0e1459fe3d9eba8b0ff8d8034945d63f5bc",
+   "dcd_segments_sha256": "2577f5ef5b3148989b46bc1b64e16b676a8e190071477f59b8843763e105e956",
+   "frame0_pdb_sha256": "c185635f75f13ce9b1a49ffcdb50c15879c6ce439c9edee30f507935cc273a59",
+   "backbone_bond_ranges": {
+    "N_CA_A": [
+     1.3165597915649414,
+     1.6383949518203735
+    ],
+    "CA_C_A": [
+     1.3917580842971802,
+     1.692068099975586
+    ],
+    "consecutive_CA_A": [
+     2.806840181350708,
+     4.154638290405273
+    ]
+   },
+   "box_edge_nm_first_last": [
+    8.911284446716309,
+    8.903594970703125
+   ],
+   "box_edge_nm_production_mean": 8.898089408874512
+  }
+ },
+ "backbones_npz_sha256": "ecf7fe29a3d8b98c293d0c16241aaa0cc1c078986b43dff07bde661900398cdc"
+}

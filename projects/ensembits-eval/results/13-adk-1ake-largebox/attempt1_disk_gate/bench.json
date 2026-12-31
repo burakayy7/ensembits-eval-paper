@@ -1,0 +1,42 @@
+{
+ "budget_usd": 15.0,
+ "disk_free_gb": 22.77,
+ "disk_required_gb": 25.0,
+ "extras_usd_per_hour": 0.013219,
+ "gate_to_production": 1.05,
+ "hourly_rate_usd": 0.8048,
+ "overhead_hours": 0.15,
+ "overhead_usd": 0.15,
+ "passes": false,
+ "states": {
+  "1AKE": {
+   "atoms": 49302,
+   "box_gate": {
+    "equilibrated_box_edge_nm": 8.8943,
+    "frame0_clearance_nm": 3.9207,
+    "frame0_diameter_nm": 5.2168,
+    "passes": true,
+    "required_min_edge_nm": 8.75
+   },
+   "equilibration_wall_s": 44.4,
+   "note": "the volume has less free space than three replicas and their tars need: no timed window, no self-test of the dataset writers and no cost projection were made",
+   "ns_per_day_4fs_timed": null,
+   "platform": {
+    "CudaCompiler": "",
+    "DeviceIndex": "0",
+    "DeviceName": "NVIDIA L4",
+    "Precision": "mixed",
+    "atoms": 49302,
+    "constraints": 47558,
+    "numpy": "2.4.6",
+    "openmm": "8.6.1",
+    "platform": "CUDA",
+    "python": "3.11.18"
+   },
+   "stable_by_rule": null,
+   "stopped_at": "disk_free"
+  }
+ },
+ "stopped_at": "disk_free",
+ "total_ns": 210.0
+}

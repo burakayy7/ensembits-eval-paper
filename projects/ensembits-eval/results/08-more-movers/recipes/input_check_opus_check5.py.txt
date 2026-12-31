@@ -1,0 +1,45 @@
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pdblib import parse, residues_of, STD3
+
+ROOT = '/Users/burakayyorgun/Documents/gitclones/simulations'
+REC = os.path.join(ROOT, 'projects/ensembits-eval/experiments/08-more-movers/structures.json')
+rec = json.load(open(REC))
+p = print
+OFF = {('eftu','open'):0, ('eftu','closed'):-1, ('argk','open'):-1, ('argk','closed'):-1,
+       ('pgk','open'):0, ('pgk','closed'):-1, ('murd','open'):-1, ('murd','closed'):-1}
+
+for prot in ['eftu', 'argk', 'pgk', 'murd']:
+    st = rec[prot]['states']
+    sqs = {}
+    for state in ('open', 'closed'):
+        s = st[state]
+        path = os.path.join(ROOT, s['input'])
+        C = parse(path)
+        sqs[state] = C['seqres']['A']['res']
+        # file layout: last records
+        lines = [l.rstrip('\n') for l in open(path)]
+        rts = [l[0:6].strip() for l in lines]
+        first_atom = rts.index('ATOM'); last_atom = len(rts) - 1 - rts[::-1].index('ATOM')
+        ter_i = rts.index('TER'); end_i = rts.index('END')
+        layout_ok = (set(rts[:first_atom]) == {'SEQRES'} and ter_i == last_atom + 1
+                     and end_i == len(rts) - 1 and len(rts) == end_i + 1)
+        serials = [int(lines[i][6:11]) for i in range(first_atom, last_atom + 1)]
+        ser_ok = serials == list(range(1, len(serials) + 1))
+        p('[2b] %s/%s layout(SEQRES..ATOM,TER,END, nothing else)=%s serials 1..n=%s lines=%d'
+          % (prot, state, layout_ok, ser_ok, len(lines)))
+    # cross-state SEQRES comparison, aligned by offset
+    oo, oc = OFF[(prot, 'open')], OFF[(prot, 'closed')]
+    a, b = sqs['open'], sqs['closed']
+    lo = max(0 - oo, 0 - oc) if False else None
+    diffs = []
+    # compare by residue number: resnum n -> a[n+oo], b[n+oc]
+    for n in range(-5, max(len(a) - oo, len(b) - oc) + 5):
+        ia, ib = n + oo, n + oc
+        va = a[ia] if 0 <= ia < len(a) else None
+        vb = b[ib] if 0 <= ib < len(b) else None
+        if va != vb:
+            diffs.append((n, va, vb))
+    p('[9b] %s SEQRES per residue-number differences (open vs closed): %s' % (prot, diffs))
+    p('     SEQRES lengths open=%d closed=%d; residue-number span covered open=%d..%d closed=%d..%d'
+      % (len(a), len(b), -oo, len(a) - 1 - oo, -oc, len(b) - 1 - oc))

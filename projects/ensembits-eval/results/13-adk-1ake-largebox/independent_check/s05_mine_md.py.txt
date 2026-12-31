@@ -1,0 +1,118 @@
+"""Step 5: my numbers as a short markdown note, before any stored file is read."""
+import json
+import os
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+NAMES = ["4AKE_r1", "4AKE_r2", "4AKE_r3", "1AKE_r1", "1AKE_r2", "1AKE_r3"]
+SHORT = {"holds": "hol", "mixed": "mix", "crosses": "cro"}
+
+mine = json.load(open(OUT + "/mine.json"))
+lines = ["# 12b, re-derived independently from the DCD segments (no stored result read yet)",
+         "",
+         "Crystal references built by me from `data/inputs/4ake.pdb` and `data/inputs/1ake.pdb`,",
+         "chain A, ATOM records, residues 1-214 (MET1..GLY214), no insertion code, no missing",
+         "backbone atom. Crystal-crystal Ca RMSD all 214 = %.6f A; trimmed 204 = %.6f A."
+         % (mine["crystal_rmsd_all214_A"], mine["crystal_rmsd_trim_A"]),
+         "",
+         "## 1. Structure of the arrays", "",
+         "| replica | frames | residues | segments (dcd/tsv) | t first/last ps | t = (i+1)*10 ps | box every frame | max consecutive Ca nm |",
+         "|---|---|---|---|---|---|---|---|"]
+for name in NAMES:
+    note = json.load(open(OUT + "/frames_" + name + ".json"))
+    lines.append("| %s | %d | %d | %d/%d | %.0f / %.0f | %s | %s | %.4f |" % (
+        name, note["n_frames"], note["n_residues"], note["n_segments_dcd"],
+        note["n_segments_tsv"], note["frame_times_ps_first_last"][0],
+        note["frame_times_ps_first_last"][1],
+        note["frame_times_match_i_plus_1_times_10"],
+        note["box_vectors_present_every_frame"],
+        note["max_consecutive_ca_distance_nm"]))
+
+lines += ["", "## 2. G0 (frame0.pdb, all 214 Ca, limit 2.0 A)", "",
+          "| replica | to own crystal A | to other A | Rg Ca A | nearer own | within 2.0 A | G0 |",
+          "|---|---|---|---|---|---|---|"]
+for name in NAMES:
+    v = mine["g0"][name]
+    lines.append("| %s | %.4f | %.4f | %.4f | %s | %s | %s |" % (
+        name, v["rmsd_own_A"], v["rmsd_other_A"], v["rg_ca_A"],
+        v["nearer_own"], v["within_2A"], "PASS" if v["passes"] else "FAIL"))
+lines.append("")
+lines.append("G0 all six pass: **%s**" % mine["g0_all_pass"])
+
+lines += ["", "## 3. Runner's seg_*.tsv against my own per-frame values", "",
+          "Worst absolute difference over all 7,000 frames of each replica.", "",
+          "| replica | rmsd_4ake A | rmsd_1ake A | rg_ca A | volume nm3 (rel) |",
+          "|---|---|---|---|---|"]
+for name in NAMES:
+    v = mine["runner_table_vs_mine"][name]
+    lines.append("| %s | %.2e | %.2e | %.2e | %.2e (%.1e) |" % (
+        name, v["worst_abs_diff_rmsd_4ake_A"], v["worst_abs_diff_rmsd_1ake_A"],
+        v["worst_abs_diff_rg_A"], v["worst_abs_diff_volume_nm3"],
+        v["worst_rel_diff_volume"]))
+lines.append("")
+lines.append("The TSV carries 4 decimals, so 5.0e-5 A is its own rounding; every column agrees to it.")
+
+lines += ["", "## 4. C1, C2 and the labels, per window", "",
+          "| window | C1 | C2 | between A | within A | ratio | between/start | " +
+          " | ".join(NAMES) + " |",
+          "|---|---|---|---|---|---|---|" + "---|" * 6]
+for window, v in mine["layer_a"].items():
+    lines.append("| %s | %s | %s | %.4f | %.4f | %.4f | %.4f | %s |" % (
+        window, v["c1_own_side"], v["c2_gap_kept"], v["between_median_A"],
+        v["within_median_A"], v["between_over_within"], v["between_over_start"],
+        " | ".join(SHORT[v["labels"][n]] for n in NAMES)))
+lines += ["", "Share of frames nearer its own crystal (C1's own number, trimmed 204 Ca):", "",
+          "| window | " + " | ".join(NAMES) + " |", "|---|" + "---|" * 6]
+for window, v in mine["layer_a"].items():
+    lines.append("| %s | %s |" % (window, " | ".join(
+        "%.4f" % v["replicas"][n]["closer_to_own_start"] for n in NAMES)))
+
+lines += ["", "## 5. Image clearance (all 7,000 saved frames, exact, triclinic lattice)", "",
+          "| replica | min nm | frame | t ns | n < 1.2 | n < 1.0 | H0.2 min | H10 min | H25 min | H70 min | label |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
+for name in NAMES:
+    v = mine["clearance"][name]
+    w = v["windows"]
+    lines.append("| %s | **%.4f** | %d | %.2f | %d | %d | %.4f | %.4f | %.4f | %.4f | %s |" % (
+        name, v["min_nm"], v["argmin_frame"], v["argmin_t_ns"],
+        v["n_below_1.2"], v["n_below_1.0"], w["H0.2"]["min_nm"],
+        w["H10"]["min_nm"], w["H25"]["min_nm"], w["H70"]["min_nm"],
+        v["label_H70"]))
+lines += ["", "Every window of every replica: 0 frames below 1.2 nm and 0 below 1.0 nm,",
+          "so every replica-window is `clean` (blocks B1..B7 included).", ""]
+
+lines += ["## 6. R3", "",
+          "| replica | frames | mean T K | T ok | vol 10-20 ns | vol 60-70 ns | drift | drift ok | finite | R3 |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+for name in NAMES:
+    v = mine["r3"][name]
+    lines.append("| %s | %d | %.4f | %s | %.4f | %.4f | %.6f | %s | %s | %s |" % (
+        name, v["frames"], v["mean_T_K"], v["T_within_310_pm_2"],
+        v["volume_mean_10_20ns_nm3"], v["volume_mean_60_70ns_nm3"],
+        v["volume_drift_fraction"], v["volume_drift_within_3pc"], v["finite"],
+        "PASS" if v["passes"] else "FAIL"))
+lines.append("")
+lines.append("R3 all six pass: **%s**" % mine["r3_all_pass"])
+lines += ["", "Temperature from the extras' kinetic energy, T = 2 KE / (dof R), dof = 100,345:", "",
+          "| replica | mean T from KE | mean T from tsv | difference K | worst per-frame K |",
+          "|---|---|---|---|---|"]
+for name in NAMES:
+    v = mine["temperature_from_extras"][name]
+    if not v["present"]:
+        lines.append("| %s | (no extra_*.npz: experiment 12) | | | |" % name)
+        continue
+    lines.append("| %s | %.5f | %.5f | %.5f | %.4f |" % (
+        name, v["mean_T_from_KE_K"], v["mean_T_from_tsv_K"], v["difference_K"],
+        v["max_abs_per_frame_difference_K"]))
+
+lines += ["", "## 7. Box", "",
+          "| replica | mean production edge nm | min | max | inside (8.75, 9.00) |",
+          "|---|---|---|---|---|"]
+for name in NAMES:
+    v = mine["r3"][name]
+    lines.append("| %s | %.5f | %.5f | %.5f | %s |" % (
+        name, v["mean_edge_nm"], v["edge_min_nm"], v["edge_max_nm"],
+        8.75 <= v["mean_edge_nm"] <= 9.00))
+
+with open(OUT + "/mine.md", "w") as handle:
+    handle.write("\n".join(lines) + "\n")
+print("\n".join(lines[:1]), "->", OUT + "/mine.md", len(lines), "lines")

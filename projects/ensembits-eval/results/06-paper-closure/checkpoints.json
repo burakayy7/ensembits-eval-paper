@@ -1,0 +1,520 @@
+{
+ "lam0": {
+  "member": "output/ensembits_bm_lam0_rv",
+  "lambda_config": 0.0,
+  "lambda_named": 0.0,
+  "sha256": {
+   "best.pt": "ace62e360d2131730b8861ad689f3a96e93dbd104d3f64c19c0ec29b89c83c43",
+   "config.json": "c0842f8eb57403211f45b471b86d44f4fd3f780f27eb81a588daa771f30fcc88",
+   "stats.npz": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f"
+  },
+  "bytes": {
+   "best.pt": 16754233,
+   "config.json": 7739,
+   "stats.npz": 2548
+  },
+  "zip_crc32": {
+   "best.pt": "cb6af9ad",
+   "config.json": "0bae4910",
+   "stats.npz": "d1eb7573"
+  },
+  "archive_offset": {
+   "best.pt": 18904687298,
+   "config.json": 18921441596,
+   "stats.npz": 18921456387
+  },
+  "architecture": {
+   "tokenizer": "RVQVAETokenizer",
+   "levels": 3,
+   "codebooks": [
+    2048,
+    128,
+    128
+   ],
+   "input_dim": 256,
+   "latent_dim": 128
+  },
+  "training": {
+   "best_val_recon": 7.2431691171417665,
+   "total_epochs": 245,
+   "random_p_range": "1,10",
+   "codebook_update_effective": "full"
+  }
+ },
+ "lam0p05": {
+  "member": "output/ensembits_bm_lam0p05_rv",
+  "lambda_config": 0.05,
+  "lambda_named": 0.05,
+  "sha256": {
+   "best.pt": "c64cf1065ad6d99dba74f6284705e1ef4901946f07b137f932e7f9441be2dd15",
+   "config.json": "75f4a8e392cc590d2b866922800ec045b64a82c902e401efb8929da5cdb30e8e",
+   "stats.npz": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f"
+  },
+  "bytes": {
+   "best.pt": 16754233,
+   "config.json": 7740,
+   "stats.npz": 2548
+  },
+  "zip_crc32": {
+   "best.pt": "5415eb09",
+   "config.json": "6f8631a7",
+   "stats.npz": "d1eb7573"
+  },
+  "archive_offset": {
+   "best.pt": 18921459002,
+   "config.json": 18938213303,
+   "stats.npz": 18938224442
+  },
+  "architecture": {
+   "tokenizer": "RVQVAETokenizer",
+   "levels": 3,
+   "codebooks": [
+    2048,
+    128,
+    128
+   ],
+   "input_dim": 256,
+   "latent_dim": 128
+  },
+  "training": {
+   "best_val_recon": 7.256882412412359,
+   "total_epochs": 165,
+   "random_p_range": "1,10",
+   "codebook_update_effective": "full"
+  }
+ },
+ "e0": {
+  "member": "output/ensembits_bm_e0_rv",
+  "lambda_config": 0.1,
+  "lambda_named": 0.1,
+  "sha256": {
+   "best.pt": "8b7711a9c32e4f0b60cfb6b5b419b31c06db180b9b07f0e1ac8af13b2a785a90",
+   "config.json": "37bea536597c834a6358e2087fefe969b1ac439a597fb16381b2787e900bb4a1",
+   "stats.npz": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f"
+  },
+  "bytes": {
+   "best.pt": 16754233,
+   "config.json": 7725,
+   "stats.npz": 2548
+  },
+  "zip_crc32": {
+   "best.pt": "1c691651",
+   "config.json": "6d84f9e2",
+   "stats.npz": "d1eb7573"
+  },
+  "archive_offset": {
+   "best.pt": 18887919969,
+   "config.json": 18904674265,
+   "stats.npz": 18904684685
+  },
+  "architecture": {
+   "tokenizer": "RVQVAETokenizer",
+   "levels": 3,
+   "codebooks": [
+    2048,
+    128,
+    128
+   ],
+   "input_dim": 256,
+   "latent_dim": 128
+  },
+  "training": {
+   "best_val_recon": 7.254231228511426,
+   "total_epochs": 150,
+   "random_p_range": "1,10",
+   "codebook_update_effective": "full"
+  }
+ },
+ "lam0p25": {
+  "member": "output/ensembits_bm_lam0p25_rv",
+  "lambda_config": 0.25,
+  "lambda_named": 0.25,
+  "sha256": {
+   "best.pt": "387a64ceba31527895cd90caf6c7a50014ec3b02f77a73e55e6d6e9d1e4bf7f1",
+   "config.json": "3ac7b6517ecbd9c6b913f0b188b76874e322233006fcaa2c2a88eccf56ea8eb7",
+   "stats.npz": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f"
+  },
+  "bytes": {
+   "best.pt": 16754233,
+   "config.json": 7740,
+   "stats.npz": 2548
+  },
+  "zip_crc32": {
+   "best.pt": "2dd1227c",
+   "config.json": "6b03f300",
+   "stats.npz": "d1eb7573"
+  },
+  "archive_offset": {
+   "best.pt": 18938227060,
+   "config.json": 18954981361,
+   "stats.npz": 18954990548
+  },
+  "architecture": {
+   "tokenizer": "RVQVAETokenizer",
+   "levels": 3,
+   "codebooks": [
+    2048,
+    128,
+    128
+   ],
+   "input_dim": 256,
+   "latent_dim": 128
+  },
+  "training": {
+   "best_val_recon": 7.256398760320912,
+   "total_epochs": 125,
+   "random_p_range": "1,10",
+   "codebook_update_effective": "full"
+  }
+ },
+ "lam0p5": {
+  "member": "output/ensembits_bm_lam0p5_rv",
+  "lambda_config": 0.5,
+  "lambda_named": 0.5,
+  "sha256": {
+   "best.pt": "a9e87c2687ad3623e52a117e5d3a7064fa86f2cfcc838ddfc90a62ecc964c3bf",
+   "config.json": "254756ccbff70dd5c6c2a3ad7d361e8ca0727022c7207ce9af4de0498c7b622c",
+   "stats.npz": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f"
+  },
+  "bytes": {
+   "best.pt": 16754233,
+   "config.json": 7740,
+   "stats.npz": 2548
+  },
+  "zip_crc32": {
+   "best.pt": "22f464cf",
+   "config.json": "fefb70c5",
+   "stats.npz": "d1eb7573"
+  },
+  "archive_offset": {
+   "best.pt": 18954993166,
+   "config.json": 18971747466,
+   "stats.npz": 18971767628
+  },
+  "architecture": {
+   "tokenizer": "RVQVAETokenizer",
+   "levels": 3,
+   "codebooks": [
+    2048,
+    128,
+    128
+   ],
+   "input_dim": 256,
+   "latent_dim": 128
+  },
+  "training": {
+   "best_val_recon": 7.2086884339191855,
+   "total_epochs": 360,
+   "random_p_range": "1,10",
+   "codebook_update_effective": "full"
+  }
+ },
+ "lam1": {
+  "member": "output/ensembits_bm_lam1_rv",
+  "lambda_config": 1.0,
+  "lambda_named": 1.0,
+  "sha256": {
+   "best.pt": "f1de91503fe4d5c3ee8b395088b82aa8e7285cc39648aed08df9533bc7b3b90f",
+   "config.json": "3f6260506c47fc5265a8af42d24b8028744e1ddb96367e7e7de43c976d494c70",
+   "stats.npz": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f"
+  },
+  "bytes": {
+   "best.pt": 16754233,
+   "config.json": 7769,
+   "stats.npz": 2548
+  },
+  "zip_crc32": {
+   "best.pt": "37c93719",
+   "config.json": "99ed28dd",
+   "stats.npz": "d1eb7573"
+  },
+  "archive_offset": {
+   "best.pt": 19005316826,
+   "config.json": 19022071124,
+   "stats.npz": 19022092834
+  },
+  "architecture": {
+   "tokenizer": "RVQVAETokenizer",
+   "levels": 3,
+   "codebooks": [
+    2048,
+    128,
+    128
+   ],
+   "input_dim": 256,
+   "latent_dim": 128
+  },
+  "training": {
+   "best_val_recon": 7.22194379693538,
+   "total_epochs": 395,
+   "random_p_range": "1,10",
+   "codebook_update_effective": "full"
+  }
+ },
+ "lam5": {
+  "member": "output/ensembits_bm_lam5_rv",
+  "lambda_config": 5.0,
+  "lambda_named": 5.0,
+  "sha256": {
+   "best.pt": "ef86b37899945a831ceec8d5aa1c84baaeac534f26029c4ab7eaf47e9771bb5b",
+   "config.json": "312904353164f097c721dbbb408324400c12640e6b687908863b6bfe27d41c2f",
+   "stats.npz": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f"
+  },
+  "bytes": {
+   "best.pt": 16754233,
+   "config.json": 7741,
+   "stats.npz": 2548
+  },
+  "zip_crc32": {
+   "best.pt": "846648d9",
+   "config.json": "1b5f946f",
+   "stats.npz": "d1eb7573"
+  },
+  "archive_offset": {
+   "best.pt": 19055621913,
+   "config.json": 19072376211,
+   "stats.npz": 19072388566
+  },
+  "architecture": {
+   "tokenizer": "RVQVAETokenizer",
+   "levels": 3,
+   "codebooks": [
+    2048,
+    128,
+    128
+   ],
+   "input_dim": 256,
+   "latent_dim": 128
+  },
+  "training": {
+   "best_val_recon": 7.236667315145929,
+   "total_epochs": 190,
+   "random_p_range": "1,10",
+   "codebook_update_effective": "full"
+  }
+ },
+ "lam10": {
+  "member": "output/ensembits_bm_lam10_rv",
+  "lambda_config": 10.0,
+  "lambda_named": 10.0,
+  "sha256": {
+   "best.pt": "f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4",
+   "config.json": "8de4a3b0e6877f6cfbeacebd7158166522b038e76a1bf9571ff67f0bcc96af2d",
+   "stats.npz": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f"
+  },
+  "bytes": {
+   "best.pt": 16754233,
+   "config.json": 7750,
+   "stats.npz": 2548
+  },
+  "zip_crc32": {
+   "best.pt": "af42bad9",
+   "config.json": "16e488a1",
+   "stats.npz": "d1eb7573"
+  },
+  "archive_offset": {
+   "best.pt": 18988534255,
+   "config.json": 19005288554,
+   "stats.npz": 19005314210
+  },
+  "architecture": {
+   "tokenizer": "RVQVAETokenizer",
+   "levels": 3,
+   "codebooks": [
+    2048,
+    128,
+    128
+   ],
+   "input_dim": 256,
+   "latent_dim": 128
+  },
+  "training": {
+   "best_val_recon": 7.2254012803447525,
+   "total_epochs": 475,
+   "random_p_range": "1,10",
+   "codebook_update_effective": "full"
+  }
+ },
+ "lam50": {
+  "member": "output/ensembits_bm_lam50_rv",
+  "lambda_config": 50.0,
+  "lambda_named": 50.0,
+  "sha256": {
+   "best.pt": "f704ca183ec95df0b06d0ba12f4d59cf77352fa96d79bce5e6deb97a34cc706d",
+   "config.json": "7b4405eb211fb97768e281e146488e2e2f463f7f6030bc6a6e16811079a9b9a0",
+   "stats.npz": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f"
+  },
+  "bytes": {
+   "best.pt": 16754233,
+   "config.json": 7745,
+   "stats.npz": 2548
+  },
+  "zip_crc32": {
+   "best.pt": "55308cbe",
+   "config.json": "577afd64",
+   "stats.npz": "d1eb7573"
+  },
+  "archive_offset": {
+   "best.pt": 19038857608,
+   "config.json": 19055611907,
+   "stats.npz": 19055619297
+  },
+  "architecture": {
+   "tokenizer": "RVQVAETokenizer",
+   "levels": 3,
+   "codebooks": [
+    2048,
+    128,
+    128
+   ],
+   "input_dim": 256,
+   "latent_dim": 128
+  },
+  "training": {
+   "best_val_recon": 7.411147171328895,
+   "total_epochs": 80,
+   "random_p_range": "1,10",
+   "codebook_update_effective": "full"
+  }
+ },
+ "lam100": {
+  "member": "output/ensembits_bm_lam100_rv",
+  "lambda_config": 100.0,
+  "lambda_named": 100.0,
+  "sha256": {
+   "best.pt": "775ec27ca56c4853b9af807fe95b7716d21c20add7b0838af54203ba1b61e559",
+   "config.json": "a7e1f44dda4c62621b7ae6138e5ff9142478e244865e2ce009b395eaec22d8a4",
+   "stats.npz": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f"
+  },
+  "bytes": {
+   "best.pt": 16754233,
+   "config.json": 7753,
+   "stats.npz": 2548
+  },
+  "zip_crc32": {
+   "best.pt": "21220f42",
+   "config.json": "20815c43",
+   "stats.npz": "d1eb7573"
+  },
+  "archive_offset": {
+   "best.pt": 18971770245,
+   "config.json": 18988524545,
+   "stats.npz": 18988531638
+  },
+  "architecture": {
+   "tokenizer": "RVQVAETokenizer",
+   "levels": 3,
+   "codebooks": [
+    2048,
+    128,
+    128
+   ],
+   "input_dim": 256,
+   "latent_dim": 128
+  },
+  "training": {
+   "best_val_recon": 7.451355857889247,
+   "total_epochs": 75,
+   "random_p_range": "1,10",
+   "codebook_update_effective": "full"
+  }
+ },
+ "lam500": {
+  "member": "output/ensembits_bm_lam500_rv",
+  "lambda_config": 500.0,
+  "lambda_named": 500.0,
+  "sha256": {
+   "best.pt": "2b03cd080e96cb6190acddd8cf7fa4e86d36b106aaaf9c6d4334c349f46a3664",
+   "config.json": "c886b710fd1e5f8eed6a45443e0307b3eb6835c08f609b2d4ddbd90b50c019f8",
+   "stats.npz": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f"
+  },
+  "bytes": {
+   "best.pt": 16754233,
+   "config.json": 7719,
+   "stats.npz": 2548
+  },
+  "zip_crc32": {
+   "best.pt": "beae6952",
+   "config.json": "0fa5ef4b",
+   "stats.npz": "d1eb7573"
+  },
+  "archive_offset": {
+   "best.pt": 19022095449,
+   "config.json": 19038849749,
+   "stats.npz": 19038854991
+  },
+  "architecture": {
+   "tokenizer": "RVQVAETokenizer",
+   "levels": 3,
+   "codebooks": [
+    2048,
+    128,
+    128
+   ],
+   "input_dim": 256,
+   "latent_dim": 128
+  },
+  "training": {
+   "best_val_recon": 8.346042076183624,
+   "total_epochs": 50,
+   "random_p_range": "1,10",
+   "codebook_update_effective": "full"
+  }
+ },
+ "nosftd": {
+  "member": "output/ensembits_bm_nosftd_rv",
+  "lambda_config": 0.0,
+  "lambda_named": null,
+  "sha256": {
+   "best.pt": "22d3d3c568df11ca9a9cc7d72123d6b08272e6132cb51f98ecedc7d204a18993",
+   "config.json": "47db75090f502c1889a793d315a308268817d19b9030d9e3fdeadefde6183d1c",
+   "stats.npz": "394bc748b21b21734f3f0d335394d593d1e9574d0cdae4e79d0177eeb367187f"
+  },
+  "bytes": {
+   "best.pt": 16754233,
+   "config.json": 7655,
+   "stats.npz": 2548
+  },
+  "zip_crc32": {
+   "best.pt": "f1545545",
+   "config.json": "c032c3df",
+   "stats.npz": "d1eb7573"
+  },
+  "archive_offset": {
+   "best.pt": 19072391181,
+   "config.json": 19089145481,
+   "stats.npz": 19089154704
+  },
+  "architecture": {
+   "tokenizer": "RVQVAETokenizer",
+   "levels": 3,
+   "codebooks": [
+    2048,
+    128,
+    128
+   ],
+   "input_dim": 256,
+   "latent_dim": 128
+  },
+  "training": {
+   "best_val_recon": 7.238638076461634,
+   "total_epochs": 160,
+   "random_p_range": null,
+   "codebook_update_effective": "single"
+  }
+ },
+ "_gate_1": {
+  "archive_lam10_best_pt_equals_pinned": true,
+  "stats_equal": true,
+  "pinned_best_pt_sha256": "f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4",
+  "config_input_dim_equal": true
+ },
+ "_source": {
+  "doi": "10.5281/zenodo.23936269",
+  "archive_sha256_as_published_by_the_authors": "844dcd53671c6204a6fb7bc6eaf2ff1b5399770afeda69c96fc40bee8aea787c",
+  "archive_size_bytes": 25517306185,
+  "zenodo_md5": "2a7ab380fb37fe004999a24fd18095ed",
+  "how_read": "HTTP range requests against the zip; the zip's CRC-32 of each member is checked on read; the archive as a whole was not downloaded and its hash not verified here",
+  "vendor_commit": "99ce2047dbee8f752b50439a29ea6095c93be320"
+ }
+}

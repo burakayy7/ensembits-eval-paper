@@ -1,0 +1,25 @@
+Shutdown scheduled for Mon 2026-12-28 01:56:57 UTC, use 'shutdown -c' to cancel.
+== 2026-12-28T00:26:57Z boot
+name, driver_version, memory.total [MiB]
+NVIDIA L4, 595.112.13, 23034 MiB
+Completed 3.9 MiB/3.9 MiB (26.2 MiB/s) with 1 file(s) remainingdownload: s3://ensembits-md12-ceb64b8c/exp12/12b/bundle.tar to ./bundle.tar
+bundle.tar: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+openmm 8.6.1 ['Reference', 'CPU', 'CUDA', 'OpenCL']
+CUDA context ok, device: NVIDIA L4
+== 2026-12-28T00:27:19Z starting the runner
+2026-12-28T00:27:21Z S3 write probe ok: this machine can write to the bucket and S3 verifies the checksum
+2026-12-28T00:27:25Z bench 1AKE: {'platform': 'CUDA', 'openmm': '8.6.1', 'python': '3.11.18', 'numpy': '2.4.6', 'atoms': 49302, 'constraints': 47558, 'DeviceIndex': '0', 'DeviceName': 'NVIDIA L4', 'Precision': 'mixed', 'CudaCompiler': ''}
+2026-12-28T00:28:09Z 1AKE_r0: equilibrated 160 ps in 44.4 s; frame 0 is 7.2809 A from 4AKE and 0.6098 A from 1AKE, Rg 16.3417 A
+2026-12-28T00:28:09Z 1AKE_r0: box gate: equilibrated edge 8.894 nm against the required minimum 8.75 nm; frame 0 clearance 3.921 nm (this frame is 5.22 nm across); passes=True
+2026-12-28T00:28:09Z disk: 22.8 GB free at /opt/exp12b/out against the required 25.0 GB
+2026-12-28T00:28:10Z bench 1AKE: disk gate failed (22.8 GB free against the required 25.0 GB); bench.json written and uploaded, the run stops here
+2026-12-28T00:28:10Z finishing with code 9: not enough free space for what this run writes: 1AKE: 22.8 GB free at /opt/exp12b/out, under the 25.0 GB three replicas and their tars need; production not started
+2026-12-28T00:28:12Z running: shutdown -h now
+== 2026-12-28T00:28:13Z runner exited with code 9

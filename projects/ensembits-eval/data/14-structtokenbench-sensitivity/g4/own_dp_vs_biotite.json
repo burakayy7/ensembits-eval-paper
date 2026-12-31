@@ -1,0 +1,11 @@
+{
+ "n_differ": 0,
+ "cases": [],
+ "s1_mean_residue_counts": {
+  "E-latent-S1": 73214,
+  "E-L0-S1": 73214,
+  "E-L0-vec-S1": 73214,
+  "E-RVQ2-S1": 73214,
+  "E-RVQ3-S1": 73214
+ }
+}

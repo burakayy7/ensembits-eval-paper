@@ -1,0 +1,152 @@
+{
+  "written_utc": "2026-12-29T00:05:17Z",
+  "readme_sha256_above_the_changes_heading": "3ff1522baafe2cdc185ee19a87865a26cb68ea64152b48e6a7497afa70673085",
+  "G1a": {
+    "cells": {
+      "AminoAseed/fold_switching": {
+        "reference_rho": 0.7589040398597717,
+        "published_rho": 0.7589,
+        "difference": 4.039859771709509e-06,
+        "tolerance": 0.05,
+        "pass": true
+      },
+      "AminoAseed/apo_holo": {
+        "reference_rho": 0.548322856426239,
+        "published_rho": 0.5488000000000001,
+        "difference": -0.0004771435737610519,
+        "tolerance": 0.05,
+        "pass": true
+      },
+      "ESM3/fold_switching": {
+        "reference_rho": 0.6226285696029663,
+        "published_rho": 0.6223,
+        "difference": 0.0003285696029663443,
+        "tolerance": 0.05,
+        "pass": true
+      },
+      "ESM3/apo_holo": {
+        "reference_rho": 0.5096843242645264,
+        "published_rho": 0.5097,
+        "difference": -1.5675735473674735e-05,
+        "tolerance": 0.05,
+        "pass": true
+      }
+    },
+    "pass": true,
+    "meaning": "the benchmark's own pipeline, run here on the same pairs, reproduces Table 3's rho within the tolerance"
+  },
+  "G1b": {
+    "cells": {
+      "AminoAseed-discrete/fold_switching": {
+        "pairs": 74,
+        "max_relative_difference": 0.0,
+        "pairs_that_differ": 0,
+        "pass": true
+      },
+      "AminoAseed-discrete/apo_holo": {
+        "pairs": 90,
+        "max_relative_difference": 0.0,
+        "pairs_that_differ": 0,
+        "pass": true
+      },
+      "AminoAseed-continuous/fold_switching": {
+        "pairs": 74,
+        "max_relative_difference": 0.0,
+        "pairs_that_differ": 0,
+        "pass": true
+      },
+      "AminoAseed-continuous/apo_holo": {
+        "pairs": 90,
+        "max_relative_difference": 0.0,
+        "pairs_that_differ": 0,
+        "pass": true
+      },
+      "ESM3-discrete/fold_switching": {
+        "pairs": 74,
+        "max_relative_difference": 0.0,
+        "pairs_that_differ": 0,
+        "pass": true
+      },
+      "ESM3-discrete/apo_holo": {
+        "pairs": 90,
+        "max_relative_difference": 0.0,
+        "pairs_that_differ": 0,
+        "pass": true
+      },
+      "ESM3-continuous/fold_switching": {
+        "pairs": 74,
+        "max_relative_difference": 0.0,
+        "pairs_that_differ": 0,
+        "pass": true
+      },
+      "ESM3-continuous/apo_holo": {
+        "pairs": 90,
+        "max_relative_difference": 0.0,
+        "pairs_that_differ": 0,
+        "pass": true
+      }
+    },
+    "pass": true,
+    "meaning": "score.py gives the authors' alignment scores, to 1e-6 relative, on the authors' own representations"
+  },
+  "G2": {
+    "cells": {
+      "fold_switching": {
+        "abs_difference": 0.0,
+        "tolerance": 0.01,
+        "pass": true
+      },
+      "apo_holo": {
+        "abs_difference": 0.0014981273408239404,
+        "tolerance": 0.01,
+        "pass": true
+      }
+    },
+    "pass": true,
+    "meaning": "the discrete path and the vector path agree on level-0 codewords (float16 against float32)"
+  },
+  "G3": {
+    "cells": {
+      "fold_switching": {
+        "pairs": 74,
+        "max_abs_difference": 1.3716250357731496e-12,
+        "pass": true
+      },
+      "apo_holo": {
+        "pairs": 90,
+        "max_abs_difference": 6.661338147750939e-16,
+        "pass": true
+      }
+    },
+    "pass": true,
+    "meaning": "the TM-score targets equal the authors' released ones, pair by pair"
+  },
+  "G4": {
+    "pairs_compared": 1640,
+    "sets_compared": [
+      "E-L0",
+      "E-L0-S1",
+      "E-L0-vec",
+      "E-L0-vec-S1",
+      "E-RVQ2",
+      "E-RVQ2-S1",
+      "E-RVQ3",
+      "E-RVQ3-S1",
+      "E-latent",
+      "E-latent-S1"
+    ],
+    "max_relative_difference": 0.0,
+    "pass": true,
+    "pinned_definition_rederivation": true,
+    "meaning": "a re-derivation written without reading score.py gives the same alignment scores",
+    "first_run_as_frozen": {
+      "pairs_compared": 1640,
+      "max_relative_difference": 0.0008089305937550558,
+      "pairs_that_differ": 322,
+      "pass": false,
+      "note": "three secondary S1 sets differed because the README did not say in what dtype the mean is subtracted; the definition was then pinned (README, 'G4's first result') and those sets re-derived"
+    }
+  },
+  "all_pass": true,
+  "on_published_scale": true
+}

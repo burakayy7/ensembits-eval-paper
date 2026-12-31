@@ -1,0 +1,30 @@
+{
+ "experiment": "09-arxiv-closure",
+ "stage": "splits",
+ "ensembles": [],
+ "readme_sha256": "13f2bae7cae6f4f082877fad75f33a4203463b937cb3e42ed4999d3474e65830",
+ "no_frames_because": "static structures from the PDB, one frame each",
+ "dropped_pairs": [
+  "con-xray-glua2-1ftj-2i3v",
+  "con-xray-lao-1laf-6mle",
+  "con-xray-mbp-1anf-7mq7",
+  "con-xray-pgk-2xe6-3c39",
+  "mov-xray-glua2-1fto-1ftj",
+  "mov-xray-lao-2lao-1lst",
+  "mov-xray-mbp-1omp-1anf",
+  "mov-xray-src-2src-1y57"
+ ],
+ "movers_by_motion": {
+  "rigid_domain": {
+   "X-ray": 22,
+   "cryo-EM": 8,
+   "X-ray + cryo-EM": 30
+  },
+  "local": {
+   "X-ray": 10,
+   "cryo-EM": 5,
+   "X-ray + cryo-EM": 15
+  }
+ },
+ "definition": "rigid-domain: the domain-fit found a dynamic domain turning at least 20 degrees; local: smaller or none"
+}

@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{The three other tokenizers, measure by measure: control floor (median, quartiles), whole-protein AUC with its 95\,\% interval, the Spearman correlation with the worse of the two resolutions (X-ray only), and the AUC split by type of motion, each group against all controls of its method.}\label{tab:tok-detail}
+\begin{tabular}{@{}l@{\hspace{5pt}}l@{\hspace{5pt}}l@{\hspace{5pt}}r@{\hspace{5pt}}r@{\hspace{5pt}}r@{\hspace{5pt}}r@{\hspace{5pt}}r@{\hspace{5pt}}r@{}}
+\toprule
+tokenizer & data & measure & control floor & AUC [95\,\%] & $\rho$ ctrl. & $\rho$ mov. & AUC rigid-dom. & AUC local \\
+\midrule
+DPLM-2 & X-ray & \texttt{flip} & 0.69 [0.64, 0.79] & 0.805 [0.696, 0.897] & 0.58 & 0.62 & 0.851 & 0.706 \\
+DPLM-2 & X-ray & \texttt{latent} & 2.11 [1.91, 2.68] & 0.861 [0.765, 0.936] & 0.65 & 0.66 & 0.887 & 0.803 \\
+DPLM-2 & cryo-EM & \texttt{flip} & 0.81 [0.80, 0.89] & 0.814 [0.615, 0.962] & -- & -- & 0.740 & 0.933 \\
+DPLM-2 & cryo-EM & \texttt{latent} & 2.87 [2.70, 3.54] & 0.949 [0.846, 1.000] & -- & -- & 0.958 & 0.933 \\
+AminoAseed & X-ray & \texttt{flip} & 0.22 [0.15, 0.31] & 0.918 [0.845, 0.972] & 0.58 & 0.63 & 0.921 & 0.911 \\
+AminoAseed & X-ray & \texttt{latent} & 41.53 [29.48, 51.76] & 0.948 [0.894, 0.988] & 0.69 & 0.66 & 0.953 & 0.937 \\
+AminoAseed & cryo-EM & \texttt{flip} & 0.44 [0.41, 0.52] & 0.955 [0.859, 1.000] & -- & -- & 0.958 & 0.950 \\
+AminoAseed & cryo-EM & \texttt{latent} & 64.85 [54.29, 72.92] & 0.962 [0.872, 1.000] & -- & -- & 0.969 & 0.950 \\
+ESM3 & X-ray & \texttt{flip} & 0.63 [0.51, 0.71] & 0.845 [0.743, 0.929] & 0.58 & 0.63 & 0.858 & 0.814 \\
+ESM3 & X-ray & \texttt{latent} & 6.77 [5.34, 8.49] & 0.924 [0.852, 0.978] & 0.61 & 0.61 & 0.923 & 0.926 \\
+ESM3 & cryo-EM & \texttt{flip} & 0.84 [0.78, 0.91] & 0.827 [0.635, 0.968] & -- & -- & 0.771 & 0.917 \\
+ESM3 & cryo-EM & \texttt{latent} & 12.55 [9.22, 15.22] & 0.936 [0.814, 1.000] & -- & -- & 0.927 & 0.950 \\
+\bottomrule
+\end{tabular}
+\end{table}

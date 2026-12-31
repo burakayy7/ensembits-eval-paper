@@ -1,0 +1,278 @@
+{
+ "archive_bytes": 25517306185,
+ "checkpoint_files": [
+  "output/ensembits_bm_e0_rv/best.pt",
+  "output/ensembits_bm_lam0_rv/best.pt",
+  "output/ensembits_bm_lam0p05_rv/best.pt",
+  "output/ensembits_bm_lam0p25_rv/best.pt",
+  "output/ensembits_bm_lam0p5_rv/best.pt",
+  "output/ensembits_bm_lam100_rv/best.pt",
+  "output/ensembits_bm_lam10_rv/best.pt",
+  "output/ensembits_bm_lam1_rv/best.pt",
+  "output/ensembits_bm_lam500_rv/best.pt",
+  "output/ensembits_bm_lam50_rv/best.pt",
+  "output/ensembits_bm_lam5_rv/best.pt",
+  "output/ensembits_bm_nosftd_rv/best.pt",
+  "output/ensembits_bm_vq2048_rv/best.pt",
+  "output/static_retrain/aminoaseed_converged/checkpoints/epoch=9-step=354000-validation_bb_rmsd=2.717.ckpt",
+  "output/static_retrain/esm3struct_converged/checkpoints/epoch=9-step=360000-validation_bb_rmsd=2.115.ckpt"
+ ],
+ "configs": {
+  "ensembits_bm_e0_rv": {
+   "codebook_sizes": [
+    2048,
+    128,
+    128
+   ],
+   "consistency_distill_fixed_max": true,
+   "consistency_mse_weight": 0.1,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  },
+  "ensembits_bm_lam0_rv": {
+   "codebook_sizes": [
+    2048,
+    128,
+    128
+   ],
+   "consistency_distill_fixed_max": true,
+   "consistency_mse_weight": 0.0,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  },
+  "ensembits_bm_lam0p05_rv": {
+   "codebook_sizes": [
+    2048,
+    128,
+    128
+   ],
+   "consistency_distill_fixed_max": true,
+   "consistency_mse_weight": 0.05,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  },
+  "ensembits_bm_lam0p25_rv": {
+   "codebook_sizes": [
+    2048,
+    128,
+    128
+   ],
+   "consistency_distill_fixed_max": true,
+   "consistency_mse_weight": 0.25,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  },
+  "ensembits_bm_lam0p5_rv": {
+   "codebook_sizes": [
+    2048,
+    128,
+    128
+   ],
+   "consistency_distill_fixed_max": true,
+   "consistency_mse_weight": 0.5,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  },
+  "ensembits_bm_lam100_rv": {
+   "codebook_sizes": [
+    2048,
+    128,
+    128
+   ],
+   "consistency_distill_fixed_max": true,
+   "consistency_mse_weight": 100.0,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  },
+  "ensembits_bm_lam10_rv": {
+   "codebook_sizes": [
+    2048,
+    128,
+    128
+   ],
+   "consistency_distill_fixed_max": true,
+   "consistency_mse_weight": 10.0,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  },
+  "ensembits_bm_lam1_rv": {
+   "codebook_sizes": [
+    2048,
+    128,
+    128
+   ],
+   "consistency_distill_fixed_max": true,
+   "consistency_mse_weight": 1.0,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  },
+  "ensembits_bm_lam500_rv": {
+   "codebook_sizes": [
+    2048,
+    128,
+    128
+   ],
+   "consistency_distill_fixed_max": true,
+   "consistency_mse_weight": 500.0,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  },
+  "ensembits_bm_lam50_rv": {
+   "codebook_sizes": [
+    2048,
+    128,
+    128
+   ],
+   "consistency_distill_fixed_max": true,
+   "consistency_mse_weight": 50.0,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  },
+  "ensembits_bm_lam5_rv": {
+   "codebook_sizes": [
+    2048,
+    128,
+    128
+   ],
+   "consistency_distill_fixed_max": true,
+   "consistency_mse_weight": 5.0,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  },
+  "ensembits_bm_nosftd_rv": {
+   "codebook_sizes": [
+    2048,
+    128,
+    128
+   ],
+   "consistency_distill_fixed_max": false,
+   "consistency_mse_weight": 0.0,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  },
+  "ensembits_bm_vq2048_rv": {
+   "codebook_sizes": [
+    2048
+   ],
+   "consistency_distill_fixed_max": true,
+   "consistency_mse_weight": 0.1,
+   "desc_dtype": "float16",
+   "desc_file": "esm3desc_dihedral_iupac_K16_P10.npy",
+   "encoder_type": "set_transformer",
+   "hidden_dim": 256,
+   "input_dim": 256,
+   "latent_dim": 128,
+   "num_prototypes": 10,
+   "seed": 42
+  }
+ },
+ "doi": "10.5281/zenodo.23936269",
+ "ensembles": [],
+ "entries_declared": 470354,
+ "entries_parsed": 470354,
+ "members_with_combined_in_the_name": [],
+ "no_frames_because": "this reads the file list and configs of a published archive; it scores no frames",
+ "output_folders": [
+  "output/ablations",
+  "output/binding_misato",
+  "output/bioemu_cath_misato_e0",
+  "output/cryptobench",
+  "output/ec_conv1d_misato",
+  "output/ensembits_bm_e0_rv",
+  "output/ensembits_bm_lam0_rv",
+  "output/ensembits_bm_lam0p05_rv",
+  "output/ensembits_bm_lam0p25_rv",
+  "output/ensembits_bm_lam0p5_rv",
+  "output/ensembits_bm_lam100_rv",
+  "output/ensembits_bm_lam10_rv",
+  "output/ensembits_bm_lam1_rv",
+  "output/ensembits_bm_lam500_rv",
+  "output/ensembits_bm_lam50_rv",
+  "output/ensembits_bm_lam5_rv",
+  "output/ensembits_bm_nosftd_rv",
+  "output/ensembits_bm_vq2048_rv",
+  "output/fold_pairs",
+  "output/full_train",
+  "output/go_conv1d_misato",
+  "output/phase_b",
+  "output/probe_rmsf_bioemu",
+  "output/probe_rmsf_div",
+  "output/probe_rmsf_misato",
+  "output/proteingym",
+  "output/static_retrain",
+  "output/token_anova"
+ ],
+ "what": "member names and small config.json files of the authors' public archive, read over HTTP range requests; no checkpoint was loaded and the archive was not downloaded"
+}

@@ -1,0 +1,744 @@
+# recompute.py.txt -- the second author's code for the experiment 09 audit of
+# experiments 05 (ARF6) and 08 (LIVBP, EF-Tu, PGK).
+#
+# Three files, concatenated here as one text record (they were run from
+# <scratch>/ with the absolute paths of this machine substituted back in, and
+# are kept as .txt because they are not part of the project's runnable code):
+#   recompute.py   the recomputation itself (also the token check against the
+#                  authors' inference script, with --tokens)
+#   compare.py     the comparison against the stored scores.result.json files
+#   nearties.py    the exact float64 codebook search: near-tie margins and the
+#                  one residue where the float32 quantizer and it disagree
+#
+# Run as:
+#   <repo>/.venvs/ensembits-eval/bin/python -I recompute.py --tokens arf6 livbp eftu pgk
+#   <repo>/.venvs/ensembits-eval/bin/python -I nearties.py arf6 livbp eftu pgk
+#   <repo>/.venvs/ensembits-eval/bin/python -I compare.py
+
+########################################################################
+# ============================ recompute.py ============================
+########################################################################
+"""Second-author recomputation of the seven per-residue ensemble measures of
+experiments 05 (ARF6) and 08 (LIVBP, EF-Tu, PGK), at P = 1, 5 and 10.
+
+Written from the definitions in
+  experiments/05-multiframe-hinge-benchmark/README.md ("The measures", "What is
+  computed, per protein", and item 11 of "Changes after this was frozen"),
+  the module and function docstrings of ensembits_eval/baselines.py,
+  ensembits_eval/multiframe.py, ensembits_eval/pairs.py and
+  ensembits_eval/backbone.py (read as text),
+and from the authors' own library, <repo>/projects/ensembits-eval/vendor/Ensembits:
+  ensembits.featurize.load_model        the checkpoint, as the inference script loads it
+  ensembits.descriptor._descriptor      the 256-D descriptor of every frame
+  ensembits.geometry.backbone_frames    the validity mask
+  ensembits.geometry.knn_edges          the 16 nearest residues, self first (jaccard)
+  ensembits.losses.pairwise_recon_cost  the per-pair reconstruction loss (descriptor)
+  model.encoder / model._quantize / model.vq_levels[0].codebook
+
+NOTHING is imported from projects/ensembits-eval/ensembits_eval.  The pair /
+triple / AUC arithmetic here is written fresh (it is close in shape to the
+mine05.py.txt of the 06-paper-closure audit, which was read first; the report
+says what was changed).
+
+usage: python -I recompute.py [--tokens] arf6 livbp eftu pgk
+writes <scratch>/out/recomputed_<key>.json and, with --tokens, token_<key>.json
+"""
+import sys, os, json, time, hashlib, subprocess, tempfile, bisect
+from itertools import combinations
+
+REPO = '<repo>/'
+PROJ = REPO + 'projects/ensembits-eval/'
+VENDOR = PROJ + 'vendor/Ensembits'
+DUMP = PROJ + 'data/09-arxiv-closure/audit/'
+SCRATCH = '<scratch>/'
+OUT = SCRATCH + 'out/'
+sys.path.insert(0, VENDOR)
+
+import numpy as np
+import torch
+from scipy.optimize import linear_sum_assignment
+
+torch.set_num_threads(4)
+torch.set_grad_enabled(False)
+
+from ensembits.featurize import load_model
+from ensembits.descriptor import _descriptor
+from ensembits.geometry import backbone_frames, knn_edges
+from ensembits.losses import pairwise_recon_cost
+
+CKPT = VENDOR + '/ckpt/bioemu_cath_misato_lam10'
+WANT_SHA = 'f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4'
+GOT_SHA = hashlib.sha256(open(CKPT + '/best.pt', 'rb').read()).hexdigest()
+assert GOT_SHA == WANT_SHA, f'checkpoint best.pt sha256 {GOT_SHA} != {WANT_SHA}'
+
+ens = load_model(CKPT, device='cpu')
+model = ens.model
+assert not model.training
+assert ens.config['input_dim'] == 256 and ens.config['latent_dim'] == 128
+assert ens.dihedral_convention == 'iupac' and ens.chain_break_cutoff == 2.5
+MU = torch.as_tensor(ens.mean, dtype=torch.float32)
+SD = torch.as_tensor(ens.std, dtype=torch.float32)
+assert float(MU.abs().max()) == 0.0 and float((SD - 1).abs().max()) == 0.0
+CB0_T = model.vq_levels[0].codebook.weight.detach()                 # (2048, 128) float32
+CB0 = CB0_T.numpy()
+CB0_64 = CB0_T.double().numpy()
+assert CB0.shape == (2048, 128)
+
+NAMES = [f'{s}_r{k}' for s in ('open', 'closed') for k in (1, 2, 3)]
+STATE = {n: n.split('_')[0] for n in NAMES}
+MEASURES = ['flip', 'latent', 'codeword', 'jaccard', 'descriptor', 'angle', 'z_pool']
+PEPTIDE_BOND_MAX = 2.0          # pairs.py: C(i-1)-N(i) above this is a chain break
+ROUND = 10                      # README item 11: pair means are rounded before ranking
+
+
+# --------------------------------------------------------------- frame choice
+def choose_frames(available, count):
+    """backbone.choose_frames(available, count, "even"), re-derived from its text:
+    'evenly spaced from the first to the last', and for count == 1 the middle one
+    (`[available // 2]`) -- which is why the stored P1 index of 100 frames is 50
+    and not int(round(linspace(0, 99, 1)[0])) == 0."""
+    if available < 1 or count < 1:
+        raise ValueError(f'cannot choose {count} of {available} frames')
+    count = min(count, available)
+    if count == 1:
+        return [available // 2]
+    return sorted({int(round(v)) for v in np.linspace(0, available - 1, count)})
+
+
+# --------------------------------------------------------------- the encoder
+def standardise(d):
+    """(U, L, 256) descriptors -> (L, U, 256): residues are the batch, frames the set."""
+    mu = MU.to(d.dtype)
+    sd = SD.to(d.dtype)
+    return ((d - mu) / sd).transpose(0, 1).contiguous()
+
+
+def encode(desc32):
+    """desc32 (P, L, 256) float32 -> z (L, 128) float32, level-0 tokens (L,) int64.
+    Exactly the inference script's path."""
+    x = standardise(desc32)
+    z = model.encoder(x)
+    _, toks, _ = model._quantize(z)
+    assert torch.equal(toks[0], model.encode(x))
+    return z.numpy().copy(), toks[0].numpy().astype(np.int64)
+
+
+def tokens_f64(desc32):
+    """The same level-0 tokens with the descriptors and the whole model in float64."""
+    x = standardise(desc32.double())
+    m64 = model.double()
+    try:
+        z = m64.encoder(x)
+        _, toks, _ = m64._quantize(z)
+    finally:
+        model.float()
+    return toks[0].numpy().astype(np.int64)
+
+
+def nearest_codeword(z32):
+    """My own level-0 token in float64: argmin_i ||z - C_i||, with the gap from the
+    best to the second best, as a squared distance and as a distance."""
+    z = z32.astype(np.float64)
+    d2 = (z * z).sum(1)[:, None] - 2.0 * z @ CB0_64.T + (CB0_64 * CB0_64).sum(1)[None, :]
+    top = np.argsort(d2, axis=1, kind='stable')[:, :3]              # candidates only
+    ex = np.stack([((z - CB0_64[top[:, k]]) ** 2).sum(1) for k in range(3)], 1)
+    order = np.argsort(ex, axis=1, kind='stable')
+    best = np.take_along_axis(top, order, 1)
+    exs = np.take_along_axis(ex, order, 1)
+    return best[:, 0], exs[:, 1] - exs[:, 0], np.sqrt(exs[:, 1]) - np.sqrt(exs[:, 0])
+
+
+# --------------------------------------------------------------- the measures
+def counts(coords):
+    """(L, L) int64: entry [i, j] is in how many of the P frames residue j is one of
+    residue i's 16 nearest (the authors' knn_edges; the residue itself is one of them)."""
+    c = torch.from_numpy(np.ascontiguousarray(coords))
+    _, _, mask = backbone_frames(c)
+    edges = knn_edges(c, mask, 16).numpy()                          # (P, L, 16)
+    P, L, _ = edges.shape
+    assert (edges[:, :, 0] == np.arange(L)[None, :]).all(), 'self is not the first neighbour'
+    out = np.zeros((L, L), np.int64)
+    rows = np.arange(L)[:, None]
+    for frame in edges:
+        out[rows, frame] += 1
+    assert (out.sum(1) == 16 * P).all()
+    return out
+
+
+def jaccard(ca, cb):
+    """(L,) 1 - sum(min)/sum(max) of two integer neighbour-count matrices."""
+    low = np.minimum(ca, cb).sum(1).astype(np.int64)
+    high = np.maximum(ca, cb).sum(1).astype(np.int64)
+    return 1.0 - low / high
+
+
+def dihedral_deg(a, b, c, d):
+    b1, b2, b3 = b - a, c - b, d - c
+    n1, n2 = np.cross(b1, b2), np.cross(b2, b3)
+    return np.degrees(np.arctan2(np.linalg.norm(b2, axis=-1) * (b1 * n2).sum(-1),
+                                 (n1 * n2).sum(-1)))
+
+
+def phi_psi(x):
+    """(F, L, 3, 3) -> phi, psi (F, L) in degrees, NaN where undefined: phi of the
+    first residue, psi of the last, and either side of a break (C-N over 2 A)."""
+    x = np.asarray(x, np.float64)
+    N, CA, C = x[..., 0, :], x[..., 1, :], x[..., 2, :]
+    F, L = x.shape[:2]
+    phi = np.full((F, L), np.nan)
+    psi = np.full((F, L), np.nan)
+    joined = np.linalg.norm(C[:, :-1] - N[:, 1:], axis=-1) <= PEPTIDE_BOND_MAX
+    phi[:, 1:] = np.where(joined, dihedral_deg(C[:, :-1], N[:, 1:], CA[:, 1:], C[:, 1:]), np.nan)
+    psi[:, :-1] = np.where(joined, dihedral_deg(N[:, :-1], CA[:, :-1], C[:, :-1], N[:, 1:]), np.nan)
+    return phi, psi, joined
+
+
+def circular_mean(angles):
+    """(L,) the mean direction in degrees of (P, L) angles; NaN where none of the P
+    is defined (multiframe.circular_mean: 'NaN where none is defined')."""
+    r = np.radians(angles)
+    with np.errstate(invalid='ignore'):
+        s = np.nanmean(np.sin(r), axis=0)
+        c = np.nanmean(np.cos(r), axis=0)
+    return np.degrees(np.arctan2(s, c))
+
+
+def angle_distance(ta, tb):
+    """(L,) max(|dphi|, |dpsi|) wrapped to 0..180; NaN only where neither is defined."""
+    def wrapped(u, v):
+        return np.abs(np.degrees(np.angle(np.exp(1j * np.radians(u - v)))))
+    return np.fmax(wrapped(ta[0], tb[0]), wrapped(ta[1], tb[1]))
+
+
+def hungarian_mean(cost):
+    """(L,) the mean of the minimum-cost one-to-one matching of each residue's
+    (P, P) frame-pair costs."""
+    out = np.empty(len(cost))
+    for r in range(len(cost)):
+        ri, ci = linear_sum_assignment(cost[r])
+        out[r] = cost[r][ri, ci].mean()
+    return out
+
+
+# --------------------------------------------------------------- statistics
+def auc(larger, smaller):
+    """P(larger > smaller) + 1/2 P(larger == smaller), by exact counting. NaN dropped."""
+    x = [v for v in np.asarray(larger, np.float64).ravel().tolist() if not np.isnan(v)]
+    y = sorted(v for v in np.asarray(smaller, np.float64).ravel().tolist() if not np.isnan(v))
+    gt = eq = 0
+    for v in x:
+        lo = bisect.bisect_left(y, v)
+        hi = bisect.bisect_right(y, v)
+        gt += lo
+        eq += hi - lo
+    return (2 * gt + eq) / (2 * len(x) * len(y))
+
+
+def nanmean(v):
+    with np.errstate(invalid='ignore'):
+        return float(np.nanmean(v))
+
+
+SAME_PAIRS = [(a, b) for a, b in combinations(NAMES, 2) if STATE[a] == STATE[b]]
+BETWEEN_PAIRS = [(a, b) for a in NAMES if STATE[a] == 'open'
+                 for b in NAMES if STATE[b] == 'closed']
+TRIPLES = [(ref, held, other) for ref in NAMES for held in NAMES
+           if held != ref and STATE[held] == STATE[ref]
+           for other in NAMES if STATE[other] != STATE[ref]]
+assert (len(SAME_PAIRS), len(BETWEEN_PAIRS), len(TRIPLES)) == (6, 9, 36)
+
+
+def statistics(D):
+    """`D` maps a pair of ensemble names (both orders stored) to the per-residue
+    values of one measure at one frame choice."""
+    Vs = np.array([D[p] for p in SAME_PAIRS])                        # (6, L)
+    Vb = np.array([D[p] for p in BETWEEN_PAIRS])                     # (9, L)
+    same, between = nanmean(Vs), nanmean(Vb)
+    pms = np.array([nanmean(v) for v in Vs])
+    pmb = np.array([nanmean(v) for v in Vb])
+    out = {'same_mean': same, 'between_mean': between, 'ratio': between / same,
+           'pair_auc': auc(np.round(pmb, ROUND), np.round(pms, ROUND)),
+           'pair_margin': float(pmb.min() / pms.max() - 1),
+           'residue_auc': auc(Vb, Vs),
+           'same_pair_means': pms.tolist(), 'between_pair_means': pmb.tolist()}
+    per_triple, tied = [], []
+    for ref, held, other in TRIPLES:
+        dh, do = D[(ref, held)], D[(ref, other)]
+        undef = np.isnan(dh) | np.isnan(do)
+        with np.errstate(invalid='ignore'):
+            s = (dh < do).astype(np.float64) + 0.5 * (dh == do).astype(np.float64)
+            per_triple.append(nanmean(np.where(undef, np.nan, s)))
+            tied.append(nanmean(np.where(undef, np.nan, (dh == do).astype(np.float64))))
+    out['held_out'] = {'score': float(np.mean(per_triple)), 'min': float(np.min(per_triple)),
+                       'max': float(np.max(per_triple)), 'decided': 1.0 - float(np.mean(tied)),
+                       'per_triple': per_triple}
+    return out
+
+
+# --------------------------------------------------------------- per protein
+def run(key, do_tokens=False):
+    t0 = time.time()
+    log = {'key': key, 'checkpoint_best_pt_sha256': GOT_SHA,
+           'torch': torch.__version__, 'numpy': np.__version__}
+    blob = np.load(DUMP + f'{key}.npz')
+    E = {n: blob[n] for n in NAMES}
+    L = E['open_r1'].shape[1]
+    for n in NAMES:
+        assert E[n].shape == (100, L, 3, 3) and E[n].dtype == np.float32, (n, E[n].shape)
+        assert np.isfinite(E[n]).all()
+    log['L'] = L
+
+    frames = {P: choose_frames(100, P) for P in (1, 5, 10)}
+    log['frames_derived'] = {f'P{P}': frames[P] for P in frames}
+    union = sorted(set(frames[1]) | set(frames[5]) | set(frames[10]))
+    pos = {P: [union.index(f) for f in frames[P]] for P in frames}
+    log['union_frames'] = union
+
+    # descriptors of the union of frames, with the authors' own function
+    desc = {}
+    for n in NAMES:
+        d = _descriptor(torch.from_numpy(E[n][union]), 'cpu',
+                        convention=ens.dihedral_convention,
+                        chain_break_cutoff=ens.chain_break_cutoff).float()
+        assert d.shape == (len(union), L, 256) and d.dtype == torch.float32
+        assert torch.isfinite(d).all()
+        desc[n] = d
+    log['t_descriptors_s'] = round(time.time() - t0, 1)
+
+    # encoder outputs: the set of P frames, and every union frame on its own
+    Z, T = {}, {}
+    for n in NAMES:
+        for P in (1, 5, 10):
+            Z[(n, P)], T[(n, P)] = encode(desc[n][pos[P]])
+    Z1 = {}
+    for n in NAMES:
+        for u, f in enumerate(union):
+            Z1[(n, f)] = encode(desc[n][u:u + 1])[0]
+    log['P1_set_equals_single_frame_50'] = bool(
+        all(np.array_equal(Z[(n, 1)], Z1[(n, 50)]) for n in NAMES))
+
+    # my own float64 nearest-codeword search against the authors' tokens, and the
+    # smallest best-vs-second-best gap over every residue of every ensemble
+    mism, gap2, gap1 = 0, np.inf, np.inf
+    for k, z in Z.items():
+        tok, g2, g1 = nearest_codeword(z)
+        mism += int((tok != T[k]).sum())
+        gap2 = min(gap2, float(g2.min()))
+        gap1 = min(gap1, float(g1.min()))
+    log['own_float64_codeword_search'] = {
+        'ensembles': len(Z), 'residue_tokens': len(Z) * L, 'mismatches_vs_model': mism,
+        'min_gap_best_to_second_squared_distance': gap2,
+        'min_gap_best_to_second_distance': gap1}
+
+    # float32 against float64 descriptors + model, same direct path
+    f64 = 0
+    for n in NAMES:
+        for P in (1, 5, 10):
+            f64 += int((tokens_f64(desc[n][pos[P]]) != T[(n, P)]).sum())
+    log['tokens_changed_float32_to_float64'] = {'changed': f64, 'of': 18 * L}
+
+    # neighbour counts and mean torsions
+    cnt, tors = {}, {}
+    breaks = mixed = 0
+    for n in NAMES:
+        for P in (1, 5, 10):
+            x = E[n][frames[P]]
+            cnt[(n, P)] = counts(x)
+            phi, psi, joined = phi_psi(x)
+            breaks += int((~joined).sum())
+            for a in (phi, psi):
+                d = ~np.isnan(a)
+                mixed += int((d.any(0) & ~d.all(0)).sum())
+            tors[(n, P)] = (circular_mean(phi), circular_mean(psi))
+    log['peptide_breaks_counted'] = breaks
+    log['residues_defined_in_some_frames_only'] = mixed
+    # would the 2.5 A cutoff of the descriptor have marked other residues than 2.0 A?
+    between_cutoffs = 0
+    for n in NAMES:
+        x = np.asarray(E[n][union], np.float64)
+        d = np.linalg.norm(x[:, :-1, 2, :] - x[:, 1:, 0, :], axis=-1)
+        between_cutoffs += int(((d > 2.0) & (d <= 2.5)).sum())
+    log['cn_distances_between_2.0_and_2.5_A'] = between_cutoffs
+
+    # z_pool: the mean of the single-frame latents
+    zpool = {(n, P): np.mean([Z1[(n, f)].astype(np.float64) for f in frames[P]], axis=0)
+             for n in NAMES for P in (1, 5, 10)}
+
+    # the descriptor loss: the authors' pairwise_recon_cost over the union of frames
+    tdesc = time.time()
+    xs = {n: standardise(desc[n]) for n in NAMES}                    # (L, U, 256)
+    cost, cost64_diff = {}, 0.0
+    for a, b in combinations(NAMES, 2):
+        c = pairwise_recon_cost(xs[a], xs[b], chunk=48).numpy().astype(np.float64)
+        cost[(a, b)] = c                                             # (L, U, U)
+        if key == 'arf6':       # float64 cross-check, on the small protein only
+            c64 = pairwise_recon_cost(standardise(desc[a].double()),
+                                      standardise(desc[b].double()), chunk=48).numpy()
+            cost64_diff = max(cost64_diff, float(np.abs(c64 - c).max()))
+    log['t_descriptor_costs_s'] = round(time.time() - tdesc, 1)
+    log['descriptor_cost_max_abs_diff_f32_vs_f64'] = cost64_diff if key == 'arf6' else None
+
+    # the seven measures, per residue, per pair, per frame choice
+    values = {P: {m: {} for m in MEASURES} for P in (1, 5, 10)}
+    for a, b in combinations(NAMES, 2):
+        for P in (1, 5, 10):
+            za, zb = Z[(a, P)].astype(np.float64), Z[(b, P)].astype(np.float64)
+            sub = cost[(a, b)][:, pos[P], :][:, :, pos[P]]
+            v = {
+                'flip': (T[(a, P)] != T[(b, P)]).astype(np.float64),
+                'latent': np.linalg.norm(za - zb, axis=1),
+                'codeword': np.linalg.norm(CB0[T[(a, P)]].astype(np.float64)
+                                           - CB0[T[(b, P)]].astype(np.float64), axis=1),
+                'jaccard': jaccard(cnt[(a, P)], cnt[(b, P)]),
+                'descriptor': hungarian_mean(sub),
+                'angle': angle_distance(tors[(a, P)], tors[(b, P)]),
+                'z_pool': np.linalg.norm(zpool[(a, P)] - zpool[(b, P)], axis=1),
+            }
+            for m in MEASURES:
+                values[P][m][(a, b)] = values[P][m][(b, a)] = v[m]
+    log['z_pool_equals_latent_at_P1'] = bool(
+        all(np.array_equal(values[1]['z_pool'][p], values[1]['latent'][p])
+            for p in values[1]['latent']))
+
+    results = {f'P{P}': {m: statistics(values[P][m]) for m in MEASURES} for P in (1, 5, 10)}
+    log['t_total_s'] = round(time.time() - t0, 1)
+
+    token_log = token_check(key, E, frames, T) if do_tokens else None
+    return log, results, token_log
+
+
+# --------------------------- the authors' own inference script, same coordinates
+def token_check(key, E, frames, T):
+    """Run inference/quantize_ensemble.py (the authors' entry point) on exactly the
+    coordinates of every ensemble at every frame choice and compare its tokens_L0
+    with the tokens of the direct path above.  The script takes a (P, L, 3, 3)
+    .npy through --coords, so no PDB file is needed."""
+    script = VENDOR + '/inference/quantize_ensemble.py'
+    work = tempfile.mkdtemp(prefix=f'tok_{key}_', dir=SCRATCH)
+    compared = mism = 0
+    detail = []
+    for n in NAMES:
+        for P in (1, 5, 10):
+            src = os.path.join(work, f'{n}_P{P}.npy')
+            dst = os.path.join(work, f'{n}_P{P}.tokens.npz')
+            np.save(src, E[n][frames[P]].astype(np.float32))
+            done = subprocess.run([sys.executable, '-I', script, '--coords', src,
+                                   '--model-dir', CKPT, '--device', 'cpu', '--out', dst],
+                                  cwd=work, capture_output=True, text=True, timeout=1800)
+            if done.returncode != 0 or not os.path.isfile(dst):
+                raise RuntimeError(f'{key} {n} P{P}: script exited {done.returncode}: '
+                                   + (done.stderr or done.stdout)[-400:])
+            got = np.load(dst)['tokens_L0'].astype(np.int64)
+            mine = T[(n, P)]
+            assert got.shape == mine.shape
+            bad = int((got != mine).sum())
+            compared += len(mine)
+            mism += bad
+            if bad:
+                detail.append({'ensemble': n, 'P': P, 'mismatches': bad,
+                               'positions': np.where(got != mine)[0][:20].tolist()})
+            os.remove(src)
+            os.remove(dst)
+    return {'key': key, 'ensembles_run': 18, 'tokens_compared': compared,
+            'mismatches': mism, 'detail': detail}
+
+
+if __name__ == '__main__':
+    keys = [a for a in sys.argv[1:] if not a.startswith('--')]
+    do_tokens = '--tokens' in sys.argv
+    os.makedirs(OUT, exist_ok=True)
+    for key in keys:
+        log, results, token_log = run(key, do_tokens)
+        json.dump({'log': log, 'results': results},
+                  open(OUT + f'recomputed_{key}.json', 'w'), indent=1)
+        if token_log is not None:
+            json.dump(token_log, open(OUT + f'token_{key}.json', 'w'), indent=1)
+        print('==', key, json.dumps(log, indent=1), flush=True)
+        for P in (1, 5, 10):
+            for m in MEASURES:
+                r = results[f'P{P}'][m]
+                print(f'  {m:11s} P{P:<3d} same={r["same_mean"]:.8f} '
+                      f'between={r["between_mean"]:.8f} ratio={r["ratio"]:.6f} '
+                      f'pair_auc={r["pair_auc"]:.4f} res_auc={r["residue_auc"]:.6f} '
+                      f'held_out={r["held_out"]["score"]:.8f}', flush=True)
+        if token_log is not None:
+            print('  tokens:', json.dumps({k: v for k, v in token_log.items()
+                                           if k != 'detail'}), flush=True)
+            print('  token detail:', json.dumps(token_log['detail'])[:2000], flush=True)
+
+########################################################################
+
+# ============================= compare.py =============================
+
+########################################################################
+"""Compare the recomputation with the stored numbers of experiments 05 and 08.
+
+usage: python -I compare.py
+reads  <scratch>/out/recomputed_<key>.json, <scratch>/out/token_<key>.json
+       <repo>/projects/ensembits-eval/results/05-multiframe-hinge-benchmark/scores.result.json
+       <repo>/projects/ensembits-eval/results/08-more-movers/scores.result.json
+writes <scratch>/out/comparison.json and prints the table
+"""
+import sys, json
+import numpy as np
+
+REPO = '<repo>/'
+PROJ = REPO + 'projects/ensembits-eval/'
+OUT = '<scratch>/out/'
+
+STORED = {'arf6': PROJ + 'results/05-multiframe-hinge-benchmark/scores.result.json',
+          'livbp': PROJ + 'results/08-more-movers/scores.result.json',
+          'eftu': PROJ + 'results/08-more-movers/scores.result.json',
+          'pgk': PROJ + 'results/08-more-movers/scores.result.json'}
+KEYS = ['arf6', 'livbp', 'eftu', 'pgk']
+MEASURES = ['flip', 'latent', 'codeword', 'jaccard', 'descriptor', 'angle', 'z_pool']
+FLOOR_FIELDS = ['same_mean', 'between_mean', 'ratio', 'pair_auc', 'residue_auc']
+CHOICES = ['P1', 'P5', 'P10']
+TOL_REPORT = 1e-6
+TOL_AGREE = 1e-5
+
+rows = []
+summary = {}
+for key in KEYS:
+    stored = json.load(open(STORED[key]))['proteins'][key]
+    mine = json.load(open(OUT + f'recomputed_{key}.json'))
+    # the frame indices, derived here, against the ones the pipeline recorded
+    frame_check = {}
+    for state in ('open', 'closed'):
+        for r in (1, 2, 3):
+            for P in CHOICES:
+                got = stored['frames'][f'{state}_r{r}'][P]
+                frame_check[f'{state}_r{r}/{P}'] = (got == mine['log']['frames_derived'][P])
+    assert stored['residues'] == mine['log']['L'], (key, stored['residues'], mine['log']['L'])
+    summary[key] = {'L': mine['log']['L'], 'status': stored['status'],
+                    'frame_indices_all_match': all(frame_check.values()),
+                    'frame_indices_checked': len(frame_check),
+                    'log': mine['log']}
+    for choice in CHOICES:
+        s = stored['choices'][choice]
+        m = mine['results'][choice]
+        for measure in MEASURES:
+            for field in FLOOR_FIELDS:
+                a, b = s['floors'][measure][field], m[measure][field]
+                rows.append((key, choice, measure, field, a, b, abs(a - b)))
+            a, b = s['held_out'][measure]['score'], m[measure]['held_out']['score']
+            rows.append((key, choice, measure, 'held_out.score', a, b, abs(a - b)))
+            # not required, reported beside it
+            a, b = s['floors'][measure]['pair_margin'], m[measure]['pair_margin']
+            rows.append((key, choice, measure, '(pair_margin)', a, b, abs(a - b)))
+            pa = np.array(s['held_out'][measure]['per_triple'], float)
+            pb = np.array(m[measure]['held_out']['per_triple'], float)
+            rows.append((key, choice, measure, '(per_triple max)', float('nan'),
+                         float('nan'), float(np.abs(pa - pb).max())))
+            for tag, fld in (('(same_pair_means)', 'same_pair_means'),
+                             ('(between_pair_means)', 'between_pair_means')):
+                pa = np.array(s['floors'][measure][fld], float)
+                pb = np.array(m[measure][fld], float)
+                rows.append((key, choice, measure, tag, float('nan'), float('nan'),
+                             float(np.abs(pa - pb).max())))
+
+req = [r for r in rows if not r[3].startswith('(')]
+extra = [r for r in rows if r[3].startswith('(')]
+
+lines = []
+lines.append('COMPARISON: recomputed against stored, experiments 05 (ARF6) and 08 (LIVBP, EF-Tu, PGK)')
+lines.append('')
+lines.append('Required fields: same_mean, between_mean, ratio, pair_auc, residue_auc, held_out.score')
+lines.append('  = 6 fields x 7 measures x 3 choices = 126 per protein, 504 in all.')
+lines.append('Fields in parentheses are reported beside them and are not part of the 504.')
+lines.append('')
+for key in KEYS:
+    st = summary[key]
+    lines.append(f'--- {key}  (L = {st["L"]}, stored status "{st["status"]}") ---')
+    lines.append(f'    frame indices derived here vs stored: {st["frame_indices_checked"]}/'
+                 f'{st["frame_indices_checked"]} match = {st["frame_indices_all_match"]}')
+    for choice in CHOICES:
+        sub = [r for r in req if r[0] == key and r[1] == choice]
+        worst = max(sub, key=lambda r: r[6])
+        lines.append(f'    {choice:4s}  fields {len(sub):3d}   largest |diff| {worst[6]:.3e}'
+                     f'   on {worst[2]}.{worst[3]}'
+                     f'   (stored {worst[4]!r} vs mine {worst[5]!r})')
+    sub = [r for r in req if r[0] == key]
+    worst = max(sub, key=lambda r: r[6])
+    lines.append(f'    all   fields {len(sub):3d}   largest |diff| {worst[6]:.3e}'
+                 f'   on {worst[1]} {worst[2]}.{worst[3]}')
+    lines.append('')
+
+worst = max(req, key=lambda r: r[6])
+lines.append(f'ALL PROTEINS: {len(req)} required fields, largest |diff| {worst[6]:.3e} on '
+             f'{worst[0]} {worst[1]} {worst[2]}.{worst[3]} '
+             f'(stored {worst[4]!r}, mine {worst[5]!r})')
+over6 = sorted([r for r in req if r[6] > TOL_REPORT], key=lambda r: -r[6])
+over5 = [r for r in req if r[6] > TOL_AGREE]
+lines.append(f'  required fields above 1e-6: {len(over6)};  above 1e-5: {len(over5)}')
+for r in over6[:40]:
+    lines.append(f'    {r[0]:6s} {r[1]:4s} {r[2]:11s} {r[3]:16s} stored {r[4]!r} mine {r[5]!r} '
+                 f'diff {r[6]:.3e}')
+lines.append('')
+worst = max(extra, key=lambda r: r[6])
+lines.append(f'Reported beside: {len(extra)} comparisons (pair_margin, per-triple means, '
+             f'per-pair means), largest |diff| {worst[6]:.3e} on '
+             f'{worst[0]} {worst[1]} {worst[2]} {worst[3]}')
+e6 = sorted([r for r in extra if r[6] > TOL_REPORT], key=lambda r: -r[6])
+lines.append(f'  above 1e-6: {len(e6)};  above 1e-5: {len([r for r in extra if r[6] > TOL_AGREE])}')
+for r in e6[:20]:
+    lines.append(f'    {r[0]:6s} {r[1]:4s} {r[2]:11s} {r[3]:20s} diff {r[6]:.3e}')
+lines.append('')
+
+lines.append('--- per-measure largest required |diff| over all proteins and choices ---')
+for measure in MEASURES:
+    sub = [r for r in req if r[2] == measure]
+    w = max(sub, key=lambda r: r[6])
+    lines.append(f'    {measure:11s} {w[6]:.3e}   on {w[0]} {w[1]} {w[3]}')
+lines.append('')
+
+lines.append('--- checks made while recomputing ---')
+for key in KEYS:
+    g = summary[key]['log']
+    lines.append(f'    {key}: checkpoint best.pt sha256 {g["checkpoint_best_pt_sha256"][:16]}... verified; '
+                 f'P1 set == single frame 50: {g["P1_set_equals_single_frame_50"]}; '
+                 f'z_pool == latent at P1: {g["z_pool_equals_latent_at_P1"]}')
+    o = g['own_float64_codeword_search']
+    lines.append(f'        own float64 nearest-codeword search: {o["mismatches_vs_model"]} of '
+                 f'{o["residue_tokens"]} tokens differ from the model\'s; smallest best-vs-second '
+                 f'gap {o["min_gap_best_to_second_distance"]:.6e} (distance), '
+                 f'{o["min_gap_best_to_second_squared_distance"]:.6e} (squared distance)')
+    f = g['tokens_changed_float32_to_float64']
+    lines.append(f'        tokens changed float32 -> float64 (descriptors and model): '
+                 f'{f["changed"]} of {f["of"]}')
+    lines.append(f'        peptide breaks in the frames used: {g["peptide_breaks_counted"]}; '
+                 f'C-N distances between 2.0 and 2.5 A: {g["cn_distances_between_2.0_and_2.5_A"]}; '
+                 f'residues defined in some frames only: '
+                 f'{g["residues_defined_in_some_frames_only"]}')
+    if g.get('descriptor_cost_max_abs_diff_f32_vs_f64') is not None:
+        lines.append(f'        descriptor cost matrices, float32 vs float64: '
+                     f'{g["descriptor_cost_max_abs_diff_f32_vs_f64"]:.3e} (max abs)')
+lines.append('')
+
+lines.append('--- the authors\' inference script against the direct use of the model ---')
+lines.append('    (inference/quantize_ensemble.py --coords <(P,L,3,3) npy>, one process per')
+lines.append('     ensemble and frame choice: 6 replicas x P in {1, 5, 10} = 18 per protein)')
+for key in KEYS:
+    try:
+        t = json.load(open(OUT + f'token_{key}.json'))
+    except FileNotFoundError:
+        lines.append(f'    {key}: not done')
+        continue
+    g = summary[key]['log']['own_float64_codeword_search']
+    lines.append(f'    {key:6s} ensembles {t["ensembles_run"]:3d}  tokens compared '
+                 f'{t["tokens_compared"]:6d}  mismatches {t["mismatches"]}'
+                 f'   smallest best-vs-second-best level-0 gap '
+                 f'{g["min_gap_best_to_second_distance"]:.6e} '
+                 f'(squared {g["min_gap_best_to_second_squared_distance"]:.6e})')
+    for d in t['detail']:
+        lines.append(f'        mismatch: {d}')
+lines.append('')
+
+lines.append('--- near-ties: the level-0 codebook, every codeword, exact float64 (nearties.py) ---')
+try:
+    nt = json.load(open(OUT + 'nearties.json'))
+except FileNotFoundError:
+    nt = {}
+    lines.append('    not done')
+for key in KEYS:
+    if key not in nt:
+        continue
+    n = nt[key]
+    lines.append(f'    {key:6s} smallest best-vs-second-best distance gap '
+                 f'{n["smallest_best_to_second_distance_gap"]:.6e}  at {n["where"]}')
+    for d in n['disagreements']:
+        lines.append(f'        float32 quantizer vs exact float64 search: {json.dumps(d)}')
+
+text = '\n'.join(lines)
+print(text)
+json.dump({'rows': [list(r) for r in rows], 'summary': {k: summary[k] for k in summary}},
+          open(OUT + 'comparison.json', 'w'), indent=1)
+open(OUT + 'comparison_summary.txt', 'w').write(text + '\n')
+
+########################################################################
+
+# ============================ nearties.py =============================
+
+########################################################################
+"""Where the float32 quantizer and a float64 nearest-codeword search disagree:
+the one PGK residue, and the near-tie margins of every protein.
+
+usage: python -I nearties.py arf6 livbp eftu pgk
+"""
+import sys, json
+import numpy as np
+import torch
+
+REPO = '<repo>/'
+PROJ = REPO + 'projects/ensembits-eval/'
+VENDOR = PROJ + 'vendor/Ensembits'
+DUMP = PROJ + 'data/09-arxiv-closure/audit/'
+OUT = '<scratch>/out/'
+sys.path.insert(0, VENDOR)
+torch.set_num_threads(4)
+torch.set_grad_enabled(False)
+
+from ensembits.featurize import load_model
+from ensembits.descriptor import _descriptor
+
+ens = load_model(VENDOR + '/ckpt/bioemu_cath_misato_lam10', device='cpu')
+model = ens.model
+MU = torch.as_tensor(ens.mean, dtype=torch.float32)
+SD = torch.as_tensor(ens.std, dtype=torch.float32)
+CB = model.vq_levels[0].codebook.weight.detach()
+CB64 = CB.double().numpy()
+NAMES = [f'{s}_r{k}' for s in ('open', 'closed') for k in (1, 2, 3)]
+
+
+def frames(P):
+    return [50] if P == 1 else sorted({int(round(v)) for v in np.linspace(0, 99, P)})
+
+
+def exact_sorted(z, chunk=32):
+    """(L, 2048) exact float64 squared distances ||z - C_i||^2, and the sorted order.
+    No expansion, no candidate shortlist: every codeword, in float64, in chunks."""
+    d = np.empty((len(z), len(CB64)))
+    for s in range(0, len(z), chunk):
+        block = z[s:s + chunk]
+        d[s:s + chunk] = ((block[:, None, :] - CB64[None, :, :]) ** 2).sum(-1)
+    order = np.argsort(d, axis=1, kind='stable')
+    return d, order
+
+
+out = {}
+for key in sys.argv[1:]:
+    blob = np.load(DUMP + f'{key}.npz')
+    rec = []
+    worst = (np.inf, None)
+    for n in NAMES:
+        for P in (1, 5, 10):
+            x = torch.from_numpy(blob[n][frames(P)])
+            d = _descriptor(x, 'cpu', convention=ens.dihedral_convention,
+                            chain_break_cutoff=ens.chain_break_cutoff).float()
+            xs = ((d - MU) / SD).transpose(0, 1).contiguous()
+            z32 = model.encoder(xs)
+            tok32 = model._quantize(z32)[1][0].numpy().astype(np.int64)
+            z = z32.numpy().astype(np.float64)
+            dd, order = exact_sorted(z)
+            best = order[:, 0]
+            gap2 = dd[np.arange(len(z)), order[:, 1]] - dd[np.arange(len(z)), order[:, 0]]
+            gap1 = (np.sqrt(dd[np.arange(len(z)), order[:, 1]])
+                    - np.sqrt(dd[np.arange(len(z)), order[:, 0]]))
+            if gap1.min() < worst[0]:
+                worst = (float(gap1.min()), f'{n} P{P} residue {int(np.argmin(gap1))}')
+            bad = np.where(best != tok32)[0]
+            for r in bad:
+                rec.append({'ensemble': n, 'P': P, 'residue_0based': int(r),
+                            'token_float32_model': int(tok32[r]),
+                            'token_float64_search': int(best[r]),
+                            'rank_of_float32_token_in_float64': int(
+                                np.where(order[r] == tok32[r])[0][0]),
+                            'squared_distances_float64': [float(dd[r, order[r, 0]]),
+                                                          float(dd[r, order[r, 1]])],
+                            'gap_squared_distance': float(gap2[r]),
+                            'gap_distance': float(gap1[r])})
+    out[key] = {'disagreements': rec,
+                'smallest_best_to_second_distance_gap': worst[0],
+                'where': worst[1]}
+    print(key, json.dumps(out[key], indent=1), flush=True)
+json.dump(out, open(OUT + 'nearties.json', 'w'), indent=1)

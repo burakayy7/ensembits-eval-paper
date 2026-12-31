@@ -1,0 +1,21 @@
+{
+ "L": 403,
+ "core": "5:398",
+ "shares": {
+  "open_r1": 1.0,
+  "open_r2": 1.0,
+  "open_r3": 1.0,
+  "closed_r1": 1.0,
+  "closed_r2": 1.0,
+  "closed_r3": 1.0
+ },
+ "min_share": 1.0,
+ "min_key": "open_r1",
+ "between_median": 4.440086491747989,
+ "within_median": 1.5617382961705852,
+ "ratio": 2.843041310208742,
+ "start_rmsd": 3.7834865659824124,
+ "between_over_start": 1.1735436123043521,
+ "c1": true,
+ "c2": true
+}

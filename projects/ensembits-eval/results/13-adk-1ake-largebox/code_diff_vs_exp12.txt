@@ -1,0 +1,1750 @@
+# diff -u of experiment 12b's code against experiment 12's, file by file.
+# Experiment 12b (folder 13-adk-1ake-largebox) copies experiment 12's scoring and reporting code rather than importing it:
+# tools/check_layout.py rejects a cross-experiment import, and a copy is what makes the diff below reviewable.
+# Each file's own docstring lists the differences in words; this is the same thing, line by line.
+# package_dataset.py has no counterpart here (12b packages nothing of its own); image_check.py takes its place in the set frozen by freezedata.
+# Generated from the repository's projects/ensembits-eval directory by:
+#   for f in analysis.py run.py report.py image_check.py; do diff -u experiments/12-adk-explicit-validation/$f experiments/13-adk-1ake-largebox/$f; done
+# Changed lines, ignoring context: diff -u ... | grep -c '^[+-][^+-]'
+#   analysis.py: 62
+#   run.py: 451
+#   report.py: 621
+#   image_check.py: 141
+
+########## analysis.py ##########
+--- experiments/12-adk-explicit-validation/analysis.py	2026-12-27 11:02:18
++++ experiments/13-adk-1ake-largebox/analysis.py	2026-12-27 18:06:45
+@@ -1,7 +1,21 @@
+-"""Experiment 12's analysis functions: the frames as N/CA/C arrays, the start-frame gate G0, Layer A (C1, C2, R3, the drift labels) and Layer B (the
+-Ensembits floors and held-out scores of one window of frames). Written after the frames existed and frozen by hash (`run.py freezedata`) before any
+-score was computed, as README.md says. Nothing here changes the tokenizer or the repository's functions; it calls them.
++"""Experiment 12b's analysis functions (folder `13-adk-1ake-largebox`): the frames as N/CA/C arrays, the start-frame gate G0, Layer A (C1, C2, R3, the
++drift labels, the image-clearance columns) and Layer B (the Ensembits floors and held-out scores of one window of frames).
+ 
++**This file is a copy of `experiments/12-adk-explicit-validation/analysis.py`, not an import of it** (a project experiment never imports another
++experiment's module; `tools/check_layout.py` would not see the dependency either). What differs from that file, and nothing else does:
++
++1. This docstring, and `MERGED` / `SOURCE_OF` / `BOX_EDGE_BUILT_NM` / `BOX_EDGE_PRODUCTION_NM`: the six replicas of this experiment come from two runs.
++   `4AKE_r1..r3` are experiment 12's own frames (8.24 nm box as built, 8.09 nm in production); `1AKE_r1..r3` are experiment 12b's new frames
++   (9.00 nm as built), with every simulation setting of experiment 12's 4AKE runs. Every row of every table says which.
++2. `CLEAR_CLEAN_NM`, `CLEAR_CUTOFF_NM` and `clearance_label`: the registered clearance rule, which experiment 12 did not have (its image check was
++   post-hoc and not registered). The rule is in README.md; `clearance_label` is the whole of it.
++3. `layer_a` takes `clearance` and writes the clearance columns into every replica row and a `layer_b_status` into every horizon. With
++   `clearance=None` the columns are `None` / `not_measured` -- never a zero, never a pass.
++
++Everything else -- `kabsch_rmsd_many`, `radius_of_gyration`, `g0`, `per_frame_distances`, `drift_label`, `r3`, `chance_of`, `choices_for`,
++`score_choice`, and every constant of experiment 12 -- is byte-identical to experiment 12's, so that the 4AKE half of the merged set reproduces
++experiment 12's numbers exactly (`standin_test.py` proves it on a stand-in built from experiment 12's own frames).
++
+ Frame bookkeeping, stated once. The DCD of a replica holds 7,000 frames, frame i (0-based) at production time (i + 1) * 10 ps; the start structure
+ (`frame0.pdb`, t = 0, the end of the equilibration) is separate. A horizon is a slice of those 7,000 frames:
+ 
+@@ -25,7 +39,39 @@
+ V_DRIFT = 0.03                     # R3: box volume, 60-70 ns against 10-20 ns, within 3% (the reading is in the README's changes)
+ LAST_NS = 1000                     # the drift rule's "last 10 ns": 1,000 frames
+ 
++# -- what the merged six are (difference 1) ------------------------------------------------------------------------
++NEW = ("1AKE_r1", "1AKE_r2", "1AKE_r3")                 # the replicas this experiment produced
++SOURCE_OF = {n: ("12b" if n in NEW else "exp12") for n in REPLICAS}
++BOX_EDGE_BUILT_NM = {"exp12": 8.237, "12b": None}       # 12b's is filled from its own systems.json by run.py; experiment 12's is in its systems.json
++BOX_EDGE_PRODUCTION_NM = {"exp12": 8.09, "12b": None}   # the mean lattice edge measured in production, filled by run.py from the frames
++MERGED = ("4AKE_r1..r3 are experiment 12's frames (rhombic dodecahedron, 8.237 nm as built); 1AKE_r1..r3 are experiment 12b's, in a box sized for the "
++          "OPEN state instead of the closed one (the edges actually measured are in `provenance`), with identical settings: amber14 ff14SB + TIP3P, "
++          "150 mM NaCl, 310 K LangevinMiddle 1/ps, PME, HBonds, 4 fs with hydrogen mass repartitioning, 160 ps restrained equilibration, 10 ps stride, "
++          "3 x 70 ns, OpenMM 8.6.1 CUDA mixed on one g6.xlarge")
+ 
++# -- the registered clearance rule (difference 2) ------------------------------------------------------------------
++CLEAR_CLEAN_NM = 1.2               # at or above this, over ALL saved frames of the window: clean
++CLEAR_CUTOFF_NM = 1.0              # the runner's nonbonded cutoff; below it, the window is `incomplete` for Layer B
++
++
++def clearance_label(min_nm) -> str:
++    """The registered rule, per replica and per window, on the MINIMUM heavy-atom image clearance over ALL saved frames of that window (not only
++    the frames a frame choice gives the tokenizer):
++
++        >= 1.2 nm                     clean
++        >= 1.0 nm and < 1.2 nm        contact_warning -- scored, and labelled wherever the number appears
++        <  1.0 nm (the cutoff)        incomplete      -- that replica's window is not scored for Layer B, and is not a zero either
++
++    A window whose clearance has not been measured is `not_measured`, which is also not a pass."""
++    if min_nm is None:
++        return "not_measured"
++    if min_nm >= CLEAR_CLEAN_NM:
++        return "clean"
++    if min_nm >= CLEAR_CUTOFF_NM:
++        return "contact_warning"
++    return "incomplete"
++
++
+ def label(name: str) -> tuple:
+     """('4AKE_r2') -> ('open', 2): the state name experiment 05's functions use, and the replica number."""
+     state, number = name.split("_r")
+@@ -114,13 +160,17 @@
+     return out
+ 
+ 
+-def layer_a(backbones: dict, crystals: dict, tables: dict, completed: dict, mf) -> dict:
++def layer_a(backbones: dict, crystals: dict, tables: dict, completed: dict, mf, clearance: dict | None = None) -> dict:
+     """G0 is separate. For every horizon: C1 and C2 by the repository's `mf.stay_apart` (constants unchanged), the per-replica drift labels from per-frame
+-    distances, the per-state 'held' flag, and R3 once (it is about the whole run)."""
++    distances, the per-state 'held' flag, the clearance columns of the registered rule, and R3 once (it is about the whole run).
++
++    `clearance`: replica -> {"windows": {horizon: {"min_nm": float}}, "source": str} as `run.py clearance` writes it, or None before it has been measured."""
+     ends = mf.STAY_TRIM
+     distances = per_frame_distances(backbones, crystals, ends)
+     starts = {"open": crystals["4AKE"], "closed": crystals["1AKE"]}
+     out = {"constants": {"STAY_OWN": mf.STAY_OWN, "STAY_GAP": mf.STAY_GAP, "STAY_START": mf.STAY_START, "STAY_TRIM": mf.STAY_TRIM},
++           "clearance_rule": {"clean_at_or_above_nm": CLEAR_CLEAN_NM, "incomplete_below_nm": CLEAR_CUTOFF_NM,
++                              "over": "the minimum heavy-atom image clearance of ALL saved frames of the window"},
+            "horizons": {}, "r3": r3(tables, completed)}
+     for horizon, (a, b) in HORIZONS.items():
+         window = {label(n): backbones[n][a:b] for n in backbones}
+@@ -130,12 +180,22 @@
+             theirs = sa["replicas"][f"{label(n)[0]}_r{label(n)[1]}"]["closer_to_own_start"]
+             if abs(theirs - labels[n]["closer_to_own_start"]) > 1e-12:
+                 raise SystemExit(f"{horizon} {n}: closer_to_own_start {labels[n]['closer_to_own_start']} differs from mf.stay_apart's {theirs}")
++        for n in backbones:                                                 # difference 3: the clearance columns, on every Layer A row
++            measured = ((clearance or {}).get(n) or {}).get("windows", {}).get(horizon, {}).get("min_nm")
++            labels[n]["source"] = SOURCE_OF.get(n, "unknown")
++            labels[n]["clearance_min_nm"] = measured
++            labels[n]["clearance"] = clearance_label(measured)
+         held = {s: all(labels[n]["label"] == "holds" for n in labels if n.startswith(s)) for s in ("4AKE", "1AKE")}
++        bad = [n for n in backbones if labels[n]["clearance"] == "incomplete"]
++        unknown = [n for n in backbones if labels[n]["clearance"] == "not_measured"]
++        warned = [n for n in backbones if labels[n]["clearance"] == "contact_warning"]
+         out["horizons"][horizon] = {"frames": [a, b], "t_ps": [(a + 1) * STRIDE_PS, b * STRIDE_PS], "c1_own_side": sa["c1_own_side"], "c2_gap_kept": sa["c2_gap_kept"],
+                                     "between_median_A": sa["between_median_A"], "within_median_A": sa["within_median_A"],
+                                     "between_over_within": sa["between_over_within"], "start_rmsd_A": sa["start_rmsd_A"], "between_over_start": sa["between_over_start"],
+                                     "replicas": labels, "state_held": held,
+-                                    "both_states_held": bool(held["4AKE"] and held["1AKE"])}
++                                    "both_states_held": bool(held["4AKE"] and held["1AKE"]),
++                                    "layer_b_status": ("not_measured" if unknown else "incomplete" if bad else "contact_warning" if warned else "clean"),
++                                    "clearance_incomplete_replicas": bad, "clearance_warning_replicas": warned, "clearance_not_measured_replicas": unknown}
+     return out
+ 
+ 
+
+########## run.py ##########
+--- experiments/12-adk-explicit-validation/run.py	2026-12-27 11:04:14
++++ experiments/13-adk-1ake-largebox/run.py	2026-12-27 19:15:30
+@@ -1,15 +1,41 @@
+-"""Experiment 12, the stages after the run.
++"""Experiment 12b (folder `13-adk-1ake-largebox`), the stages after the run: apo 1AKE again, 3 x 70 ns, every simulation setting of experiment 12's
++clean 4AKE runs, in a box of 9.00 nm (built) instead of 6.775 nm, scored **merged** with experiment 12's 4AKE replicas.
+ 
+-    python3 -I run.py freeze        # done 2026-12-26: the SHA-256 of README.md above its "Changes after this was frozen" heading, once
+-    python3 -I run.py check         # fails if the frozen part of README.md has changed
+-    .venvs/ensembits-eval/bin/python -I run.py extract      # the six replicas as N/CA/C arrays, hashed, with sanity checks; no tokenizer
+-    .venvs/ensembits-eval/bin/python -I run.py physical     # G0, Layer A (C1, C2, R3, drift labels), the traces; no tokenizer
+-    .venvs/ensembits-eval/bin/python -I run.py freezedata   # the hashes of the arrays and of the code, once, after the independent check, before any Ensembits score
+-    .venvs/ensembits-eval/bin/python -I run.py score        # Layer B (Ensembits), the reproduction gate first
++    python3 -I run.py freeze        # once, before the instance is launched: the SHA-256 of README.md above its "Changes after this was frozen"
++                                    #   heading, of the code that produces numbers and of the five system files that are run
++    python3 -I run.py check         # fails if the frozen part of README.md, the number-producing code or a system file has changed; a change
++                                    #   to report.py, md/run_explicit.py or aws/* is printed to be documented and does not fail
++    .venvs/ensembits-eval/bin/python -I run.py extract     # the three new 1AKE replicas as N/CA/C arrays, hashed, with sanity checks; no tokenizer
++    .venvs/ensembits-eval/bin/python -I run.py clearance   # the registered image-clearance measurement, all saved frames; no tokenizer
++    .venvs/ensembits-eval/bin/python -I run.py physical    # G0, Layer A (C1, C2, R3, drift labels, clearance columns) for the merged six; no tokenizer
++    .venvs/ensembits-eval/bin/python -I run.py freezedata  # the hashes of the arrays and of the code, once, after the independent check, before any Ensembits score
++    .venvs/ensembits-eval/bin/python -I run.py score       # Layer B (Ensembits): the reproduction gate first, then the clearance gate
++    .venvs/ensembits-eval/bin/python -I run.py report      # tables, the nine-row prediction ledger and the two figures (report.py)
+ 
+-The scoring code (`analysis.py`, this file) was written after the frames existed and is frozen by its own hash by `freezedata`, as README.md says and as
+-experiments 09 and 10 did. Run the stages from the repository root. The frames are not a platform ensemble (they came from an AWS instance), so a
+-result carries `ensembles = []` and says why in `no_frames_because`.
++**This file is a copy of `experiments/12-adk-explicit-validation/run.py`, not an import of it** (a project experiment never imports another
++experiment's module). What differs, and nothing else does:
++
++1. This docstring; `NAME`; the `E12*` paths; `NEW` (the three replicas this experiment produced).
++2. **The merged six.** `load_arrays` reads this experiment's `frames_backbone.npz` for 1AKE and **experiment 12's** for 4AKE. Experiment 12's half is
++   hash-checked there against its own `data_frozen.json`, so the 4AKE half cannot drift; this experiment's own npz is hash-checked by `check_data`,
++   which `score` calls and `physical` does not (Layer A is computed before `freezedata`, by design). `crystals` comes from experiment 12's frozen arrays too, and is
++   re-derived from the input PDB files and compared when this experiment's `systems/systems.json` exists, so the two halves share one reference exactly.
++   `read_table` reads experiment 12's packaged per-frame tables (hash-checked against its `dataset/manifest.json`) for 4AKE and this run's `seg_*.tsv`
++   for 1AKE. Every result row carries `source` = `exp12` or `12b`.
++3. **`clearance`, a new stage**, and the registered clearance gate in `score`: a window with a replica under 1.0 nm is `incomplete` for Layer B, not
++   scored and not zero (`analysis.clearance_label` is the rule). `extract` also checks the production box edge against the registered range.
++4. `freezedata` hashes `image_check.py` instead of `package_dataset.py` (this experiment has no packaging step of its own).
++5. `report` is a stage here, so that one command runs `report.py` against the same output directory.
++6. The flags `--standin`, `--out DIR`, `--no-clearance-gate` and `--force`, for `standin_test.py`: they move every output into a scratch directory, mark
++   it `test_only`, and are refused if the directory is this experiment's `results/`. Nothing a real run writes goes through them.
++7. **`freeze` records code and system hashes, not only the README's.** Experiment 12's `freeze` hashed its README alone, and the hash of the code it
++   scored with was recorded only afterwards, by `freezedata`. Here `preregistered.json` also carries `code_sha256` (the four number-producing files and
++   the four that are documented only) and `systems_sha256` (the five files of the built system), so the code that produces every number is pinned
++   **before** the instance is launched. `freezedata` still records the data and the code hashes again once the frames exist.
++
++The scoring code (`analysis.py`, this file) is written before the frames exist this time (experiment 12's was written after) and is frozen by its own
++hash at the launch freeze and again by `freezedata`. Run the stages from the repository root. The frames are not a platform ensemble (they came
++from an AWS instance), so a result carries `ensembles = []` and says why in `no_frames_because`.
+ """
+ from __future__ import annotations
+ 
+@@ -30,24 +56,47 @@
+ warnings.filterwarnings("ignore", message="All-NaN slice")
+ warnings.filterwarnings("ignore", message="Mean of empty slice")
+ 
+-NAME = "12-adk-explicit-validation"
++NAME = "13-adk-1ake-largebox"
++E12_NAME = "12-adk-explicit-validation"
+ README = HERE / "README.md"
+ FROZEN = HERE / "preregistered.json"
+-DATA_FROZEN = HERE / "data_frozen.json"
+ MARKER = "\n## Changes after this was frozen"
+-DATA = PROJECT / "data" / NAME
+-RAW = DATA / "frames" / "raw"
+-FINAL = DATA / "frames" / "final"
+-SYSTEMS = DATA / "systems"
+-BACKBONES = DATA / "frames_backbone.npz"
+-OUT = PROJECT / "results" / NAME
++E12 = HERE.parent / E12_NAME
++E12_DATA = PROJECT / "data" / E12_NAME
++E12_OUT = PROJECT / "results" / E12_NAME
+ E09 = HERE.parent / "09-arxiv-closure"
+ GATE = 1e-6                                           # the reproduction gate: experiment 09's stored AdK numbers reproduced within this
+ HEADLINE_CHOICES = ("P1", "P5", "P10", "P10fps")
+ SEEDS_ZERO_TO_FOUR = tuple(f"R10z{k}" for k in range(5))
+ VARIANT = {"HID": "H", "HIE": "H", "HIP": "H", "HIS": "H", "CYX": "C", "CYM": "C", "ASH": "D", "GLH": "E", "LYN": "K"}
++BOX_PRODUCTION_NM = (8.75, 9.00)                      # difference 3: the registered range of the mean production lattice edge (9.00 nm as built; 8.8963 nm measured locally after equilibration; 8.75 is the runner's box-gate floor)
+ 
++# -- where this run writes (difference 6; a real run never moves these) ----------------------------------------------
++STANDIN = False
++NO_CLEARANCE_GATE = False
++FORCE = False
++VERIFY = False
++DATA = PROJECT / "data" / NAME
++OUT = PROJECT / "results" / NAME
++DATA_FROZEN = HERE / "data_frozen.json"
+ 
++
++def paths() -> None:
++    """Re-point DATA / OUT / DATA_FROZEN after the flags have been read."""
++    global DATA, OUT, DATA_FROZEN, RAW, FINAL, SYSTEMS, BACKBONES
++    DATA = PROJECT / "data" / NAME / "standin" if STANDIN else PROJECT / "data" / NAME
++    if STANDIN:
++        DATA_FROZEN = OUT / "data_frozen.json"
++    RAW, FINAL, SYSTEMS = DATA / "frames" / "raw", DATA / "frames" / "final", DATA / "systems"
++    BACKBONES = DATA / "frames_backbone.npz"
++
++
++RAW = DATA / "frames" / "raw"
++FINAL = DATA / "frames" / "final"
++SYSTEMS = DATA / "systems"
++BACKBONES = DATA / "frames_backbone.npz"
++
++
+ # -- the freeze (stdlib only) ---------------------------------------------------------------------------------------
+ 
+ def sha(data) -> str:
+@@ -65,7 +114,7 @@
+ def write(path: Path, payload) -> None:
+     path.parent.mkdir(parents=True, exist_ok=True)
+     path.write_text(json.dumps(payload, indent=1, default=float) + "\n")
+-    print(f"wrote {path.relative_to(ROOT)}")
++    print(f"wrote {path.relative_to(ROOT) if ROOT in path.parents else path}")
+ 
+ 
+ def frozen_text() -> bytes:
+@@ -75,33 +124,94 @@
+     return text.split(MARKER)[0].encode()
+ 
+ 
++# -- what the launch freeze covers besides the README (stricter than experiment 12, which hashed its code only after the frames existed) ----
++# NUMBER_PRODUCING: a change here changes a number this experiment reports, so `check` fails and `score` refuses until the file is put back.
++# DOCUMENTED_ONLY: the report, the runner and the launch scripts. Experiment 12 learned that editing report.py after a freeze is routine
++# (it did exactly that), and by scoring time the runner and the aws scripts are history: a change is printed and must be written down
++# under "Changes after this was frozen", but it does not stop the pipeline.
++NUMBER_PRODUCING = ("analysis.py", "run.py", "image_check.py", "predictions_registered.json")
++DOCUMENTED_ONLY = ("report.py", "md/run_explicit.py", "aws/launch.sh", "aws/user_data.sh",
++                   # the dataset the run leaves behind: its format and the I/O test of its writers. Documented only, because a
++                   # change to either changes no number this experiment reports -- but it must be written down.
++                   "DATASET_SCHEMA.md", "dataset_io_test.py")
++SYSTEM_FILES = ("systems.json", "1AKE_box.json", "1AKE_solvated.pdb", "references.npz", "start_ca.npz")
++
++
++def code_hashes() -> dict:
++    """The code and the pre-registered ledger, read from the files now. `md/` and `aws/` are included because what they do is the experiment."""
++    return {name: sha(HERE / name) for name in sorted(NUMBER_PRODUCING + DOCUMENTED_ONLY)}
++
++
++def systems_hashes() -> dict:
++    """The five files of `data/<NAME>/systems/` the run and the scoring read: the built system, its box, the crystal references and the
++    start C-alphas, plus the manifest that names them. `Modeller.addSolvent` is not deterministic, so the system that was hashed is the one
++    that is run, and nothing may rebuild it. (`candidates.json` is build provenance only and is not read by the runner or the scorer.)"""
++    return {name: sha(SYSTEMS / name) for name in SYSTEM_FILES if (SYSTEMS / name).exists()}
++
++
+ def check() -> int:
+     if not FROZEN.exists():
+-        print("not frozen: README.md is a draft")
++        print("not frozen: README.md is a draft (preregistered.json does not exist yet)")
+         return 1
+-    recorded = read(FROZEN)["readme_sha256_above_the_changes_heading"]
+-    if sha(frozen_text()) != recorded:
++    frozen = read(FROZEN)
++    recorded = frozen["readme_sha256_above_the_changes_heading"]
++    bad = sha(frozen_text()) != recorded
++    if bad:
+         print("the frozen part of README.md has changed since it was frozen; put the change under 'Changes after this was frozen'")
+-        return 1
+-    print("README.md frozen part intact:", recorded)
+-    return 0
++    else:
++        print("README.md frozen part intact:", recorded)
++    now_code, now_systems = code_hashes(), systems_hashes()
++    for label, stored, current, directory in (("code", frozen.get("code_sha256") or {}, now_code, HERE),
++                                              ("system", frozen.get("systems_sha256") or {}, now_systems, SYSTEMS)):
++        for name, digest in sorted(stored.items()):
++            if name not in current:
++                print(f"{label} {name}: MISSING since freeze")
++                bad = True
++            elif current[name] == digest:
++                print(f"{label} {name}: intact {digest[:16]}")
++            elif label == "code" and name in DOCUMENTED_ONLY:
++                print(f"{label} {name}: CHANGED since freeze: document it under 'Changes after this was frozen' "
++                      f"({digest[:16]} -> {current[name][:16]})")
++            else:
++                print(f"{label} {name}: CHANGED since freeze and it produces numbers ({digest[:16]} -> {current[name][:16]})")
++                bad = True
++    return 1 if bad else 0
+ 
+ 
+ def check_frozen() -> None:
++    if STANDIN:
++        print("standin: the README freeze is not checked and nothing written is a result of this experiment")
++        return
+     if check():
+-        raise SystemExit("the README is not frozen, or its frozen part has changed")
++        raise SystemExit("the pre-registration does not hold: the README is not frozen, or its frozen part, the number-producing code or a "
++                         "system file has changed since the freeze (the lines above say which)")
+ 
+ 
++def readme_sha() -> str | None:
++    """The hash a result records. None while the README is still a draft, which only `--standin` allows."""
++    return None if STANDIN and not FROZEN.exists() else sha(frozen_text())
++
++
+ def freeze() -> int:
+     if FROZEN.exists():
+         raise SystemExit(f"{FROZEN.name} exists: the README was frozen at {read(FROZEN)['frozen_utc']}")
++    missing = [name for name in SYSTEM_FILES if not (SYSTEMS / name).exists()]
++    if missing:
++        raise SystemExit(f"cannot freeze: {missing} are not in data/{NAME}/systems; the system that is run is the one that is hashed here")
+     write(FROZEN, {"readme_sha256_above_the_changes_heading": sha(frozen_text()), "frozen_utc": now(),
+-                   "note": "frozen before any instance was launched and before any frame of 4AKE or 1AKE in explicit solvent existed"})
++                   "code_sha256": code_hashes(), "systems_sha256": systems_hashes(),
++                   "number_producing": list(NUMBER_PRODUCING), "documented_only": list(DOCUMENTED_ONLY),
++                   "what_the_hashes_mean": ("the code and the system as they were at launch. A later change to analysis.py, run.py, "
++                                            "image_check.py, predictions_registered.json or a system file makes `run.py check` exit "
++                                            "non-zero and `score` refuse; a later change to report.py, md/run_explicit.py or the aws "
++                                            "scripts is printed by `check` and is to be written down under 'Changes after this was "
++                                            "frozen'. `freezedata` records the data and the code hashes again after the frames exist."),
++                   "note": "frozen before any instance was launched and before any frame of apo 1AKE in the larger box existed"})
+     return 0
+ 
+ 
+ def code_files() -> list:
+-    return [HERE / "analysis.py", HERE / "run.py", HERE / "report.py", HERE / "package_dataset.py"]
++    return [HERE / "analysis.py", HERE / "run.py", HERE / "report.py", HERE / "image_check.py"]
+ 
+ 
+ def data_files() -> list:
+@@ -110,14 +220,14 @@
+ 
+ def freeze_data() -> int:
+     check_frozen()
+-    if DATA_FROZEN.exists():
+-        raise SystemExit(f"{DATA_FROZEN.name} exists (frozen {read(DATA_FROZEN)['frozen_utc']})")
+-    missing = [str(p) for p in data_files() if not p.exists()]
++    if DATA_FROZEN.exists() and not FORCE:
++        raise SystemExit(f"{DATA_FROZEN} exists (frozen {read(DATA_FROZEN)['frozen_utc']}); pass --force only if you mean to replace it")
++    missing = [str(p.relative_to(PROJECT)) for p in data_files() if not p.exists()]
+     if missing:
+         raise SystemExit(f"cannot freeze: missing {missing}; run `extract` first")
+-    write(DATA_FROZEN, {"readme_sha256_above_the_changes_heading": sha(frozen_text()), "frozen_utc": now(),
++    write(DATA_FROZEN, {"readme_sha256_above_the_changes_heading": readme_sha(), "frozen_utc": now(), "test_only": STANDIN,
+                         "files": {str(p.relative_to(PROJECT)): sha(p) for p in sorted(data_files() + code_files())},
+-                        "note": "the backbone arrays and the code, frozen after the README and after the independent recomputation, before any Ensembits score"})
++                        "note": "the new 1AKE backbone arrays and the code, frozen after the README and after the independent recomputation, before any Ensembits score"})
+     return 0
+ 
+ 
+@@ -128,7 +238,7 @@
+     for rel, digest in recorded["files"].items():
+         path = PROJECT / rel
+         if not path.exists() or sha(path) != digest:
+-            raise SystemExit(f"{rel} is not the file that was frozen in {DATA_FROZEN.name}")
++            raise SystemExit(f"{rel} is not the file that was frozen in {DATA_FROZEN}")
+     return recorded
+ 
+ 
+@@ -141,9 +251,38 @@
+ 
+ 
+ def load_analysis():
+-    return sys.modules.get("e12_analysis") or load_module("e12_analysis", HERE / "analysis.py")
++    return sys.modules.get("e12b_analysis") or load_module("e12b_analysis", HERE / "analysis.py")
+ 
+ 
++# -- experiment 12's half, read-only and hash-checked (difference 2) ---------------------------------------------------
++
++def e12_frozen(relative: str) -> Path:
++    """A file of experiment 12 that this experiment reads, refused unless its SHA-256 is the one experiment 12 froze."""
++    recorded = read(E12 / "data_frozen.json")["files"]
++    if relative not in recorded:
++        raise SystemExit(f"{relative} is not in experiment 12's data_frozen.json")
++    path = PROJECT / relative
++    if not path.exists() or sha(path) != recorded[relative]:
++        raise SystemExit(f"{relative} is not the file experiment 12 froze; the 4AKE half of the merged set cannot be read")
++    return path
++
++
++def e12_dataset(relative: str) -> Path:
++    """A file of experiment 12's packaged dataset, refused unless its SHA-256 is the one in that dataset's manifest."""
++    manifest = read(E12_DATA / "dataset" / "manifest.json")["files"]
++    if relative not in manifest:
++        raise SystemExit(f"{relative} is not in experiment 12's dataset manifest")
++    path = E12_DATA / "dataset" / relative
++    if not path.exists() or sha(path) != manifest[relative]["sha256"]:
++        raise SystemExit(f"dataset/{relative} is not the file experiment 12's manifest records")
++    return path
++
++
++def e12_backbones():
++    import numpy as np
++    return np.load(e12_frozen(f"data/{E12_NAME}/frames_backbone.npz"), allow_pickle=False)
++
++
+ # -- extract ----------------------------------------------------------------------------------------------------------
+ 
+ def replica_dir(name: str) -> Path:
+@@ -151,30 +290,41 @@
+ 
+ 
+ def read_table(name: str):
++    """Difference 2: 12b's own `seg_*.tsv`, or, for a 4AKE replica, experiment 12's packaged per-frame table (identical columns, hash-checked)."""
+     import numpy as np
+-    rows = []
+-    for table in sorted(replica_dir(name).glob("seg_*.tsv")):
+-        rows += list(csv.DictReader(open(table, newline=""), delimiter="\t"))
++    an = load_analysis()
+     columns = ("t_ps", "rmsd_4ake_A", "rmsd_1ake_A", "rg_ca_A", "T_K", "potential_kJ_mol", "volume_nm3")
++    if an.SOURCE_OF[name] == "exp12":
++        rows = list(csv.DictReader(open(e12_dataset(f"{name}_frames.tsv"), newline=""), delimiter="\t"))
++    else:
++        rows = []
++        for table in sorted(replica_dir(name).glob("seg_*.tsv")):
++            rows += list(csv.DictReader(open(table, newline=""), delimiter="\t"))
+     return {c: np.array([float(r[c]) for r in rows]) for c in columns}
+ 
+ 
+ def crystals():
++    """Difference 2: the two crystal references are experiment 12's frozen ones, so the merged set has one reference. When this experiment's own
++    `systems/systems.json` exists, each state it names is read again from `data/inputs/` and refused if it differs by anything at all."""
++    import numpy as np
+     from ensembits_eval import backbone
+-    systems = read(SYSTEMS / "systems.json")["states"]
+-    out, sequences = {}, {}
+-    for state in ("4AKE", "1AKE"):
+-        entry = systems[state]
+-        path = ROOT / entry["input"]
+-        if sha(path) != entry["input_sha256"]:
+-            raise SystemExit(f"{path} is not the file the systems were built from")
+-        structure = backbone.read_pdb(path, entry["chain"])
+-        if structure.coords.shape != (1, 214, 3, 3):
+-            raise SystemExit(f"{path}: {structure.coords.shape}")
+-        out[state], sequences[state] = structure.coords[0].astype("float32"), str(structure.sequence)
+-    if sequences["4AKE"] != sequences["1AKE"]:
+-        raise SystemExit("the two crystals have different sequences")
+-    return out, sequences["4AKE"]
++    z = e12_backbones()
++    out = {state: z[f"crystal_{state}"] for state in ("4AKE", "1AKE")}
++    checked = {}
++    if (SYSTEMS / "systems.json").exists():
++        for state, entry in read(SYSTEMS / "systems.json")["states"].items():
++            path = ROOT / entry["input"]
++            if sha(path) != entry["input_sha256"]:
++                raise SystemExit(f"{entry['input']} is not the file this experiment's systems were built from")
++            structure = backbone.read_pdb(path, entry["chain"])
++            if structure.coords.shape != (1, 214, 3, 3):
++                raise SystemExit(f"{entry['input']}: {structure.coords.shape}")
++            again = structure.coords[0].astype("float32")
++            worst = float(np.abs(again - out[state]).max())
++            if worst != 0.0:
++                raise SystemExit(f"{state}: this experiment's crystal reference differs from experiment 12's frozen one by {worst} A")
++            checked[state] = entry["input_sha256"]
++    return out, checked
+ 
+ 
+ def extract() -> int:
+@@ -185,11 +335,14 @@
+     from ensembits_eval.backbone import ONE_LETTER
+ 
+     began = time.time()
+-    xtals, sequence = crystals()
++    xtals, checked = crystals()
++    sequence = str(read(E12_DATA / "extract_report.json")["sequence"])
+     summary = read(FINAL / "summary.json")
+     out = {"crystal_4AKE": xtals["4AKE"], "crystal_1AKE": xtals["1AKE"], "sequence": np.array(sequence)}
+-    report = {"experiment": NAME, "created_utc": now(), "sequence": sequence, "replicas": {}}
+-    for name in an.REPLICAS:
++    report = {"experiment": NAME, "created_utc": now(), "sequence": sequence, "test_only": STANDIN,
++              "crystal_references": f"experiment 12's frozen frames_backbone.npz; input PDB files re-read and identical for {sorted(checked) or 'no state (systems.json absent)'}",
++              "replicas": {}}
++    for name in an.NEW:
+         folder = replica_dir(name)
+         segments = sorted(folder.glob("seg_*.dcd"))
+         if len(segments) != 70:
+@@ -227,12 +380,19 @@
+         table = read_table(name)
+         if len(table["t_ps"]) != an.N_FRAMES or table["t_ps"][0] != 10.0 or table["t_ps"][-1] != 70000.0:
+             raise SystemExit(f"{name}: the per-frame table is not 7,000 rows from 10 to 70,000 ps")
++        edge = float(np.linalg.norm(trajectory.unitcell_vectors[:, 0], axis=1).mean())       # difference 3: the box this experiment exists for
++        if not BOX_PRODUCTION_NM[0] <= edge <= BOX_PRODUCTION_NM[1]:
++            message = f"{name}: mean production lattice edge {edge:.3f} nm is outside the registered range {BOX_PRODUCTION_NM} nm"
++            if not STANDIN:
++                raise SystemExit(message)
++            print(f"standin: {message} (not enforced; the stand-in is experiment 12's small box)", flush=True)
+         out[name], out[f"{name}_frame0"] = array, zero
+-        report["replicas"][name] = {"frames": an.N_FRAMES, "residues": an.RESIDUES, "tar_sha256": summary["replicas"][name]["tar_sha256"],
+-                                    "dcd_segments_sha256": hashlib.sha256("".join(f"{s.name} {sha(s)}\n" for s in segments).encode()).hexdigest(),
+-                                    "frame0_pdb_sha256": sha(folder / "frame0.pdb"), "backbone_bond_ranges": sane,
+-                                    "box_edge_nm_first_last": [float(trajectory.unitcell_lengths[0, 0]), float(trajectory.unitcell_lengths[-1, 0])]}
+-        print(f"{name}: {array.shape}, bonds {sane}", flush=True)
++        report["replicas"][name] = {"source": "12b", "frames": an.N_FRAMES, "residues": an.RESIDUES, "tar_sha256": summary["replicas"][name]["tar_sha256"],
++                                   "dcd_segments_sha256": hashlib.sha256("".join(f"{s.name} {sha(s)}\n" for s in segments).encode()).hexdigest(),
++                                   "frame0_pdb_sha256": sha(folder / "frame0.pdb"), "backbone_bond_ranges": sane,
++                                   "box_edge_nm_first_last": [float(trajectory.unitcell_lengths[0, 0]), float(trajectory.unitcell_lengths[-1, 0])],
++                                   "box_edge_nm_production_mean": edge}
++        print(f"{name}: {array.shape}, bonds {sane}, mean edge {edge:.3f} nm", flush=True)
+     DATA.mkdir(parents=True, exist_ok=True)
+     np.savez(BACKBONES, **out)
+     report["backbones_npz_sha256"] = sha(BACKBONES)
+@@ -242,15 +402,109 @@
+ 
+ 
+ def load_arrays():
++    """Difference 2: the merged six. 1AKE from this experiment's own arrays, 4AKE from experiment 12's frozen ones.
++
++    Only the 4AKE half is hash-checked here (`e12_frozen` refuses experiment 12's npz unless its SHA-256 is the one experiment 12 froze), so
++    the half this experiment cannot change cannot drift. This experiment's own npz is hash-checked by `check_data()`, which `score` calls and
++    `physical` does not -- Layer A is computed before `freezedata` exists, by design (reading 5 of README.md), so there is nothing to check
++    against at that point. The two crystal references are compared element by element below, in both stages.
++    """
+     import numpy as np
+     an = load_analysis()
+-    z = np.load(BACKBONES, allow_pickle=False)
+-    backbones = {n: z[n] for n in an.REPLICAS}
+-    frame0 = {n: z[f"{n}_frame0"] for n in an.REPLICAS}
+-    xtals = {"4AKE": z["crystal_4AKE"], "1AKE": z["crystal_1AKE"]}
++    mine = np.load(BACKBONES, allow_pickle=False)
++    theirs = e12_backbones()
++    pick = {n: (mine if an.SOURCE_OF[n] == "12b" else theirs) for n in an.REPLICAS}
++    backbones = {n: pick[n][n] for n in an.REPLICAS}
++    frame0 = {n: pick[n][f"{n}_frame0"] for n in an.REPLICAS}
++    xtals = {"4AKE": theirs["crystal_4AKE"], "1AKE": theirs["crystal_1AKE"]}
++    for state in ("4AKE", "1AKE"):                       # the two halves must share one reference, or no number of the merge is comparable
++        worst = float(np.abs(mine[f"crystal_{state}"] - xtals[state]).max())
++        if worst != 0.0:
++            raise SystemExit(f"crystal_{state} differs between this experiment's arrays and experiment 12's by {worst} A")
+     return backbones, frame0, xtals
++
++
++def provenance() -> dict:
++    """Measured, not asserted: the box edges come from this run's own `extract_report.json` and from experiment 12's `systems.json`."""
++    an = load_analysis()
++    extracted = read(DATA / "extract_report.json")["replicas"] if (DATA / "extract_report.json").exists() else {}
++    built = read(SYSTEMS / "systems.json")["states"]["1AKE"]["box_edge_nm"] if (SYSTEMS / "systems.json").exists() else None
++    return {"merged": an.MERGED, "source_of_replica": dict(an.SOURCE_OF), "test_only": STANDIN,
++            "exp12_frames_backbone_npz_sha256": read(E12 / "data_frozen.json")["files"][f"data/{E12_NAME}/frames_backbone.npz"],
++            "4AKE_box_edge_nm": {"built": read(E12_DATA / "systems" / "systems.json")["states"]["4AKE"]["box_edge_nm"], "production_mean": 8.09},
++            "1AKE_box_edge_nm": {"built": built, "production_mean": {n: v["box_edge_nm_production_mean"] for n, v in extracted.items()},
++                                 "registered_production_range": list(BOX_PRODUCTION_NM)},
++            "note": "every simulation setting is experiment 12's; only the 1AKE box is larger, and 1AKE's own small-box replicas of experiment 12 are not part of this merge"}
++
++
++# -- clearance: the registered image check over all saved frames (difference 3) ----------------------------------------
++
++def clearance() -> int:
++    check_frozen()
++    an = load_analysis()
++    ic = load_module("e12b_image_check", HERE / "image_check.py")
++    began = time.time()
++    mine = ic.measure(an.NEW, verify=VERIFY, data=DATA)
++    stored = read(E12_OUT / "image_check.result.json")["replicas"]
++    theirs = {}
++    for name in an.REPLICAS:
++        if an.SOURCE_OF[name] != "exp12":
++            continue
++        s = stored[name]
++        windows = {}
++        for w, v in s["windows"].items():
++            # experiment 12 recorded the 1.0 nm share only. When the window never comes within 1.2 nm, the 1.2 nm columns follow from its minimum;
++            # when it does, they are not in the stored result and are `incomplete` here, never a zero.
++            clean = v["min_nm"] >= an.CLEAR_CLEAN_NM
++            windows[w] = {"frames": v["frames"], "frames_measured": v["frames"], "min_nm": v["min_nm"],
++                          "frames_below_1.0_nm": v["frames_within_cutoff"], "share_below_1.0_nm": v["share_within_cutoff"],
++                          **({"frames_below_1.2_nm": 0, "share_below_1.2_nm": 0.0, "first_below_1.2_nm_ns": None, "first_below_1.0_nm_ns": None}
++                             if clean else {"incomplete": "experiment 12's stored result does not hold the 1.2 nm columns of a window that comes within 1.2 nm"})}
++        theirs[name] = {"replica": name, "source": "exp12", "read_from": f"results/{E12_NAME}/image_check.result.json",
++                        "frames_checked": s["frames_checked"], "lattice_vector_mean_nm": s["lattice_vector_mean_nm"],
++                        "min_nm": s["min_nm"], "min_at_ns": s["min_at_ns"],
++                        "first_frame_within_cutoff_ns": s["first_frame_within_cutoff_ns"],
++                        "first_frame_below_1.2_nm_ns": None if s["min_nm"] >= an.CLEAR_CLEAN_NM else "incomplete (not in experiment 12's stored result)",
++                        "first_frame_nearer_other_crystal_ns": s["first_frame_nearer_other_crystal_ns"],
++                        "windows": windows, "frames_given_to_the_tokenizer": s["frames_given_to_the_tokenizer"]}
++    replicas = {n: (mine[n] if n in mine else theirs[n]) for n in an.REPLICAS}
++    result = {"experiment": NAME, "stage": "clearance", "ensembles": [], "test_only": STANDIN,
++              "no_frames_because": "the frames came from a GPU instance on AWS, not from the platform's openmm.sample; their hashes are in extract_report.json",
++              "readme_sha256_above_the_changes_heading": readme_sha(), "provenance": provenance(),
++              "rule": an.clearance_label.__doc__, "clean_at_or_above_nm": an.CLEAR_CLEAN_NM, "incomplete_below_nm": an.CLEAR_CUTOFF_NM,
++              "verified_against_124_shifts": VERIFY, "replicas": replicas,
++              "labels": {n: {w: an.clearance_label(replicas[n]["windows"][w]["min_nm"]) for w in an.HORIZONS} for n in an.REPLICAS}}
++    write(OUT / "clearance.result.json", result)
++    with open(OUT / "clearance.csv", "w", newline="") as handle:
++        w = csv.writer(handle)
++        w.writerow(["replica", "source", "box_edge_nm", "min_nm", "min_at_ns", "first_below_1.2_nm_ns", "first_below_1.0_nm_ns",
++                    "share_below_1.2_nm", "share_below_1.0_nm"] + [f"{h}_min_nm" for h in an.HORIZONS] + [f"{h}_label" for h in an.HORIZONS])
++        for n in an.REPLICAS:
++            v, h70 = replicas[n], replicas[n]["windows"]["H70"]
++            w.writerow([n, v["source"], v["lattice_vector_mean_nm"], v["min_nm"], v["min_at_ns"], v.get("first_frame_below_1.2_nm_ns"),
++                        v["first_frame_within_cutoff_ns"], h70.get("share_below_1.2_nm", "incomplete"), h70.get("share_below_1.0_nm", "incomplete")]
++                       + [replicas[n]["windows"][h]["min_nm"] for h in an.HORIZONS] + [result["labels"][n][h] for h in an.HORIZONS])
++    print(f"wrote {(OUT / 'clearance.csv')}")
++    for n in an.REPLICAS:
++        v = replicas[n]
++        print(f"{n:8s} {v['source']:5s} closest {v['min_nm']:.3f} nm at {v['min_at_ns']} ns | " +
++              " ".join(f"{h}:{result['labels'][n][h][:5]}" for h in ("H0.2", "H10", "H25", "H70")))
++    print(f"clearance done in {time.time() - began:.0f} s")
++    return 0
+ 
+ 
++def clearance_labels() -> dict:
++    """replica -> horizon -> label, from the clearance stage's own result (the one source of the gate)."""
++    an = load_analysis()
++    path = OUT / "clearance.result.json"
++    if not path.exists():
++        if NO_CLEARANCE_GATE:
++            return {}
++        raise SystemExit(f"{path} does not exist: run `run.py clearance` first, or pass --no-clearance-gate (a test switch only)")
++    stored = read(path)
++    return {n: {h: an.clearance_label(v["windows"][h]["min_nm"]) for h in an.HORIZONS} for n, v in stored["replicas"].items()}
++
++
+ # -- physical: G0, Layer A, the traces --------------------------------------------------------------------------------
+ 
+ def physical() -> int:
+@@ -261,14 +515,17 @@
+ 
+     backbones, frame0, xtals = load_arrays()
+     summary = read(FINAL / "summary.json")
++    e12_summary = read(e12_dataset("run_summary.json"))
+     tables = {n: read_table(n) for n in an.REPLICAS}
+-    completed = {n: bool(summary["replicas"][n]["segments"] == 70 and len(tables[n]["t_ps"]) == an.N_FRAMES) for n in an.REPLICAS}
++    completed = {n: bool((summary if an.SOURCE_OF[n] == "12b" else e12_summary)["replicas"][n]["segments"] == 70
++                         and len(tables[n]["t_ps"]) == an.N_FRAMES) for n in an.REPLICAS}
+     gate = an.g0(frame0, xtals)
+     crystal_gap = float(an.kabsch_rmsd_many(xtals["4AKE"][None, :, 1], xtals["1AKE"][:, 1])[0])
+-    layer = an.layer_a(backbones, xtals, tables, completed, mf)
++    measured = (OUT / "clearance.result.json")
++    clear = read(measured)["replicas"] if measured.exists() else None
++    layer = an.layer_a(backbones, xtals, tables, completed, mf, clear)
+ 
+     # the table's own RMSD columns (computed on the instance, all 214 Ca) against this module's, from the saved backbones
+-    refs = np.load(SYSTEMS / "references.npz", allow_pickle=False)
+     worst = 0.0
+     for n in an.REPLICAS:
+         for column, state in (("rmsd_4ake_A", "4AKE"), ("rmsd_1ake_A", "1AKE")):
+@@ -277,38 +534,42 @@
+     rg = {n: float(np.abs(an.radius_of_gyration(backbones[n][:, :, 1]) - tables[n]["rg_ca_A"]).max()) for n in an.REPLICAS}
+     print(f"the instance's RMSD columns against the saved backbones: worst difference {worst:.4f} A; worst Rg difference {max(rg.values()):.4f} A")
+ 
+-    result = {"experiment": NAME, "stage": "physical", "env": frames.env_digest(PROJECT), "ensembles": [],
++    result = {"experiment": NAME, "stage": "physical", "env": frames.env_digest(PROJECT), "ensembles": [], "test_only": STANDIN,
+               "no_frames_because": "the frames came from a GPU instance on AWS, not from the platform's openmm.sample; their hashes are in data_frozen.json "
+-                                   "and results/12-adk-explicit-validation/extract_report.json",
+-              "readme_sha256_above_the_changes_heading": sha(frozen_text()), "crystal_ca_rmsd_A": crystal_gap,
++                                   f"and data/{NAME}/extract_report.json, and the 4AKE half's in experiment 12's data_frozen.json",
++              "readme_sha256_above_the_changes_heading": readme_sha(), "provenance": provenance(), "crystal_ca_rmsd_A": crystal_gap,
+               "crystal_rg_A": {s: float(an.radius_of_gyration(xtals[s][None, :, 1])[0]) for s in ("4AKE", "1AKE")},
+-              "g0": gate, "layer_a": layer, "table_vs_backbones_worst_rmsd_difference_A": worst, "table_vs_backbones_worst_rg_difference_A": max(rg.values())}
++              "clearance_measured": bool(clear), "g0": gate, "layer_a": layer,
++              "table_vs_backbones_worst_rmsd_difference_A": worst, "table_vs_backbones_worst_rg_difference_A": max(rg.values())}
+     write(OUT / "physical.result.json", result)
+ 
+     # small tables: G0, Layer A per horizon and replica, and the 1 ns block means of the traces
+     with open(OUT / "g0.csv", "w", newline="") as handle:
+         w = csv.writer(handle)
+-        w.writerow(["replica", "rmsd_4AKE_A", "rmsd_1AKE_A", "rg_A", "nearer_own", "within_2.0A", "G0"])
++        w.writerow(["replica", "source", "rmsd_4AKE_A", "rmsd_1AKE_A", "rg_A", "nearer_own", "within_2.0A", "G0"])
+         for n, v in gate.items():
+-            w.writerow([n, f"{v['rmsd_4AKE_A']:.3f}", f"{v['rmsd_1AKE_A']:.3f}", f"{v['rg_A']:.3f}", v["nearer_own"], v["within_limit"], v["passes"]])
++            w.writerow([n, an.SOURCE_OF[n], f"{v['rmsd_4AKE_A']:.3f}", f"{v['rmsd_1AKE_A']:.3f}", f"{v['rg_A']:.3f}", v["nearer_own"], v["within_limit"], v["passes"]])
+     with open(OUT / "layer_a.csv", "w", newline="") as handle:
+         w = csv.writer(handle)
+-        w.writerow(["horizon", "replica", "label", "closer_to_own_start", "tail_closer_to_other", "median_own_A", "median_other_A", "C1_all_replicas", "C2", "between_over_within", "between_over_start", "state_held"])
++        w.writerow(["horizon", "replica", "source", "label", "closer_to_own_start", "tail_closer_to_other", "median_own_A", "median_other_A",
++                    "clearance_min_nm", "clearance", "C1_all_replicas", "C2", "between_over_within", "between_over_start", "state_held", "layer_b_status"])
+         for h, v in layer["horizons"].items():
+             for n, r in v["replicas"].items():
+-                w.writerow([h, n, r["label"], f"{r['closer_to_own_start']:.4f}", f"{r['tail_closer_to_other']:.4f}", f"{r['median_own_A']:.3f}", f"{r['median_other_A']:.3f}",
+-                            v["c1_own_side"], v["c2_gap_kept"], f"{v['between_over_within']:.3f}", f"{v['between_over_start']:.3f}", v["state_held"][n.split('_r')[0]]])
++                w.writerow([h, n, r["source"], r["label"], f"{r['closer_to_own_start']:.4f}", f"{r['tail_closer_to_other']:.4f}", f"{r['median_own_A']:.3f}",
++                            f"{r['median_other_A']:.3f}", "incomplete" if r["clearance_min_nm"] is None else f"{r['clearance_min_nm']:.3f}", r["clearance"],
++                            v["c1_own_side"], v["c2_gap_kept"], f"{v['between_over_within']:.3f}", f"{v['between_over_start']:.3f}",
++                            v["state_held"][n.split('_r')[0]], v["layer_b_status"]])
+     with open(OUT / "traces_1ns.csv", "w", newline="") as handle:
+         w = csv.writer(handle)
+-        w.writerow(["replica", "block_end_ns", "rmsd_4AKE_A", "rmsd_1AKE_A", "rg_A", "T_K", "volume_nm3"])
++        w.writerow(["replica", "source", "block_end_ns", "rmsd_4AKE_A", "rmsd_1AKE_A", "rg_A", "T_K", "volume_nm3"])
+         for n in an.REPLICAS:
+             for b in range(70):
+                 s = slice(100 * b, 100 * b + 100)
+-                w.writerow([n, b + 1] + [f"{tables[n][c][s].mean():.4f}" for c in ("rmsd_4ake_A", "rmsd_1ake_A", "rg_ca_A", "T_K", "volume_nm3")])
++                w.writerow([n, an.SOURCE_OF[n], b + 1] + [f"{tables[n][c][s].mean():.4f}" for c in ("rmsd_4ake_A", "rmsd_1ake_A", "rg_ca_A", "T_K", "volume_nm3")])
+     print(f"crystals {crystal_gap:.3f} A apart; G0: " + ", ".join(f"{n} {'pass' if v['passes'] else 'FAIL'}" for n, v in gate.items()))
+     for h, v in layer["horizons"].items():
+-        print(f"{h:5s} C1 {v['c1_own_side']!s:5s} C2 {v['c2_gap_kept']!s:5s} b/w {v['between_over_within']:.2f} b/s {v['between_over_start']:.2f} | " +
+-              " ".join(f"{n}:{r['label'][:3]}" for n, r in v["replicas"].items()))
++        print(f"{h:5s} C1 {v['c1_own_side']!s:5s} C2 {v['c2_gap_kept']!s:5s} b/w {v['between_over_within']:.2f} b/s {v['between_over_start']:.2f} "
++              f"| Layer B {v['layer_b_status']:15s} | " + " ".join(f"{n}:{r['label'][:3]}" for n, r in v["replicas"].items()))
+     print("R3:", {n: v["passes"] for n, v in layer["r3"].items()})
+     return 0
+ 
+@@ -328,8 +589,9 @@
+     from ensembits_eval import backbone, baselines, frames, model, multiframe as mf, rvq, vendor
+ 
+     began = time.time()
+-    c09 = load_module("e12_c09_common", E09 / "common.py")
+-    p1 = load_module("e12_c09_part1", E09 / "part1.py")
++    labels = clearance_labels()                       # difference 3: read before anything is scored, so a window is never scored and then withdrawn
++    c09 = load_module("e12b_c09_common", E09 / "common.py")
++    p1 = load_module("e12b_c09_part1", E09 / "part1.py")
+     tok = model.Tokenizer("cpu")
+     measurer = baselines.Measurer(tok)
+     prep = mf.Preparer(measurer)
+@@ -351,21 +613,37 @@
+ 
+     # ---- the explicit-solvent windows ----
+     backbones, _frame0, _xtals = load_arrays()
+-    result = {"experiment": NAME, "stage": "score", "env": frames.env_digest(PROJECT), "model": vendor.model(), "device": "cpu",
++    result = {"experiment": NAME, "stage": "score", "env": frames.env_digest(PROJECT), "model": vendor.model(), "device": "cpu", "test_only": STANDIN,
+               "ensembles": [], "no_frames_because": "the frames came from a GPU instance on AWS, not from the platform's openmm.sample; the implicit-solvent AdK "
+                                                     "ensembles of experiment 05 are used only for the reproduction gate and are cited here",
+               "gate_ensembles": [e.cite() for e in ensembles05.values()],
+-              "readme_sha256_above_the_changes_heading": sha(frozen_text()), "data_frozen": recorded, "measures": list(rvq.MEASURES),
++              "readme_sha256_above_the_changes_heading": readme_sha(), "provenance": provenance(), "data_frozen": recorded, "measures": list(rvq.MEASURES),
+               "reproduction_gate": {"against": "results/09-arxiv-closure/rvq_md_scores.result.json, proteins.adk.choices", "choices": list(HEADLINE_CHOICES),
+                                     "fields": "same_mean, between_mean, pair_auc, residue_auc and held-out score of all 11 measures", "largest_difference": worst, "limit": GATE},
++              "clearance_gate": {"rule": an.clearance_label.__doc__, "applied": not NO_CLEARANCE_GATE, "labels": labels},
+               "windows": {}}
+     out_path = OUT / "scores.result.json"
+     for horizon, (a, b) in an.HORIZONS.items():
+         block = horizon.startswith("B")
++        bad = sorted(n for n in an.REPLICAS if labels.get(n, {}).get(horizon) == "incomplete")
++        warned = sorted(n for n in an.REPLICAS if labels.get(n, {}).get(horizon) == "contact_warning")
++        unknown = sorted(n for n in an.REPLICAS if labels.get(n, {}).get(horizon, "not_measured") == "not_measured")
++        status = "not_measured" if unknown else "incomplete" if bad else "contact_warning" if warned else "clean"
++        entry = {"frames": [a, b], "clearance": {"status": status, "incomplete_replicas": bad, "contact_warning_replicas": warned,
++                                                 "not_measured_replicas": unknown}, "choices": {}}
++        if bad and not NO_CLEARANCE_GATE:
++            entry["layer_b"] = "incomplete"
++            entry["because"] = (f"{', '.join(bad)} come within {an.CLEAR_CUTOFF_NM} nm of their own periodic image somewhere in this window, so the registered "
++                                "clearance rule makes this window incomplete for Layer B: the six replicas are scored together, and a floor that mixes a "
++                                "replica interacting with its own image is not a same-state floor. Not scored, and not a zero.")
++            result["windows"][horizon] = entry
++            print(f"{horizon:5s} Layer B incomplete: {', '.join(bad)} under {an.CLEAR_CUTOFF_NM} nm", flush=True)
++            write(out_path, result)
++            continue
+         trajectories = {an.label(n): backbones[n][a:b] for n in an.REPLICAS}
+         choices = {k: an.choices_for(t, backbone, mf, with_seeds_zero_to_four=not block) for k, t in trajectories.items()}
+         names = ["P1"] if block else list(next(iter(choices.values())))
+-        entry = {"frames": [a, b], "choices": {}}
++        entry["layer_b"] = "scored" + ("" if status == "clean" else f" ({status})")
+         for name in names:
+             entry["choices"][name] = slim(an.score_choice(measurer, prep, rvq, mf, trajectories, choices, name, horizon), keep=name in HEADLINE_CHOICES or block)
+             if name in HEADLINE_CHOICES:
+@@ -380,7 +658,8 @@
+         for name, c in entry["choices"].items():
+             for m in rvq.MEASURES:
+                 f, h = c["floors"][m], c["held_out"][m]
+-                rows.append({"horizon": horizon, "choice": name, "measure": m, "same_mean_open": f["same_mean_open"], "same_mean_closed": f["same_mean_closed"],
++                rows.append({"horizon": horizon, "choice": name, "measure": m, "clearance": entry["clearance"]["status"],
++                             "same_mean_open": f["same_mean_open"], "same_mean_closed": f["same_mean_closed"],
+                              "same_mean": f["same_mean"], "between_mean": f["between_mean"], "ratio": f["ratio"], "pair_auc": f["pair_auc"], "residue_auc": f["residue_auc"],
+                              "held_out": h["score"], "held_out_min": h["min"], "held_out_max": h["max"], "chance_flip": c["chance_flip"]})
+     with open(OUT / "scores.csv", "w", newline="") as handle:
+@@ -388,13 +667,39 @@
+         writer.writeheader()
+         for r in rows:
+             writer.writerow({k: (f"{v:.8g}" if isinstance(v, float) else v) for k, v in r.items()})
+-    print(f"wrote {(OUT / 'scores.csv').relative_to(ROOT)} ({len(rows)} rows); done in {time.time() - began:.0f} s")
++    print(f"wrote {(OUT / 'scores.csv')} ({len(rows)} rows); done in {time.time() - began:.0f} s")
+     return 0
+ 
+ 
++def report() -> int:
++    """Difference 5: one command for the tables, the prediction ledger and the figures, against the same output directory."""
++    module = load_module("e12b_report", HERE / "report.py")
++    return module.main(out=OUT, test_only=STANDIN)
++
++
+ def main(argv=None) -> int:
+-    stages = {"freeze": freeze, "check": check, "extract": extract, "physical": physical, "freezedata": freeze_data, "score": score}
+-    command = (argv or sys.argv[1:] or [""])[0]
++    global STANDIN, NO_CLEARANCE_GATE, FORCE, VERIFY, OUT
++    argv = list(argv if argv is not None else sys.argv[1:])
++    STANDIN = "--standin" in argv
++    NO_CLEARANCE_GATE = "--no-clearance-gate" in argv
++    FORCE = "--force" in argv
++    VERIFY = "--verify" in argv
++    words = list(argv)
++    if "--out" in words:
++        at = words.index("--out")
++        if at + 1 >= len(words):
++            raise SystemExit("--out needs a directory")
++        OUT = Path(words[at + 1]).resolve()
++        if OUT == (PROJECT / "results" / NAME).resolve():
++            raise SystemExit(f"--out must not be results/{NAME}: it is for a scratch directory, and what it writes is marked test_only")
++        OUT.mkdir(parents=True, exist_ok=True)
++        del words[at:at + 2]
++    if STANDIN and OUT == PROJECT / "results" / NAME:
++        raise SystemExit("--standin needs --out: a stand-in never writes into this experiment's results")
++    paths()
++    stages = {"freeze": freeze, "check": check, "extract": extract, "clearance": clearance, "physical": physical,
++              "freezedata": freeze_data, "score": score, "report": report}
++    command = ([a for a in words if not a.startswith("--")] or [""])[0]
+     return stages.get(command, lambda: print(__doc__) or 2)()
+ 
+ 
+
+########## report.py ##########
+--- experiments/12-adk-explicit-validation/report.py	2026-12-27 13:58:19
++++ experiments/13-adk-1ake-largebox/report.py	2026-12-27 18:14:56
+@@ -1,13 +1,24 @@
+-"""Experiment 12's report: tables, the eight predictions scored, two figures. Run after `run.py score`:
++"""Experiment 12b's report (folder `13-adk-1ake-largebox`): the merged Layer A table, the clearance table, one compact P = 10 table, the appendix
++tables, the nine-row prediction ledger and two figures. Run after `run.py score`:
+ 
+-    .venvs/ensembits-eval/bin/python -I experiments/12-adk-explicit-validation/report.py
++    .venvs/ensembits-eval/bin/python -I experiments/13-adk-1ake-largebox/report.py [--out DIR] [--test-only]
+ 
+-It only reads `results/12-adk-explicit-validation/physical.result.json`, `scores.result.json`, `traces_1ns.csv`, `bench.json` (a copy of the one in the dataset) and, when it exists,
+-`image_check.result.json`, and experiment 09's stored AdK numbers and experiment 05's stored verdicts (the implicit-solvent side of the solvent-effect comparison), and writes
+-`report.md`, `predictions.json`, `fig1_traces.*`, `fig2_floors.*`. The readings of the predictions it applies are items 6 to 9 under "Changes after this was frozen" in README.md.
+-It was part of the code frozen by `run.py freezedata`; it has been edited since, for the reasons and on the dates listed under that heading ("report.py, corrected"): text and
+-columns only, no score and no prediction changed (`scores.result.json`, `physical.result.json` and `predictions.json` are byte-identical before and after). The last edit
+-(2026-12-27, late) added the "Corrections after the scores" section, which restates the six corrected points with the numbers read back out of the result files.
++**This file is a copy of `experiments/12-adk-explicit-validation/report.py`, not an import of it.** What differs, and nothing else does:
++
++1. This docstring; `main(out=..., test_only=...)` takes the output directory, so `run.py report` and `standin_test.py` can point it at a scratch
++   directory. Experiment 12's `main()` wrote to a fixed path.
++2. **The clearance table and the clearance columns**, read from `clearance.result.json`: experiment 12's image check was post-hoc and had no rule, so
++   its report had a paragraph; here the rule is registered and a window can be `incomplete`, which every table and both figures say.
++3. **One compact P = 10 table** (`compact_p10.csv` beside `report.md`) in place of experiment 12's three per-choice tables, with the implicit column
++   from experiment 09's stored AdK numbers, a `latent - flip` row carrying the verdict, and the floors and pair AUCs under it. The three per-choice
++   tables and the blocks moved to the appendix section, for the paper's Appendix F.
++4. **The nine-row prediction ledger** is read from `predictions_registered.json` (schema and fallback: `predictions_template.json`), so the confidences
++   are the registered ones and not this file's. Experiment 12 held them in this file.
++5. `source` columns everywhere: the 4AKE replicas are experiment 12's frames (8.24 nm box) and the 1AKE ones are this run's (9.00 nm as built).
++6. Figure 1 carries a clearance strip and Figure 2 the chance level; both are sized to sit side by side at a page width.
++
++Every number in `report.md` comes from a result file: `physical.result.json`, `scores.result.json`, `clearance.result.json`, `traces_1ns.csv`, and
++experiment 09's stored AdK numbers with experiment 05's stored verdicts (the implicit-solvent side). None is typed in.
+ """
+ from __future__ import annotations
+ 
+@@ -20,7 +31,8 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ PROJECT = HERE.parents[1]
+-OUT = PROJECT / "results" / "12-adk-explicit-validation"
++NAME = "13-adk-1ake-largebox"
++DEFAULT_OUT = PROJECT / "results" / NAME
+ E05 = PROJECT / "results" / "05-multiframe-hinge-benchmark"
+ E09 = PROJECT / "results" / "09-arxiv-closure"
+ IMPLICIT_FLIP_FLOOR = 0.471183800623053                      # experiment 05, AdK, P = 10, level-0 flip same-state mean (rvq_md_scores.result.json)
+@@ -28,7 +40,13 @@
+ HORIZONS = ("H0.2", "H10", "H25", "H70")
+ BLOCKS = tuple(f"B{k}" for k in range(1, 8))
+ REPLICAS = ("4AKE_r1", "4AKE_r2", "4AKE_r3", "1AKE_r1", "1AKE_r2", "1AKE_r3")
+-OPEN_COLOUR, CLOSED_COLOUR = "#0072B2", "#D55E00"           # validated: ALL CHECKS PASS, 2 slots, light surface
++OPEN_COLOUR, CLOSED_COLOUR = "#0072B2", "#D55E00"           # validated: ALL CHECKS PASS, 2 slots, light surface (experiment 12's palette, unchanged)
++GREY, RULE_GREY = "#666666", "#AAAAAA"
++IMPLICIT = "exp 05 (0.2 ns implicit)"
++# difference 3: the rows of the compact table. `None` is the latent-minus-flip row, which exists only among the held-out scores.
++COMPACT = (("flip", "level-0 flip (L0)"), ("latent", "latent"), (None, "latent - flip (verdict)"), ("z_pool", "z_pool"), ("jaccard", "16-NN Jaccard"),
++           ("descriptor", "descriptor"), ("codeword", "c0"), ("cw3", "c0 + c1 + c2"), ("flip3", "L0 + L1 + L2 flip"))
++CSV_MEASURES = ("flip", "latent", "z_pool", "jaccard", "descriptor", "codeword", "cw3", "flip3")
+ 
+ 
+ def f(x, n=3) -> str:
+@@ -36,7 +54,7 @@
+ 
+ 
+ def read(path: Path):
+-    return json.loads(path.read_text())
++    return json.loads(Path(path).read_text())
+ 
+ 
+ def spearman(x, y) -> float:
+@@ -52,7 +70,9 @@
+         pair = fl["flip"]["same_pair_means"]
+         out[name] = {"flip_same_mean": fl["flip"]["same_mean"], "flip_same_open": float(np.mean(pair[:3])), "flip_same_closed": float(np.mean(pair[3:])),
+                      "flip_between": fl["flip"]["between_mean"], "latent_same_mean": fl["latent"]["same_mean"], "latent_between": fl["latent"]["between_mean"],
+-                     "held_latent": ho["latent"]["score"], "held_flip": ho["flip"]["score"]}
++                     "held_latent": ho["latent"]["score"], "held_flip": ho["flip"]["score"],
++                     "floors": {m: fl[m]["same_mean"] for m in CSV_MEASURES}, "pair_auc": {m: fl[m]["pair_auc"] for m in CSV_MEASURES},
++                     "held_out": {m: ho[m]["score"] for m in CSV_MEASURES}}
+     return out
+ 
+ 
+@@ -68,264 +88,435 @@
+     return out
+ 
+ 
+-MEASURES_P10 = (("flip", "level-0 flip (L0)"), ("flip2", "flip, L0 + L1"), ("flip3", "flip, L0 + L1 + L2"), ("codeword", "c0 (level-0 codeword distance)"), ("cw2", "c0 + c1"),
+-                ("cw3", "c0 + c1 + c2"), ("latent", "latent"), ("z_pool", "z_pool (mean of single-frame latents)"), ("jaccard", "16-NN Jaccard"), ("descriptor", "descriptor"), ("angle", "torsion angle"))
++def registered_predictions() -> tuple:
++    """Difference 4: the confidences and the words come from the registered ledger, never from this file."""
++    live = HERE / "predictions_registered.json"
++    path = live if live.exists() else HERE / "predictions_template.json"
++    return read(path)["predictions"], path.name
+ 
+ 
+-def main() -> int:
+-    physical, scores = read(OUT / "physical.result.json"), read(OUT / "scores.result.json")
++def scored(window: dict) -> bool:
++    """A window the clearance gate let through, with choices in it."""
++    return bool(window.get("choices")) and window.get("layer_b", "").startswith("scored")
++
++
++def score_predictions(physical: dict, W: dict, trend: dict, blocks_scored: dict) -> dict:
++    """The nine readings, on the merged set. A prediction that needs a window the clearance rule made `incomplete` is `not evaluable`, with the reason."""
+     layer, g0 = physical["layer_a"], physical["g0"]
++    held_at = {h: layer["horizons"][h]["state_held"] for h in layer["horizons"]}
++    h70 = layer["horizons"]["H70"]["replicas"]
++    h02 = layer["horizons"]["H0.2"]["replicas"]
++    out = {}
++    out["1_G0_all_six"] = {"observed": all(g0[n]["passes"] for n in REPLICAS),
++                           "per_replica": {n: g0[n]["passes"] for n in REPLICAS}}
++    out["2_all_4AKE_hold_at_H70"] = {"observed": held_at["H70"]["4AKE"], "labels": {n: h70[n]["label"] for n in REPLICAS[:3]}}
++    out["3a_all_1AKE_hold_at_H70"] = {"observed": held_at["H70"]["1AKE"], "labels": {n: h70[n]["label"] for n in REPLICAS[3:]}}
++    out["3b_at_least_one_1AKE_crosses_at_H70"] = {"observed": any(h70[n]["label"] == "crosses" for n in REPLICAS[3:]),
++                                                  "labels": {n: h70[n]["label"] for n in REPLICAS[3:]}}
++    out["4_H0.2_all_hold_and_C2"] = {"observed": bool(all(h02[n]["label"] == "holds" for n in REPLICAS) and layer["horizons"]["H0.2"]["c2_gap_kept"]),
++                                     "labels": {n: h02[n]["label"] for n in REPLICAS}, "c2_gap_kept": layer["horizons"]["H0.2"]["c2_gap_kept"]}
++
++    if scored(W.get("H0.2", {})):
++        floor02 = W["H0.2"]["choices"]["P10"]["floors"]["flip"]
++        out["5_flip_floor_H0.2_P10_below_0.471"] = {"observed": bool(floor02["same_mean"] < IMPLICIT_FLIP_FLOOR), "value": floor02["same_mean"],
++                                                    "implicit": IMPLICIT_FLIP_FLOOR}
++        out["7_latent_adds_over_flip_at_H0.2_P10"] = {"observed": W["H0.2"]["choices"]["P10"]["verdicts"]["latent_vs_flip"]["verdict"] == "adds",
++                                                     "verdict": W["H0.2"]["choices"]["P10"]["verdicts"]["latent_vs_flip"]}
++    else:
++        because = f"H0.2 is {W.get('H0.2', {}).get('layer_b', 'missing')} under the registered clearance rule"
++        out["5_flip_floor_H0.2_P10_below_0.471"] = {"observed": None, "not_evaluable": because}
++        out["7_latent_adds_over_flip_at_H0.2_P10"] = {"observed": None, "not_evaluable": because}
++
++    if scored(W.get("H0.2", {})) and scored(W.get("H70", {})):
++        flip_p10 = {h: W[h]["choices"]["P10"]["floors"]["flip"] for h in ("H0.2", "H70")}
++        holds_both = [s for s in ("4AKE", "1AKE") if held_at["H0.2"][s] and held_at["H70"][s]]
++        key = {"4AKE": "same_mean_open", "1AKE": "same_mean_closed"}
++        rises = {s: bool(flip_p10["H70"][key[s]] > flip_p10["H0.2"][key[s]]) for s in holds_both}
++        out["6_floor_H70_above_H0.2_for_states_holding_both"] = ({"observed": all(rises.values()), "states": holds_both, "rises": rises,
++                                                                  "floors": {s: {h: flip_p10[h][key[s]] for h in ("H0.2", "H70")} for s in holds_both}} if holds_both
++                                                                 else {"observed": None, "not_evaluable": "no state holds at both H0.2 and H70"})
++    else:
++        out["6_floor_H70_above_H0.2_for_states_holding_both"] = {"observed": None,
++                                                                 "not_evaluable": "H0.2 or H70 is incomplete under the registered clearance rule"}
++
++    throughout = {s: all(physical["layer_a"]["horizons"][b]["replicas"][f"{s}_r{k}"]["label"] == "holds" for b in BLOCKS for k in (1, 2, 3)) for s in ("4AKE", "1AKE")}
++    if all(blocks_scored.values()):
++        rho = {s: spearman(list(range(1, 8)), trend[s]) for s in trend}
++        notrend = {s: bool(abs(rho[s]) < SPEARMAN_LIMIT) for s in trend}
++        evaluable = [s for s in trend if throughout[s]]
++        out["8_P1_floor_no_trend"] = ({"observed": all(notrend[s] for s in evaluable), "states_scored": evaluable, "spearman": rho,
++                                       "holds_throughout": throughout} if evaluable
++                                      else {"observed": None, "not_evaluable": "no state holds in every block",
++                                            "shown_not_scored": {"spearman": rho, "no_trend_by_the_limit": notrend}, "holds_throughout": throughout})
++    else:
++        missing = sorted(b for b, ok in blocks_scored.items() if not ok)
++        out["8_P1_floor_no_trend"] = {"observed": None, "not_evaluable": f"{', '.join(missing)} are incomplete under the registered clearance rule",
++                                      "holds_throughout": throughout}
++    return {key: out[key] for key in ORDER}                      # the ledger's own order, whatever order the branches above filled it in
++
++
++ORDER = ("1_G0_all_six", "2_all_4AKE_hold_at_H70", "3a_all_1AKE_hold_at_H70", "3b_at_least_one_1AKE_crosses_at_H70", "4_H0.2_all_hold_and_C2",
++         "5_flip_floor_H0.2_P10_below_0.471", "6_floor_H70_above_H0.2_for_states_holding_both", "7_latent_adds_over_flip_at_H0.2_P10", "8_P1_floor_no_trend")
++
++
++def compact_rows(W: dict, implicit: dict, implicit_verdict: dict, choice: str) -> list:
++    """Difference 3: the compact table as rows, in the order `(quantity, window) -> per measure`, which is also what `compact_p10.csv` holds."""
++    rows = []
++    for quantity in ("held_out", "floor", "pair_auc"):
++        for window in (IMPLICIT,) + HORIZONS:
++            if window == IMPLICIT:
++                source = {"held_out": implicit[choice]["held_out"], "floor": implicit[choice]["floors"], "pair_auc": implicit[choice]["pair_auc"]}[quantity]
++                cells = {m: source[m] for m in CSV_MEASURES}
++                gap = implicit_verdict[choice]
++            elif scored(W.get(window, {})) and choice in W[window]["choices"]:
++                c = W[window]["choices"][choice]
++                field = {"held_out": None, "floor": "same_mean", "pair_auc": "pair_auc"}[quantity]
++                cells = {m: (c["held_out"][m]["score"] if field is None else c["floors"][m][field]) for m in CSV_MEASURES}
++                v = c["verdicts"]["latent_vs_flip"]
++                gap = f"{v['verdict']} ({v['mean']:+.3f})"
++            else:
++                cells, gap = {m: None for m in CSV_MEASURES}, "incomplete"
++            rows.append({"P": choice, "window": window, "quantity": quantity, "latent_minus_flip": gap, **cells})
++    return rows
++
++
++def main(out: Path | str = DEFAULT_OUT, test_only: bool = False) -> int:
++    out = Path(out)
++    physical, scores = read(out / "physical.result.json"), read(out / "scores.result.json")
++    clear = read(out / "clearance.result.json")
++    layer, g0 = physical["layer_a"], physical["g0"]
+     W = scores["windows"]
+     implicit = implicit_reference()
+     implicit_verdict = implicit_verdicts()
++    ledger, ledger_from = registered_predictions()
++    source_of = physical["provenance"]["source_of_replica"]
+     lines = []
+-    out = lines.append
++    add = lines.append
+ 
+     def held_text(h: str) -> str:
+         v = layer["horizons"][h]["state_held"]
+         return f"4AKE {'held' if v['4AKE'] else 'NOT held'}, 1AKE {'held' if v['1AKE'] else 'NOT held'}"
+ 
+-    out("# Experiment 12: AdK in explicit solvent, 3 x 70 ns per state\n")
+-    out(f"Frames: not a platform ensemble ({physical['no_frames_because']}). Tokenizer: `bioemu_cath_misato_lam10` at the pinned commit (`model` in `scores.result.json`). "
+-        f"README frozen above SHA-256 `{physical['readme_sha256_above_the_changes_heading'][:16]}...`; reproduction gate against experiment 09's stored AdK numbers: "
+-        f"largest difference {scores['reproduction_gate']['largest_difference']:.1e} (limit {scores['reproduction_gate']['limit']:g}).\n")
++    def cell(window: str, quantity: str, measure: str, digits: int = 3) -> str:
++        if window == IMPLICIT:
++            return f(implicit["P10"][{"held_out": "held_out", "floor": "floors", "pair_auc": "pair_auc"}[quantity]][measure], digits)
++        if not (scored(W.get(window, {})) and "P10" in W[window]["choices"]):
++            return "incomplete"
++        c = W[window]["choices"]["P10"]
++        if quantity == "held_out":
++            return f(c["held_out"][measure]["score"], digits)
++        return f(c["floors"][measure]["same_mean" if quantity == "floor" else "pair_auc"], digits)
+ 
+-    out("## Layer A: do the two states stay two states\n")
++    add("# Experiment 12b: apo AdK (1AKE) in a larger box, merged with experiment 12's 4AKE\n")
++    if test_only:
++        add("> **TEST ONLY.** This report was written from a stand-in dataset by `standin_test.py`, not from experiment 12b's frames. "
++            "No number in it is a result of this experiment.\n")
++    if not scores.get("clearance_gate", {}).get("applied", True):
++        add("> **The clearance gate was switched off for this run** (`--no-clearance-gate`, a test switch). Every window is scored and its clearance "
++            "status is printed beside it; a real run withholds every window whose status is `incomplete` and prints `incomplete` in its place.\n")
++    box = physical["provenance"]["1AKE_box_edge_nm"]
++    edges = ", ".join(f"{n} {v:.3f}" for n, v in sorted(box["production_mean"].items())) or "not recorded"
++    add(f"Folder `{NAME}`; everywhere in text this experiment is called **12b**. {physical['provenance']['merged']}.\n")
++    add(f"Measured box edges: 1AKE built {box['built'] if box['built'] is not None else 'not recorded'} nm, mean production lattice edge {edges} nm "
++        f"(registered range {box['registered_production_range'][0]} to {box['registered_production_range'][1]} nm); 4AKE built "
++        f"{physical['provenance']['4AKE_box_edge_nm']['built']} nm, {physical['provenance']['4AKE_box_edge_nm']['production_mean']} nm in production.\n")
++    add(f"Frames: not a platform ensemble ({physical['no_frames_because']}). Tokenizer: `bioemu_cath_misato_lam10` at the pinned commit (`model` in "
++        f"`scores.result.json`). Reproduction gate against experiment 09's stored AdK numbers: largest difference "
++        f"{scores['reproduction_gate']['largest_difference']:.1e} (limit {scores['reproduction_gate']['limit']:g}).\n")
++    add("**AdK is the calibration protein.** It is reported on its own, apart from the four-protein blind macro, and nothing here enters that macro or "
++        "its P = 10 reading. Where the two states merge, the Layer B numbers describe two ensembles that have become one; **that is physics of apo AdK "
++        "in this force field and is not a tokenizer failure** (the 1AKE crystal is held closed by Ap5A, which is not in the system).\n")
++    add(f"**Why this experiment exists.** Experiment 12 ran 1AKE in a 6.775 nm box (6.54 nm after NPT), and all three of its 1AKE replicas came within "
++        f"0.25 to 0.63 nm of their own periodic image, under the 1.0 nm nonbonded cutoff from 4.97 to 15.13 ns on. Its reading \"the apo closed state is "
++        f"not held beyond about 10 ns in this model\" tested the box as much as the protein and **was withdrawn**. 1AKE is re-run here in a box sized for "
++        f"the open state, with every other setting of experiment 12's 4AKE runs unchanged; experiment 12's own 1AKE replicas are **not** part of this "
++        f"merge. The clearance rule below is registered this time, not post-hoc.\n")
++
++    add("## Layer A: do the two states stay two states\n")
+     start_rmsd = layer["horizons"]["H70"]["start_rmsd_A"]
+-    out(f"The two crystals are {f(physical['crystal_ca_rmsd_A'], 2)} A apart over all 214 Calpha (G0 uses these) and {f(start_rmsd, 2)} A apart over the 204 Calpha that C1, C2 and the drift labels use "
+-        f"(five residues left out at each end, as in experiment 05; the paper's Table 10 has this one). The \"crystal gap\" of the C2 columns below is the second. "
+-        f"Rg {f(physical['crystal_rg_A']['4AKE'], 2)} (4AKE) and {f(physical['crystal_rg_A']['1AKE'], 2)} A (1AKE).\n")
+-    out("**G0** (frame 0 of production nearer its own crystal and within 2.0 A):\n")
+-    out("| replica | RMSD to 4AKE (A) | RMSD to 1AKE (A) | Rg (A) | G0 |\n|---|---|---|---|---|")
++    add(f"The two crystals are {f(physical['crystal_ca_rmsd_A'], 2)} A apart over all 214 Calpha (G0 uses these) and {f(start_rmsd, 2)} A apart over the "
++        f"204 Calpha that C1, C2 and the drift labels use (five residues left out at each end, as in experiment 05). Rg "
++        f"{f(physical['crystal_rg_A']['4AKE'], 2)} (4AKE) and {f(physical['crystal_rg_A']['1AKE'], 2)} A (1AKE). Both halves of the merge use one and the "
++        f"same crystal reference (`load_arrays` refuses otherwise).\n")
++    add("**G0** (frame 0 of production nearer its own crystal and within 2.0 A):\n")
++    add("| replica | source | RMSD to 4AKE (A) | RMSD to 1AKE (A) | Rg (A) | G0 |\n|---|---|---|---|---|---|")
+     for n in REPLICAS:
+         v = g0[n]
+-        out(f"| {n} | {f(v['rmsd_4AKE_A'], 2)} | {f(v['rmsd_1AKE_A'], 2)} | {f(v['rg_A'], 2)} | {'pass' if v['passes'] else 'FAIL'} |")
+-    out("\n**C1, C2 and the drift labels per horizon** (C1: every replica at least 90% of its frames nearer its own crystal; C2: between-state median RMSD at least 1.25 x within-state and at least half the crystal gap; "
+-        "labels: h = holds, c = crosses, m = mixed):\n")
+-    out("| horizon | C1 | C2 | between / within | between / crystal gap | " + " | ".join(REPLICAS) + " | states held |\n|---|---|---|---|---|" + "---|" * 6 + "---|")
++        add(f"| {n} | {source_of[n]} | {f(v['rmsd_4AKE_A'], 2)} | {f(v['rmsd_1AKE_A'], 2)} | {f(v['rg_A'], 2)} | {'pass' if v['passes'] else 'FAIL'} |")
++    add("\n**C1, C2, the drift labels and the clearance label, per horizon** (C1: every replica at least 90% of its frames nearer its own crystal; C2: "
++        "between-state median RMSD at least 1.25 x within-state and at least half the crystal gap; labels: h = holds, c = crosses, m = mixed; the "
++        "clearance label is the registered rule on the minimum over **all** saved frames of the window):\n")
++    add("| horizon | C1 | C2 | between / within | between / crystal gap | " + " | ".join(REPLICAS) + " | states held | Layer B |\n|---|---|---|---|---|"
++        + "---|" * 6 + "---|---|")
+     for h, v in layer["horizons"].items():
+-        out(f"| {h} | {'yes' if v['c1_own_side'] else 'no'} | {'yes' if v['c2_gap_kept'] else 'no'} | {f(v['between_over_within'], 3)} | {f(v['between_over_start'], 3)} | "
+-            + " | ".join(f"{v['replicas'][n]['label']} ({f(v['replicas'][n]['closer_to_own_start'], 2)})" for n in REPLICAS) + f" | {held_text(h)} |")
+-    out("\nIn brackets: the share of the window's frames nearer the replica's own crystal.\n")
+-    out("**R3** (completed, mean T within 310 +/- 2 K, nothing non-finite, mean box volume of 60-70 ns within 3% of 10-20 ns):\n")
+-    out("| replica | mean T (K) | volume change | R3 |\n|---|---|---|---|")
++        cells = []
++        for n in REPLICAS:
++            r = v["replicas"][n]
++            mark = {"clean": "", "contact_warning": " !", "incomplete": " **X**", "not_measured": " ?"}[r["clearance"]]
++            cells.append(f"{r['label'][0]} ({f(r['closer_to_own_start'], 2)}){mark}")
++        add(f"| {h} | {'yes' if v['c1_own_side'] else 'no'} | {'yes' if v['c2_gap_kept'] else 'no'} | {f(v['between_over_within'], 3)} | "
++            f"{f(v['between_over_start'], 3)} | " + " | ".join(cells) + f" | {held_text(h)} | {v['layer_b_status']} |")
++    add("\nIn brackets: the share of the window's frames nearer the replica's own crystal. `!` = `contact_warning` (closest approach between 1.0 and "
++        "1.2 nm, scored and labelled), `X` = `incomplete` (a frame under the 1.0 nm cutoff, **not scored and not zero**), `?` = clearance not measured.\n")
++    add("**R3** (completed, mean T within 310 +/- 2 K, nothing non-finite, mean box volume of 60-70 ns within 3% of 10-20 ns):\n")
++    add("| replica | source | mean T (K) | volume change | R3 |\n|---|---|---|---|---|")
+     for n in REPLICAS:
+         v = layer["r3"][n]
+-        out(f"| {n} | {f(v['mean_T_K'], 2)} | {100 * v['volume_change']:+.2f}% | {'pass' if v['passes'] else 'FAIL'} |")
++        add(f"| {n} | {source_of[n]} | {f(v['mean_T_K'], 2)} | {100 * v['volume_change']:+.2f}% | {'pass' if v['passes'] else 'FAIL'} |")
+     means = [layer["r3"][n]["mean_T_K"] for n in REPLICAS]
+-    bench = read(OUT / "bench.json")["states"]
+-    out(f"\nThe six mean temperatures run from {min(means):.2f} to {max(means):.2f} K, on average {np.mean(means) - 310.0:+.2f} K from the 310 K target: inside the registered limit, and the same in both states, "
+-        f"so it is a steady offset and not noise or drift. The cause is not established. The 2 fs against 4 fs check of the gate (`bench.json`, one 20 ps window of 20 samples for each step) does not account for it: "
+-        f"1AKE read {bench['1AKE']['windows_20ps']['2fs']['mean_T_K']:.2f} K at 2 fs and {bench['1AKE']['windows_20ps']['4fs']['mean_T_K']:.2f} K at 4 fs; "
+-        f"4AKE read {bench['4AKE']['windows_20ps']['2fs']['mean_T_K']:.2f} K at 2 fs and {bench['4AKE']['windows_20ps']['4fs']['mean_T_K']:.2f} K at 4 fs. "
+-        f"A window of 20 samples cannot tell a difference of about 1 K from noise.\n")
++    add(f"\nThe six mean temperatures run from {min(means):.2f} to {max(means):.2f} K, on average {np.mean(means) - 310.0:+.2f} K from the 310 K target. "
++        "The cause is not isolated: both the half-step velocity reporting of `LangevinMiddleIntegrator` and the 4 fs step with hydrogen mass "
++        "repartitioning are candidates, and experiment 12's 20 ps 2 fs check read the same offset, so the step alone does not account for it.\n")
+ 
+-    image_path = OUT / "image_check.result.json"
+-    image = read(image_path)["replicas"] if image_path.exists() else None
+-    if image is not None:
+-        out("\n**Distance of the protein to its own periodic image** (`image_check.py`; *not registered, run after the scores*; protein heavy atoms; nonbonded cutoff 1.0 nm; "
+-            "closest approach in the window, then the share of the window's frames under 1.0 nm):\n")
+-        out("| replica | box edge (nm) | H0.2 | H10 | H25 | H70 | first frame under 1.0 nm (ns) | first frame nearer the other crystal (ns) | frames given at H0.2 / H10, P = 10 (closest, nm) |\n|---|---|---|---|---|---|---|---|---|")
+-        for n in REPLICAS:
+-            v = image[n]
+-            cells = [f"{v['windows'][h]['min_nm']:.2f} ({100 * v['windows'][h]['share_within_cutoff']:.0f}%)" for h in ("H0.2", "H10", "H25", "H70")]
+-            first = lambda x: "-" if x is None else f"{x:.2f}"
+-            given = v["frames_given_to_the_tokenizer"]
+-            out(f"| {n} | {v['lattice_vector_mean_nm']:.2f} | " + " | ".join(cells) + f" | {first(v['first_frame_within_cutoff_ns'])} | {first(v['first_frame_nearer_other_crystal_ns'])} | "
+-                f"{given['H0.2']['P10']['min_nm']:.2f} / {given['H10']['P10']['min_nm']:.2f} |")
+-        out(f"\nThe boxes were sized per structure, 1.0 nm of water around the start structure, and the closed state's box is smaller (Rg {physical['crystal_rg_A']['1AKE']:.2f} A against {physical['crystal_rg_A']['4AKE']:.2f} A). Once apo 1AKE opens "
+-            "(r1 and r3), it is within the cutoff of its own image for much of the run, and r1 is already there before it is nearer the open crystal. 4AKE never is. "
+-            "**This was not checked before the launch.** What it does and does not change: the frames of H0.2 are all farther than 1.0 nm from an image; at H10 one frame of the 60 that P = 10 gives "
+-            "(1AKE_r1, 0.98 nm) is not; the 1AKE windows H25 and H70 and blocks B2 to B7 are not clean, so the drift labels there describe this box and not only the protein, and whether the closed "
+-            "state would stay closed longer in a larger box is **not known**. No score above changes.\n")
++    # ---- the clearance table (difference 2) ----
++    add("\n## Image clearance (registered)\n")
++    add(f"Shortest distance between any protein heavy atom and any heavy atom of one of the 26 first-neighbour periodic images of the frame's own box, "
++        f"for **every** saved frame. Rule: at or above {clear['clean_at_or_above_nm']} nm `clean`; between {clear['incomplete_below_nm']} and "
++        f"{clear['clean_at_or_above_nm']} nm `contact_warning`, scored and labelled; below {clear['incomplete_below_nm']} nm (the nonbonded cutoff) the "
++        f"window is **`incomplete`** for Layer B. 4AKE's numbers are experiment 12's stored measurement of the same frames.\n")
++    add("| replica | source | mean box edge (nm) | closest (nm) | at (ns) | first < 1.2 nm (ns) | first < 1.0 nm (ns) | share < 1.2 nm | share < 1.0 nm | "
++        + " | ".join(HORIZONS) + " |\n|---|---|---|---|---|---|---|---|---|" + "---|" * len(HORIZONS))
++    for n in REPLICAS:
++        v, h70 = clear["replicas"][n], clear["replicas"][n]["windows"]["H70"]
++        shares = [h70.get("share_below_1.2_nm"), h70.get("share_below_1.0_nm")]
++        add(f"| {n} | {v['source']} | {v['lattice_vector_mean_nm']:.2f} | {v['min_nm']:.3f} | {v['min_at_ns']} | "
++            f"{v.get('first_frame_below_1.2_nm_ns') if v.get('first_frame_below_1.2_nm_ns') is not None else '-'} | "
++            f"{v['first_frame_within_cutoff_ns'] if v['first_frame_within_cutoff_ns'] is not None else '-'} | "
++            + " | ".join("incomplete" if s is None else f"{100 * s:.0f}%" for s in shares) + " | "
++            + " | ".join(f"{v['windows'][h]['min_nm']:.2f} ({clear['labels'][n][h][:5]})" for h in HORIZONS) + " |")
++    add("\n`-` means no frame of the run is below that distance. A share printed `incomplete` is one experiment 12's stored result does not hold; it is "
++        "not a zero.\n")
+ 
+-    out("\n## Layer B: what Ensembits says\n")
+-    out("Level-0 `flip` and `latent`, same-state floor (three replica pairs per state), between-state distance, pair AUC, and the held-out score over the 36 triples with the verdict of `latent` against `flip`. "
+-        "`chance` is the chance level of a flip (matching at random at the ensembles' token usage). **A horizon at which a state is not held is labelled; its numbers are not read as the tokenizer's behaviour on two separate states.**\n")
+-    for choice in ("P1", "P5", "P10"):
+-        out(f"### {choice} (even)\n")
+-        out("| horizon | states | flip floor open / closed / mean | flip between | flip pair AUC | latent floor mean | latent between | held-out latent / flip | latent vs flip | chance |\n|---|---|---|---|---|---|---|---|---|---|")
++    # ---- the compact P = 10 table (difference 3) ----
++    add("\n## Layer B at P = 10 (even): one table\n")
++    add("Held-out score over the 36 triples, then the same-state floor (mean of the six same-state replica pairs, three per state), then the pair AUC. "
++        "Distances are in each measure's own units, so read across a row and not down a column. `latent - flip` is the held-out difference with "
++        "`multiframe.verdict` on the 36 per-triple gaps (`adds`: every gap above 0 and mean at least +0.05; `loses`: every gap below 0 and mean at most "
++        "-0.05; otherwise `reflects`). A column headed `incomplete` is a window the clearance rule did not let through.\n")
++    columns = (IMPLICIT,) + HORIZONS
++    for quantity, title in (("held_out", "held-out score (36 triples)"), ("floor", "same-state floor"), ("pair_auc", "pair AUC")):
++        add(f"**{title}**\n")
++        add("| measure | " + " | ".join(columns) + " |\n|---|" + "---|" * len(columns))
++        for key, label in COMPACT:
++            if key is None:
++                if quantity != "held_out":
++                    continue
++                cells = [implicit_verdict["P10"]] + [(f"{W[h]['choices']['P10']['verdicts']['latent_vs_flip']['verdict']} "
++                                                      f"({W[h]['choices']['P10']['verdicts']['latent_vs_flip']['mean']:+.3f})"
++                                                      if scored(W.get(h, {})) and "P10" in W[h]["choices"] else "incomplete") for h in HORIZONS]
++            else:
++                cells = [cell(w, quantity, key, 2 if quantity == "pair_auc" else 3) for w in columns]
++            add(f"| {label} | " + " | ".join(cells) + " |")
++        add("")
++    rows = compact_rows(W, implicit, implicit_verdict, "P10") + compact_rows(W, implicit, implicit_verdict, "P1")
++    with open(out / "compact_p10.csv", "w", newline="") as handle:
++        writer = csv.DictWriter(handle, fieldnames=["P", "window", "quantity", "latent_minus_flip"] + list(CSV_MEASURES))
++        writer.writeheader()
++        for row in rows:
++            writer.writerow({k: ("" if v is None else v) for k, v in row.items()})
++    add(f"Every cell of this table, and the same table at P = 1, is in `compact_p10.csv` ({len(rows)} rows) at full precision.\n")
++
++    # ---- the appendix tables (difference 3) ----
++    add("\n## Appendix: P = 1 and P = 5, and the seven 10 ns blocks\n")
++    for choice in ("P1", "P5"):
++        add(f"### {choice} (even)\n")
++        add("| horizon | states | clearance | flip floor open / closed / mean | flip between | flip pair AUC | latent floor mean | held-out latent / flip | "
++            "latent vs flip | chance |\n|---|---|---|---|---|---|---|---|---|---|")
+         iv = implicit[choice]
+-        out(f"| *0.2 ns implicit (exp 05)* | both held (exp 05) | {f(iv['flip_same_open'])} / {f(iv['flip_same_closed'])} / {f(iv['flip_same_mean'])} | {f(iv['flip_between'])} | - | {f(iv['latent_same_mean'])} | {f(iv['latent_between'])} | "
+-            f"{f(iv['held_latent'])} / {f(iv['held_flip'])} | {implicit_verdict[choice]} | - |")
++        add(f"| *{IMPLICIT}* | both held (exp 05) | implicit, no box | {f(iv['flip_same_open'])} / {f(iv['flip_same_closed'])} / {f(iv['flip_same_mean'])} | "
++            f"{f(iv['flip_between'])} | - | {f(iv['latent_same_mean'])} | {f(iv['held_latent'])} / {f(iv['held_flip'])} | {implicit_verdict[choice]} | - |")
+         for h in HORIZONS:
++            status = W.get(h, {}).get("clearance", {}).get("status", "unknown")
++            label = "both held" if layer["horizons"][h]["both_states_held"] else "**" + held_text(h) + " (mixed)**"
++            if not (scored(W.get(h, {})) and choice in W[h]["choices"]):
++                add(f"| {h} | {label} | **{status}** | " + " | ".join(["incomplete"] * 6) + " | incomplete |")
++                continue
+             c = W[h]["choices"][choice]
+             fl, la, ho = c["floors"]["flip"], c["floors"]["latent"], c["held_out"]
+-            label = "both held" if layer["horizons"][h]["both_states_held"] else "**" + held_text(h) + " (mixed)**"
+-            out(f"| {h} | {label} | {f(fl['same_mean_open'])} / {f(fl['same_mean_closed'])} / {f(fl['same_mean'])} | {f(fl['between_mean'])} | {f(fl['pair_auc'], 2)} | {f(la['same_mean'])} | {f(la['between_mean'])} | "
+-                f"{f(ho['latent']['score'])} / {f(ho['flip']['score'])} | {c['verdicts']['latent_vs_flip']['verdict']} ({c['verdicts']['latent_vs_flip']['mean']:+.3f}) | {f(c['chance_flip'], 3)} |")
+-        out("")
+-    out("### Every measure at P = 10 (even): same-state floor and held-out score, at H0.2 and H10 beside experiment 05's implicit-solvent run\n")
+-    out("Floor = mean over the six same-state replica pairs; held-out = the score over the 36 triples. Distances are in each measure's own units, so read across a row and not down a column. "
+-        "L0, L1, L2 are the three levels of the quantizer; `flip` is the share of residues whose code differs, `c0..c2` the distance between summed codewords.\n")
+-    out("| measure | floor, implicit | floor, H0.2 | floor, H10 | held-out, implicit | held-out, H0.2 | held-out, H10 |\n|---|---|---|---|---|---|---|")
+-    stored10 = read(E09 / "rvq_md_scores.result.json")["proteins"]["adk"]["choices"]["P10"]
+-    for key, label in MEASURES_P10:
+-        cells = [(stored10["floors"][key]["same_mean"], stored10["held_out"][key]["score"])]
+-        cells += [(W[h]["choices"]["P10"]["floors"][key]["same_mean"], W[h]["choices"]["P10"]["held_out"][key]["score"]) for h in ("H0.2", "H10")]
+-        out(f"| {label} | " + " | ".join(f(c[0]) for c in cells) + " | " + " | ".join(f(c[1]) for c in cells) + " |")
+-    out("")
+-    out("### The P = 1 floor in seven 10 ns blocks (single middle frame per replica; level-0 `flip`)\n")
+-    out("| block | 4AKE floor | 1AKE floor | labels (4AKE r1-3 / 1AKE r1-3) |\n|---|---|---|---|")
+-    trend = {"4AKE": [], "1AKE": []}
++            add(f"| {h} | {label} | {status} | {f(fl['same_mean_open'])} / {f(fl['same_mean_closed'])} / {f(fl['same_mean'])} | {f(fl['between_mean'])} | "
++                f"{f(fl['pair_auc'], 2)} | {f(la['same_mean'])} | {f(ho['latent']['score'])} / {f(ho['flip']['score'])} | "
++                f"{c['verdicts']['latent_vs_flip']['verdict']} ({c['verdicts']['latent_vs_flip']['mean']:+.3f}) | {f(c['chance_flip'], 3)} |")
++        add("")
++    add("### The P = 1 floor in seven 10 ns blocks (single middle frame per replica; level-0 `flip`)\n")
++    add("| block | clearance | 4AKE floor | 1AKE floor | labels (4AKE r1-3 / 1AKE r1-3) |\n|---|---|---|---|---|")
++    trend, blocks_scored = {"4AKE": [], "1AKE": []}, {}
+     for b in BLOCKS:
++        status = W.get(b, {}).get("clearance", {}).get("status", "unknown")
++        labs = "".join(layer["horizons"][b]["replicas"][n]["label"][0] for n in REPLICAS)
++        ok = scored(W.get(b, {})) and "P1" in W[b]["choices"]
++        blocks_scored[b] = bool(ok)
++        if not ok:
++            add(f"| {b} | **{status}** | incomplete | incomplete | {labs[:3]} / {labs[3:]} |")
++            continue
+         fl = W[b]["choices"]["P1"]["floors"]["flip"]
+         trend["4AKE"].append(fl["same_mean_open"])
+         trend["1AKE"].append(fl["same_mean_closed"])
+-        labs = "".join(layer["horizons"][b]["replicas"][n]["label"][0] for n in REPLICAS)
+-        out(f"| {b} | {f(fl['same_mean_open'])} | {f(fl['same_mean_closed'])} | {labs[:3]} / {labs[3:]} |")
++        add(f"| {b} | {status} | {f(fl['same_mean_open'])} | {f(fl['same_mean_closed'])} | {labs[:3]} / {labs[3:]} |")
++    if all(blocks_scored.values()):
++        rho = {s: spearman(list(range(1, 8)), trend[s]) for s in trend}
++        add(f"\nEach block value is the mean of three same-state pairs, so it is noisy; read it as a description. 4AKE's seven values lie between "
++            f"{min(trend['4AKE']):.3f} and {max(trend['4AKE']):.3f}, 1AKE's between {min(trend['1AKE']):.3f} and {max(trend['1AKE']):.3f}. The rank "
++            f"correlation with the block number is {rho['4AKE']:+.2f} (4AKE) and {rho['1AKE']:+.2f} (1AKE), against a limit of {SPEARMAN_LIMIT} for seven "
++            f"points (prediction 8).\n")
++    else:
++        add(f"\nNot every block was scored ({', '.join(b for b, ok in blocks_scored.items() if not ok)} are incomplete under the clearance rule), so "
++            f"prediction 8 is not evaluable.\n")
+ 
+-    # ---- predictions, by the readings registered in the README ----
+-    held_at = {h: layer["horizons"][h]["state_held"] for h in layer["horizons"]}
+-    h70 = layer["horizons"]["H70"]["replicas"]
+-    flip_p10 = {h: W[h]["choices"]["P10"]["floors"]["flip"] for h in HORIZONS}
+-    holds_both = [s for s in ("4AKE", "1AKE") if held_at["H0.2"][s] and held_at["H70"][s]]
+-    rises = {s: bool(flip_p10["H70"]["same_mean_open" if s == "4AKE" else "same_mean_closed"] > flip_p10["H0.2"]["same_mean_open" if s == "4AKE" else "same_mean_closed"]) for s in holds_both}
+-    throughout = {s: all(layer["horizons"][b]["replicas"][f"{s}_r{k}"]["label"] == "holds" for b in BLOCKS for k in (1, 2, 3)) for s in ("4AKE", "1AKE")}
+-    rho = {s: spearman(list(range(1, 8)), trend[s]) for s in trend}
+-    notrend = {s: bool(abs(rho[s]) < SPEARMAN_LIMIT) for s in trend}
+-    evaluable8 = [s for s in trend if throughout[s]]
+-    predictions = {
+-        "1_G0_all_six": {"observed": all(g0[n]["passes"] for n in REPLICAS), "p": 0.90},
+-        "2_all_4AKE_hold_at_H70": {"observed": held_at["H70"]["4AKE"], "labels": {n: h70[n]["label"] for n in REPLICAS[:3]}, "p": 0.80},
+-        "3a_all_1AKE_hold_at_H70": {"observed": held_at["H70"]["1AKE"], "labels": {n: h70[n]["label"] for n in REPLICAS[3:]}, "p": 0.35},
+-        "3b_at_least_one_1AKE_crosses_at_H70": {"observed": any(h70[n]["label"] == "crosses" for n in REPLICAS[3:]), "p": 0.45},
+-        "4_H0.2_all_hold_and_C2": {"observed": bool(all(layer["horizons"]["H0.2"]["replicas"][n]["label"] == "holds" for n in REPLICAS) and layer["horizons"]["H0.2"]["c2_gap_kept"]), "p": 0.90},
+-        "5_flip_floor_H0.2_P10_below_0.471": {"observed": bool(flip_p10["H0.2"]["same_mean"] < IMPLICIT_FLIP_FLOOR), "value": flip_p10["H0.2"]["same_mean"], "implicit": IMPLICIT_FLIP_FLOOR, "p": 0.70},
+-        "6_floor_H70_above_H0.2_for_states_holding_both": ({"observed": all(rises.values()), "states": holds_both, "rises": rises, "p": 0.75} if holds_both
+-                                                          else {"observed": None, "not_evaluable": "no state holds at both H0.2 and H70", "p": 0.75}),
+-        "7_latent_adds_over_flip_at_H0.2_P10": {"observed": W["H0.2"]["choices"]["P10"]["verdicts"]["latent_vs_flip"]["verdict"] == "adds",
+-                                                "verdict": W["H0.2"]["choices"]["P10"]["verdicts"]["latent_vs_flip"], "p": 0.75},
+-        "8_P1_floor_no_trend_over_B1_B7": ({"observed": all(notrend[s] for s in evaluable8), "states_scored": evaluable8, "spearman": rho, "p": 0.60} if evaluable8
+-                                           else {"observed": None, "not_evaluable": "no state holds in every block", "shown_not_scored": {"spearman": rho, "no_trend_by_the_limit": notrend}, "holds_throughout": throughout, "p": 0.60}),
+-    }
+-    out(f"\nEach block value is the mean of three same-state pairs, so it is noisy; read it as a description. 4AKE's floor goes from {trend['4AKE'][0]:.3f} (B1) to {trend['4AKE'][3]:.3f} (B4) and stays between "
+-        f"{min(trend['4AKE'][3:]):.3f} and {max(trend['4AKE'][3:]):.3f} after that; 1AKE's stays between {min(trend['1AKE']):.3f} and {max(trend['1AKE']):.3f} throughout. The rank correlation with the block number "
+-        f"is {rho['4AKE']:+.2f} (4AKE) and {rho['1AKE']:+.2f} (1AKE), both under the limit of {SPEARMAN_LIMIT} for seven points, and neither is scored (prediction 8). 4AKE_r2 is mixed in B5, "
+-        f"and from B2 on the 1AKE blocks have both the drift and the image contacts above.")
+-    out("\n## The predictions, scored (eight, prediction 3 in two parts, so nine rows)\n")
+-    out("| # | prediction (confidence) | observed |\n|---|---|---|")
++    # ---- the nine-row ledger (difference 4) ----
++    predictions = score_predictions(physical, W, trend, blocks_scored)
++    add(f"\n## The predictions, scored (nine rows; prediction 3 is in two parts)\n")
++    add(f"Confidences and wording from `{ledger_from}`" + ("" if ledger_from == "predictions_registered.json" else
++        " -- **the template, so the confidences are not registered yet**") + ". A row flagged `observed in experiment 12` was already settled by the "
++        "4AKE half, which is experiment 12's own frames; it is in the ledger for completeness and is not evidence from this run.\n")
++    add("| # | prediction | confidence | known before this run | observed |\n|---|---|---|---|---|")
+     for key, v in predictions.items():
++        entry = ledger.get(key, {})
++        v["text"] = entry.get("text")
++        v["confidence"] = entry.get("confidence")
++        v["rule"] = entry.get("rule")
++        v["known_before_run"] = bool(entry.get("known_before_run"))
++        v["known_note"] = entry.get("known_note")
++        v["observed_in_exp12"] = entry.get("observed_in_exp12")
+         text = "not evaluable: " + v["not_evaluable"] if v["observed"] is None else ("true" if v["observed"] else "false")
+-        out(f"| {key} | ({int(100 * v['p'])}%) | **{text}** |")
+-    out("\n## How to read this (limits)\n")
+-    out("* **AdK is the calibration protein**, not an unseen one: nothing here enters the blind macro or its P = 10 reading.")
+-    out("* **The comparison with experiment 05 is across a settings change** (solvent, time step, thermostat, barostat, box) and is described, not subtracted into a verdict about the tokenizer. "
+-        "The frame spacing at H0.2 is **not** one of the differences that matters: the explicit window has 20 frames 10 ps apart (10 to 200 ps) and experiment 05's has 100 frames 2 ps apart, "
+-        "but the evenly spaced P = 10 spreads over the whole window in both (`backbone.choose_frames`, `np.linspace`), so it picks frames 10, 30, 50, 70, 90, 120, 140, 160, 180 and 200 ps here, "
+-        "about 21 ps apart, and 0, 22, 44 ... 198 ps there, 22 ps apart. (An earlier version of this line said about 10 ps apart here; that was wrong.)")
+-    p1 = {h: W[h]["choices"]["P1"]["floors"]["flip"]["same_mean"] for h in ("H0.2", "H10")}
+-    lat10 = {h: W[h]["choices"]["P10"]["held_out"]["latent"]["score"] for h in ("H0.2", "H10")}
+-    out("* **H0.2 is the window that looks cleanest, and it is not a trend.** Its same-state floor is lower and its held-out scores higher than at H10 and than experiment 05's "
+-        f"(level-0 flip floor at P = 1: {p1['H0.2']:.3f} against {p1['H10']:.3f} and {implicit['P1']['flip_same_mean']:.3f}; held-out latent at P = 10: {lat10['H0.2']:.3f} against {lat10['H10']:.3f} and {implicit['P10']['held_latent']:.3f}), "
+-        "while H10 and experiment 05 are close to each other. "
+-        "So the step is between the first 0.2 ns and the rest, not between water models, and H0.2 against H10 is not the tokenizer getting worse with time. These frames are 10 to 200 ps after the restraint "
+-        "was released, of replicas that started from one structure and had little time to differ. That is a reading, not a test; it was not tested here.")
+-    out("* **The box of 1AKE is too small once the protein opens**, see the image table in Layer A. It was not checked before the launch. H0.2 and H10 (bar one frame) are clean; H25, H70 and B2 to B7 of 1AKE are not, "
+-        "and the reading that the apo closed state is **not held beyond about 10 ns in this model** is **withdrawn**: the box contact and the opening cannot be separated here (correction 2 below).")
+-    out(f"* **Mean kinetic temperature is {np.mean(means):.2f} K in the six replicas** ({min(means):.2f} to {max(means):.2f} K), {100 * (np.mean(means) / 310.0 - 1):+.1f}% off the 310 K target and inside R3's registered 310 +/- 2 K (R3 table). "
+-        "The cause is **not isolated**; two candidates, neither of them tested here, are named in correction 3 below, and the 4 fs step alone is not blamed.")
+-    out("* **Where a state is not held** (1AKE from H25, the blocks B2 to B7), the Layer B numbers are labelled mixed; a between-state distance that falls to the same-state floor there is what two states that have merged would give, and is not read as a tokenizer failure.")
+-    out("* **One solvated start per state**, three replicas that differ by velocities and thermostat noise; 70 ns samples neither the whole open-closed transition nor an equilibrium; the closed state is **apo** (Ap5A, which holds 1AKE closed in the crystal, is not here); TIP3P and ff14SB.")
+-    out("* **Prediction 8 is not evaluable under the registered reading** (no state holds in every block, because 4AKE_r2 is mixed in B5); the Spearman correlations of the P = 1 floor with the block number are shown in `predictions.json` and do not score it.")
++        confidence = "not registered" if v["confidence"] is None else f"{int(100 * v['confidence'])}%"
++        known = "**observed in experiment 12**" if v["known_before_run"] else "no"
++        add(f"| {key} | {(v['text'] or '')[:150]} | {confidence} | {known} | **{text}** |")
++    json.dump({"experiment": NAME, "test_only": test_only, "ledger_read_from": ledger_from, "predictions": predictions},
++              open(out / "predictions.json", "w"), indent=1, default=float)
+ 
+-    # ---- the corrections made after the scores, restated here from the result files ----
+-    out("\n## Corrections after the scores (dated 2026-12-27)\n")
+-    out("Six points were put right after the scores existed. README.md carries them dated and in full under \"Changes after this was frozen\" (the notes of 2026-12-27 evening and late); this section "
+-        "restates them with the numbers read back out of the result files, so that the report does not have to be read beside the README. **No score and no prediction changed**: `physical.result.json`, "
+-        "`scores.result.json`, `predictions.json`, `scores.csv`, `layer_a.csv`, `g0.csv`, `traces_1ns.csv`, `bench.json` and `image_check.result.json` are byte-identical before and after each of them "
+-        "(checked with `cmp`); this file and the two figures are the only outputs that changed.\n")
+-    chosen = W["H0.2"]["choices"]["P10"]["frames"]["open_r1"]
+-    ps = [(i + 1) * 10 for i in chosen]
+-    out(f"1. **Frame spacing at H0.2.** The evenly spaced P = 10 of H0.2 is frames {', '.join(str(i) for i in chosen)} (`windows.H0.2.choices.P10.frames` in `scores.result.json`), that is "
+-        f"{', '.join(str(t) for t in ps)} ps of production: a mean gap of {np.diff(ps).mean():.1f} ps over {ps[-1] - ps[0]} ps. Experiment 05's 100 frames 2 ps apart give 0, 22 ... 198 ps under the same rule "
+-        "(`backbone.choose_frames`, `np.linspace` over the whole window), a gap of 22.0 ps over 198 ps.")
+-    out("   An earlier version of this report said the explicit frames were \"about 10 ps apart\" and named the spacing as a confound of prediction 5. The two spacings agree to within a picosecond, so "
+-        "there is no such confound; prediction 5 compares floors and is unaffected either way.")
+-    if image is not None:
+-        r1, r2, r3 = (image[f"1AKE_r{k}"] for k in (1, 2, 3))
+-        mins = " / ".join(f"{v['min_nm']:.3f}" for v in (r1, r2, r3))
+-        at = " / ".join(f"{v['min_at_ns']:.2f}" for v in (r1, r2, r3))
+-        firsts = " / ".join(f"{v['first_frame_within_cutoff_ns']:.2f}" for v in (r1, r2, r3))
+-        shares = " / ".join(f"{100 * v['windows']['H70']['share_within_cutoff']:.1f}%" for v in (r1, r2, r3))
+-        open_mins = " / ".join(f"{image[f'4AKE_r{k}']['min_nm']:.3f}" for k in (1, 2, 3))
+-        h02_closest = min(image[n]["windows"]["H0.2"]["min_nm"] for n in REPLICAS)
+-        h10_given = sorted(image[n]["frames_given_to_the_tokenizer"]["H10"]["P10"]["min_nm"] for n in REPLICAS)
+-        out(f"2. **Withdrawn: \"the apo closed state is not held beyond about 10 ns in this model\".** All three 1AKE replicas reach their own periodic image: closest approach {mins} nm "
+-            f"(r1 / r2 / r3) at {at} ns, first frame under the 1.0 nm nonbonded cutoff at {firsts} ns, and {shares} of the 70 ns under it (`image_check.result.json`). r1 is under the cutoff at "
+-            f"{r1['first_frame_within_cutoff_ns']:.2f} ns, before it is nearer the open crystal at {r1['first_frame_nearer_other_crystal_ns']:.2f} ns, so an opening that shrinks the clearance and a contact that "
+-            "may push the opening cannot be separated in this box. The sentence stays in the README's results note of 2026-12-27 with a pointer beside it, and is not read as a finding about AdK.")
+-        out(f"   What stays: 4AKE never comes closer than {open_mins} nm and is clean at every horizon; H0.2 is clean in all six replicas (closest {h02_closest:.3f} nm); of the 60 frames that P = 10 gives at H10, "
+-            f"one is under the cutoff ({h10_given[0]:.3f} nm, 1AKE_r1) and the next closest is {h10_given[1]:.3f} nm. What is confounded: 1AKE at H25, H70 and B2 to B7, the Layer B numbers at those windows "
+-            "(already labelled mixed), predictions 3a and 3b, which are kept in the table as registered but no longer test the model, and the `adds` to `reflects` change at H70.")
+-    out(f"3. **Temperature, with the cause left open.** The six mean kinetic temperatures are {np.mean(means):.2f} K ({min(means):.2f} to {max(means):.2f} K, `r3` in `physical.result.json`) against the 310 K "
+-        f"target, {100 * (np.mean(means) / 310.0 - 1):+.1f}%, inside R3's registered 310 +/- 2 K. Two candidates, **neither tested here**: OpenMM's `LangevinMiddleIntegrator` uses the LFMiddle "
+-        "discretization, which \"returns half step (leapfrog) velocities\" (its own documentation, read 2026-12-27; what that does to the kinetic temperature a reporter prints is not stated there), "
+-        "and the 4 fs step with hydrogen mass repartitioning.")
+-    out(f"   The gate's windows do not separate them: one 20 ps window per state and step gave 1AKE {bench['1AKE']['windows_20ps']['2fs']['mean_T_K']:.2f} K at 2 fs and "
+-        f"{bench['1AKE']['windows_20ps']['4fs']['mean_T_K']:.2f} K at 4 fs, 4AKE {bench['4AKE']['windows_20ps']['2fs']['mean_T_K']:.2f} and {bench['4AKE']['windows_20ps']['4fs']['mean_T_K']:.2f} K "
+-        "(`bench.json`), so the 4 fs step alone is not blamed and the offset is not isolated.")
+-    out(f"4. **{f(physical['crystal_ca_rmsd_A'], 4)} A against {f(start_rmsd, 4)} A.** The first is the Calpha RMSD of the two crystals over all 214 Calpha (`crystal_ca_rmsd_A`), which G0 uses; the second is the same "
+-        f"two structures over the 204 Calpha left after five residues are dropped at each end (`start_rmsd_A`), which C1, C2, the drift labels and experiment 05's Table 10 use. Both are in `physical.result.json`.")
+-    out("   Neither corrects the other: they differ by the trimming alone, and the \"crystal gap\" column of the C2 table above is the second.")
+-    h70w = layer["horizons"]["H70"]
+-    out(f"5. **The H70 C2 ratios, unrounded.** between / within is {h70w['between_over_within']:.4f} against the registered 1.25 and between / crystal gap {h70w['between_over_start']:.4f} against 0.5: "
+-        "C2 fails at H70 on the first clause alone, and it fails narrowly.")
+-    out("   An earlier version of this report printed that ratio as 1.25 beside a \"no\"; the table above now prints three decimals and this line four.")
+-    out("6. **The heading over the prediction table** reads eight predictions and nine rows, because prediction 3 was registered in two parts and each part is scored on its own (3a, 3b).")
+-    out("   The README's results note of 2026-12-27 still heads the same nine rows \"The eight predictions\"; that note is below the freeze heading and the correction is dated under it rather than rewritten over it.")
+-    json.dump(predictions, open(OUT / "predictions.json", "w"), indent=1, default=float)
+-    (OUT / "report.md").write_text("\n".join(lines) + "\n")
+-    print(f"wrote {(OUT / 'report.md').relative_to(PROJECT.parents[1])}")
++    # ---- limits ----
++    add("\n## How to read this (limits)\n")
++    add("* **AdK is the calibration protein**, not an unseen one: nothing here enters the blind macro or its P = 10 reading, and it is reported apart "
++        "from the four-protein macro.")
++    add("* **The merged set is two runs.** 4AKE_r1-r3 are experiment 12's frames in its 8.24 nm box; 1AKE_r1-r3 are 12b's, in a box of 9.00 nm as built (about 8.90 nm in production). "
++        "Every simulation setting other than the box is identical, and the box is the one thing this experiment changes, so the two halves are the same "
++        "question. They are still two runs on two days, and a difference between the states carries that.")
++    add("* **The comparison with experiment 05 is across a settings change** (solvent, time step, thermostat, barostat, box) and is described, not "
++        "subtracted into a verdict about the tokenizer. The frame spacing at H0.2 is **not** one of the differences: `backbone.choose_frames(n, 10, "
++        "\"even\")` spreads over the whole window, so it picks frames 0, 2, 4, 6, 8, 11, 13, 15, 17, 19 here (10 to 200 ps, mean gap 21.1 ps) and "
++        "0, 22, ... 198 ps in experiment 05 (22.0 ps).")
++    add("* **Where a state is not held**, the Layer B numbers are labelled mixed: a between-state distance that falls to the same-state floor there is "
++        "what two states that have merged would give. It is physics of apo AdK without Ap5A, **not a tokenizer failure**.")
++    add("* **A window the clearance rule marks `incomplete` has no Layer B number at all** -- not a zero, not a pass. The rule is registered in "
++        "README.md and applied by `run.py score` before anything is scored.")
++    add("* **One solvated start per state**, three replicas that differ by velocities and thermostat noise; 70 ns samples neither the whole open-closed "
++        "transition nor an equilibrium; the closed state is **apo** (Ap5A, which holds 1AKE closed in the crystal, is not here); TIP3P and ff14SB.")
++    add(f"* **The 7.13 A against 7.25 A of the crystals**: {f(physical['crystal_ca_rmsd_A'], 2)} A is over all 214 Calpha (G0 uses it) and "
++        f"{f(start_rmsd, 2)} A over the 204 left after five residues at each end are dropped, which is what C1, C2, the drift labels and experiment 05's "
++        f"Table 10 use.")
++    (out / "report.md").write_text("\n".join(lines) + "\n")
++    print(f"wrote {out / 'report.md'} and {out / 'compact_p10.csv'}")
+ 
+-    # ---- figures ----
++    # ---- figures (difference 6) ----
+     import matplotlib
+     matplotlib.use("Agg")
+     import matplotlib.pyplot as plt
+-    rows = list(csv.DictReader(open(OUT / "traces_1ns.csv", newline="")))
+-    fig, axes = plt.subplots(2, 3, figsize=(11, 5.6), sharex=True, sharey=True)
+-    for ax, n in zip(axes.flat, REPLICAS):
+-        r = [x for x in rows if x["replica"] == n]
+-        t = [float(x["block_end_ns"]) for x in r]
+-        ax.plot(t, [float(x["rmsd_4AKE_A"]) for x in r], color=OPEN_COLOUR, lw=1.4, label="to 4AKE (open)")
+-        ax.plot(t, [float(x["rmsd_1AKE_A"]) for x in r], color=CLOSED_COLOUR, lw=1.4, label="to 1AKE (closed)")
+-        ax.set_title(n, fontsize=10, loc="left")
+-        ax.spines[["top", "right"]].set_visible(False)
+-        ax.grid(axis="y", color="#e6e6e6", lw=0.6)
+-    for ax in axes[:, 0]:
+-        ax.set_ylabel("C-alpha RMSD (A), 1 ns means")
+-    for ax in axes[1]:
+-        ax.set_xlabel("time (ns)")
+-    handles, names = axes[0, 0].get_legend_handles_labels()
+-    fig.legend(handles, names, frameon=False, fontsize=9, loc="upper right", ncol=2)
+-    fig.suptitle("AdK in explicit solvent: distance of each replica from the two crystals", fontsize=11, x=0.01, ha="left")
+-    fig.tight_layout(rect=(0, 0, 1, 0.95))
++    traces = list(csv.DictReader(open(out / "traces_1ns.csv", newline="")))
++    edge = [10 * k for k in range(8)]                                   # the 10 ns block boundaries the clearance strip steps over
++    clean_nm, cut_nm = clear["clean_at_or_above_nm"], clear["incomplete_below_nm"]
++    top_nm = max(2.0, 1.1 * max(clear["replicas"][n]["windows"][f"B{k}"]["min_nm"] for n in REPLICAS for k in range(1, 8)))
++    fig = plt.figure(figsize=(6.9, 5.6))
++    outer = fig.add_gridspec(3, 2, hspace=0.42, wspace=0.09, left=0.115, right=0.985, top=0.915, bottom=0.145)
++    first = None
++    for column, state in enumerate(("4AKE", "1AKE")):
++        for block in range(3):
++            n = f"{state}_r{block + 1}"
++            grid = outer[block, column].subgridspec(2, 1, height_ratios=[3, 1.15], hspace=0.06)
++            ax = fig.add_subplot(grid[0], sharex=first, sharey=first)
++            first = first or ax
++            r = [x for x in traces if x["replica"] == n]
++            t = [float(x["block_end_ns"]) for x in r]
++            ax.plot(t, [float(x["rmsd_4AKE_A"]) for x in r], color=OPEN_COLOUR, lw=1.1, label="to 4AKE (open)")
++            ax.plot(t, [float(x["rmsd_1AKE_A"]) for x in r], color=CLOSED_COLOUR, lw=1.1, label="to 1AKE (closed)")
++            ax.set_title(f"{n}  ({source_of[n]})", fontsize=8, loc="left", pad=2)
++            ax.spines[["top", "right", "bottom"]].set_visible(False)
++            ax.grid(axis="y", color="#ececec", lw=0.5)
++            ax.tick_params(labelsize=7, bottom=False, labelbottom=False)
++            if column:
++                ax.tick_params(labelleft=False)
++            else:
++                ax.set_ylabel("Calpha RMSD (A)", fontsize=7.5)
++
++            strip = fig.add_subplot(grid[1], sharex=ax)   # its own axis under the trace: a clearance in nm is not an RMSD in A
++            mins = [clear["replicas"][n]["windows"][f"B{k}"]["min_nm"] for k in range(1, 8)]
++            y = mins + [mins[-1]]
++            strip.step(edge, y, where="post", color=GREY, lw=1.0)
++            strip.fill_between(edge, 0, y, step="post", where=[v < cut_nm for v in y], color=CLOSED_COLOUR, alpha=0.18, lw=0)
++            strip.axhline(clean_nm, color=RULE_GREY, lw=0.7, ls=":")
++            strip.axhline(cut_nm, color=RULE_GREY, lw=0.7, ls="--")
++            strip.set_ylim(0, top_nm)
++            strip.set_xlim(0, 70)
++            strip.set_yticks([0, 1, 2])
++            strip.tick_params(labelsize=6, colors=GREY, labelleft=not column)
++            strip.spines[["top", "right"]].set_visible(False)
++            for side in ("left", "bottom"):
++                strip.spines[side].set_color(RULE_GREY)
++            if not column:
++                strip.set_ylabel("nm", fontsize=6.5, color=GREY, labelpad=2)
++            if block == 2:
++                strip.set_xlabel("time (ns)", fontsize=7.5)
++            else:
++                strip.tick_params(labelbottom=False)
++    handles, names = first.get_legend_handles_labels()
++    handles += [plt.Line2D([], [], color=GREY, lw=1.0), plt.Line2D([], [], color=RULE_GREY, lw=0.7, ls="--")]
++    names += ["distance to the nearest periodic image (nm), 10 ns block minimum", "1.0 nm cutoff (dotted: the 1.2 nm `clean` rule)"]
++    fig.legend(handles, names, frameon=False, fontsize=7, loc="lower center", ncol=2, bbox_to_anchor=(0.54, 0.005))
++    fig.suptitle("AdK in explicit solvent: distance from the two crystals (1 ns means), with the distance to the periodic image",
++                 fontsize=8.5, x=0.012, y=0.975, ha="left")
+     for ext in ("png", "svg"):
+-        fig.savefig(OUT / f"fig1_traces.{ext}", dpi=160)
++        fig.savefig(out / f"fig1_traces.{ext}", dpi=200)
+     plt.close(fig)
+ 
+-    fig, ax = plt.subplots(figsize=(6.4, 4.0))
++    # The chance level of a flip is about 0.996 and the floors are near 0.45, so the axis is broken: a continuous one would be nine tenths white.
++    fig = plt.figure(figsize=(4.1, 5.6))
++    panes = fig.add_gridspec(2, 1, height_ratios=[1, 9], hspace=0.07, left=0.175, right=0.97, top=0.885, bottom=0.085)
++    top, ax = fig.add_subplot(panes[0]), fig.add_subplot(panes[1])
+     x = np.arange(len(HORIZONS))
+-    ax.plot(x, [flip_p10[h]["same_mean_open"] for h in HORIZONS], "-o", color=OPEN_COLOUR, lw=1.6, label="4AKE (open)")
+-    ax.plot(x, [flip_p10[h]["same_mean_closed"] for h in HORIZONS], "-o", color=CLOSED_COLOUR, lw=1.6, label="1AKE (closed)")
+-    ax.axhline(IMPLICIT_FLIP_FLOOR, color="#555555", lw=1, ls="--")
+-    ax.text(len(HORIZONS) - 1, IMPLICIT_FLIP_FLOOR, "  0.2 ns implicit (exp 05, both states)", va="bottom", ha="right", fontsize=8, color="#444444")
+-    for i, h in enumerate(HORIZONS):
+-        for s, key, colour in (("4AKE", "same_mean_open", OPEN_COLOUR), ("1AKE", "same_mean_closed", CLOSED_COLOUR)):
+-            if not held_at[h][s]:
+-                ax.plot(i, flip_p10[h][key], "o", mfc="white", mec=colour, ms=9, mew=1.6)
+-    ax.set_xticks(x, HORIZONS)
+-    ax.set_ylabel("level-0 flip, same-state floor (P = 10)")
+-    ax.set_title("Same-state floor against how long the window is\n(open ring: that state is not held in the window)", fontsize=10, loc="left")
++    held_at = {h: layer["horizons"][h]["state_held"] for h in layer["horizons"]}
++    chance = [W[h]["choices"]["P10"]["chance_flip"] for h in HORIZONS if scored(W.get(h, {})) and "P10" in W[h]["choices"]]
++    seen = []
++    for state, key, colour in (("4AKE", "same_mean_open", OPEN_COLOUR), ("1AKE", "same_mean_closed", CLOSED_COLOUR)):
++        y = [W[h]["choices"]["P10"]["floors"]["flip"][key] if (scored(W.get(h, {})) and "P10" in W[h]["choices"]) else np.nan for h in HORIZONS]
++        seen += [v for v in y if not np.isnan(v)]
++        ax.plot(x, y, "-o", color=colour, lw=1.4, ms=5, label=f"{state} ({'open' if state == '4AKE' else 'closed'})")
++        for i, h in enumerate(HORIZONS):
++            if not np.isnan(y[i]) and not held_at[h][state]:
++                ax.plot(i, y[i], "o", mfc="white", mec=colour, ms=9, mew=1.5)
++            if np.isnan(y[i]) and state == "4AKE":
++                ax.annotate("incomplete\n(clearance rule)", (i, 0.5), xycoords=("data", "axes fraction"), fontsize=6.5, ha="center", color=GREY,
++                            rotation=90, va="center")
++    ax.axhline(IMPLICIT_FLIP_FLOOR, color=GREY, lw=1, ls="--")
++    ax.text(-0.42, IMPLICIT_FLIP_FLOOR, f"0.2 ns implicit, exp 05, both states ({IMPLICIT_FLIP_FLOOR:.3f})", va="top", ha="left", fontsize=6.5, color=GREY)
++    low, high = min(seen + [IMPLICIT_FLIP_FLOOR]), max(seen + [IMPLICIT_FLIP_FLOOR])
++    ax.set_ylim(low - 0.03, high + 0.045)
++    ax.set_xlim(-0.45, len(HORIZONS) - 0.55)
++    ax.set_xticks(x, HORIZONS, fontsize=8)
++    ax.tick_params(labelsize=7.5)
++    ax.set_ylabel("level-0 flip, same-state floor (P = 10)", fontsize=8)
+     ax.spines[["top", "right"]].set_visible(False)
+-    ax.legend(frameon=False, fontsize=9)
+-    fig.tight_layout()
++    ax.legend(frameon=False, fontsize=7.5, loc="upper left")
++    if chance:
++        mean_chance = float(np.mean(chance))
++        top.axhline(mean_chance, color=GREY, lw=1, ls=":")
++        top.text(-0.42, mean_chance, f"chance ({mean_chance:.3f})", va="bottom", ha="left", fontsize=6.5, color=GREY)
++        top.set_ylim(mean_chance - 0.004, mean_chance + 0.006)
++        top.set_yticks([round(mean_chance, 3)])
++    else:
++        top.set_yticks([])
++    top.set_xlim(*ax.get_xlim())
++    top.tick_params(labelsize=7.5, bottom=False, labelbottom=False)
++    top.spines[["top", "right", "bottom"]].set_visible(False)
++    for pane, where in ((top, 0.0), (ax, 1.0)):                     # the break marks on the left spine, so the gap is not read as a gap in the data
++        pane.plot([-0.015, 0.015], [where - 0.02, where + 0.02], transform=pane.transAxes, color="black", lw=0.9, clip_on=False)
++    fig.suptitle("Same-state floor against window length\n(open ring: that state is not held in the window)", fontsize=8.5, x=0.012, y=0.982, ha="left")
+     for ext in ("png", "svg"):
+-        fig.savefig(OUT / f"fig2_floors.{ext}", dpi=160)
++        fig.savefig(out / f"fig2_floors.{ext}", dpi=200)
+     plt.close(fig)
+     print("wrote fig1_traces and fig2_floors")
+     return 0
+ 
+ 
+ if __name__ == "__main__":
+-    sys.exit(main())
++    argv = sys.argv[1:]
++    where = Path(argv[argv.index("--out") + 1]) if "--out" in argv else DEFAULT_OUT
++    sys.exit(main(where, "--test-only" in argv))
+
+########## image_check.py ##########
+--- experiments/12-adk-explicit-validation/image_check.py	2026-12-27 12:06:02
++++ experiments/13-adk-1ake-largebox/image_check.py	2026-12-27 14:08:23
+@@ -1,17 +1,27 @@
+-"""Experiment 12, a check that was not registered: how close does the protein come to its own periodic image?
++"""Experiment 12b (folder `13-adk-1ake-largebox`): how close does the protein come to its own periodic image? Here this is **registered**, not post-hoc.
+ 
+-    .venvs/ensembits-eval/bin/python -I experiments/12-adk-explicit-validation/image_check.py
++    .venvs/ensembits-eval/bin/python -I experiments/13-adk-1ake-largebox/image_check.py [--verify] [--standin] [--frames N]
+ 
+-Why it exists. The boxes were sized per structure (a rhombic dodecahedron with 1.0 nm of water around the start structure), so the closed state's box is smaller than the
+-open state's. Once apo 1AKE opens, nothing in the registered gates asked whether it still fits: C1, C2, R3 and the independent recomputation all look at the protein or at
+-the box volume, not at the distance between the protein and its image. This script asks, for every saved frame of every replica.
++`run.py clearance` calls `measure()` in this file and merges its answer with experiment 12's stored clearance for the 4AKE half.
+ 
+-What it measures. Heavy atoms of the protein only (the dataset XTC has no solvent), whole molecules as written (the frames are not wrapped). For each frame, the shortest
+-distance between any heavy atom and any heavy atom of one of the 26 first-neighbour images (the lattice vectors of the frame's own box, so the NPT box change is followed).
+-The OpenMM dodecahedron vectors are a reduced basis, so the first neighbours contain the nearest image; `--verify` re-does 200 frames per replica against all 124 shifts of
+--2..2 and refuses to write if any differs. The nonbonded cutoff of the runner is 1.0 nm, so a distance under 1.0 nm is a frame in which the protein can interact directly
+-with its own image. It reads `data/12-adk-explicit-validation/dataset/` (the XTC and PDB of each replica, and `<replica>_frames.tsv`) and writes
+-`results/12-adk-explicit-validation/image_check.result.json`. It changes no score and is not part of the code frozen by `run.py freezedata`.
++**This file is a copy of `experiments/12-adk-explicit-validation/image_check.py`, not an import of it.** What differs, and nothing else does:
++
++1. This docstring, and `REPLICAS` = the three 1AKE replicas this experiment produced. The 4AKE half of the merged six is experiment 12's, and its
++   clearance is experiment 12's stored measurement, read by `run.py clearance` -- it is not re-measured here.
++2. `load_replica`: experiment 12 read only `dataset/<name>.xtc` + `<name>.pdb`. The 12b runner writes the same per-replica layout as experiment 12's
++   (`frames/raw/<name>.d/<name>/seg_*.dcd` + `frame0.pdb` + `seg_*.tsv`) but nothing packages a dataset before this runs, so this reads the raw DCD
++   segments when there is no dataset. Both give the same frames; the XTC is rounded to 0.001 nm and the DCD is not.
++3. `CAP_NM` 6.0 instead of experiment 12's hard-coded 3.0: in a box of about 8.5 nm the clearance of the closed state can be more than 3 nm, and a
++   capped number would be wrong. Values below 3 nm are unchanged, so experiment 12's numbers reproduce exactly.
++4. `WARN_NM` 1.2 and the columns the registered rule needs: per window, the closest approach and *when*, the first frame below 1.2 nm and below
++   1.0 nm, and the share of frames below each. Experiment 12 reported the 1.0 nm share only.
++5. `measure()` is importable by path, and `--frames N` subsamples for a smoke test (the result then says so and is not the registered measurement).
++
++What it measures (unchanged from experiment 12). Heavy atoms of the protein only (the frames hold no solvent), whole molecules as written (the frames
++are not wrapped). For each frame, the shortest distance between any heavy atom and any heavy atom of one of the 26 first-neighbour images (the lattice
++vectors of the frame's own box, so the NPT box change is followed). The OpenMM dodecahedron vectors are a reduced basis, so the first neighbours
++contain the nearest image; `--verify` re-does 200 frames per replica against all 124 shifts of -2..2 and refuses to write if any differs. The
++nonbonded cutoff of the runner is 1.0 nm, so a distance under 1.0 nm is a frame in which the protein can interact directly with its own image.
+ """
+ from __future__ import annotations
+ 
+@@ -32,10 +42,13 @@
+ HERE = Path(__file__).resolve().parent
+ PROJECT = HERE.parents[1]
+ sys.path.insert(0, str(PROJECT))
+-DATASET = PROJECT / "data" / "12-adk-explicit-validation" / "dataset"
+-OUT = PROJECT / "results" / "12-adk-explicit-validation" / "image_check.result.json"
+-REPLICAS = ("4AKE_r1", "4AKE_r2", "4AKE_r3", "1AKE_r1", "1AKE_r2", "1AKE_r3")
++NAME = "13-adk-1ake-largebox"
++DATA = PROJECT / "data" / NAME
++OUT = PROJECT / "results" / NAME / "image_check.result.json"
++REPLICAS = ("1AKE_r1", "1AKE_r2", "1AKE_r3")                 # difference 1: 12b produced these; 4AKE is experiment 12's
+ CUTOFF_NM = 1.0                                              # the runner's nonbonded cutoff
++WARN_NM = 1.2                                                # difference 4: the registered rule's "clean" threshold
++CAP_NM = 6.0                                                 # difference 3: above this the search stops; 8.5 nm boxes clear more than 3 nm
+ FRAME_PS = 10.0                                              # frame i (0-based) is production time (i + 1) x 10 ps
+ WINDOWS = {"H0.2": (0, 20), "H10": (0, 1000), "H25": (0, 2500), "H70": (0, 7000), **{f"B{k}": (1000 * (k - 1), 1000 * k) for k in range(1, 8)}}
+ FIRST = np.array([(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1) if (i, j, k) != (0, 0, 0)])
+@@ -43,61 +56,114 @@
+ 
+ 
+ def nearest_image(xyz: np.ndarray, box: np.ndarray, shifts: np.ndarray) -> float:
+-    tree, best = cKDTree(xyz), 3.0
++    tree, best = cKDTree(xyz), CAP_NM
+     for offset in shifts @ box:
+         d, _ = tree.query(xyz + offset, distance_upper_bound=best)
+         best = min(best, float(d.min()))
+     return best
+ 
+ 
++def load_replica(name: str, data: Path):
++    """Difference 2: the dataset XTC if somebody packaged one, else the raw DCD segments the runner wrote. Returns (trajectory, per-frame rows)."""
++    dataset = data / "dataset"
++    if (dataset / f"{name}.xtc").exists():
++        traj = md.load(str(dataset / f"{name}.xtc"), top=str(dataset / f"{name}.pdb"))
++        return traj, list(csv.DictReader(open(dataset / f"{name}_frames.tsv"), delimiter="\t")), "dataset XTC (0.001 nm rounding)"
++    folder = data / "frames" / "raw" / f"{name}.d" / name
++    segments = sorted(folder.glob("seg_*.dcd"))
++    if not segments:
++        raise SystemExit(f"{name}: neither {dataset}/{name}.xtc nor {folder}/seg_*.dcd exists")
++    traj = md.load([str(s) for s in segments], top=str(folder / "frame0.pdb"))
++    rows = []
++    for table in sorted(folder.glob("seg_*.tsv")):
++        rows += list(csv.DictReader(open(table, newline=""), delimiter="\t"))
++    return traj, rows, "raw DCD segments (lossless float32)"
++
++
+ def one_replica(args) -> dict:
+-    name, verify = args
++    name, verify, data, every = args
+     from ensembits_eval import backbone                      # the frame choices of experiment 05, as analysis.py makes them
+-    traj = md.load(str(DATASET / f"{name}.xtc"), top=str(DATASET / f"{name}.pdb"))
++    traj, rows, origin = load_replica(name, Path(data))
+     heavy = traj.topology.select("not element H")
+     xyz, box = traj.xyz[:, heavy, :], traj.unitcell_vectors
+-    d = np.array([nearest_image(xyz[f], box[f], FIRST) for f in range(len(traj))])
++    keep = np.arange(0, len(traj), every)
++    d = np.full(len(traj), np.nan)
++    d[keep] = [nearest_image(xyz[f], box[f], FIRST) for f in keep]
+     if verify:
+-        for f in np.linspace(0, len(traj) - 1, 200).round().astype(int):
+-            if abs(nearest_image(xyz[f], box[f], WIDE) - d[f]) > 1e-9:
+-                raise SystemExit(f"{name}: frame {f}: first-neighbour shifts miss a nearer image")
+-    rows = list(csv.DictReader(open(DATASET / f"{name}_frames.tsv"), delimiter="\t"))
++        for f in np.linspace(0, len(keep) - 1, 200).round().astype(int):
++            if abs(nearest_image(xyz[keep[f]], box[keep[f]], WIDE) - d[keep[f]]) > 1e-9:
++                raise SystemExit(f"{name}: frame {keep[f]}: first-neighbour shifts miss a nearer image")
+     r_own = np.array([float(r["rmsd_" + name[:4].lower() + "_A"]) for r in rows])
+     r_other = np.array([float(r["rmsd_" + ("1ake" if name.startswith("4") else "4ake") + "_A"]) for r in rows])
+     nearer_other = r_other < r_own                           # all 214 Calpha, as the frames table has them (the registered labels use the trimmed Calpha)
+-    within = d < CUTOFF_NM
++    within, below_warn = d < CUTOFF_NM, d < WARN_NM
+ 
++    def first_ns(flag: np.ndarray, lo: int = 0):
++        index = np.flatnonzero(flag)
++        return round(float((lo + int(index[0]) + 1) * FRAME_PS / 1000), 2) if index.size else None
++
+     def stats(lo: int, hi: int) -> dict:
+-        return {"frames": hi - lo, "min_nm": round(float(d[lo:hi].min()), 3), "frames_within_cutoff": int(within[lo:hi].sum()),
+-                "share_within_cutoff": round(float(within[lo:hi].mean()), 3)}
++        piece, n = d[lo:hi], int(np.isfinite(d[lo:hi]).sum())
++        if not n:                                            # `--frames N` left this window unmeasured: incomplete, never a zero and never a pass
++            return {"frames": hi - lo, "frames_measured": 0, "min_nm": None, "min_at_ns": None, "incomplete": "no frame of this window was measured"}
++        at = int(np.nanargmin(piece))
++        return {"frames": hi - lo, "frames_measured": n, "min_nm": round(float(np.nanmin(piece)), 3),
++                "min_at_ns": round(float((lo + at + 1) * FRAME_PS / 1000), 2),
++                "frames_below_1.0_nm": int(np.nansum(within[lo:hi])), "share_below_1.0_nm": round(float(np.nansum(within[lo:hi]) / n), 3),
++                "first_below_1.0_nm_ns": first_ns(within[lo:hi], lo),
++                "frames_below_1.2_nm": int(np.nansum(below_warn[lo:hi])), "share_below_1.2_nm": round(float(np.nansum(below_warn[lo:hi]) / n), 3),
++                "first_below_1.2_nm_ns": first_ns(below_warn[lo:hi], lo),
++                "saturated_at_cap": bool(np.nanmax(piece) >= CAP_NM - 1e-9)}
+ 
+     chosen = {}
+     for window in ("H0.2", "H10"):
+         lo, hi = WINDOWS[window]
+         chosen[window] = {f"P{p}": {"frames": [int(i) for i in (lo + np.array(backbone.choose_frames(hi - lo, p, "even")))],
+-                                    "min_nm": round(float(d[lo + np.array(backbone.choose_frames(hi - lo, p, "even"))].min()), 3)} for p in (1, 5, 10)}
+-    return {"replica": name, "frames_checked": len(traj), "lattice_vector_mean_nm": round(float(np.linalg.norm(box[:, 0], axis=1).mean()), 3),
+-            "min_nm": round(float(d.min()), 3), "min_at_ns": round(float((int(np.argmin(d)) + 1) * FRAME_PS / 1000), 2),
+-            "first_frame_within_cutoff_ns": round(float((int(np.argmax(within)) + 1) * FRAME_PS / 1000), 2) if within.any() else None,
+-            "first_frame_nearer_other_crystal_ns": round(float((int(np.argmax(nearer_other)) + 1) * FRAME_PS / 1000), 2) if nearer_other.any() else None,
+-            "share_within_cutoff_in_frames_nearer_other_crystal": round(float(within[nearer_other].mean()), 3) if nearer_other.any() else None,
++                                    "min_nm": round(float(np.nanmin(d[lo + np.array(backbone.choose_frames(hi - lo, p, "even"))])), 3)} for p in (1, 5, 10)}
++    return {"replica": name, "source": "12b", "read_from": origin, "frames_checked": int(len(keep)), "every_nth_frame": int(every),
++            "lattice_vector_mean_nm": round(float(np.linalg.norm(box[:, 0], axis=1).mean()), 3),
++            "min_nm": round(float(np.nanmin(d)), 3), "min_at_ns": round(float((int(np.nanargmin(d)) + 1) * FRAME_PS / 1000), 2),
++            "first_frame_within_cutoff_ns": first_ns(within), "first_frame_below_1.2_nm_ns": first_ns(below_warn),
++            "first_frame_nearer_other_crystal_ns": first_ns(nearer_other),
++            "share_within_cutoff_in_frames_nearer_other_crystal": round(float(np.nansum(within & nearer_other) / max(1, int(nearer_other.sum()))), 3) if nearer_other.any() else None,
+             "windows": {w: stats(*span) for w, span in WINDOWS.items()}, "frames_given_to_the_tokenizer": chosen}
+ 
+ 
++def measure(names=REPLICAS, verify: bool = False, data: Path = DATA, every: int = 1) -> dict:
++    """Difference 5: the entry point `run.py clearance` uses. Returns replica -> the dict above.
++
++    One replica at a time when this module was loaded by path (`run.py clearance`): a spawned worker cannot import a module that has no importable
++    name, and an experiment may not `import image_check` either (`tools/check_layout.py`: an undeclared top-level import). Running this file itself
++    uses one process per replica. Both give the same numbers; the pool is about three times faster."""
++    work = [(n, verify, str(data), every) for n in names]
++    if __name__ != "__main__":
++        results = []
++        for item in work:
++            results.append(one_replica(item))
++            print(f"  {item[0]}: closest {results[-1]['min_nm']:.3f} nm", flush=True)
++    else:
++        with ProcessPoolExecutor(max_workers=min(3, len(names))) as pool:
++            results = list(pool.map(one_replica, work))
++    return {r["replica"]: r for r in results}
++
++
+ def main() -> int:
+     verify = "--verify" in sys.argv
+-    with ProcessPoolExecutor(max_workers=len(REPLICAS)) as pool:
+-        results = list(pool.map(one_replica, [(n, verify) for n in REPLICAS]))
+-    physical = json.loads((OUT.parent / "physical.result.json").read_text())      # the same statement of where the frames came from as the other results of this experiment
+-    out = {"experiment": "12-adk-explicit-validation", "stage": "image_check (not registered; run after the scores)", "ensembles": physical["ensembles"],
+-           "no_frames_because": physical["no_frames_because"], "cutoff_nm": CUTOFF_NM,
+-           "atoms": "protein heavy atoms, dataset XTC (no solvent), whole molecules as written", "images": "26 first-neighbour lattice shifts of each frame's own box",
+-           "verified_against_124_shifts": verify, "replicas": {r["replica"]: r for r in results}}
++    every = int(sys.argv[sys.argv.index("--frames") + 1]) if "--frames" in sys.argv else 1
++    data = DATA / "standin" if "--standin" in sys.argv else DATA
++    results = measure(REPLICAS, verify, data, every)
++    out = {"experiment": NAME, "stage": "image_check (registered; the clearance rule in README.md)", "ensembles": [],
++           "no_frames_because": "the frames came from a GPU instance on AWS, not from the platform's openmm.sample; their hashes are in data_frozen.json",
++           "cutoff_nm": CUTOFF_NM, "clean_at_or_above_nm": WARN_NM, "cap_nm": CAP_NM,
++           "atoms": "protein heavy atoms, no solvent in the frames, whole molecules as written", "images": "26 first-neighbour lattice shifts of each frame's own box",
++           "verified_against_124_shifts": verify, "every_nth_frame": every,
++           "complete": every == 1, "replicas": results}
++    OUT.parent.mkdir(parents=True, exist_ok=True)
+     OUT.write_text(json.dumps(out, indent=1) + "\n")
+-    for r in results:
+-        print(f"{r['replica']}: closest {r['min_nm']:.3f} nm at {r['min_at_ns']} ns; within {CUTOFF_NM} nm in {100 * r['windows']['H70']['share_within_cutoff']:.0f}% of 70 ns; "
+-              f"H0.2 {r['windows']['H0.2']['min_nm']:.2f}, H10 {r['windows']['H10']['min_nm']:.2f} nm")
+-    print("wrote", OUT)
++    for r in results.values():
++        print(f"{r['replica']}: closest {r['min_nm']:.3f} nm at {r['min_at_ns']} ns; below {WARN_NM} nm in {100 * r['windows']['H70']['share_below_1.2_nm']:.0f}% and below "
++              f"{CUTOFF_NM} nm in {100 * r['windows']['H70']['share_below_1.0_nm']:.0f}% of 70 ns; H0.2 {r['windows']['H0.2']['min_nm']:.2f}, H10 {r['windows']['H10']['min_nm']:.2f} nm")
++    print("wrote", OUT.relative_to(PROJECT))
+     return 0
+ 
+ 

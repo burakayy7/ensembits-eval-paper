@@ -1,0 +1,120 @@
+{
+ "_schema": {
+  "what": "The pre-registered prediction ledger of experiment 12b (folder 13-adk-1ake-largebox), filled in from README.md's Predictions section and frozen with README.md. `report.py` reads this file when it exists and `predictions_template.json` otherwise, and says which it read. DRAFT until `run.py freeze` has run: the README above its 'Changes after this was frozen' heading is the registered text and this file is its ledger.",
+  "fields": {
+   "id": "the key, which is also the key `report.py` scores it under",
+   "text": "the prediction in words, as README.md states it",
+   "confidence": "the probability that the statement comes out TRUE under the registered reading, GIVEN that the row is evaluable. `null` means deliberately not registered (row 2, which experiment 12 already settled), and `report.py` prints the row without a confidence rather than inventing one",
+   "p_evaluable": "added in 12b, not in experiment 12's ledger: the pre-registered probability that the row CAN be scored at all. A row is not evaluable when the registered clearance rule makes a window it needs `incomplete`, or when fewer than three 1AKE replicas exist because the live monitor or the box gate stopped one. `report.py` does not read this field; it is registered so that a 'not evaluable' outcome cannot be called a near miss afterwards",
+   "rule": "where the evaluation rule is written down: the README reading, and the branch of `report.py:score_predictions` that applies it",
+   "known_before_run": "true when the outcome was already observed in experiment 12 and nothing in this run can change it (the 4AKE half is experiment 12's own frames). A `true` row is scored for the record and flagged `observed_in_exp12`; it is not evidence from this run",
+   "known_note": "what was already observed, and what is new",
+   "confidence_basis": "added in 12b: in one sentence, what the confidence is based on, and whether experiment 12's measured values informed it. None of the confidences on the merged rows is blind",
+   "observed_in_exp12": "experiment 12's outcome where there is one, for the reader's reference; `null` where the row is new or merged"
+  },
+  "not_a_prediction": "The image-clearance rule (README) is a gate, not a prediction: a window with a replica below 1.0 nm is `incomplete` for Layer B. A prediction that needs an incomplete window is `not evaluable`, with the reason named.",
+  "two_fields_added_to_the_template": "`p_evaluable` and `confidence_basis`. `report.py` reads `text`, `confidence`, `known_before_run` and `observed_in_exp12` by name and ignores the rest, so the additions change no output; they are registered because several rows here can come out 'not evaluable' and because four of the nine have a half that is experiment 12's own frames.",
+  "p_evaluable_raised_2026_12_27": "The box was raised from 8.60 to 9.00 nm as built and the box gate's floor from 8.40 to 8.75 nm (decided by the person running this on 2026-12-27). At an equilibrated edge of 8.75 nm the guaranteed heavy-atom image clearance is 1.3108 nm against the largest diameter measured anywhere in experiment 12 (7.4392 nm) and 1.4592 nm against the largest in its clean 4AKE replicas (7.2908 nm), so a clearance abort would now need a conformation larger than anything ever measured for this protein, and the gate itself guarantees the 1.2 nm clean line rather than only the 1.0 nm flag. What is left in p_evaluable is instance or upload failure, so rows 1, 3a, 3b, 4, 5 and 7 were raised from 0.92-0.93 to 0.96 and row 6 (which needs every one of the six replicas clean for the whole of H70) from 0.90 to 0.95. Row 8's 0.22 is unchanged: what limits it is the new 1AKE holding in every one of B1..B7, not the clearance. **No confidence changed**: p_evaluable is the chance a row can be scored, and the box does not make any statement more or less likely to be true given that it is scored."
+ },
+ "predictions": {
+  "1_G0_all_six": {
+   "id": "1_G0_all_six",
+   "text": "G0 passes for all six replicas of the merged set: frame 0 of production is nearer its own crystal than the other and within 2.0 A of it.",
+   "confidence": 0.95,
+   "p_evaluable": 0.96,
+   "rule": "README, the start-frame gate; report.py:score_predictions, key 1 (all of physical.result.json g0.*.passes)",
+   "known_before_run": false,
+   "known_note": "the three 4AKE rows are experiment 12's and passed there (own crystal 0.630, 0.663 and 0.714 A; the other crystal 7.15 to 7.17 A, from physical.result.json); the three 1AKE rows are new frames from the larger box",
+   "confidence_basis": "informed: half the rows are settled. For the new half, the same input file, chain and equilibration code, whose local run on this very system ended 0.6712 A from the 1AKE crystal (phase1_local.json, the 9.00 nm build). p_evaluable 0.96 is the chance that all three replicas produce their 70 segments; the pipeline computes nothing without them, and in the 9.00 nm box a clearance abort would need a conformation larger than any ever measured, so what is left is instance or upload failure.",
+   "observed_in_exp12": "true (all six of experiment 12's own replicas)"
+  },
+  "2_all_4AKE_hold_at_H70": {
+   "id": "2_all_4AKE_hold_at_H70",
+   "text": "All three 4AKE replicas are labelled `holds` at H70.",
+   "confidence": null,
+   "p_evaluable": 1.0,
+   "rule": "README, the drift rule; report.py:score_predictions, key 2 (physical.result.json layer_a.horizons.H70.state_held.4AKE)",
+   "known_before_run": true,
+   "known_note": "these are experiment 12's own 4AKE frames, unchanged; the row is in the ledger so that the merged table is complete, and is flagged observed_in_exp12",
+   "confidence_basis": "deliberately not re-predicted: nothing in this run can change it. Experiment 12 registered it at 80% and scored it true; registering a second confidence for the same frames would be scoring the same prediction twice.",
+   "observed_in_exp12": "true (1.00, 0.96, 1.00 of frames nearer the open crystal)"
+  },
+  "3a_all_1AKE_hold_at_H70": {
+   "id": "3a_all_1AKE_hold_at_H70",
+   "text": "All three 1AKE replicas are labelled `holds` at H70 in the larger box.",
+   "confidence": 0.25,
+   "p_evaluable": 0.96,
+   "rule": "README, the drift rule; report.py:score_predictions, key 3a (layer_a.horizons.H70.state_held.1AKE)",
+   "known_before_run": false,
+   "known_note": "new. Experiment 12's answer came from a box in which all three 1AKE replicas were within 1.2 nm of their own image from 0.27 to 0.93 ns on and under the 1.0 nm cutoff from 4.97 to 15.13 ns on, so it tested the box and not the model, and was withdrawn.",
+   "confidence_basis": "below experiment 12's 35%. The withdrawn result is not evidence about the model, but it is some evidence about how readily this system leaves a closed crystal that is closed by a ligand which is not present: both replicas that crossed had done so by B2. The literature on ligand-free closed AdK in explicit solvent reports opening on the tens-to-hundreds of ns scale; NOT VERIFIED HERE and no paper is cited, so it only argues for a lower figure, not a specific one.",
+   "observed_in_exp12": "false in experiment 12, but withdrawn: the 1AKE box was too small (clearance 0.253 / 0.633 / 0.264 nm)"
+  },
+  "3b_at_least_one_1AKE_crosses_at_H70": {
+   "id": "3b_at_least_one_1AKE_crosses_at_H70",
+   "text": "At least one 1AKE replica is labelled `crosses` at H70 in the larger box.",
+   "confidence": 0.5,
+   "p_evaluable": 0.96,
+   "rule": "README, the drift rule; report.py:score_predictions, key 3b (any 1AKE replica label == crosses at H70)",
+   "known_before_run": false,
+   "known_note": "new, for the same reason as 3a. 3a and 3b are not complements: `holds`, `crosses` and `mixed` are three labels, so both rows can come out false (experiment 12's 1AKE_r2 was `mixed` at H70).",
+   "confidence_basis": "up from experiment 12's 45%, by the same argument as 3a read the other way round; the gap between 1 - 0.25 and 0.50 is the weight given to an all-`mixed` outcome.",
+   "observed_in_exp12": "true in experiment 12 (r1 and r3), but withdrawn with 3a"
+  },
+  "4_H0.2_all_hold_and_C2": {
+   "id": "4_H0.2_all_hold_and_C2",
+   "text": "At H0.2 all six replicas of the merged set are labelled `holds` and C2 passes.",
+   "confidence": 0.95,
+   "p_evaluable": 0.96,
+   "rule": "README, Layer A; report.py:score_predictions, key 4 (every H0.2 replica label == holds and layer_a.horizons.H0.2.c2_gap_kept)",
+   "known_before_run": false,
+   "known_note": "the 4AKE rows are experiment 12's; C2 is a property of the merged pair of states and is computed again here",
+   "confidence_basis": "informed: experiment 12's H0.2 had a between/within ratio of 5.04 against the 1.25 rule, and 0.2 ns after a restrained equilibration the protein has barely moved. The 5% is the C2 clause on the new closed-state frames.",
+   "observed_in_exp12": "true"
+  },
+  "5_flip_floor_H0.2_P10_below_0.471": {
+   "id": "5_flip_floor_H0.2_P10_below_0.471",
+   "text": "The level-0 `flip` same-state floor at H0.2, P = 10 even, averaged over the two states, is lower than experiment 05's implicit-solvent value for AdK (0.471183800623053; results/09-arxiv-closure/rvq_md_scores.result.json, proteins.adk.choices.P10.floors.flip.same_mean).",
+   "confidence": 0.9,
+   "p_evaluable": 0.96,
+   "rule": "README reading of prediction 5 (floors.flip.same_mean at H0.2, P10); report.py:score_predictions, key 5",
+   "known_before_run": false,
+   "known_note": "merged: half the pairs are new frames, so the floor is new even though 4AKE's own pairs are not",
+   "confidence_basis": "informed, not blind, and partly arithmetic: the three open-open pairs use only experiment 12's frames and reproduce its 0.40186915887850466 exactly (stand-in test, difference 0.0), so the row is false only if the new closed-state floor reaches 0.5405 (= 2 x 0.471183800623053 - 0.40186915887850466). Experiment 12's own closed floor at this window was 0.4393 and experiment 05's implicit closed floor 0.497.",
+   "observed_in_exp12": "true (0.4206 against 0.471)"
+  },
+  "6_floor_H70_above_H0.2_for_states_holding_both": {
+   "id": "6_floor_H70_above_H0.2_for_states_holding_both",
+   "text": "The same floor at H70 is higher than at H0.2 for each state that is held at both horizons (a state is held when all three of its replicas are labelled `holds`). If no state holds at both, or either window is `incomplete` under the clearance rule, the prediction is not evaluable and the floors are still shown.",
+   "confidence": 0.85,
+   "p_evaluable": 0.95,
+   "rule": "README reading of prediction 6 (same_mean_open / same_mean_closed at P10, H70 against H0.2); report.py:score_predictions, key 6",
+   "known_before_run": false,
+   "known_note": "merged; in experiment 12 only 4AKE held at both. The 4AKE half recomputes to experiment 12's own values (same_mean_open uses open-open pairs only): 0.40186915887850466 at H0.2 and 0.45482866043613707 at H70, a rise. The probability that the new 1AKE also enters the comparison is about 0.25 to 0.30, close to row 3a.",
+   "confidence_basis": "derived, and informed by experiment 12's 4AKE half rather than blind: that half already rises (0.402 to 0.455 at P = 10 even, scored true there on these same frames), so the row is false only if the new 1AKE also holds at both H0.2 and H70 (about 0.25 to 0.30) AND its closed floor does not rise (about 0.35) - about 0.10 false, so about 0.90 true, registered at 0.85 to leave room for failure modes not foreseen. p_evaluable 0.95 is the chance that H70 is scorable at all, which needs all six replicas above 1.0 nm for the whole 70 ns; in the 9.00 nm box the guaranteed bound at the box gate's 8.75 nm floor is 1.3108 nm, so what is left is instance or upload failure.",
+   "observed_in_exp12": "true (4AKE only: 0.4019 to 0.4548)"
+  },
+  "7_latent_adds_over_flip_at_H0.2_P10": {
+   "id": "7_latent_adds_over_flip_at_H0.2_P10",
+   "text": "At H0.2, P = 10 even, the held-out verdict of `latent` against `flip` over the 36 triples is `adds` (`multiframe.verdict`: every per-triple gap above 0 and mean at least +0.05).",
+   "confidence": 0.85,
+   "p_evaluable": 0.96,
+   "rule": "README reading of prediction 7; report.py:score_predictions, key 7 (scores.result.json windows.H0.2.choices.P10.verdicts.latent_vs_flip.verdict)",
+   "known_before_run": false,
+   "known_note": "merged: the 36 triples each mix an open and a closed replica, so every triple uses new frames",
+   "confidence_basis": "informed: a repeat at identical settings of something experiment 12 measured (`adds`, mean +0.2125, all 36 triples above 0, smallest +0.1308, against MARGIN 0.05 - a margin four times the threshold). The 15% is the new closed frames breaking the all-36 clause.",
+   "observed_in_exp12": "true (adds, mean +0.2125, min +0.1308)"
+  },
+  "8_P1_floor_no_trend": {
+   "id": "8_P1_floor_no_trend",
+   "text": "For a state whose three replicas are labelled `holds` in each of B1..B7, the seven block values of the level-0 `flip` same-state floor at P = 1 have a Spearman rank correlation with the block number of absolute value below 0.786 (the 5% two-sided limit for seven points). A state that does not hold in every block, or a block that is `incomplete` under the clearance rule, is shown, labelled, and does not score the prediction.",
+   "confidence": 0.55,
+   "p_evaluable": 0.22,
+   "rule": "README reading of prediction 8; report.py:score_predictions, key 8",
+   "known_before_run": false,
+   "known_note": "merged. In experiment 12 this was not evaluable: 4AKE_r2 was `mixed` in B5 and every 1AKE block from B2 was confounded by the box. 4AKE is known not to qualify here either, so only the new 1AKE can score it.",
+   "confidence_basis": "down from experiment 12's 60%. p_evaluable 0.20 to 0.25, registered as 0.22 and NOT raised with the others: it needs the new 1AKE to be `holds` in all seven blocks, which is close to row 3a and is what limits it; the clearance half of the condition is no longer the binding one in the 9.00 nm box. The conditional 55% is because experiment 12's own 4AKE series rose from 0.5981 (B1) to 0.6573 (B5) and fell back to 0.6215 (B7) at a Spearman of +0.68 against the 0.786 limit: consistent with flat, not shown flat.",
+   "observed_in_exp12": "not evaluable (no state held in every block)"
+  }
+ }
+}

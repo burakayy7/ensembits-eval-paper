@@ -1,0 +1,23 @@
+
+### fold_switching_test  (codnas.csv, last column 'other')
+stage 0  rows in csv                     : 77
+  loaded 20/77
+  loaded 40/77
+  loaded 60/77
+stage 1  both chains loaded              : 77 (0 pair(s) lost)
+stage 2  after i==2 special case         : 76
+stage 3  after sanity_check (<= 600 res) : 74
+stage 4  after patch_due_to_protokens    : 74
+
+### apo_holo_test  (apo.csv, last column 'holo')
+stage 0  rows in csv                     : 90
+  loaded 20/90
+  loaded 40/90
+  loaded 60/90
+  loaded 80/90
+stage 1  both chains loaded              : 90 (0 pair(s) lost)
+stage 2  after i==2 special case         : 90
+stage 3  after sanity_check (<= 600 res) : 90
+stage 4  after patch_due_to_protokens    : 90
+
+wrote /Users/burakayyorgun/Documents/gitclones/simulations/projects/ensembits-eval/data/14-structtokenbench-sensitivity/load_check.json

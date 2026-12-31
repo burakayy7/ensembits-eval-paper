@@ -1,0 +1,1017 @@
+{
+ "manifest_sha256": "4e428666b42750b724efcef6b5527309bd2c1b83cc1ab32b8b248b9192b05de3",
+ "pairs": [
+  {
+   "pair_id": "mov-em-abc-exporter-abcb-p-gp-7a69-6c0v",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "7A69",
+    "6C0V"
+   ],
+   "residues": 1154,
+   "unmasked": 1150
+  },
+  {
+   "pair_id": "mov-em-abc-abcc1-mrp1-5uj9-6bhu",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "5UJ9",
+    "6BHU"
+   ],
+   "residues": 1287,
+   "unmasked": 1271
+  },
+  {
+   "pair_id": "mov-em-abc-abcc7-cftr-5uak-6msm",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "5UAK",
+    "6MSM"
+   ],
+   "residues": 1130,
+   "unmasked": 1122
+  },
+  {
+   "pair_id": "mov-em-abc-abcg-full-transporter-pdr5-7p03-7p06",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "7P03",
+    "7P06"
+   ],
+   "residues": 1305,
+   "unmasked": 1297
+  },
+  {
+   "pair_id": "mov-em-mfs-spns2-8ex4-8ex5",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "8EX4",
+    "8EX5"
+   ],
+   "residues": 414,
+   "unmasked": 410
+  },
+  {
+   "pair_id": "mov-em-p2a-atpase-serca2b-6lle-6lly",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "6LLE",
+    "6LLY"
+   ],
+   "residues": 1006,
+   "unmasked": 1000
+  },
+  {
+   "pair_id": "mov-em-p5a-atpase-spf1-6xmp-6xmt",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "6XMP",
+    "6XMT"
+   ],
+   "residues": 1082,
+   "unmasked": 1074
+  },
+  {
+   "pair_id": "mov-em-p5b-atpase-atp13a2-7m5v-7m5x",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "7M5V",
+    "7M5X"
+   ],
+   "residues": 1000,
+   "unmasked": 978
+  },
+  {
+   "pair_id": "mov-em-slc10-ntcp-7pqg-7pqq",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "7PQG",
+    "7PQQ"
+   ],
+   "residues": 298,
+   "unmasked": 298
+  },
+  {
+   "pair_id": "mov-em-slc18-vmat2-8t69-8t6a",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "8T69",
+    "8T6A"
+   ],
+   "residues": 383,
+   "unmasked": 381
+  },
+  {
+   "pair_id": "mov-em-slc22-oct1-8sc1-8jtz",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "8SC1",
+    "8JTZ"
+   ],
+   "residues": 446,
+   "unmasked": 444
+  },
+  {
+   "pair_id": "mov-em-slc40-ferroportin-6w4s-8bzy",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "6W4S",
+    "8BZY"
+   ],
+   "residues": 418,
+   "unmasked": 414
+  },
+  {
+   "pair_id": "mov-em-slc6-leut-fold-sert-7lia-7li8",
+   "role": "mover",
+   "subgroup": "em",
+   "entries": [
+    "7LIA",
+    "7LI8"
+   ],
+   "residues": 539,
+   "unmasked": 539
+  },
+  {
+   "pair_id": "mov-xray-adk-classic-4ake-1ake",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "4AKE",
+    "1AKE"
+   ],
+   "residues": 214,
+   "unmasked": 214
+  },
+  {
+   "pair_id": "mov-xray-arf6-1e0s-2j5x",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1E0S",
+    "2J5X"
+   ],
+   "residues": 164,
+   "unmasked": 164
+  },
+  {
+   "pair_id": "mov-xray-argk-3m10-1m15",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "3M10",
+    "1M15"
+   ],
+   "residues": 347,
+   "unmasked": 345
+  },
+  {
+   "pair_id": "mov-xray-bgt-1jej-1j39",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1JEJ",
+    "1J39"
+   ],
+   "residues": 344,
+   "unmasked": 340
+  },
+  {
+   "pair_id": "mov-xray-crl-1crl-1trh",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1CRL",
+    "1TRH"
+   ],
+   "residues": 534,
+   "unmasked": 534
+  },
+  {
+   "pair_id": "mov-xray-dapf-1gqz-2gke",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1GQZ",
+    "2GKE"
+   ],
+   "residues": 274,
+   "unmasked": 274
+  },
+  {
+   "pair_id": "mov-xray-dpp3-3fvy-5egy",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "3FVY",
+    "5EGY"
+   ],
+   "residues": 718,
+   "unmasked": 716
+  },
+  {
+   "pair_id": "mov-xray-eef2-1n0v-1n0u",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1N0V",
+    "1N0U"
+   ],
+   "residues": 819,
+   "unmasked": 815
+  },
+  {
+   "pair_id": "mov-xray-eftu-6eze-2bvn",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "6EZE",
+    "2BVN"
+   ],
+   "residues": 372,
+   "unmasked": 370
+  },
+  {
+   "pair_id": "mov-xray-erap1-3mdj-2yd0",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "3MDJ",
+    "2YD0"
+   ],
+   "residues": 815,
+   "unmasked": 803
+  },
+  {
+   "pair_id": "mov-xray-fluc-1lci-4g36",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1LCI",
+    "4G36"
+   ],
+   "residues": 523,
+   "unmasked": 515
+  },
+  {
+   "pair_id": "mov-xray-fpgs-1fgs-1jbw",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1FGS",
+    "1JBW"
+   ],
+   "residues": 389,
+   "unmasked": 377
+  },
+  {
+   "pair_id": "mov-xray-ggbp-2fw0-2fvy",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "2FW0",
+    "2FVY"
+   ],
+   "residues": 305,
+   "unmasked": 305
+  },
+  {
+   "pair_id": "mov-xray-glua2-1fto-1ftj",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1FTO",
+    "1FTJ"
+   ],
+   "residues": 257,
+   "unmasked": 257
+  },
+  {
+   "pair_id": "mov-xray-hsa-3jry-8rcp",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "3JRY",
+    "8RCP"
+   ],
+   "residues": 575,
+   "unmasked": 575
+  },
+  {
+   "pair_id": "mov-xray-lactoferrin-1cb6-1lfg",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1CB6",
+    "1LFG"
+   ],
+   "residues": 691,
+   "unmasked": 691
+  },
+  {
+   "pair_id": "mov-xray-lao-2lao-1lst",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "2LAO",
+    "1LST"
+   ],
+   "residues": 238,
+   "unmasked": 238
+  },
+  {
+   "pair_id": "mov-xray-livbp-1z15-1z16",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1Z15",
+    "1Z16"
+   ],
+   "residues": 344,
+   "unmasked": 344
+  },
+  {
+   "pair_id": "mov-xray-mbp-1omp-1anf",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1OMP",
+    "1ANF"
+   ],
+   "residues": 370,
+   "unmasked": 370
+  },
+  {
+   "pair_id": "mov-xray-mura-1ejc-3lth",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1EJC",
+    "3LTH"
+   ],
+   "residues": 418,
+   "unmasked": 416
+  },
+  {
+   "pair_id": "mov-xray-murd-1eeh-2uag",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1EEH",
+    "2UAG"
+   ],
+   "residues": 425,
+   "unmasked": 419
+  },
+  {
+   "pair_id": "mov-xray-myosin2-1fmv-1vom",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1FMV",
+    "1VOM"
+   ],
+   "residues": 719,
+   "unmasked": 707
+  },
+  {
+   "pair_id": "mov-xray-p450cam-3l61-3l63",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "3L61",
+    "3L63"
+   ],
+   "residues": 396,
+   "unmasked": 392
+  },
+  {
+   "pair_id": "mov-xray-pai1-3q02-1lj5",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "3Q02",
+    "1LJ5"
+   ],
+   "residues": 362,
+   "unmasked": 360
+  },
+  {
+   "pair_id": "mov-xray-pepck-ec-6v2n-1ayl",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "6V2N",
+    "1AYL"
+   ],
+   "residues": 518,
+   "unmasked": 514
+  },
+  {
+   "pair_id": "mov-xray-pgk-2xe6-2wzb",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "2XE6",
+    "2WZB"
+   ],
+   "residues": 403,
+   "unmasked": 401
+  },
+  {
+   "pair_id": "mov-xray-rhodopsin-1u19-5te3",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1U19",
+    "5TE3"
+   ],
+   "residues": 326,
+   "unmasked": 326
+  },
+  {
+   "pair_id": "mov-xray-rml-3tgl-4tgl",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "3TGL",
+    "4TGL"
+   ],
+   "residues": 265,
+   "unmasked": 265
+  },
+  {
+   "pair_id": "mov-xray-serca-1su4-3n5k",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1SU4",
+    "3N5K"
+   ],
+   "residues": 994,
+   "unmasked": 994
+  },
+  {
+   "pair_id": "mov-xray-src-2src-1y57",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "2SRC",
+    "1Y57"
+   ],
+   "residues": 449,
+   "unmasked": 447
+  },
+  {
+   "pair_id": "mov-xray-tgak-1lio-1lii",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1LIO",
+    "1LII"
+   ],
+   "residues": 328,
+   "unmasked": 324
+  },
+  {
+   "pair_id": "mov-xray-usha-1ush-1hpu",
+   "role": "mover",
+   "subgroup": "xray",
+   "entries": [
+    "1USH",
+    "1HPU"
+   ],
+   "residues": 515,
+   "unmasked": 513
+  },
+  {
+   "pair_id": "con-em-abc-exporter-abcb-p-gp-6qex-7a69",
+   "role": "control",
+   "subgroup": "em",
+   "entries": [
+    "6QEX",
+    "7A69"
+   ],
+   "residues": 1164,
+   "unmasked": 1160
+  },
+  {
+   "pair_id": "con-em-abc-abcc7-cftr-6msm-7svd",
+   "role": "control",
+   "subgroup": "em",
+   "entries": [
+    "6MSM",
+    "7SVD"
+   ],
+   "residues": 1173,
+   "unmasked": 1165
+  },
+  {
+   "pair_id": "con-em-abc-abcg-full-transporter-pdr5-7p04-7p05",
+   "role": "control",
+   "subgroup": "em",
+   "entries": [
+    "7P04",
+    "7P05"
+   ],
+   "residues": 1353,
+   "unmasked": 1343
+  },
+  {
+   "pair_id": "con-em-mfs-spns2-8ex4-8ex6",
+   "role": "control",
+   "subgroup": "em",
+   "entries": [
+    "8EX4",
+    "8EX6"
+   ],
+   "residues": 416,
+   "unmasked": 412
+  },
+  {
+   "pair_id": "con-em-p2a-atpase-serca2b-6lle-6ln5",
+   "role": "control",
+   "subgroup": "em",
+   "entries": [
+    "6LLE",
+    "6LN5"
+   ],
+   "residues": 1009,
+   "unmasked": 1005
+  },
+  {
+   "pair_id": "con-em-rnd-ssd-npc1-6w5s-6w5r",
+   "role": "control",
+   "subgroup": "em",
+   "entries": [
+    "6W5S",
+    "6W5R"
+   ],
+   "residues": 1194,
+   "unmasked": 1190
+  },
+  {
+   "pair_id": "con-em-slc10-ntcp-8hrx-8hry",
+   "role": "control",
+   "subgroup": "em",
+   "entries": [
+    "8HRX",
+    "8HRY"
+   ],
+   "residues": 302,
+   "unmasked": 302
+  },
+  {
+   "pair_id": "con-em-slc15-pept1-7pmx-7pn1",
+   "role": "control",
+   "subgroup": "em",
+   "entries": [
+    "7PMX",
+    "7PN1"
+   ],
+   "residues": 657,
+   "unmasked": 651
+  },
+  {
+   "pair_id": "con-em-slc18-vmat2-8t69-8jta",
+   "role": "control",
+   "subgroup": "em",
+   "entries": [
+    "8T69",
+    "8JTA"
+   ],
+   "residues": 383,
+   "unmasked": 381
+  },
+  {
+   "pair_id": "con-em-slc22-oct1-8sc1-8sc6",
+   "role": "control",
+   "subgroup": "em",
+   "entries": [
+    "8SC1",
+    "8SC6"
+   ],
+   "residues": 446,
+   "unmasked": 444
+  },
+  {
+   "pair_id": "con-em-slc40-ferroportin-6wbv-8dl7",
+   "role": "control",
+   "subgroup": "em",
+   "entries": [
+    "6WBV",
+    "8DL7"
+   ],
+   "residues": 429,
+   "unmasked": 425
+  },
+  {
+   "pair_id": "con-em-slc6-gat1-7y7z-7sk2",
+   "role": "control",
+   "subgroup": "em",
+   "entries": [
+    "7Y7Z",
+    "7SK2"
+   ],
+   "residues": 530,
+   "unmasked": 530
+  },
+  {
+   "pair_id": "con-xray-adk-1ake-3hpq",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1AKE",
+    "3HPQ"
+   ],
+   "residues": 214,
+   "unmasked": 214
+  },
+  {
+   "pair_id": "con-xray-aldose-reductase-1ads-3q65",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1ADS",
+    "3Q65"
+   ],
+   "residues": 315,
+   "unmasked": 315
+  },
+  {
+   "pair_id": "con-xray-aminopeptidase-n-2dq6-2hpo",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "2DQ6",
+    "2HPO"
+   ],
+   "residues": 865,
+   "unmasked": 865
+  },
+  {
+   "pair_id": "con-xray-argk-1m15-5j99",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1M15",
+    "5J99"
+   ],
+   "residues": 356,
+   "unmasked": 356
+  },
+  {
+   "pair_id": "con-xray-brd4-bd1-2oss-4ior",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "2OSS",
+    "4IOR"
+   ],
+   "residues": 126,
+   "unmasked": 126
+  },
+  {
+   "pair_id": "con-xray-carbonic-anhydrase-2cba-3mwo",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "2CBA",
+    "3MWO"
+   ],
+   "residues": 257,
+   "unmasked": 255
+  },
+  {
+   "pair_id": "con-xray-carboxypeptidase-a-1m4l-1yme",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1M4L",
+    "1YME"
+   ],
+   "residues": 307,
+   "unmasked": 307
+  },
+  {
+   "pair_id": "con-xray-cholesterol-oxidase-1b4v-4xwr",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1B4V",
+    "4XWR"
+   ],
+   "residues": 498,
+   "unmasked": 498
+  },
+  {
+   "pair_id": "con-xray-cypa-2cpl-1w8v",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "2CPL",
+    "1W8V"
+   ],
+   "residues": 164,
+   "unmasked": 164
+  },
+  {
+   "pair_id": "con-xray-dapf-1gqz-1bwz",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1GQZ",
+    "1BWZ"
+   ],
+   "residues": 274,
+   "unmasked": 274
+  },
+  {
+   "pair_id": "con-xray-endothiapepsin-4y5l-7ify",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "4Y5L",
+    "7IFY"
+   ],
+   "residues": 330,
+   "unmasked": 330
+  },
+  {
+   "pair_id": "con-xray-ggbp-2fvy-2hph",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "2FVY",
+    "2HPH"
+   ],
+   "residues": 304,
+   "unmasked": 304
+  },
+  {
+   "pair_id": "con-xray-glua2-1ftj-2i3v",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1FTJ",
+    "2I3V"
+   ],
+   "residues": 259,
+   "unmasked": 259
+  },
+  {
+   "pair_id": "con-xray-golgi-mannosidase-ii-6rpc-6rrh",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "6RPC",
+    "6RRH"
+   ],
+   "residues": 999,
+   "unmasked": 989
+  },
+  {
+   "pair_id": "con-xray-hewl-193l-1wtm",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "193L",
+    "1WTM"
+   ],
+   "residues": 129,
+   "unmasked": 129
+  },
+  {
+   "pair_id": "con-xray-hsa-1ao6-1e78",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1AO6",
+    "1E78"
+   ],
+   "residues": 578,
+   "unmasked": 578
+  },
+  {
+   "pair_id": "con-xray-lactoferrin-1lfg-1sqy",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1LFG",
+    "1SQY"
+   ],
+   "residues": 691,
+   "unmasked": 691
+  },
+  {
+   "pair_id": "con-xray-lao-1laf-6mle",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1LAF",
+    "6MLE"
+   ],
+   "residues": 238,
+   "unmasked": 238
+  },
+  {
+   "pair_id": "con-xray-mbp-1anf-7mq7",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1ANF",
+    "7MQ7"
+   ],
+   "residues": 370,
+   "unmasked": 370
+  },
+  {
+   "pair_id": "con-xray-mmp12-2oxu-4ijo",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "2OXU",
+    "4IJO"
+   ],
+   "residues": 158,
+   "unmasked": 158
+  },
+  {
+   "pair_id": "con-xray-mura-1ejc-4eii",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1EJC",
+    "4EII"
+   ],
+   "residues": 418,
+   "unmasked": 416
+  },
+  {
+   "pair_id": "con-xray-murd-2uag-3uag",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "2UAG",
+    "3UAG"
+   ],
+   "residues": 428,
+   "unmasked": 422
+  },
+  {
+   "pair_id": "con-xray-myoglobin-1mbd-1u7s",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1MBD",
+    "1U7S"
+   ],
+   "residues": 153,
+   "unmasked": 153
+  },
+  {
+   "pair_id": "con-xray-p450cam-3l63-2cpp",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "3L63",
+    "2CPP"
+   ],
+   "residues": 405,
+   "unmasked": 405
+  },
+  {
+   "pair_id": "con-xray-pai1-1lj5-1dvn",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1LJ5",
+    "1DVN"
+   ],
+   "residues": 379,
+   "unmasked": 379
+  },
+  {
+   "pair_id": "con-xray-pepck-ec-1aq2-1os1",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1AQ2",
+    "1OS1"
+   ],
+   "residues": 534,
+   "unmasked": 532
+  },
+  {
+   "pair_id": "con-xray-pgk-2xe6-3c39",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "2XE6",
+    "3C39"
+   ],
+   "residues": 393,
+   "unmasked": 389
+  },
+  {
+   "pair_id": "con-xray-prolyl-oligopeptidase-1h2w-1qfm",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1H2W",
+    "1QFM"
+   ],
+   "residues": 705,
+   "unmasked": 695
+  },
+  {
+   "pair_id": "con-xray-proteinase-k-2prk-5avj",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "2PRK",
+    "5AVJ"
+   ],
+   "residues": 279,
+   "unmasked": 279
+  },
+  {
+   "pair_id": "con-xray-rhodopsin-1u19-3c9l",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1U19",
+    "3C9L"
+   ],
+   "residues": 326,
+   "unmasked": 326
+  },
+  {
+   "pair_id": "con-xray-rnase-a-7rsa-1fs3",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "7RSA",
+    "1FS3"
+   ],
+   "residues": 124,
+   "unmasked": 124
+  },
+  {
+   "pair_id": "con-xray-serca-3n5k-2zbg",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "3N5K",
+    "2ZBG"
+   ],
+   "residues": 994,
+   "unmasked": 994
+  },
+  {
+   "pair_id": "con-xray-thaumatin-1pp3-2wbz",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1PP3",
+    "2WBZ"
+   ],
+   "residues": 206,
+   "unmasked": 206
+  },
+  {
+   "pair_id": "con-xray-thermolysin-5uue-4d91",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "5UUE",
+    "4D91"
+   ],
+   "residues": 316,
+   "unmasked": 316
+  },
+  {
+   "pair_id": "con-xray-xylanase-gh11-1xnb-3vzk",
+   "role": "control",
+   "subgroup": "xray",
+   "entries": [
+    "1XNB",
+    "3VZK"
+   ],
+   "residues": 185,
+   "unmasked": 185
+  }
+ ]
+}

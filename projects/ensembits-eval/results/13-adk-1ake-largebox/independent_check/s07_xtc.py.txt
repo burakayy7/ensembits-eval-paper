@@ -1,0 +1,73 @@
+"""Step 7 (diagnosis): is experiment 12's 4AKE clearance the XTC's own precision?
+
+Measures the same clearance on the packaged dataset XTC (lossy, 0.001 nm grid)
+instead of the raw DCD and compares both with what experiment 12 stored.
+"""
+import json
+import os
+import sys
+
+import numpy as np
+import mdtraj
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lib13b
+
+PROJ = "<REPO_ROOT>/projects/ensembits-eval"
+OUT = os.path.dirname(os.path.abspath(__file__))
+STORED = {                       # experiment 12's own figures, 3 decimals
+    "4AKE_r1": {"H70": 1.357, "H10": 1.361, "H25": 1.357, "B3": 1.62, "B4": 1.56,
+                "B5": 1.62, "B6": 1.757, "B7": 1.89, "H0.2": 2.225},
+    "4AKE_r2": {"H70": 1.229, "H10": 1.578, "H25": 1.229, "B3": 1.475, "B4": 1.418,
+                "B5": 1.645, "B6": 1.327, "B7": 1.397, "H0.2": 2.433},
+    "4AKE_r3": {"H70": 1.453, "H10": 1.571, "H25": 1.468, "B2": 1.58, "B4": 1.684,
+                "B5": 1.628, "B6": 1.453, "B7": 1.547, "H0.2": 2.156},
+}
+WINDOWS = {"H0.2": (0, 20), "H10": (0, 1000), "H25": (0, 2500), "H70": (0, 7000)}
+for k in range(1, 8):
+    WINDOWS[f"B{k}"] = (1000 * (k - 1), 1000 * k)
+
+
+def main():
+    out = {}
+    for name in sorted(STORED):
+        folder = PROJ + "/data/12-adk-explicit-validation/dataset"
+        top = mdtraj.load(folder + "/" + name + ".pdb").topology
+        heavy = top.select("not element H")
+        traj = mdtraj.load(folder + "/" + name + ".xtc", top=top)
+        mine_dcd = dict(np.load(OUT + "/frames_" + name + ".npz"))
+        xyz = traj.xyz[:, heavy].astype(np.float64)
+        vectors = traj.unitcell_vectors.astype(np.float64)
+        entry = {"n_frames": traj.n_frames,
+                 "coordinate_grid_nm": float(np.median(np.diff(np.unique(
+                     traj.xyz[:5].ravel()))[:10000])),
+                 "max_abs_coordinate_difference_vs_dcd_nm": None,
+                 "windows": {}}
+        clearance = np.empty(traj.n_frames)
+        for k in range(traj.n_frames):
+            clearance[k] = lib13b.image_clearance(xyz[k], vectors[k])[0]
+        for window, (start, stop) in WINDOWS.items():
+            if window not in STORED[name]:
+                continue
+            from_xtc = float(clearance[start:stop].min())
+            from_dcd = float(mine_dcd["clearance_nm"][start:stop].min())
+            entry["windows"][window] = {
+                "stored_exp12": STORED[name][window],
+                "mine_from_xtc_nm": from_xtc,
+                "mine_from_xtc_rounded": round(from_xtc, 3),
+                "mine_from_dcd_nm": from_dcd,
+                "xtc_matches_stored": round(from_xtc, 3) == STORED[name][window],
+                "dcd_minus_xtc_nm": from_dcd - from_xtc}
+        entry["all_windows_xtc_match_stored"] = all(
+            v["xtc_matches_stored"] for v in entry["windows"].values())
+        entry["worst_dcd_minus_xtc_nm"] = max(
+            abs(v["dcd_minus_xtc_nm"]) for v in entry["windows"].values())
+        out[name] = entry
+        print(name, json.dumps(entry["windows"], indent=1), flush=True)
+    with open(OUT + "/xtc_diagnosis.json", "w") as handle:
+        json.dump(out, handle, indent=1, sort_keys=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,531 @@
+# run_log.txt -- the log of the experiment 09 second-author audit run
+# Ran 2026-12-25 on this machine, CPU, in <scratch>/.
+# Environment: <repo>/.venvs/ensembits-eval/bin/python -I (python 3.11, numpy 2.4.6,
+#   torch 2.16.0, scipy 1.17.1), torch.set_num_threads(4), no gradients.
+# Checkpoint: vendor/Ensembits/ckpt/bioemu_cath_misato_lam10, best.pt sha256
+#   f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4 -- checked by
+#   recompute.py before anything else (an assert at import time).
+# Inputs: <repo>/projects/ensembits-eval/data/09-arxiv-closure/audit/{arf6,livbp,eftu,pgk}.npz
+#   (taken as given, not audited).
+# Nothing was downloaded; no file of the project was edited; no git state was changed.
+
+########################################################################
+# 1. <repo>/.venvs/ensembits-eval/bin/python -I recompute.py --tokens arf6 livbp eftu pgk
+#    (the 'Mean of empty slice' warnings are nanmean over a residue whose phi or
+#     psi is undefined in every frame: the chain ends, and the one chain gap of
+#     EF-Tu and PGK where the platform's built loop was left out)
+########################################################################
+<scratch>/recompute.py:181: RuntimeWarning: Mean of empty slice
+  s = np.nanmean(np.sin(r), axis=0)
+<scratch>/recompute.py:182: RuntimeWarning: Mean of empty slice
+  c = np.nanmean(np.cos(r), axis=0)
+== arf6 {
+ "key": "arf6",
+ "checkpoint_best_pt_sha256": "f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4",
+ "torch": "2.16.0",
+ "numpy": "2.4.6",
+ "L": 164,
+ "frames_derived": {
+  "P1": [
+   50
+  ],
+  "P5": [
+   0,
+   25,
+   50,
+   74,
+   99
+  ],
+  "P10": [
+   0,
+   11,
+   22,
+   33,
+   44,
+   55,
+   66,
+   77,
+   88,
+   99
+  ]
+ },
+ "union_frames": [
+  0,
+  11,
+  22,
+  25,
+  33,
+  44,
+  50,
+  55,
+  66,
+  74,
+  77,
+  88,
+  99
+ ],
+ "t_descriptors_s": 0.1,
+ "P1_set_equals_single_frame_50": true,
+ "own_float64_codeword_search": {
+  "ensembles": 18,
+  "residue_tokens": 2952,
+  "mismatches_vs_model": 0,
+  "min_gap_best_to_second_squared_distance": 0.000972969821766867,
+  "min_gap_best_to_second_distance": 9.458924717797856e-05
+ },
+ "tokens_changed_float32_to_float64": {
+  "changed": 0,
+  "of": 2952
+ },
+ "peptide_breaks_counted": 0,
+ "residues_defined_in_some_frames_only": 0,
+ "cn_distances_between_2.0_and_2.5_A": 0,
+ "t_descriptor_costs_s": 3.3,
+ "descriptor_cost_max_abs_diff_f32_vs_f64": 2.292929277558642e-06,
+ "z_pool_equals_latent_at_P1": true,
+ "t_total_s": 7.5
+}
+  flip        P1   same=0.57621951 between=0.73509485 ratio=1.275720 pair_auc=1.0000 res_auc=0.579438 held_out=0.57943767
+  latent      P1   same=3.98229634 between=5.58401234 ratio=1.402209 pair_auc=1.0000 res_auc=0.666963 held_out=0.71172087
+  codeword    P1   same=2.92335414 between=4.51257510 ratio=1.543629 pair_auc=1.0000 res_auc=0.618139 held_out=0.64007453
+  jaccard     P1   same=0.15022454 between=0.28977596 ratio=1.928952 pair_auc=1.0000 res_auc=0.723625 held_out=0.75635163
+  descriptor  P1   same=8.57337887 between=9.11883102 ratio=1.063622 pair_auc=1.0000 res_auc=0.628947 held_out=0.66090786
+  angle       P1   same=27.08707998 between=36.61302534 ratio=1.351679 pair_auc=1.0000 res_auc=0.548537 held_out=0.55199864
+  z_pool      P1   same=3.98229634 between=5.58401234 ratio=1.402209 pair_auc=1.0000 res_auc=0.666963 held_out=0.71172087
+  flip        P5   same=0.44105691 between=0.67140921 ratio=1.522273 pair_auc=1.0000 res_auc=0.615176 held_out=0.61517615
+  latent      P5   same=2.91145784 between=5.20759371 ratio=1.788655 pair_auc=1.0000 res_auc=0.737788 held_out=0.79674797
+  codeword    P5   same=2.12387148 between=4.19044124 ratio=1.973020 pair_auc=1.0000 res_auc=0.651345 held_out=0.67920054
+  jaccard     P5   same=0.10800215 between=0.26841160 ratio=2.485243 pair_auc=1.0000 res_auc=0.775645 held_out=0.81707317
+  descriptor  P5   same=7.58521608 between=8.41105184 ratio=1.108874 pair_auc=1.0000 res_auc=0.702793 held_out=0.79386856
+  angle       P5   same=15.62118661 between=28.17959943 ratio=1.803935 pair_auc=1.0000 res_auc=0.587787 held_out=0.59722222
+  z_pool      P5   same=2.19085949 between=4.33937621 ratio=1.980673 pair_auc=1.0000 res_auc=0.743599 held_out=0.81317751
+  flip        P10  same=0.39126016 between=0.64634146 ratio=1.651948 pair_auc=1.0000 res_auc=0.627541 held_out=0.62754065
+  latent      P10  same=2.69422849 between=5.10690130 ratio=1.895497 pair_auc=1.0000 res_auc=0.744022 held_out=0.82994580
+  codeword    P10  same=1.90107921 between=4.03377327 ratio=2.121833 pair_auc=1.0000 res_auc=0.658529 held_out=0.69596883
+  jaccard     P10  same=0.09899492 between=0.26256375 ratio=2.652295 pair_auc=1.0000 res_auc=0.780614 held_out=0.84620596
+  descriptor  P10  same=7.18289257 between=8.10365381 ratio=1.128188 pair_auc=1.0000 res_auc=0.709950 held_out=0.83926152
+  angle       P10  same=13.42638890 between=26.61796965 ratio=1.982511 pair_auc=1.0000 res_auc=0.624748 held_out=0.66090786
+  z_pool      P10  same=1.93751034 between=4.15686807 ratio=2.145469 pair_auc=1.0000 res_auc=0.755356 held_out=0.84603659
+  tokens: {"key": "arf6", "ensembles_run": 18, "tokens_compared": 2952, "mismatches": 0}
+  token detail: []
+== livbp {
+ "key": "livbp",
+ "checkpoint_best_pt_sha256": "f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4",
+ "torch": "2.16.0",
+ "numpy": "2.4.6",
+ "L": 344,
+ "frames_derived": {
+  "P1": [
+   50
+  ],
+  "P5": [
+   0,
+   25,
+   50,
+   74,
+   99
+  ],
+  "P10": [
+   0,
+   11,
+   22,
+   33,
+   44,
+   55,
+   66,
+   77,
+   88,
+   99
+  ]
+ },
+ "union_frames": [
+  0,
+  11,
+  22,
+  25,
+  33,
+  44,
+  50,
+  55,
+  66,
+  74,
+  77,
+  88,
+  99
+ ],
+ "t_descriptors_s": 0.1,
+ "P1_set_equals_single_frame_50": true,
+ "own_float64_codeword_search": {
+  "ensembles": 18,
+  "residue_tokens": 6192,
+  "mismatches_vs_model": 0,
+  "min_gap_best_to_second_squared_distance": 0.0004459337341664593,
+  "min_gap_best_to_second_distance": 4.93931603244846e-05
+ },
+ "tokens_changed_float32_to_float64": {
+  "changed": 0,
+  "of": 6192
+ },
+ "peptide_breaks_counted": 0,
+ "residues_defined_in_some_frames_only": 0,
+ "cn_distances_between_2.0_and_2.5_A": 0,
+ "t_descriptor_costs_s": 2.8,
+ "descriptor_cost_max_abs_diff_f32_vs_f64": null,
+ "z_pool_equals_latent_at_P1": true,
+ "t_total_s": 12.2
+}
+  flip        P1   same=0.56686047 between=0.59140827 ratio=1.043305 pair_auc=0.7407 res_auc=0.512274 held_out=0.51227390
+  latent      P1   same=3.33148375 between=3.61881389 ratio=1.086247 pair_auc=1.0000 res_auc=0.556725 held_out=0.57558140
+  codeword    P1   same=2.53475834 between=2.70858197 ratio=1.068576 pair_auc=0.9074 res_auc=0.517606 held_out=0.52438630
+  jaccard     P1   same=0.12294743 between=0.14298054 ratio=1.162941 pair_auc=0.9444 res_auc=0.545630 held_out=0.55890665
+  descriptor  P1   same=8.06128283 between=8.23419852 ratio=1.021450 pair_auc=0.9259 res_auc=0.537168 held_out=0.55046835
+  angle       P1   same=20.47225513 between=21.40332528 ratio=1.045480 pair_auc=0.7778 res_auc=0.514243 held_out=0.51776486
+  z_pool      P1   same=3.33148375 between=3.61881389 ratio=1.086247 pair_auc=1.0000 res_auc=0.556725 held_out=0.57558140
+  flip        P5   same=0.39098837 between=0.45736434 ratio=1.169765 pair_auc=1.0000 res_auc=0.533188 held_out=0.53318798
+  latent      P5   same=2.38253794 between=2.80469054 ratio=1.177186 pair_auc=1.0000 res_auc=0.594318 held_out=0.62758398
+  codeword    P5   same=1.65050019 between=2.01638239 ratio=1.221680 pair_auc=1.0000 res_auc=0.539161 held_out=0.54836886
+  jaccard     P5   same=0.08871446 between=0.11233423 ratio=1.266245 pair_auc=1.0000 res_auc=0.568414 held_out=0.61187823
+  descriptor  P5   same=7.24021421 between=7.41850853 ratio=1.024626 pair_auc=1.0000 res_auc=0.549562 held_out=0.60247093
+  angle       P5   same=10.12690489 between=11.90127323 ratio=1.175213 pair_auc=1.0000 res_auc=0.537892 held_out=0.54780362
+  z_pool      P5   same=1.72366968 between=2.06698091 ratio=1.199175 pair_auc=1.0000 res_auc=0.602354 held_out=0.64139212
+  flip        P10  same=0.32267442 between=0.40956072 ratio=1.269269 pair_auc=1.0000 res_auc=0.543443 held_out=0.54344315
+  latent      P10  same=2.03954012 between=2.55169236 ratio=1.251112 pair_auc=1.0000 res_auc=0.611877 held_out=0.65495801
+  codeword    P10  same=1.34833542 between=1.79204789 ratio=1.329082 pair_auc=1.0000 res_auc=0.549745 held_out=0.55660530
+  jaccard     P10  same=0.07752938 between=0.10475762 ratio=1.351199 pair_auc=1.0000 res_auc=0.585422 held_out=0.64878068
+  descriptor  P10  same=6.82731523 between=7.04821633 ratio=1.032355 pair_auc=1.0000 res_auc=0.557799 held_out=0.64131137
+  angle       P10  same=7.96137210 between=10.08715738 ratio=1.267012 pair_auc=1.0000 res_auc=0.556020 held_out=0.57558140
+  z_pool      P10  same=1.38936864 between=1.77503238 ratio=1.277582 pair_auc=1.0000 res_auc=0.622115 held_out=0.67021964
+  tokens: {"key": "livbp", "ensembles_run": 18, "tokens_compared": 6192, "mismatches": 0}
+  token detail: []
+== eftu {
+ "key": "eftu",
+ "checkpoint_best_pt_sha256": "f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4",
+ "torch": "2.16.0",
+ "numpy": "2.4.6",
+ "L": 372,
+ "frames_derived": {
+  "P1": [
+   50
+  ],
+  "P5": [
+   0,
+   25,
+   50,
+   74,
+   99
+  ],
+  "P10": [
+   0,
+   11,
+   22,
+   33,
+   44,
+   55,
+   66,
+   77,
+   88,
+   99
+  ]
+ },
+ "union_frames": [
+  0,
+  11,
+  22,
+  25,
+  33,
+  44,
+  50,
+  55,
+  66,
+  74,
+  77,
+  88,
+  99
+ ],
+ "t_descriptors_s": 0.2,
+ "P1_set_equals_single_frame_50": true,
+ "own_float64_codeword_search": {
+  "ensembles": 18,
+  "residue_tokens": 6696,
+  "mismatches_vs_model": 0,
+  "min_gap_best_to_second_squared_distance": 0.0014321683870406332,
+  "min_gap_best_to_second_distance": 0.00013710583061765647
+ },
+ "tokens_changed_float32_to_float64": {
+  "changed": 0,
+  "of": 6696
+ },
+ "peptide_breaks_counted": 96,
+ "residues_defined_in_some_frames_only": 0,
+ "cn_distances_between_2.0_and_2.5_A": 0,
+ "t_descriptor_costs_s": 3.3,
+ "descriptor_cost_max_abs_diff_f32_vs_f64": null,
+ "z_pool_equals_latent_at_P1": true,
+ "t_total_s": 13.0
+}
+  flip        P1   same=0.52732975 between=0.63829152 ratio=1.210422 pair_auc=1.0000 res_auc=0.555481 held_out=0.55548088
+  latent      P1   same=3.67856920 between=4.75433279 ratio=1.292441 pair_auc=1.0000 res_auc=0.621477 held_out=0.65755675
+  codeword    P1   same=2.57644525 between=3.64381247 ratio=1.414279 pair_auc=1.0000 res_auc=0.590221 held_out=0.60543608
+  jaccard     P1   same=0.14357161 between=0.22072466 ratio=1.537384 pair_auc=1.0000 res_auc=0.616995 held_out=0.66155167
+  descriptor  P1   same=8.35395472 between=8.67215965 ratio=1.038090 pair_auc=1.0000 res_auc=0.575141 held_out=0.59550478
+  angle       P1   same=22.64542692 between=30.91008652 ratio=1.364959 pair_auc=1.0000 res_auc=0.547785 held_out=0.55436081
+  z_pool      P1   same=3.67856920 between=4.75433279 ratio=1.292441 pair_auc=1.0000 res_auc=0.621477 held_out=0.65755675
+  flip        P5   same=0.35439068 between=0.54181601 ratio=1.528866 pair_auc=1.0000 res_auc=0.593713 held_out=0.59371266
+  latent      P5   same=2.48784709 between=4.10755257 ratio=1.651047 pair_auc=1.0000 res_auc=0.701151 held_out=0.75343489
+  codeword    P5   same=1.61246374 between=3.08503337 ratio=1.913242 pair_auc=1.0000 res_auc=0.619674 held_out=0.63605137
+  jaccard     P5   same=0.10362494 between=0.19541891 ratio=1.885829 pair_auc=1.0000 res_auc=0.664885 held_out=0.74604241
+  descriptor  P5   same=7.40489312 between=7.97242629 ratio=1.076643 pair_auc=1.0000 res_auc=0.643973 held_out=0.73297491
+  angle       P5   same=12.10374240 between=22.23958518 ratio=1.837414 pair_auc=1.0000 res_auc=0.587588 held_out=0.61409797
+  z_pool      P5   same=1.91564321 between=3.40616970 ratio=1.778081 pair_auc=1.0000 res_auc=0.704329 held_out=0.76523297
+  flip        P10  same=0.33288530 between=0.53972521 ratio=1.621355 pair_auc=1.0000 res_auc=0.603420 held_out=0.60341995
+  latent      P10  same=2.23607608 between=4.02903682 ratio=1.801834 pair_auc=1.0000 res_auc=0.719255 held_out=0.78517025
+  codeword    P10  same=1.51870331 between=3.13352543 ratio=2.063290 pair_auc=1.0000 res_auc=0.630394 held_out=0.63575269
+  jaccard     P10  same=0.09366532 between=0.19044007 ratio=2.033197 pair_auc=1.0000 res_auc=0.686280 held_out=0.78561828
+  descriptor  P10  same=6.97926859 between=7.67142005 ratio=1.099172 pair_auc=1.0000 res_auc=0.663583 held_out=0.78882915
+  angle       P10  same=10.19231420 between=20.93843145 ratio=2.054335 pair_auc=1.0000 res_auc=0.610005 held_out=0.64471326
+  z_pool      P10  same=1.63258114 between=3.25167853 ratio=1.991741 pair_auc=1.0000 res_auc=0.723858 held_out=0.79786440
+  tokens: {"key": "eftu", "ensembles_run": 18, "tokens_compared": 6696, "mismatches": 0}
+  token detail: []
+== pgk {
+ "key": "pgk",
+ "checkpoint_best_pt_sha256": "f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4",
+ "torch": "2.16.0",
+ "numpy": "2.4.6",
+ "L": 403,
+ "frames_derived": {
+  "P1": [
+   50
+  ],
+  "P5": [
+   0,
+   25,
+   50,
+   74,
+   99
+  ],
+  "P10": [
+   0,
+   11,
+   22,
+   33,
+   44,
+   55,
+   66,
+   77,
+   88,
+   99
+  ]
+ },
+ "union_frames": [
+  0,
+  11,
+  22,
+  25,
+  33,
+  44,
+  50,
+  55,
+  66,
+  74,
+  77,
+  88,
+  99
+ ],
+ "t_descriptors_s": 0.2,
+ "P1_set_equals_single_frame_50": true,
+ "own_float64_codeword_search": {
+  "ensembles": 18,
+  "residue_tokens": 7254,
+  "mismatches_vs_model": 1,
+  "min_gap_best_to_second_squared_distance": 0.0006786985847888616,
+  "min_gap_best_to_second_distance": 6.381862108728598e-05
+ },
+ "tokens_changed_float32_to_float64": {
+  "changed": 1,
+  "of": 7254
+ },
+ "peptide_breaks_counted": 96,
+ "residues_defined_in_some_frames_only": 0,
+ "cn_distances_between_2.0_and_2.5_A": 0,
+ "t_descriptor_costs_s": 3.1,
+ "descriptor_cost_max_abs_diff_f32_vs_f64": null,
+ "z_pool_equals_latent_at_P1": true,
+ "t_total_s": 12.7
+}
+  flip        P1   same=0.58064516 between=0.58836504 ratio=1.013295 pair_auc=0.6111 res_auc=0.503860 held_out=0.50385994
+  latent      P1   same=3.36801919 between=3.55625632 ratio=1.055890 pair_auc=0.8519 res_auc=0.528640 held_out=0.54066722
+  codeword    P1   same=2.64958025 between=2.78934739 ratio=1.052751 pair_auc=0.7222 res_auc=0.511851 held_out=0.51543976
+  jaccard     P1   same=0.12743294 between=0.14378872 ratio=1.128348 pair_auc=0.9074 res_auc=0.532077 held_out=0.54487179
+  descriptor  P1   same=8.21877132 between=8.20041894 ratio=0.997767 pair_auc=0.6296 res_auc=0.503017 held_out=0.50489385
+  angle       P1   same=21.63784196 between=22.96765750 ratio=1.061458 pair_auc=0.7407 res_auc=0.494268 held_out=0.49317618
+  z_pool      P1   same=3.36801919 between=3.55625632 ratio=1.055890 pair_auc=0.8519 res_auc=0.528640 held_out=0.54066722
+  flip        P5   same=0.41728701 between=0.45161290 ratio=1.082260 pair_auc=0.7407 res_auc=0.517163 held_out=0.51716294
+  latent      P5   same=2.38060689 between=2.73061463 ratio=1.147025 pair_auc=0.9630 res_auc=0.555594 held_out=0.57271850
+  codeword    P5   same=1.81688554 between=2.06379784 ratio=1.135899 pair_auc=0.7963 res_auc=0.522086 held_out=0.52577888
+  jaccard     P5   same=0.09015307 between=0.11405082 ratio=1.265080 pair_auc=1.0000 res_auc=0.554463 held_out=0.59808382
+  descriptor  P5   same=7.27804993 between=7.39942155 ratio=1.016676 pair_auc=0.8889 res_auc=0.534710 held_out=0.56865178
+  angle       P5   same=10.94181985 between=12.83844234 ratio=1.173337 pair_auc=0.8519 res_auc=0.517325 held_out=0.52377998
+  z_pool      P5   same=1.70381047 between=2.04615457 ratio=1.200929 pair_auc=0.9630 res_auc=0.566217 held_out=0.59298318
+  flip        P10  same=0.37344913 between=0.42376620 ratio=1.134736 pair_auc=0.8333 res_auc=0.525159 held_out=0.52515853
+  latent      P10  same=2.05346821 between=2.50991097 ratio=1.222279 pair_auc=0.9815 res_auc=0.573671 held_out=0.60339123
+  codeword    P10  same=1.60863121 between=1.95785253 ratio=1.217092 pair_auc=0.8889 res_auc=0.532301 held_out=0.53942652
+  jaccard     P10  same=0.07739450 between=0.10242507 ratio=1.323415 pair_auc=1.0000 res_auc=0.565579 held_out=0.62100221
+  descriptor  P10  same=6.84282972 between=7.01262351 ratio=1.024813 pair_auc=0.9259 res_auc=0.545713 held_out=0.60111663
+  angle       P10  same=8.74274259 between=11.31633296 ratio=1.294369 pair_auc=0.9815 res_auc=0.542640 held_out=0.55500414
+  z_pool      P10  same=1.38781237 between=1.78384325 ratio=1.285363 pair_auc=1.0000 res_auc=0.584051 held_out=0.61579818
+  tokens: {"key": "pgk", "ensembles_run": 18, "tokens_compared": 7254, "mismatches": 0}
+  token detail: []
+EXIT 0
+
+########################################################################
+
+# 2. <repo>/.venvs/ensembits-eval/bin/python -I nearties.py arf6 livbp eftu pgk
+
+########################################################################
+arf6 {
+ "disagreements": [],
+ "smallest_best_to_second_distance_gap": 9.458924717797856e-05,
+ "where": "closed_r3 P10 residue 143"
+}
+livbp {
+ "disagreements": [],
+ "smallest_best_to_second_distance_gap": 4.93931603244846e-05,
+ "where": "open_r1 P10 residue 132"
+}
+eftu {
+ "disagreements": [],
+ "smallest_best_to_second_distance_gap": 0.00013710583061765647,
+ "where": "closed_r1 P5 residue 282"
+}
+pgk {
+ "disagreements": [
+  {
+   "ensemble": "closed_r1",
+   "P": 10,
+   "residue_0based": 126,
+   "token_float32_model": 814,
+   "token_float64_search": 1343,
+   "rank_of_float32_token_in_float64": 1,
+   "squared_distances_float64": [
+    28.274429511854894,
+    28.275108210439683
+   ],
+   "gap_squared_distance": 0.0006786985847888616,
+   "gap_distance": 6.381862108728598e-05
+  }
+ ],
+ "smallest_best_to_second_distance_gap": 6.381862108728598e-05,
+ "where": "closed_r1 P10 residue 126"
+}
+
+########################################################################
+
+# 3. <repo>/.venvs/ensembits-eval/bin/python -I compare.py
+
+#    (the same text is comparison_summary.txt, which adds the notes at its end)
+
+########################################################################
+COMPARISON: recomputed against stored, experiments 05 (ARF6) and 08 (LIVBP, EF-Tu, PGK)
+
+Required fields: same_mean, between_mean, ratio, pair_auc, residue_auc, held_out.score
+  = 6 fields x 7 measures x 3 choices = 126 per protein, 504 in all.
+Fields in parentheses are reported beside them and are not part of the 504.
+
+--- arf6  (L = 164, stored status "stayed apart") ---
+    frame indices derived here vs stored: 18/18 match = True
+    P1    fields  42   largest |diff| 1.268e-08   on codeword.same_mean   (stored 2.92335412439292 vs mine 2.923354137076411)
+    P5    fields  42   largest |diff| 1.745e-08   on descriptor.same_mean   (stored 7.585216099169196 vs mine 7.585216081723934)
+    P10   fields  42   largest |diff| 7.512e-09   on codeword.ratio   (stored 2.1218333540971295 vs mine 2.1218333465854093)
+    all   fields 126   largest |diff| 1.745e-08   on P5 descriptor.same_mean
+
+--- livbp  (L = 344, stored status "stayed apart") ---
+    frame indices derived here vs stored: 18/18 match = True
+    P1    fields  42   largest |diff| 7.825e-08   on latent.residue_auc   (stored 0.5567252475061595 vs mine 0.5567251692606614)
+    P5    fields  42   largest |diff| 7.825e-08   on latent.residue_auc   (stored 0.5943182970524608 vs mine 0.5943182188069627)
+    P10   fields  42   largest |diff| 7.825e-08   on descriptor.residue_auc   (stored 0.5577994017036236 vs mine 0.5577993234581256)
+    all   fields 126   largest |diff| 7.825e-08   on P1 latent.residue_auc
+
+--- eftu  (L = 372, stored status "stayed apart") ---
+    frame indices derived here vs stored: 18/18 match = True
+    P1    fields  42   largest |diff| 5.482e-09   on latent.between_mean   (stored 4.754332791395227 vs mine 4.754332785913074)
+    P5    fields  42   largest |diff| 6.691e-08   on descriptor.residue_auc   (stored 0.6439730374524136 vs mine 0.6439729705425161)
+    P10   fields  42   largest |diff| 6.691e-08   on descriptor.residue_auc   (stored 0.6635829902193788 vs mine 0.6635830571292763)
+    all   fields 126   largest |diff| 6.691e-08   on P5 descriptor.residue_auc
+
+--- pgk  (L = 403, stored status "stayed apart") ---
+    frame indices derived here vs stored: 18/18 match = True
+    P1    fields  42   largest |diff| 5.701e-08   on latent.residue_auc   (stored 0.5286401410430867 vs mine 0.528640084031103)
+    P5    fields  42   largest |diff| 1.710e-07   on descriptor.residue_auc   (stored 0.5347098648747572 vs mine 0.5347100359107083)
+    P10   fields  42   largest |diff| 1.140e-07   on z_pool.residue_auc   (stored 0.5840506011001488 vs mine 0.5840507151241162)
+    all   fields 126   largest |diff| 1.710e-07   on P5 descriptor.residue_auc
+
+ALL PROTEINS: 504 required fields, largest |diff| 1.710e-07 on pgk P5 descriptor.residue_auc (stored 0.5347098648747572, mine 0.5347100359107083)
+  required fields above 1e-6: 0;  above 1e-5: 0
+
+Reported beside: 336 comparisons (pair_margin, per-triple means, per-pair means), largest |diff| 7.211e-08 on arf6 P5 descriptor (same_pair_means)
+  above 1e-6: 0;  above 1e-5: 0
+
+--- per-measure largest required |diff| over all proteins and choices ---
+    flip        0.000e+00   on arf6 P1 same_mean
+    latent      7.825e-08   on livbp P1 residue_auc
+    codeword    5.701e-08   on pgk P1 residue_auc
+    jaccard     0.000e+00   on arf6 P1 same_mean
+    descriptor  1.710e-07   on pgk P5 residue_auc
+    angle       3.553e-15   on arf6 P5 between_mean
+    z_pool      1.140e-07   on pgk P10 residue_auc
+
+--- checks made while recomputing ---
+    arf6: checkpoint best.pt sha256 f2023eb670c8d230... verified; P1 set == single frame 50: True; z_pool == latent at P1: True
+        own float64 nearest-codeword search: 0 of 2952 tokens differ from the model's; smallest best-vs-second gap 9.458925e-05 (distance), 9.729698e-04 (squared distance)
+        tokens changed float32 -> float64 (descriptors and model): 0 of 2952
+        peptide breaks in the frames used: 0; C-N distances between 2.0 and 2.5 A: 0; residues defined in some frames only: 0
+        descriptor cost matrices, float32 vs float64: 2.293e-06 (max abs)
+    livbp: checkpoint best.pt sha256 f2023eb670c8d230... verified; P1 set == single frame 50: True; z_pool == latent at P1: True
+        own float64 nearest-codeword search: 0 of 6192 tokens differ from the model's; smallest best-vs-second gap 4.939316e-05 (distance), 4.459337e-04 (squared distance)
+        tokens changed float32 -> float64 (descriptors and model): 0 of 6192
+        peptide breaks in the frames used: 0; C-N distances between 2.0 and 2.5 A: 0; residues defined in some frames only: 0
+    eftu: checkpoint best.pt sha256 f2023eb670c8d230... verified; P1 set == single frame 50: True; z_pool == latent at P1: True
+        own float64 nearest-codeword search: 0 of 6696 tokens differ from the model's; smallest best-vs-second gap 1.371058e-04 (distance), 1.432168e-03 (squared distance)
+        tokens changed float32 -> float64 (descriptors and model): 0 of 6696
+        peptide breaks in the frames used: 96; C-N distances between 2.0 and 2.5 A: 0; residues defined in some frames only: 0
+    pgk: checkpoint best.pt sha256 f2023eb670c8d230... verified; P1 set == single frame 50: True; z_pool == latent at P1: True
+        own float64 nearest-codeword search: 1 of 7254 tokens differ from the model's; smallest best-vs-second gap 6.381862e-05 (distance), 6.786986e-04 (squared distance)
+        tokens changed float32 -> float64 (descriptors and model): 1 of 7254
+        peptide breaks in the frames used: 96; C-N distances between 2.0 and 2.5 A: 0; residues defined in some frames only: 0
+
+--- the authors' inference script against the direct use of the model ---
+    (inference/quantize_ensemble.py --coords <(P,L,3,3) npy>, one process per
+     ensemble and frame choice: 6 replicas x P in {1, 5, 10} = 18 per protein)
+    arf6   ensembles  18  tokens compared   2952  mismatches 0   smallest best-vs-second-best level-0 gap 9.458925e-05 (squared 9.729698e-04)
+    livbp  ensembles  18  tokens compared   6192  mismatches 0   smallest best-vs-second-best level-0 gap 4.939316e-05 (squared 4.459337e-04)
+    eftu   ensembles  18  tokens compared   6696  mismatches 0   smallest best-vs-second-best level-0 gap 1.371058e-04 (squared 1.432168e-03)
+    pgk    ensembles  18  tokens compared   7254  mismatches 0   smallest best-vs-second-best level-0 gap 6.381862e-05 (squared 6.786986e-04)
+
+--- near-ties: the level-0 codebook, every codeword, exact float64 (nearties.py) ---
+    arf6   smallest best-vs-second-best distance gap 9.458925e-05  at closed_r3 P10 residue 143
+    livbp  smallest best-vs-second-best distance gap 4.939316e-05  at open_r1 P10 residue 132
+    eftu   smallest best-vs-second-best distance gap 1.371058e-04  at closed_r1 P5 residue 282
+    pgk    smallest best-vs-second-best distance gap 6.381862e-05  at closed_r1 P10 residue 126
+        float32 quantizer vs exact float64 search: {"ensemble": "closed_r1", "P": 10, "residue_0based": 126, "token_float32_model": 814, "token_float64_search": 1343, "rank_of_float32_token_in_float64": 1, "squared_distances_float64": [28.274429511854894, 28.275108210439683], "gap_squared_distance": 0.0006786985847888616, "gap_distance": 6.381862108728598e-05}
+
+########################################################################
+
+# 4. The one disagreement, confirmed on its own (PGK closed_r1, P = 10):
+
+#    the float32 and float64 paths of the direct model use differ at residue 126
+
+#    (0-based), token 814 -> 1343.  Exact float64 squared distances to the two
+
+#    codewords: 28.275108210439683 (814) and 28.274429511854894 (1343), a gap of
+
+#    6.78698e-04 in squared distance and 6.38186e-05 in distance -- the smallest
+
+#    best-vs-second-best gap among all 23,094 residue-ensembles of the four
+
+#    proteins.  Both the stored pipeline and this recomputation run in float32
+
+#    and both pick 814, so no compared field moves; the authors' inference script
+
+#    picks 814 too.
+
+########################################################################

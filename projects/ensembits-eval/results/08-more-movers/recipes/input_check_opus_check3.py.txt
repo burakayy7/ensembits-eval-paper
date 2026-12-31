@@ -1,0 +1,203 @@
+import json, os, sys, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pdblib import parse, residues_of, dist, STD3, HEAVY
+
+ROOT = '/Users/burakayyorgun/Documents/gitclones/simulations'
+REC = os.path.join(ROOT, 'projects/ensembits-eval/experiments/08-more-movers/structures.json')
+ORIG = os.path.join(ROOT, 'projects/ensembits-eval/data/04-single-chain-hinge')
+PROTS = ['eftu', 'argk', 'pgk', 'murd']
+rec = json.load(open(REC))
+p = print
+
+
+def _sub(a, b):
+    return [a[i] - b[i] for i in range(3)]
+
+
+def _cross(a, b):
+    return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
+
+
+def _dot(a, b):
+    return sum(a[i]*b[i] for i in range(3))
+
+
+def dihedral(p0, p1, p2, p3):
+    """Signed torsion p0-p1-p2-p3 in degrees; trans = 180."""
+    b0 = _sub(p0, p1)
+    b1 = _sub(p2, p1)
+    b2 = _sub(p3, p2)
+    n = math.sqrt(_dot(b1, b1))
+    b1n = [c / n for c in b1]
+    v = _sub(b0, [_dot(b0, b1n) * c for c in b1n])
+    w = _sub(b2, [_dot(b2, b1n) * c for c in b1n])
+    x = _dot(v, w)
+    y = _dot(_cross(b1n, v), w)
+    return math.degrees(math.atan2(y, x))
+
+
+def contacts(atoms, cutoff=2.0):
+    cell = cutoff
+    grid = {}
+    for i, a in enumerate(atoms):
+        k = (int(a.x // cell), int(a.y // cell), int(a.z // cell))
+        grid.setdefault(k, []).append(i)
+    found = []
+    for k, idxs in grid.items():
+        neigh = []
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    neigh.extend(grid.get((k[0]+dx, k[1]+dy, k[2]+dz), []))
+        for i in idxs:
+            for j in neigh:
+                if j <= i:
+                    continue
+                a, b = atoms[i], atoms[j]
+                if abs(a.resseq - b.resseq) <= 1:
+                    continue
+                if a.name == 'SG' and b.name == 'SG':
+                    continue
+                d = dist(a.xyz(), b.xyz())
+                if d < cutoff:
+                    found.append((round(d, 3), a.resseq, a.resname, a.name,
+                                  b.resseq, b.resname, b.name))
+    return sorted(found)
+
+
+def offset_for_run(run, sq):
+    """offsets o such that sq[num+o] == resname for every residue in run."""
+    ok = []
+    lo = -max(r['key'][1] for r in run)
+    for o in range(lo, len(sq)):
+        good = True
+        for r in run:
+            i = r['key'][1] + o
+            if i < 0 or i >= len(sq) or sq[i] != r['resname']:
+                good = False
+                break
+        if good:
+            ok.append(o)
+    return ok
+
+
+for prot in PROTS:
+    p('#' * 72)
+    p('##', prot)
+    st = rec[prot]['states']
+    nums = st['open']['numbers']
+    built = st['open']['built_ids']
+    gaps = []
+    interior = []
+    for i in range(len(nums) - 1):
+        if nums[i+1] - nums[i] > 1:
+            g = list(range(nums[i] + 1, nums[i+1]))
+            gaps.append((nums[i], nums[i+1], g))
+            interior.extend(g)
+    p('[6] gaps: %s' % [(a, b, len(g)) for a, b, g in gaps])
+    p('[6] interior ids == built_ids: %s  (n=%d vs %d)' % (interior == built, len(interior), len(built)))
+    if interior != built:
+        p('     interior %s' % interior)
+        p('     built    %s' % built)
+
+    gapinfo = {}
+    for state in ('open', 'closed'):
+        s = st[state]
+        C = parse(os.path.join(ROOT, s['input']))
+        cres = residues_of(C['atoms'])
+        sq = C['seqres']['A']['res']
+        tag = '%s/%s(%s)' % (prot, state, s['entry'])
+        bynum = {r['key'][1]: r for r in cres}
+        at = {}
+        for r in cres:
+            at[r['key'][1]] = {a.name: a.xyz() for a in r['atoms']}
+
+        # ---- claim 8a: peptide C-N within runs
+        cn = []
+        for i in range(len(nums) - 1):
+            if nums[i+1] == nums[i] + 1:
+                a, b = at[nums[i]].get('C'), at[nums[i+1]].get('N')
+                if a and b:
+                    cn.append((dist(a, b), nums[i], nums[i+1]))
+        cn.sort(reverse=True)
+        p('[8] %-20s top3 C-N (no gap): %s  | flagged >=1.6: %d  | min %.3f' % (
+            tag, [(round(d, 3), x, y) for d, x, y in cn[:3]],
+            sum(1 for d, _, _ in cn if d >= 1.6), cn[-1][0]))
+
+        # ---- claim 8b: across gaps
+        rows = []
+        for a, b, g in gaps:
+            k = len(g)
+            caa, cab = at[a].get('CA'), at[b].get('CA')
+            dca = dist(caa, cab) if caa and cab else None
+            c, n = at[a].get('C'), at[b].get('N')
+            dcn = dist(c, n) if c and n else None
+            lim = 3.8 * (k + 1)
+            rows.append((a, b, k, round(dca, 2) if dca else None,
+                         round(dcn, 2) if dcn else None, round(lim, 1),
+                         (dca < lim) if dca else None))
+        p('[8] %-20s gaps (res_i,res_j,k_built,CA-CA,C-N,limit,CA-CA<limit): %s' % (tag, rows))
+
+        # ---- claim 6b/9: SEQRES mapping
+        runs = []
+        cur = [cres[0]]
+        for i in range(1, len(cres)):
+            if nums[i] == nums[i-1] + 1:
+                cur.append(cres[i])
+            else:
+                runs.append(cur); cur = [cres[i]]
+        runs.append(cur)
+        offs = [offset_for_run(r, sq) for r in runs]
+        p('[9] %-20s %d runs, offsets per run (resnum+offset = SEQRES index 0-based): %s' % (
+            tag, len(runs), [(r[0]['key'][1], r[-1]['key'][1], o) for r, o in zip(runs, offs)]))
+        names = []
+        for gi, (a, b, g) in enumerate(gaps):
+            o_left = offs[gi][0] if len(offs[gi]) == 1 else offs[gi]
+            o_right = offs[gi+1][0] if len(offs[gi+1]) == 1 else offs[gi+1]
+            nm = [sq[x + o_left] if isinstance(o_left, int) and 0 <= x + o_left < len(sq) else '???' for x in g]
+            names.append((a, b, o_left, o_right, nm))
+        for a, b, ol, orr, nm in names:
+            p('      gap %d-%d: offset left=%s right=%s -> SEQRES names %s' % (a, b, ol, orr, nm))
+        gapinfo[state] = [n[4] for n in names]
+        # chain-end residues in SEQRES with no coordinates
+        o0 = offs[0][0] if len(offs[0]) == 1 else None
+        oN = offs[-1][0] if len(offs[-1]) == 1 else None
+        if o0 is not None:
+            head = sq[:nums[0] + o0]
+        else:
+            head = None
+        if oN is not None:
+            tail = sq[nums[-1] + oN + 1:]
+        else:
+            tail = None
+        p('      chain-end SEQRES residues with no coordinates: N-term %d %s | C-term %d %s' % (
+            len(head) if head is not None else -1, head if head else '',
+            len(tail) if tail is not None else -1, tail if tail else ''))
+
+        # ---- extras
+        cc = contacts(C['atoms'])
+        p('      close heavy-atom pairs <2.0 A, non-adjacent residues (SG-SG excluded): %d %s' % (
+            len(cc), cc[:6]))
+        cis = []
+        bad_bond = []
+        for i in range(len(nums)):
+            n0 = nums[i]
+            A = at[n0]
+            if 'N' in A and 'CA' in A:
+                d = dist(A['N'], A['CA'])
+                if not (1.38 <= d <= 1.55):
+                    bad_bond.append(('N-CA', n0, bynum[n0]['resname'], round(d, 3)))
+            if 'CA' in A and 'C' in A:
+                d = dist(A['CA'], A['C'])
+                if not (1.45 <= d <= 1.62):
+                    bad_bond.append(('CA-C', n0, bynum[n0]['resname'], round(d, 3)))
+            if i + 1 < len(nums) and nums[i+1] == n0 + 1:
+                B = at[nums[i+1]]
+                if all(x in A for x in ('CA', 'C')) and all(x in B for x in ('N', 'CA')):
+                    om = dihedral(A['CA'], A['C'], B['N'], B['CA'])
+                    if abs(om) < 90:
+                        cis.append((n0, bynum[n0]['resname'], nums[i+1],
+                                    bynum[nums[i+1]]['resname'], round(om, 1)))
+        p('      cis peptides (|omega|<90): %d %s' % (len(cis), cis))
+        p('      backbone bonds out of range: %d %s' % (len(bad_bond), bad_bond[:8]))
+    p('[9] built-id SEQRES names identical between states: %s' % (gapinfo['open'] == gapinfo['closed']))

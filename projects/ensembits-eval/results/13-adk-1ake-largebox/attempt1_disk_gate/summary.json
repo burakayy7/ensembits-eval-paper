@@ -1,0 +1,28 @@
+{
+ "argv": [
+  "all",
+  "--systems",
+  "systems",
+  "--out",
+  "/opt/exp12b/out",
+  "--s3-bucket",
+  "ensembits-md12-ceb64b8c",
+  "--s3-prefix",
+  "exp12/12b",
+  "--hourly-rate",
+  "0.8048",
+  "--budget-usd",
+  "15",
+  "--box-gate-min-edge-nm",
+  "8.75",
+  "--max-hours",
+  "19.0",
+  "--terminate-on-exit"
+ ],
+ "disk_free_failed": "1AKE: 22.8 GB free at /opt/exp12b/out, under the 25.0 GB three replicas and their tars need; production not started",
+ "exit_code": 9,
+ "finished_utc": "2026-12-28T00:28:10Z",
+ "reason": "not enough free space for what this run writes: 1AKE: 22.8 GB free at /opt/exp12b/out, under the 25.0 GB three replicas and their tars need; production not started",
+ "replicas": {},
+ "started_utc": "2026-12-28T00:27:20Z"
+}

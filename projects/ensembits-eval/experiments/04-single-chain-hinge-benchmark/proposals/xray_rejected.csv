@@ -1,0 +1,34 @@
+family_or_pair,entries,rule_failed,detail
+adenylate kinase classic pair,4AKE/1AKE,rule 2 (assembly 1 not a monomer),4AKE assembly 1 is the author-defined dimer (2 polymer instances). Replaced by 4X8H/4X8L.
+glutamine-binding protein,1GGG/1WDN,rule 2 + rule 6,1GGG assembly 1 is a dimer; GlnBP also shares 30% cluster 1431_30 with LAO.
+ribose-binding protein,1URP/2DRI,PBP cap (<=5),"Passes rules 1-3 (both assembly-1 monomers, same UniProt P02925, cluster 4616_30); dropped only to keep PBP-fold pairs <=5. Use instead of GGBP if preferred."
+phosphate-binding protein PstS,1OIB/1IXH,PBP cap; rule 4 doubtful,"1OIB is the T141D mutant (title), state not documented as open in the title; dropped."
+ferric-binding protein FbpA,1D9V/1MRP,rule 2,1MRP assembly 1 is a dimer.
+hexokinase (yeast),"2YHX/1HKG, 1IG8/3B8A",rule 1 / rule 3,"1HKG is 3.5 A; 2YHX (hexokinase B, sequence from X-ray) vs 1HKG (A) are different isozymes; 1IG8 (Hxk2 P04807) vs 3B8A (Hxk1 P04806) different UniProt."
+hexokinase (K. lactis),3O08/3O1W,rule 2,assembly 1 dimer in all entries.
+glucokinase (human),1V4T/1V4S,rule 1,only super-open apo entry 1V4T is 3.4 A; every <=3.0 A entry has glucose bound.
+DNA polymerase beta,1BPX/1BPY,rule 2,assembly 1 contains DNA (4 polymer instances).
+EF-Tu (T. aquaticus),1EFT/1TUI,rule 2,1TUI (GDP form) assembly 1 is a trimer. Replaced by E. coli TufB 6EZE/2BVN.
+"EF-Tu (E. coli, tufA vs tufB)",1EFC/2BVN,rule 3,1EFC is P0CE47 (TufA) and 2BVN is P0CE48 (TufB): different UniProt accessions.
+SERCA classic pair,1SU4/1IWO,rule 1 + rule 2,1IWO is 3.1 A and its assembly 1 is a dimer; 2AGV (E2 BHQ/TG 2.4 A) assembly 1 is a dimer. Replaced by 1SU4/3N5K.
+calmodulin,1QX5 vs 1CLL/3CLN,rule 2 / rule 3,"only standalone apo-CaM X-ray entry (1QX5, rat P0DP29) has a dimeric assembly 1; Ca-CaM 1CLL is human P0DP23. Other apo-CaM X-ray entries are complexes with target peptides."
+troponin C,1TOP (chicken 2Ca) / 1TN4 (rabbit 4Ca),rule 3,no same-UniProt X-ray pair of 2Ca vs 4Ca states (chicken P02588 vs rabbit P02586).
+T4 lysozyme,2LZM/150L etc.,rule 4,hinge-bending differences are between crystal forms/mutants of the same (ligand-free) state; no documented functional open/closed pair of one sequence.
+protein kinase A,1J3H/1ATP,rule 2,closed ternary complexes (1ATP etc.) carry the PKI(5-24) peptide (assembly 1 has 2 polymer instances); peptide-free closed-state entries not documented.
+CDK2,1HCL/1FIN,rule 2,active/closed CDK2 needs cyclin A (1FIN assembly 1 = 2 entities).
+citrate synthase,1CTS/2CTS,rule 2,assembly 1 is a dimer.
+creatine kinase,-,rule 2 / rule 6,dimeric/octameric; same 30% cluster as arginine kinase.
+dihydrofolate reductase (E. coli),1RX2/1RX6,rule 4 (motion too small),closed vs occluded Met20-loop states pass rules 1-3 but the change is a single loop (expected global C-alpha RMSD well below 2 A). Add back if you want a sub-threshold control-like mover.
+thermolysin,8TLN/1TLP,rule 4 (motion too small),inhibitor-induced hinge bending is a few degrees (Holland et al. 1992); expected RMSD < 1 A. Passes rules 1-3.
+serum transferrin,2HAV/3V83,rule 6,same 30% cluster (664_30) as lactoferrin.
+transglutaminase 2,4PYG/2Q3Z,rule 2,"all open-state entries (2Q3Z, 3S3J) have dimeric assembly 1 with a peptide-inhibitor entity; closed GTP forms are monomers but have no open partner."
+ACE2 (newer pair),9SPA/9FMM,rule 5,"9FMM (MLN-4760 derivative, closed expected) has no PDB-format file (HEAD 404); no other closed monomeric ACE2 entry <=3.0 A found. 9SPA (apo, 1.79 A) itself passes."
+ACE2 classic pair,1R42/1R4L,rule 2,assembly 1 contains 5 polymer instances (the main chain plus 4 short 'disordered segment of collectrin homology domain' peptides deposited as separate entities); 1R4L is also exactly 3.0 A. Replaced by 9SPA/9FMM.
+DPP3 with peptide,3FVY/3T6B,rule 2,3T6B assembly 1 is a dimer and contains the tynorphin peptide.
+alpha1-antitrypsin native/latent,1QLP/1IZ2,rule 3,latent 1IZ2 carries 10 stabilising substitutions (97.5% identity < 98%).
+calpain protease core,1KXR/1MDW,rule 3,different isoforms (calpain-1 P97571 vs calpain-2 Q07009); no Ca-free calpain-1 core <=3.0 found.
+4-chlorobenzoate:CoA ligase,3CW8/3CW9,rule 2,3CW9 and 1T5D have dimeric assembly 1.
+"isocitrate dehydrogenase (A. vinelandii, monomeric)",1ITW/1J1W,rule 1,1J1W is 3.2 A.
+guanylate kinase (yeast),1EX6/1EX7,rule 1/2,"no apo entry <=3.0 A with a monomeric assembly 1 (only GMP-bound 1EX7, 1GKY found)."
+collagenase G,2Y3U/2Y6I,rule 1 + rule 2,closed-form candidate 2Y6I is 3.25 A with a dimeric assembly 1.
+glycogen synthase (E. coli),2QZS etc.,rule 4,"all <=3.0 A entries have ADP+glucose; no documented apo-open partner (3D1J is 3.0 A double mutant, state unclear)."

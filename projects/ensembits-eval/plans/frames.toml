@@ -1,0 +1,22 @@
+name = "ensembits-eval-frames"
+description = """
+Frames of crambin (46 residues, a rigid single domain) for the smoke experiment
+in experiments/01-smoke-crambin. Crambin is here because it is small enough to
+run in minutes, not because it is a good test of a conformational-ensemble
+tokenizer: it barely moves. It proves the pipeline from frames to tokens works.
+
+Two replicas, because the first thing worth asking of a tokenizer is whether
+two independent runs of the same protein get the same tokens. 1 ns at 10 ps is
+100 frames each; Ensembits was trained on ensembles of at most 10 frames, so
+the experiment chooses which frames to hand it.
+"""
+
+structures = ["data/samples/1crn.pdb"]
+stop_on_fail = "error"
+
+[[assays]]
+protocol = "openmm.sample"
+[assays.settings]
+nanoseconds = 1
+report_ps = 10          # a frame every 10 ps: 100 frames per replica
+replicas = 2            # independent runs, so tokens can be compared across them

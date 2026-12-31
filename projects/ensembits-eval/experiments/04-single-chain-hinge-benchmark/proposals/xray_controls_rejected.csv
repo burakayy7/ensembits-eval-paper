@@ -1,0 +1,33 @@
+item,uniprot,entry_1,entry_2,rule_failed,detail
+carboxypeptidase A pair,P00730,5CPA,1YME,3 (sequence identity >= 98%),REST re-check: identity 0.977 over 307 aligned residues (Q/E and N/D differences in the 1982 5CPA sequence); replaced by 1M4L-1YME (identity 1.000)
+carboxypeptidase A pair,P00730,1M4L,5CPA,3 (sequence identity >= 98%),identity 0.977 (same 5CPA sequence issue)
+carboxypeptidase A entry,P00730,2CTB,,4 (same state),title says complex with a small molecule (L-phenyllactate) but no ligand entity is listed; ligand state unclear so not used
+neprilysin pair,P08473,6GID,6SH1,1 (PDB-format file available),HEAD https://files.rcsb.org/download/6SH1.pdb returned 404 (multi-letter chain ids AAA/CCC); 6SH1 is also an E584D mutant from the same authors; no other substrate-free pair found
+xylanase pair,P09850,1XNB,3VZN,4 (same state),3VZN has a branched (oligosaccharide) entity: not ligand-free
+xylanase pair,P09850,1XNB,1HV0,preference (rule 4 weakest choice),passes all rules (Y80F mutant; identity 0.995) but same crystal form and an active-site mutation; 1XNB-3VZK (different crystal form) preferred
+xylanase pair,P09850,1XNB,1C5H,preference,passes all rules (N35D mutant) but same crystal form as 1XNB
+xylanase pair,P09850,1XNB,1XNC,preference,engineered disulfide mutant (S100C/N148C) with a shared author; identity 0.989
+chitinase A (Serratia marcescens),P07254,1CTN,1EDQ,2 and 3,1CTN assembly 1 has 2 chains; 1EDQ is mapped to UniProt O83008 not P07254; the remaining entries are catalytic mutants complexed with chito-oligosaccharides (rule 4)
+galectin-3 CRD,P17931,,,4 (same state),lactose/LacNAc complexes carry the sugar as branched entities so the nonpolymer list looks apo; many fusion constructs; all crystals P212121; no second clean apo entry besides 3ZSM (room temperature) was found
+cellobiohydrolase Cel7A,P62694,,,3 and 4,essentially every entry is a catalytic mutant (E212Q/E217Q/D214N) and most hold cello-oligosaccharides
+GFP,P42212,,,3,nearly every entry is an engineered variant; no same-sequence same-state pair found in the time available
+haloalkane dehalogenase DhaA,P0A3G3,,,3,entries are mostly HaloTag/engineered variants; apo group too heterogeneous
+haloalkane dehalogenase LinB,P51698,,,not found,search with this accession returned 0 entries (accession probably wrong; not pursued)
+butyrylcholinesterase,P06276,2XMB,3DJY,3/4 (preference),only one pair in screen: both from one lab and one crystal form (I422) and one sequence difference at residue 117 (G117H mutant); glycans are branched entities so ligand state was not checked
+human pancreatic alpha-amylase,P04746,,,preference (rule 4 weakest choice),all candidate entries share crystal form P212121 and authors (one lab); not used
+human serum albumin myristate pairs,P02768,3SQJ,1BJ5,preference,valid but fatty-acid occupancy varies between entries and FA binding rotates HSA domains; apo pair 7FFS-4G03 used instead
+leukotriene A4 hydrolase,P09960,5NIA,1H19,4 (same state risk),best pairs differ at 3 positions incl. E278Q by alignment (mutant constructs) and inter-domain motion of LTA4H is reported in the literature (not checked here); not used
+casein kinase 2 alpha,P68400,3AT2,3Q04,4 (same state risk),hinge/alphaD-region conformational differences between crystal forms are reported in the literature (not checked here); not used
+Candida antarctica lipase B,P41365,,,4 (same state risk),lid open/closed forms are reported in the literature (not checked here); not used
+Hsp90 N-terminal domain,P07900,,,4 (same state risk),lid conformation is reported to depend on ligand; few apo entries in screen; not used
+cytochrome c peroxidase,P00431,,,3 (preference),most entries are CCP(MI) constructs or W191G cavity mutants; usable pairs have 2+ mismatches; kept as spare only
+P450cam pair,P00183,3L63,,4 (same state risk),title 'camphor-bound P450cam at low [K+]': low K+ may alter the state (not checked); 5IK1 title says open state; not used
+proteinase K entry,P06873,7NUY,,4 (same state: metal),new P212121 polymorph but no Ca2+ modelled (2PRK/5AVJ have Ca2+); not used
+Golgi mannosidase II pair,Q24451,1HTY,6RPC,4 (same state),passes rules 1-3 (identity 0.999; K877E) and is the more independent pair (different labs) but 1HTY has Tris bound in the active site; 6RPC-6RRH used
+Golgi mannosidase II entries,Q24451,3BVV,3BUI,3/4,D204A nucleophile mutant complexes
+myoglobin pair,P02185,2MBW,1U7S,none (alternative),passes all rules (identity 0.994; D122N in recombinant 2MBW); 2MBW is met-Mb; offered as a swap for 1MBD (deoxy) if the heme state matters
+endothiapepsin pair,P11838,5P7C,7IFY,none (alternative),passes the screen; different crystal form (P212121 vs P21) but 5P7C is from an automated group deposition; 4Y5L-7IFY used
+TEM-1 entries,P62593,1JWP,5HVI,3 (mutants),1JWP is M182T; 5HVI carries a mutation (rcsb mutation count 1)
+cyclophilin A entries,P62937,3K0O,3K0P,3,differ from WT at residue 99 (S99T); not used
+subtilisin BPN'/Carlsberg,P00782/P00780,,,5 (one family) and preference,same 30% cluster (1008_30); many engineered variants; proteinase K (cluster 612_30) used for the subtilase fold
+porcine pancreatic elastase,P00772,1ESA,3EST,none (spare),valid apo pairs exist (cluster 1103_30) but all P212121; not used because trypsin already covers the chymotrypsin fold; usable as a spare

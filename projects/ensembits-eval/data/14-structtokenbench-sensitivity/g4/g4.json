@@ -1,0 +1,203 @@
+{
+ "pairs_compared": 1640,
+ "sets_compared": [
+  "E-L0",
+  "E-L0-S1",
+  "E-L0-vec",
+  "E-L0-vec-S1",
+  "E-RVQ2",
+  "E-RVQ2-S1",
+  "E-RVQ3",
+  "E-RVQ3-S1",
+  "E-latent",
+  "E-latent-S1"
+ ],
+ "max_relative_difference": 0.0,
+ "pairs_that_differ": 0,
+ "own_dp_vs_biotite_pairs_that_differ": 0,
+ "dtypes": "continuous rows: float32 F.normalize + float32 torch.matmul, x100 in float32, truncated to int32 (biotite SubstitutionMatrix astype); discrete row: float32 F.normalize of the 2048x128 level-0 codebook, cast to float16, float16 torch.matmul, x100 in float16, truncated to int32; alignment DP in int64; S1 centring as pinned in the README for E-L0-vec+S1, E-RVQ2+S1, E-RVQ3+S1 (mean in float64 over 73214 residues of 328 chain entries, vectors cast to float64, subtraction in float64, rounded once to float32, cosine then float32); the other two S1 rows keep the first run's float32 subtraction of a float32 copy of the same float64 mean, under which they already matched",
+ "pinned_definition_rederivation": true,
+ "per_set": {
+  "E-latent": {
+   "their_file": "E-latent.json",
+   "definition": "unchanged from the first run (phase scores)",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-L0": {
+   "their_file": "E-L0.json",
+   "definition": "unchanged from the first run (phase scores)",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-L0-vec": {
+   "their_file": "E-L0-vec.json",
+   "definition": "unchanged from the first run (phase scores)",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-RVQ2": {
+   "their_file": "E-RVQ2.json",
+   "definition": "unchanged from the first run (phase scores)",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-RVQ3": {
+   "their_file": "E-RVQ3.json",
+   "definition": "unchanged from the first run (phase scores)",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-latent-S1": {
+   "their_file": "E-latent+S1.json",
+   "definition": "unchanged from the first run (phase scores)",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-L0-S1": {
+   "their_file": "E-L0+S1.json",
+   "definition": "unchanged from the first run (phase scores)",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-L0-vec-S1": {
+   "their_file": "E-L0-vec+S1.json",
+   "definition": "S1 pinned: float64 subtraction, one rounding to float32",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-RVQ2-S1": {
+   "their_file": "E-RVQ2+S1.json",
+   "definition": "S1 pinned: float64 subtraction, one rounding to float32",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-RVQ3-S1": {
+   "their_file": "E-RVQ3+S1.json",
+   "definition": "S1 pinned: float64 subtraction, one rounding to float32",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  }
+ },
+ "written_utc": "2026-12-29T00:03:41Z"
+}

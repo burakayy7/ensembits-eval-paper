@@ -1,0 +1,35 @@
+\FloatBarrier
+{\scriptsize
+\begin{longtable}{lllllr}
+\caption{Experiment 04 at every depth, one frame per structure. Whole-protein AUC of movers against controls (chance 0.5) with its 95\% interval, the latent's lead with its interval and the pre-registered label (margin 0.05 with an interval above zero), the median control floor, and the chance flip: the probability that two residues drawn from the observed code usage differ. X-ray: 32 movers, 35 controls. Cryo-EM: 13 movers, 12 controls.}\label{tab:depth-exp04}\\
+\toprule
+data, measure & AUC [95\% interval] & latent $-$ measure [interval] & label & control floor & chance flip \\
+\midrule
+\endfirsthead
+\toprule
+data, measure & AUC [95\% interval] & latent $-$ measure [interval] & label & control floor & chance flip \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+X-ray, latent & 0.915 [0.841, 0.972] & -- & -- & 1.670 & -- \\
+X-ray, L0 flip & 0.864 [0.766, 0.941] & $+$0.051 [$+$0.004, $+$0.104] & \M{adds} & 0.257 & 0.999 \\
+X-ray, L0+L1 flip & 0.881 [0.790, 0.952] & $+$0.034 [$-$0.008, $+$0.083] & \M{reflects} & 0.564 & 1.000 \\
+X-ray, L0+L1+L2 flip & 0.868 [0.776, 0.940] & $+$0.047 [$-$0.001, $+$0.101] & \M{reflects} & 0.751 & 1.000 \\
+X-ray, c0 & 0.901 [0.816, 0.966] & $+$0.014 [$-$0.024, $+$0.055] & \M{reflects} & 1.220 & -- \\
+X-ray, c0+c1 & 0.909 [0.827, 0.969] & $+$0.006 [$-$0.025, $+$0.040] & \M{reflects} & 1.858 & -- \\
+X-ray, c0+c1+c2 & 0.913 [0.834, 0.971] & $+$0.002 [$-$0.030, $+$0.034] & \M{reflects} & 2.162 & -- \\
+X-ray, Jaccard & 0.982 [0.952, 1.000] & $-$0.067 [$-$0.122, $-$0.023] & \M{loses} & 0.040 & -- \\
+X-ray, descriptor & 0.912 [0.839, 0.967] & $+$0.003 [$-$0.027, $+$0.032] & \M{reflects} & 4.924 & -- \\
+cryo-EM, latent & 0.936 [0.821, 1.000] & -- & -- & 2.495 & -- \\
+cryo-EM, L0 flip & 0.865 [0.679, 1.000] & $+$0.071 [$+$0.000, $+$0.186] & \M{reflects} & 0.482 & 0.998 \\
+cryo-EM, L0+L1 flip & 0.865 [0.686, 0.994] & $+$0.071 [$+$0.000, $+$0.192] & \M{reflects} & 0.762 & 1.000 \\
+cryo-EM, L0+L1+L2 flip & 0.872 [0.692, 1.000] & $+$0.064 [$-$0.013, $+$0.186] & \M{reflects} & 0.910 & 1.000 \\
+cryo-EM, c0 & 0.917 [0.782, 1.000] & $+$0.019 [$+$0.000, $+$0.071] & \M{reflects} & 2.139 & -- \\
+cryo-EM, c0+c1 & 0.923 [0.795, 1.000] & $+$0.013 [$+$0.000, $+$0.051] & \M{reflects} & 2.722 & -- \\
+cryo-EM, c0+c1+c2 & 0.929 [0.808, 1.000] & $+$0.006 [$+$0.000, $+$0.038] & \M{reflects} & 2.891 & -- \\
+cryo-EM, Jaccard & 0.981 [0.923, 1.000] & $-$0.045 [$-$0.122, $+$0.000] & \M{reflects} & 0.073 & -- \\
+cryo-EM, descriptor & 0.891 [0.737, 0.994] & $+$0.045 [$-$0.013, $+$0.135] & \M{reflects} & 6.051 & -- \\
+\end{longtable}
+\par\nopagebreak[4]\smallskip{\footnotesize Sources: \code{rvq04_analysis_all.result.json}, \code{rvq_chance.result.json}.}
+}

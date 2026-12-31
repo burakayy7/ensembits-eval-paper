@@ -1,0 +1,31 @@
+#!/bin/zsh
+# The decision README "Changes after this was frozen" describes: once the four proteins have run, MurD runs
+# only if fewer than three of them stayed apart. Reads stay-apart status (no tokenizer, no score) and writes what it saw.
+S=/private/tmp/claude-501/s/413566201242/scratchpad/exp08
+R=/Users/burakayyorgun/Documents/gitclones/simulations
+PY=$R/.venvs/ensembits-eval/bin/python
+E=$R/projects/ensembits-eval/experiments/08-more-movers/run.py
+cd $R
+until [ -f $S/queue_done.txt ]; do sleep 60; done
+if [ ! -f $S/murd_inputs_ok.txt ]; then
+  echo "$(date -u +%FT%TZ) MurD not run: its inputs have not been confirmed by the independent check (murd_inputs_ok.txt is missing)" > $S/gate.txt
+  exit 0
+fi
+$PY -I $E runs > $S/gate_runs.log 2>&1
+$PY -I $E separation > $S/gate_separation.log 2>&1
+N=$($PY -I -c "
+import json
+d = json.load(open('$R/projects/ensembits-eval/results/08-more-movers/separation.result.json'))['proteins']
+print(sum(1 for k in ('livbp','eftu','argk','pgk') if d.get(k, {}).get('status') == 'stayed apart'))
+")
+if [ "$N" -ge 3 ]; then
+  echo "$(date -u +%FT%TZ) MurD not run: $N of the four stayed apart (rule: run it only if fewer than three did)" > $S/gate.txt
+else
+  echo "$(date -u +%FT%TZ) MurD run: $N of the four stayed apart (fewer than three)" > $S/gate.txt
+  date -u +%FT%TZ > $S/launch_murd.txt
+  python3 -m assay run projects/ensembits-eval/plans/hinge-murd.toml -q --json $S/run_murd.json > $S/run_murd.log 2>&1
+  echo "exit $?" >> $S/run_murd.log
+  $PY -I $E runs > $S/gate_runs2.log 2>&1
+  $PY -I $E separation > $S/gate_separation2.log 2>&1
+fi
+echo done > $S/gate_done.txt

@@ -1,0 +1,56 @@
+{
+ "experiment": "07-liganded-hinges",
+ "protein": "maltodextrin-binding protein, E. coli",
+ "closed_with_maltose": {
+  "entry": "1ANF",
+  "chain": "A (protein) and the maltose, which 1ANF files under chain B",
+  "source_sha256": "1b9545776b2c1d53895215af3ab29c3e798f642eccf451c24fc291d2a647a0f7",
+  "protein_input": "data/inputs/ensembits-eval-05/mbp_closed.pdb",
+  "protein_input_sha256": "19317a1ee79d5cecd63f0419e778f9e1d79245b28c44cc81ff866566f53ad179",
+  "input": "data/inputs/ensembits-eval-07/mbp_closed_maltose.pdb",
+  "sha256": "0d3e1994a58b7bb93c2e5c132fd8ee3d3f8fc9e2180e5988fb47e08b1bc0e7bf",
+  "protein_residues": 370,
+  "protein_atoms": 2860,
+  "ligand_residues": [
+   "ROH",
+   "4GA",
+   "0GA"
+  ],
+  "ligand_heavy_atoms": 23,
+  "mapping": {
+   "GLC B1 O1": "ROH O1",
+   "GLC B1 (other 11 atoms)": "4GA",
+   "GLC B2": "0GA"
+  },
+  "bonds_between_residues": [
+   [
+    "ROH",
+    "O1",
+    "4GA",
+    "C1",
+    1.35
+   ],
+   [
+    "4GA",
+    "O4",
+    "0GA",
+    "C1",
+    1.42
+   ]
+  ],
+  "heavy_atom_bonds_written": 24,
+  "max_protein_coordinate_change_A": 0.0,
+  "max_ligand_coordinate_change_A": 0.0,
+  "glycosidic_C1_O4_A": 1.42,
+  "link_record": "LINK         O4  GLC B   1                 C1  GLC B   2     1555   1555  1.42"
+ },
+ "open": {
+  "entry": "1OMP",
+  "chain": "A",
+  "source_sha256": "847028850318dae7726ef7e7c8b8100b434ed60efd0ac75063bb563bd6889f94",
+  "input": "data/inputs/ensembits-eval-07/mbp_open_b.pdb",
+  "sha256": "b09ff2a6695b12fea9b9b506b394879d21f426ff379af24fda16f36c40dfa0a9",
+  "identical_to": "data/inputs/ensembits-eval-05/mbp_open.pdb",
+  "ligand": "none in 1OMP"
+ }
+}

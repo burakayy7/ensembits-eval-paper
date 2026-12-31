@@ -1,0 +1,36 @@
+protein,status,measure,pair_auc_P1,pair_auc_P5,pair_auc_P10,pair_auc_P10_fps,pair_auc_P10_random_min,pair_auc_P10_random_max,pair_auc_P1_ten_draws_min,pair_auc_P1_ten_draws_max,pair_margin_P1,pair_margin_P10,label,label_fps,consistent
+adk,stayed apart,flip,1,1,1,1,1,1,0.86111111,1,0.020979021,0.14912281,already above at P=1,already above at P=1,True
+adk,stayed apart,latent,1,1,1,1,1,1,1,1,0.094324097,0.27284534,already above at P=1,already above at P=1,True
+adk,stayed apart,codeword,1,1,1,1,1,1,1,1,0.08727537,0.23553184,already above at P=1,already above at P=1,True
+adk,stayed apart,jaccard,1,1,1,1,1,1,1,1,0.15608051,0.29806795,already above at P=1,already above at P=1,True
+adk,stayed apart,descriptor,0.96296296,1,1,1,1,1,0.85185185,1,-0.0072999381,0.025050207,rescued,rescued,True
+adk,stayed apart,angle,0.92592593,1,1,1,1,1,0.77777778,1,-0.029708611,0.052680505,rescued,rescued,True
+adk,stayed apart,z_pool,1,1,1,1,1,1,1,1,0.094324097,0.42990282,already above at P=1,already above at P=1,True
+arf6,stayed apart,flip,1,1,1,1,1,1,0.98148148,1,0.097087379,0.40277778,already above at P=1,already above at P=1,True
+arf6,stayed apart,latent,1,1,1,1,1,1,1,1,0.31661694,0.65321231,already above at P=1,already above at P=1,True
+arf6,stayed apart,codeword,1,1,1,1,1,1,1,1,0.34120145,0.75464565,already above at P=1,already above at P=1,True
+arf6,stayed apart,jaccard,1,1,1,1,1,1,1,1,0.69894779,1.2403351,already above at P=1,already above at P=1,True
+arf6,stayed apart,descriptor,1,1,1,1,1,1,0.98148148,1,0.024867046,0.090445241,already above at P=1,already above at P=1,True
+arf6,stayed apart,angle,1,1,1,1,1,1,1,1,0.20441789,0.55346248,already above at P=1,already above at P=1,True
+arf6,stayed apart,z_pool,1,1,1,1,1,1,1,1,0.31661694,0.83144328,already above at P=1,already above at P=1,True
+livbp,stayed apart,flip,0.74074074,1,1,1,0.93518519,1,0.55555556,0.97222222,-0.085714286,0.03968254,rescued,rescued,True
+livbp,stayed apart,latent,1,1,1,1,1,1,0.7037037,1,0.018278075,0.087958789,already above at P=1,already above at P=1,True
+livbp,stayed apart,codeword,0.90740741,1,1,1,0.98148148,1,0.59259259,0.98148148,-0.037245137,0.04599594,rescued,rescued,True
+livbp,stayed apart,jaccard,0.94444444,1,1,1,1,1,0.81481481,1,-0.091285646,0.10425337,rescued,rescued,True
+livbp,stayed apart,descriptor,0.92592593,1,1,1,1,1,0.7037037,0.90740741,-0.0085249889,0.011926181,rescued,rescued,True
+livbp,stayed apart,angle,0.77777778,1,1,1,0.96296296,1,0.66666667,0.87037037,-0.083875703,0.014038754,rescued,rescued,True
+livbp,stayed apart,z_pool,1,1,1,1,1,1,0.7037037,1,0.018278075,0.077589177,already above at P=1,already above at P=1,True
+eftu,stayed apart,flip,1,1,1,1,1,1,1,1,0.076923077,0.33098592,already above at P=1,already above at P=1,True
+eftu,stayed apart,latent,1,1,1,1,1,1,1,1,0.19949483,0.57898701,already above at P=1,already above at P=1,True
+eftu,stayed apart,codeword,1,1,1,1,1,1,1,1,0.22948322,0.67666988,already above at P=1,already above at P=1,True
+eftu,stayed apart,jaccard,1,1,1,1,1,1,1,1,0.35714969,0.86963272,already above at P=1,already above at P=1,True
+eftu,stayed apart,descriptor,1,1,1,1,1,1,1,1,0.0038708361,0.075751949,already above at P=1,already above at P=1,True
+eftu,stayed apart,angle,1,1,1,1,1,1,1,1,0.15116884,0.87668989,already above at P=1,already above at P=1,True
+eftu,stayed apart,z_pool,1,1,1,1,1,1,1,1,0.19949483,0.74173252,already above at P=1,already above at P=1,True
+pgk,stayed apart,flip,0.61111111,0.74074074,0.83333333,0.94444444,0.80555556,0.85185185,0.48148148,0.78703704,-0.16666667,-0.21195652,not,partly rescued,False
+pgk,stayed apart,latent,0.85185185,0.96296296,0.98148148,1,0.96296296,0.98148148,0.7037037,0.90740741,-0.059610258,-0.0082540539,partly rescued,rescued,False
+pgk,stayed apart,codeword,0.72222222,0.7962963,0.88888889,0.98148148,0.87037037,0.92592593,0.61111111,0.90740741,-0.15788664,-0.11542744,not,partly rescued,False
+pgk,stayed apart,jaccard,0.90740741,1,1,1,1,1,0.77777778,0.96296296,-0.061421281,0.079186759,rescued,rescued,True
+pgk,stayed apart,descriptor,0.62962963,0.88888889,0.92592593,0.96296296,0.88888889,0.92592593,0.48148148,0.62962963,-0.067767973,-0.015476705,partly rescued,partly rescued,False
+pgk,stayed apart,angle,0.74074074,0.85185185,0.98148148,0.92592593,0.88888889,1,0.57407407,0.94444444,-0.15394293,-0.019239678,partly rescued,partly rescued,False
+pgk,stayed apart,z_pool,0.85185185,0.96296296,1,1,0.98148148,1,0.7037037,0.90740741,-0.059610258,0.036615114,rescued,rescued,True

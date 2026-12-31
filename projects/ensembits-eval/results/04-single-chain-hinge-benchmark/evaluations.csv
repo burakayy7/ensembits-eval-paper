@@ -1,0 +1,254 @@
+evaluation,group,statistic,measure,n_movers,n_controls,value,low,high,verdict
+1 whole-protein AUC,X-ray,mean,flip,32,35,0.86429,0.76607,0.94109,
+1 whole-protein AUC,X-ray,mean,latent,32,35,0.91518,0.84105,0.97232,
+1 whole-protein AUC,X-ray,mean,codeword,32,35,0.90089,0.81605,0.96607,
+1 whole-protein AUC,X-ray,mean,jaccard,32,35,0.98214,0.95179,1.0,
+1 whole-protein AUC,X-ray,mean,descriptor,32,35,0.9125,0.83929,0.96696,
+1 whole-protein AUC,X-ray,mean,rmsd,32,35,0.99375,0.97857,1.0,
+1 whole-protein AUC,X-ray,median,flip,32,35,0.61071,0.53393,0.68884,
+1 whole-protein AUC,X-ray,median,latent,32,35,0.89732,0.81518,0.95893,
+1 whole-protein AUC,X-ray,median,codeword,32,35,0.61429,0.5375,0.69464,
+1 whole-protein AUC,X-ray,median,jaccard,32,35,0.80089,0.70714,0.89196,
+1 whole-protein AUC,X-ray,median,descriptor,32,35,0.90536,0.82946,0.9625,
+1 whole-protein AUC,X-ray,p90,flip,32,35,0.52857,0.5,0.57143,
+1 whole-protein AUC,X-ray,p90,latent,32,35,0.93839,0.87411,0.98482,
+1 whole-protein AUC,X-ray,p90,codeword,32,35,0.92946,0.85893,0.98304,
+1 whole-protein AUC,X-ray,p90,jaccard,32,35,0.94911,0.89598,0.99107,
+1 whole-protein AUC,X-ray,p90,descriptor,32,35,0.95714,0.90536,0.99286,
+1 whole-protein AUC,cryo-EM,mean,flip,13,12,0.86538,0.67949,1.0,
+1 whole-protein AUC,cryo-EM,mean,latent,13,12,0.9359,0.82051,1.0,
+1 whole-protein AUC,cryo-EM,mean,codeword,13,12,0.91667,0.78205,1.0,
+1 whole-protein AUC,cryo-EM,mean,jaccard,13,12,0.98077,0.92308,1.0,
+1 whole-protein AUC,cryo-EM,mean,descriptor,13,12,0.89103,0.73718,0.99359,
+1 whole-protein AUC,cryo-EM,mean,rmsd,13,12,0.98718,0.94231,1.0,
+1 whole-protein AUC,cryo-EM,median,flip,13,12,0.79167,0.66667,0.91667,
+1 whole-protein AUC,cryo-EM,median,latent,13,12,0.92308,0.78846,1.0,
+1 whole-protein AUC,cryo-EM,median,codeword,13,12,0.91667,0.77564,1.0,
+1 whole-protein AUC,cryo-EM,median,jaccard,13,12,0.73077,0.58333,0.85897,
+1 whole-protein AUC,cryo-EM,median,descriptor,13,12,0.91667,0.76923,1.0,
+1 whole-protein AUC,cryo-EM,p90,flip,13,12,0.5,0.5,0.5,
+1 whole-protein AUC,cryo-EM,p90,latent,13,12,0.94231,0.83974,1.0,
+1 whole-protein AUC,cryo-EM,p90,codeword,13,12,0.94231,0.83333,1.0,
+1 whole-protein AUC,cryo-EM,p90,jaccard,13,12,0.98077,0.93269,1.0,
+1 whole-protein AUC,cryo-EM,p90,descriptor,13,12,0.92949,0.80769,1.0,
+1 whole-protein AUC,X-ray + cryo-EM,mean,flip,45,47,0.80095,0.70875,0.88511,
+1 whole-protein AUC,X-ray + cryo-EM,mean,latent,45,47,0.87612,0.80331,0.93806,
+1 whole-protein AUC,X-ray + cryo-EM,mean,codeword,45,47,0.84444,0.76265,0.91868,
+1 whole-protein AUC,X-ray + cryo-EM,mean,jaccard,45,47,0.94468,0.89882,0.98109,
+1 whole-protein AUC,X-ray + cryo-EM,mean,descriptor,45,47,0.88085,0.80851,0.94279,
+1 whole-protein AUC,X-ray + cryo-EM,mean,rmsd,45,47,0.99054,0.97541,0.99953,
+1 whole-protein AUC,X-ray + cryo-EM,median,flip,45,47,0.6695,0.58156,0.75745,
+1 whole-protein AUC,X-ray + cryo-EM,median,latent,45,47,0.84917,0.76831,0.91773,
+1 whole-protein AUC,X-ray + cryo-EM,median,codeword,45,47,0.68747,0.59905,0.77352,
+1 whole-protein AUC,X-ray + cryo-EM,median,jaccard,45,47,0.78487,0.70307,0.86217,
+1 whole-protein AUC,X-ray + cryo-EM,median,descriptor,45,47,0.87801,0.80473,0.93949,
+1 whole-protein AUC,X-ray + cryo-EM,p90,flip,45,47,0.52128,0.5,0.55319,
+1 whole-protein AUC,X-ray + cryo-EM,p90,latent,45,47,0.89645,0.83026,0.95177,
+1 whole-protein AUC,X-ray + cryo-EM,p90,codeword,45,47,0.88605,0.8156,0.94658,
+1 whole-protein AUC,X-ray + cryo-EM,p90,jaccard,45,47,0.93381,0.88605,0.97424,
+1 whole-protein AUC,X-ray + cryo-EM,p90,descriptor,45,47,0.94515,0.89835,0.98109,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",mean,flip,17,17,0.7474,0.57439,0.89273,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",mean,latent,17,17,0.81661,0.66782,0.94464,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",mean,codeword,17,17,0.77855,0.61246,0.92042,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",mean,jaccard,17,17,0.9654,0.90311,1.0,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",mean,descriptor,17,17,0.80277,0.64706,0.92734,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",mean,rmsd,17,17,0.98962,0.95848,1.0,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",median,flip,17,17,0.61765,0.5,0.73529,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",median,latent,17,17,0.79585,0.63322,0.92734,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",median,codeword,17,17,0.6263,0.50692,0.75087,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",median,jaccard,17,17,0.73529,0.58824,0.88235,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",median,descriptor,17,17,0.79239,0.62976,0.92042,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",p90,flip,17,17,0.5,0.5,0.5,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",p90,latent,17,17,0.88235,0.76125,0.97578,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",p90,codeword,17,17,0.85121,0.70934,0.96886,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",p90,jaccard,17,17,0.92907,0.84079,1.0,
+1 whole-protein AUC,"X-ray, only proteins that have both a mover and a control",p90,descriptor,17,17,0.91003,0.80969,0.9827,
+1 whole-protein AUC,"X-ray, controls from different papers only",mean,flip,32,33,0.85795,0.76231,0.93939,
+1 whole-protein AUC,"X-ray, controls from different papers only",mean,latent,32,33,0.91004,0.83428,0.97064,
+1 whole-protein AUC,"X-ray, controls from different papers only",mean,codeword,32,33,0.89678,0.81345,0.96402,
+1 whole-protein AUC,"X-ray, controls from different papers only",mean,jaccard,32,33,0.98106,0.94886,1.0,
+1 whole-protein AUC,"X-ray, controls from different papers only",mean,descriptor,32,33,0.9072,0.83236,0.96402,
+1 whole-protein AUC,"X-ray, controls from different papers only",mean,rmsd,32,33,0.99337,0.97727,1.0,
+1 whole-protein AUC,"X-ray, controls from different papers only",median,flip,32,33,0.60985,0.53172,0.68845,
+1 whole-protein AUC,"X-ray, controls from different papers only",median,latent,32,33,0.8911,0.80871,0.95644,
+1 whole-protein AUC,"X-ray, controls from different papers only",median,codeword,32,33,0.61364,0.53314,0.7017,
+1 whole-protein AUC,"X-ray, controls from different papers only",median,jaccard,32,33,0.7983,0.70455,0.89062,
+1 whole-protein AUC,"X-ray, controls from different papers only",median,descriptor,32,33,0.89962,0.821,0.96023,
+1 whole-protein AUC,"X-ray, controls from different papers only",p90,flip,32,33,0.5303,0.5,0.57576,
+1 whole-protein AUC,"X-ray, controls from different papers only",p90,latent,32,33,0.93466,0.86837,0.98485,
+1 whole-protein AUC,"X-ray, controls from different papers only",p90,codeword,32,33,0.92708,0.85417,0.98106,
+1 whole-protein AUC,"X-ray, controls from different papers only",p90,jaccard,32,33,0.94792,0.89015,0.99053,
+1 whole-protein AUC,"X-ray, controls from different papers only",p90,descriptor,32,33,0.95455,0.90149,0.99053,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",mean,flip,13,5,0.67692,0.35385,0.93846,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",mean,latent,13,5,0.84615,0.6,1.0,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",mean,codeword,13,5,0.8,0.53846,0.98462,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",mean,jaccard,13,5,0.95385,0.81538,1.0,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",mean,descriptor,13,5,0.75385,0.47692,0.96923,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",mean,rmsd,13,5,1.0,1.0,1.0,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",median,flip,13,5,0.6,0.5,0.8,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",median,latent,13,5,0.81538,0.53846,1.0,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",median,codeword,13,5,0.8,0.52308,0.98462,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",median,jaccard,13,5,0.63077,0.5,0.81538,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",median,descriptor,13,5,0.81538,0.52308,1.0,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",p90,flip,13,5,0.5,0.5,0.5,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",p90,latent,13,5,0.86154,0.63077,1.0,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",p90,codeword,13,5,0.86154,0.63077,1.0,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",p90,jaccard,13,5,0.96154,0.88462,1.0,
+1 whole-protein AUC,"cryo-EM, controls from different papers only",p90,descriptor,13,5,0.86154,0.66154,1.0,
+"1 latent minus other, AUC",X-ray,mean,flip,32,35,0.05089,0.00446,0.10446,adds
+"1 latent minus other, AUC",X-ray,mean,codeword,32,35,0.01429,-0.02411,0.05536,reflects
+"1 latent minus other, AUC",X-ray,mean,jaccard,32,35,-0.06696,-0.12232,-0.02321,loses
+"1 latent minus other, AUC",X-ray,mean,descriptor,32,35,0.00268,-0.02679,0.03214,reflects
+"1 latent minus other, AUC",cryo-EM,mean,flip,13,12,0.07051,0.0,0.1859,reflects
+"1 latent minus other, AUC",cryo-EM,mean,codeword,13,12,0.01923,0.0,0.07051,reflects
+"1 latent minus other, AUC",cryo-EM,mean,jaccard,13,12,-0.04487,-0.12179,0.0,reflects
+"1 latent minus other, AUC",cryo-EM,mean,descriptor,13,12,0.04487,-0.01282,0.13462,reflects
+"1 latent minus other, AUC",X-ray + cryo-EM,mean,flip,45,47,0.07518,0.03735,0.11726,adds
+"1 latent minus other, AUC",X-ray + cryo-EM,mean,codeword,45,47,0.03168,0.00473,0.06241,reflects
+"1 latent minus other, AUC",X-ray + cryo-EM,mean,jaccard,45,47,-0.06856,-0.11017,-0.03499,loses
+"1 latent minus other, AUC",X-ray + cryo-EM,mean,descriptor,45,47,-0.00473,-0.03546,0.02222,reflects
+"1 latent minus other, AUC","X-ray, only proteins that have both a mover and a control",mean,flip,17,17,0.0692,-0.02768,0.18685,reflects
+"1 latent minus other, AUC","X-ray, only proteins that have both a mover and a control",mean,codeword,17,17,0.03806,-0.04498,0.13841,reflects
+"1 latent minus other, AUC","X-ray, only proteins that have both a mover and a control",mean,jaccard,17,17,-0.14879,-0.2699,-0.04844,loses
+"1 latent minus other, AUC","X-ray, only proteins that have both a mover and a control",mean,descriptor,17,17,0.01384,-0.03806,0.07612,reflects
+"1 latent minus other, AUC","X-ray, controls from different papers only",mean,flip,32,33,0.05208,0.00189,0.10701,adds
+"1 latent minus other, AUC","X-ray, controls from different papers only",mean,codeword,32,33,0.01326,-0.02652,0.05587,reflects
+"1 latent minus other, AUC","X-ray, controls from different papers only",mean,jaccard,32,33,-0.07102,-0.12595,-0.02557,loses
+"1 latent minus other, AUC","X-ray, controls from different papers only",mean,descriptor,32,33,0.00284,-0.02936,0.03409,reflects
+"1 latent minus other, AUC","cryo-EM, controls from different papers only",mean,flip,13,5,0.16923,0.03077,0.36923,adds
+"1 latent minus other, AUC","cryo-EM, controls from different papers only",mean,codeword,13,5,0.04615,0.0,0.15385,reflects
+"1 latent minus other, AUC","cryo-EM, controls from different papers only",mean,jaccard,13,5,-0.10769,-0.26154,0.0,reflects
+"1 latent minus other, AUC","cryo-EM, controls from different papers only",mean,descriptor,13,5,0.09231,-0.04615,0.27692,reflects
+2 localization hinge_vs_unchanged,X-ray,"median AUC (low, high = IQR)",flip,29,,0.65293,0.6103,0.70768,
+2 localization hinge_vs_unchanged,X-ray,"median AUC (low, high = IQR)",latent,29,,0.84713,0.78082,0.89598,
+2 localization hinge_vs_unchanged,X-ray,"median AUC (low, high = IQR)",codeword,29,,0.74759,0.69769,0.80014,
+2 localization hinge_vs_unchanged,X-ray,"median AUC (low, high = IQR)",jaccard,29,,0.74818,0.63897,0.79622,
+2 localization hinge_vs_unchanged,X-ray,"median AUC (low, high = IQR)",descriptor,29,,0.82385,0.75889,0.90237,
+"2 localization hinge_vs_unchanged, latent minus other",X-ray,mean of AUC differences,flip,29,,0.17408,0.1592,0.18834,adds
+"2 localization hinge_vs_unchanged, latent minus other",X-ray,mean of AUC differences,codeword,29,,0.09159,0.07237,0.1106,adds
+"2 localization hinge_vs_unchanged, latent minus other",X-ray,mean of AUC differences,jaccard,29,,0.10345,0.08024,0.13392,adds
+"2 localization hinge_vs_unchanged, latent minus other",X-ray,mean of AUC differences,descriptor,29,,0.00976,-0.00548,0.02525,reflects
+2 localization hinge_vs_unchanged,cryo-EM,"median AUC (low, high = IQR)",flip,13,,0.55232,0.51064,0.56901,
+2 localization hinge_vs_unchanged,cryo-EM,"median AUC (low, high = IQR)",latent,13,,0.70827,0.66939,0.76544,
+2 localization hinge_vs_unchanged,cryo-EM,"median AUC (low, high = IQR)",codeword,13,,0.65405,0.63602,0.68992,
+2 localization hinge_vs_unchanged,cryo-EM,"median AUC (low, high = IQR)",jaccard,13,,0.63337,0.58684,0.65405,
+2 localization hinge_vs_unchanged,cryo-EM,"median AUC (low, high = IQR)",descriptor,13,,0.80463,0.76425,0.82547,
+"2 localization hinge_vs_unchanged, latent minus other",cryo-EM,mean of AUC differences,flip,13,,0.17722,0.15645,0.19633,adds
+"2 localization hinge_vs_unchanged, latent minus other",cryo-EM,mean of AUC differences,codeword,13,,0.06335,0.04586,0.08003,adds
+"2 localization hinge_vs_unchanged, latent minus other",cryo-EM,mean of AUC differences,jaccard,13,,0.08125,0.05766,0.10764,adds
+"2 localization hinge_vs_unchanged, latent minus other",cryo-EM,mean of AUC differences,descriptor,13,,-0.0834,-0.10248,-0.06337,loses
+2 localization hinge_vs_unchanged,X-ray + cryo-EM,"median AUC (low, high = IQR)",flip,42,,0.63128,0.56079,0.69153,
+2 localization hinge_vs_unchanged,X-ray + cryo-EM,"median AUC (low, high = IQR)",latent,42,,0.79127,0.73661,0.88996,
+2 localization hinge_vs_unchanged,X-ray + cryo-EM,"median AUC (low, high = IQR)",codeword,42,,0.71343,0.64839,0.77041,
+2 localization hinge_vs_unchanged,X-ray + cryo-EM,"median AUC (low, high = IQR)",jaccard,42,,0.69272,0.63197,0.76989,
+2 localization hinge_vs_unchanged,X-ray + cryo-EM,"median AUC (low, high = IQR)",descriptor,42,,0.81622,0.75967,0.86466,
+"2 localization hinge_vs_unchanged, latent minus other",X-ray + cryo-EM,mean of AUC differences,flip,42,,0.17505,0.16296,0.18684,adds
+"2 localization hinge_vs_unchanged, latent minus other",X-ray + cryo-EM,mean of AUC differences,codeword,42,,0.08285,0.06784,0.09863,adds
+"2 localization hinge_vs_unchanged, latent minus other",X-ray + cryo-EM,mean of AUC differences,jaccard,42,,0.09658,0.07789,0.11943,adds
+"2 localization hinge_vs_unchanged, latent minus other",X-ray + cryo-EM,mean of AUC differences,descriptor,42,,-0.01907,-0.03692,-0.00091,reflects
+2 localization moving_vs_rigid,X-ray,"median AUC (low, high = IQR)",flip,32,,0.5979,0.58362,0.61838,
+2 localization moving_vs_rigid,X-ray,"median AUC (low, high = IQR)",latent,32,,0.75175,0.7185,0.78491,
+2 localization moving_vs_rigid,X-ray,"median AUC (low, high = IQR)",codeword,32,,0.61926,0.59949,0.65119,
+2 localization moving_vs_rigid,X-ray,"median AUC (low, high = IQR)",jaccard,32,,0.99012,0.98288,0.99483,
+2 localization moving_vs_rigid,X-ray,"median AUC (low, high = IQR)",descriptor,32,,0.73291,0.69533,0.7611,
+"2 localization moving_vs_rigid, latent minus other",X-ray,mean of AUC differences,flip,32,,0.152,0.14243,0.16246,adds
+"2 localization moving_vs_rigid, latent minus other",X-ray,mean of AUC differences,codeword,32,,0.12865,0.11755,0.14039,adds
+"2 localization moving_vs_rigid, latent minus other",X-ray,mean of AUC differences,jaccard,32,,-0.23691,-0.24969,-0.22359,"by construction, not decided"
+"2 localization moving_vs_rigid, latent minus other",X-ray,mean of AUC differences,descriptor,32,,0.02237,0.01293,0.03175,"by construction, not decided"
+2 localization moving_vs_rigid,cryo-EM,"median AUC (low, high = IQR)",flip,13,,0.5875,0.57956,0.60982,
+2 localization moving_vs_rigid,cryo-EM,"median AUC (low, high = IQR)",latent,13,,0.73385,0.70591,0.7593,
+2 localization moving_vs_rigid,cryo-EM,"median AUC (low, high = IQR)",codeword,13,,0.64355,0.63012,0.66488,
+2 localization moving_vs_rigid,cryo-EM,"median AUC (low, high = IQR)",jaccard,13,,0.98789,0.98258,0.99172,
+2 localization moving_vs_rigid,cryo-EM,"median AUC (low, high = IQR)",descriptor,13,,0.72947,0.70248,0.74247,
+"2 localization moving_vs_rigid, latent minus other",cryo-EM,mean of AUC differences,flip,13,,0.13996,0.11796,0.16017,adds
+"2 localization moving_vs_rigid, latent minus other",cryo-EM,mean of AUC differences,codeword,13,,0.07702,0.04877,0.09773,adds
+"2 localization moving_vs_rigid, latent minus other",cryo-EM,mean of AUC differences,jaccard,13,,-0.25327,-0.2773,-0.23155,"by construction, not decided"
+"2 localization moving_vs_rigid, latent minus other",cryo-EM,mean of AUC differences,descriptor,13,,0.01642,-0.002,0.03646,"by construction, not decided"
+2 localization moving_vs_rigid,X-ray + cryo-EM,"median AUC (low, high = IQR)",flip,45,,0.59245,0.58235,0.61596,
+2 localization moving_vs_rigid,X-ray + cryo-EM,"median AUC (low, high = IQR)",latent,45,,0.74786,0.71622,0.7627,
+2 localization moving_vs_rigid,X-ray + cryo-EM,"median AUC (low, high = IQR)",codeword,45,,0.63012,0.60453,0.65487,
+2 localization moving_vs_rigid,X-ray + cryo-EM,"median AUC (low, high = IQR)",jaccard,45,,0.98975,0.98286,0.9947,
+2 localization moving_vs_rigid,X-ray + cryo-EM,"median AUC (low, high = IQR)",descriptor,45,,0.73005,0.70232,0.75661,
+"2 localization moving_vs_rigid, latent minus other",X-ray + cryo-EM,mean of AUC differences,flip,45,,0.14852,0.13878,0.15813,adds
+"2 localization moving_vs_rigid, latent minus other",X-ray + cryo-EM,mean of AUC differences,codeword,45,,0.11374,0.09967,0.12637,adds
+"2 localization moving_vs_rigid, latent minus other",X-ray + cryo-EM,mean of AUC differences,jaccard,45,,-0.24164,-0.2534,-0.2297,"by construction, not decided"
+"2 localization moving_vs_rigid, latent minus other",X-ray + cryo-EM,mean of AUC differences,descriptor,45,,0.02065,0.01213,0.02918,"by construction, not decided"
+"2 rigid cores, mover vs control AUC",X-ray,mean over core,flip,32,35,0.76071,0.63839,0.86609,
+"2 rigid cores, mover vs control AUC",X-ray,mean over core,latent,32,35,0.80625,0.69286,0.90089,
+"2 rigid cores, mover vs control AUC",X-ray,mean over core,codeword,32,35,0.75804,0.63658,0.86339,
+"2 rigid cores, mover vs control AUC",X-ray,mean over core,jaccard,32,35,0.5,0.5,0.5,
+"2 rigid cores, mover vs control AUC",X-ray,mean over core,descriptor,32,35,0.825,0.71783,0.91161,
+"2 rigid cores, latent minus other, AUC",X-ray,mean over core,flip,32,35,0.04554,-0.02411,0.11877,reflects
+"2 rigid cores, latent minus other, AUC",X-ray,mean over core,codeword,32,35,0.04821,-0.01875,0.12143,reflects
+"2 rigid cores, latent minus other, AUC",X-ray,mean over core,descriptor,32,35,-0.01875,-0.05893,0.01518,reflects
+"2 rigid cores, mover vs control AUC",cryo-EM,mean over core,flip,13,12,0.71154,0.48077,0.92308,
+"2 rigid cores, mover vs control AUC",cryo-EM,mean over core,latent,13,12,0.78205,0.56394,0.95513,
+"2 rigid cores, mover vs control AUC",cryo-EM,mean over core,codeword,13,12,0.76282,0.53205,0.94231,
+"2 rigid cores, mover vs control AUC",cryo-EM,mean over core,jaccard,13,12,0.5,0.5,0.5,
+"2 rigid cores, mover vs control AUC",cryo-EM,mean over core,descriptor,13,12,0.77564,0.5641,0.94872,
+"2 rigid cores, latent minus other, AUC",cryo-EM,mean over core,flip,13,12,0.07051,-0.01282,0.17949,reflects
+"2 rigid cores, latent minus other, AUC",cryo-EM,mean over core,codeword,13,12,0.01923,-0.05128,0.10256,reflects
+"2 rigid cores, latent minus other, AUC",cryo-EM,mean over core,descriptor,13,12,0.00641,-0.09615,0.10897,reflects
+"2 rigid cores, mover vs control AUC",X-ray + cryo-EM,mean over core,flip,45,47,0.71631,0.61086,0.82175,
+"2 rigid cores, mover vs control AUC",X-ray + cryo-EM,mean over core,latent,45,47,0.76643,0.66713,0.85864,
+"2 rigid cores, mover vs control AUC",X-ray + cryo-EM,mean over core,codeword,45,47,0.72246,0.61748,0.82648,
+"2 rigid cores, mover vs control AUC",X-ray + cryo-EM,mean over core,jaccard,45,47,0.5,0.5,0.5,
+"2 rigid cores, mover vs control AUC",X-ray + cryo-EM,mean over core,descriptor,45,47,0.79953,0.70353,0.88513,
+"2 rigid cores, latent minus other, AUC",X-ray + cryo-EM,mean over core,flip,45,47,0.05012,0.00189,0.10071,adds
+"2 rigid cores, latent minus other, AUC",X-ray + cryo-EM,mean over core,codeword,45,47,0.04397,0.00047,0.0922,reflects
+"2 rigid cores, latent minus other, AUC",X-ray + cryo-EM,mean over core,descriptor,45,47,-0.0331,-0.07519,0.00284,reflects
+3 Spearman correlation,movers,rho against global Cα RMSD,flip,45,,0.10487,0.49295,,
+3 Spearman correlation,movers,rho against global Cα RMSD,latent,45,,0.22213,0.14249,,
+3 Spearman correlation,movers,rho against global Cα RMSD,codeword,45,,0.17708,0.24456,,
+3 Spearman correlation,movers,rho against global Cα RMSD,jaccard,45,,0.36601,0.01341,,
+3 Spearman correlation,movers,rho against global Cα RMSD,descriptor,45,,0.30435,0.04209,,
+3 Spearman correlation,X-ray movers,rho against global Cα RMSD,flip,32,,0.09054,0.62214,,
+3 Spearman correlation,X-ray movers,rho against global Cα RMSD,latent,32,,0.24963,0.16824,,
+3 Spearman correlation,X-ray movers,rho against global Cα RMSD,codeword,32,,0.20858,0.25196,,
+3 Spearman correlation,X-ray movers,rho against global Cα RMSD,jaccard,32,,0.39883,0.02375,,
+3 Spearman correlation,X-ray movers,rho against global Cα RMSD,descriptor,32,,0.26979,0.13535,,
+3 Spearman correlation,cryo-EM movers,rho against global Cα RMSD,flip,13,,-0.19231,0.52907,,
+3 Spearman correlation,cryo-EM movers,rho against global Cα RMSD,latent,13,,-0.0989,0.74787,,
+3 Spearman correlation,cryo-EM movers,rho against global Cα RMSD,codeword,13,,-0.17582,0.56558,,
+3 Spearman correlation,cryo-EM movers,rho against global Cα RMSD,jaccard,13,,0.06593,0.83054,,
+3 Spearman correlation,cryo-EM movers,rho against global Cα RMSD,descriptor,13,,0.28571,0.344,,
+3 Spearman correlation,movers + controls,rho against global Cα RMSD,flip,92,,0.64373,0.0,,
+3 Spearman correlation,movers + controls,rho against global Cα RMSD,latent,92,,0.77011,0.0,,
+3 Spearman correlation,movers + controls,rho against global Cα RMSD,codeword,92,,0.71231,0.0,,
+3 Spearman correlation,movers + controls,rho against global Cα RMSD,jaccard,92,,0.85463,0.0,,
+3 Spearman correlation,movers + controls,rho against global Cα RMSD,descriptor,92,,0.77786,0.0,,
+3 Spearman correlation,movers,rho against rotation angle,flip,36,,0.0314,0.85573,,
+3 Spearman correlation,movers,rho against rotation angle,latent,36,,0.14749,0.39066,,
+3 Spearman correlation,movers,rho against rotation angle,codeword,36,,0.12149,0.48028,,
+3 Spearman correlation,movers,rho against rotation angle,jaccard,36,,0.30682,0.06874,,
+3 Spearman correlation,movers,rho against rotation angle,descriptor,36,,0.26049,0.12493,,
+3 Spearman correlation,X-ray movers,rho against rotation angle,flip,27,,0.13919,0.48867,,
+3 Spearman correlation,X-ray movers,rho against rotation angle,latent,27,,0.33455,0.08807,,
+3 Spearman correlation,X-ray movers,rho against rotation angle,codeword,27,,0.31868,0.10521,,
+3 Spearman correlation,X-ray movers,rho against rotation angle,jaccard,27,,0.49023,0.00943,,
+3 Spearman correlation,X-ray movers,rho against rotation angle,descriptor,27,,0.4011,0.03812,,
+3 Spearman correlation,cryo-EM movers,rho against rotation angle,flip,9,,-0.41667,0.26459,,
+3 Spearman correlation,cryo-EM movers,rho against rotation angle,latent,9,,-0.63333,0.06709,,
+3 Spearman correlation,cryo-EM movers,rho against rotation angle,codeword,9,,-0.6,0.08762,,
+3 Spearman correlation,cryo-EM movers,rho against rotation angle,jaccard,9,,-0.35,0.35582,,
+3 Spearman correlation,cryo-EM movers,rho against rotation angle,descriptor,9,,0.18333,0.63682,,
+3 Spearman correlation,movers,rho against NN-changed fraction,flip,45,,0.9274,0.0,,
+3 Spearman correlation,movers,rho against NN-changed fraction,latent,45,,0.97404,0.0,,
+3 Spearman correlation,movers,rho against NN-changed fraction,codeword,45,,0.96192,0.0,,
+3 Spearman correlation,movers,rho against NN-changed fraction,jaccard,45,,0.94704,0.0,,
+3 Spearman correlation,movers,rho against NN-changed fraction,descriptor,45,,0.95033,0.0,,
+3 Spearman correlation,X-ray movers,rho against NN-changed fraction,flip,32,,0.87977,0.0,,
+3 Spearman correlation,X-ray movers,rho against NN-changed fraction,latent,32,,0.95015,0.0,,
+3 Spearman correlation,X-ray movers,rho against NN-changed fraction,codeword,32,,0.92815,0.0,,
+3 Spearman correlation,X-ray movers,rho against NN-changed fraction,jaccard,32,,0.93438,0.0,,
+3 Spearman correlation,X-ray movers,rho against NN-changed fraction,descriptor,32,,0.94282,0.0,,
+3 Spearman correlation,cryo-EM movers,rho against NN-changed fraction,flip,13,,0.87912,8e-05,,
+3 Spearman correlation,cryo-EM movers,rho against NN-changed fraction,latent,13,,0.95055,0.0,,
+3 Spearman correlation,cryo-EM movers,rho against NN-changed fraction,codeword,13,,0.9011,3e-05,,
+3 Spearman correlation,cryo-EM movers,rho against NN-changed fraction,jaccard,13,,0.87363,0.0001,,
+3 Spearman correlation,cryo-EM movers,rho against NN-changed fraction,descriptor,13,,0.82967,0.00045,,
+3 Spearman correlation,movers + controls,rho against NN-changed fraction,flip,92,,0.94333,0.0,,
+3 Spearman correlation,movers + controls,rho against NN-changed fraction,latent,92,,0.97152,0.0,,
+3 Spearman correlation,movers + controls,rho against NN-changed fraction,codeword,92,,0.95832,0.0,,
+3 Spearman correlation,movers + controls,rho against NN-changed fraction,jaccard,92,,0.97132,0.0,,
+3 Spearman correlation,movers + controls,rho against NN-changed fraction,descriptor,92,,0.96395,0.0,,

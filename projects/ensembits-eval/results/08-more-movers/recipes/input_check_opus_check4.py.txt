@@ -1,0 +1,68 @@
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pdblib import parse, residues_of, dist
+
+ROOT = '/Users/burakayyorgun/Documents/gitclones/simulations'
+REC = os.path.join(ROOT, 'projects/ensembits-eval/experiments/08-more-movers/structures.json')
+ORIG = os.path.join(ROOT, 'projects/ensembits-eval/data/04-single-chain-hinge')
+rec = json.load(open(REC))
+p = print
+
+for prot in ['eftu', 'argk', 'pgk', 'murd']:
+    p('=' * 60); p(prot)
+    st = rec[prot]['states']
+    nums = st['open']['numbers']
+    built = st['open']['built_ids']
+    for state in ('open', 'closed'):
+        s = st[state]
+        O = parse(os.path.join(ORIG, s['entry'], s['entry'] + '.pdb'))
+        C = parse(os.path.join(ROOT, s['input']))
+        och = s['chain']
+        oat = [a for a in O['atoms'] if a.chain == och]
+        ores = residues_of(oat)
+        onum = {}
+        for r in ores:
+            onum.setdefault(r['key'][1], []).append(r)
+        # built ids that DO have coordinates in this original
+        have = []
+        for b in built:
+            for r in onum.get(b, []):
+                have.append((b, r['resname'], r['atoms'][0].rec, len(r['atoms'])))
+        # kept residues dropped in the OTHER state: residues with coords in the
+        # original, inside the span, that are not kept
+        span = set(range(nums[0], nums[-1] + 1))
+        keptset = set(nums)
+        dropped_in_span = sorted((n, onum[n][0]['resname'], onum[n][0]['atoms'][0].rec)
+                                 for n in onum if n in span and n not in keptset)
+        # outside span, protein residues with coords
+        aa = {'ALA','ARG','ASN','ASP','CYS','GLN','GLU','GLY','HIS','ILE','LEU',
+              'LYS','MET','PHE','PRO','SER','THR','TRP','TYR','VAL'}
+        outside = sorted((n, onum[n][0]['resname']) for n in onum
+                         if n not in span and onum[n][0]['resname'] in aa)
+        # original occupancies of kept atoms
+        cres = residues_of(C['atoms'])
+        occ_other = 0; alt_notA = []; no_A_group = []
+        nalt = 0
+        for r in cres:
+            n = r['key'][1]
+            orr = onum.get(n, [None])[0]
+            if orr is None: continue
+            g = {}
+            for a in orr['atoms']:
+                g.setdefault(a.name, []).append(a)
+            for nm, lst in g.items():
+                if len(lst) > 1:
+                    nalt += 1
+                    if lst[0].altloc != 'A':
+                        alt_notA.append((n, nm, [x.altloc for x in lst]))
+                    if not any(x.altloc == 'A' for x in lst):
+                        no_A_group.append((n, nm, [x.altloc for x in lst]))
+                a0 = lst[0]
+                if a0.occ != '1.00':
+                    occ_other += 1
+        p('  %-8s %s  built ids WITH coords in this original: %s' % (state, s['entry'], have))
+        p('           residues with coords inside the kept span but NOT kept: %s' % (dropped_in_span,))
+        p('           amino-acid residues with coords outside the kept span: %s' % (outside[:12],))
+        p('           multi-altloc kept atom names: %d; first record not "A": %s; groups with no A: %s' % (
+            nalt, alt_notA[:5], no_A_group[:5]))
+        p('           kept atoms whose original occupancy != 1.00 (rewritten to 1.00): %d' % occ_other)

@@ -1,0 +1,67 @@
+numeric comparisons: 3000 (705 scalars + 2295 list elements); integer counts: 270; flags/None: 150; extra (inferred meaning of `decided`): 45; total rows 3465
+largest numeric abs diff overall: 6.88e-07 at lao descriptor P10 rigid.auc
+
+max abs diff per measure (all proteins, all P):
+  flip       n= 600 max 0  (lao P1 floors.same_mean)
+  latent     n= 600 max 1.63e-07  (lao P1 floors.residue_auc)
+  codeword   n= 600 max 2.55e-08  (arf6 P10 floors.between_pair_means[2])
+  descriptor n= 600 max 6.88e-07  (lao P10 rigid.auc)
+  z_pool     n= 600 max 1.63e-07  (lao P5 floors.residue_auc)
+
+max abs diff per measure, per protein, per P (n numeric, max diff):
+  flip       lao   P1: n=64 0.00e+00 | P5: n=64 0.00e+00 | P10: n=64 0.00e+00
+  flip       mbp   P1: n=68 0.00e+00 | P5: n=68 0.00e+00 | P10: n=68 0.00e+00
+  flip       arf6  P1: n=68 0.00e+00 | P5: n=68 0.00e+00 | P10: n=68 0.00e+00
+  latent     lao   P1: n=64 1.63e-07 | P5: n=64 1.63e-08 | P10: n=64 1.53e-08
+  latent     mbp   P1: n=68 6.76e-08 | P5: n=68 1.45e-08 | P10: n=68 8.10e-09
+  latent     arf6  P1: n=68 3.40e-08 | P5: n=68 2.88e-08 | P10: n=68 2.17e-08
+  codeword   lao   P1: n=64 2.04e-08 | P5: n=64 6.76e-09 | P10: n=64 1.14e-08
+  codeword   mbp   P1: n=68 1.68e-08 | P5: n=68 1.54e-08 | P10: n=68 8.43e-09
+  codeword   arf6  P1: n=68 2.39e-08 | P5: n=68 1.89e-08 | P10: n=68 2.55e-08
+  descriptor lao   P1: n=64 1.31e-07 | P5: n=64 1.63e-07 | P10: n=64 6.88e-07
+  descriptor mbp   P1: n=68 1.07e-07 | P5: n=68 1.08e-07 | P10: n=68 9.92e-08
+  descriptor arf6  P1: n=68 1.29e-07 | P5: n=68 1.39e-07 | P10: n=68 1.11e-07
+  z_pool     lao   P1: n=64 1.63e-07 | P5: n=64 1.63e-07 | P10: n=64 1.97e-08
+  z_pool     mbp   P1: n=68 6.76e-08 | P5: n=68 6.76e-08 | P10: n=68 6.76e-08
+  z_pool     arf6  P1: n=68 3.40e-08 | P5: n=68 3.31e-08 | P10: n=68 3.13e-08
+
+numeric differences > 1e-09: 673
+numeric differences > 1e-07: 26
+numeric differences > 1e-06: 0
+numeric differences > 1e-05: 0
+numeric differences > 0.0001: 0
+
+--- numeric differences above 1e-6: 0
+--- numeric differences in (1e-7, 1e-6]: 26
+   lao descriptor P10 rigid.auc: diff 6.88e-07
+   lao descriptor P10 rigid_untrimmed.auc: diff 6.43e-07
+   lao z_pool P5 floors.residue_auc: diff 1.63e-07
+   lao descriptor P10 floors.residue_auc: diff 1.63e-07
+   lao latent P1 floors.residue_auc: diff 1.63e-07
+   lao z_pool P1 floors.residue_auc: diff 1.63e-07
+   lao descriptor P5 floors.residue_auc: diff 1.63e-07
+   arf6 descriptor P5 floors.same_pair_means[4]: diff 1.39e-07
+   lao descriptor P1 floors.between_pair_means[6]: diff 1.31e-07
+   arf6 descriptor P1 floors.between_pair_means[7]: diff 1.29e-07
+   lao descriptor P10 floors.same_pair_means[5]: diff 1.21e-07
+   lao descriptor P10 floors.between_pair_means[2]: diff 1.21e-07
+   lao descriptor P10 floors.between_pair_means[0]: diff 1.2e-07
+   lao descriptor P5 floors.same_pair_means[1]: diff 1.16e-07
+   arf6 descriptor P1 floors.same_pair_means[2]: diff 1.15e-07
+   arf6 descriptor P5 floors.same_pair_means[5]: diff 1.14e-07
+   arf6 descriptor P10 floors.between_pair_means[1]: diff 1.11e-07
+   lao descriptor P1 floors.same_pair_means[2]: diff 1.1e-07
+   lao descriptor P5 floors.same_pair_means[4]: diff 1.1e-07
+   lao descriptor P1 floors.between_pair_means[3]: diff 1.1e-07
+   arf6 descriptor P1 floors.same_pair_means[4]: diff 1.08e-07
+   mbp descriptor P5 floors.between_pair_means[2]: diff 1.08e-07
+   mbp descriptor P1 floors.same_pair_means[2]: diff 1.07e-07
+   mbp descriptor P1 floors.between_pair_means[2]: diff 1.06e-07
+   mbp descriptor P1 floors.between_pair_means[3]: diff 1.04e-07
+   arf6 descriptor P5 floors.between_pair_means[2]: diff 1e-07
+--- count mismatches: 0
+--- flag/None mismatches: 0
+--- `decided` vs my fraction of untied residue-triple comparisons (meaning inferred, not in README): n=45, max abs diff 1.67e-16
+--- list fields compared after sorting (pair order differs): 0
+--- exact zero differences: 2231 of 3000 numeric
+

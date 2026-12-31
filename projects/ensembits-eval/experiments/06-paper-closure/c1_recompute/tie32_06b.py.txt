@@ -1,0 +1,23 @@
+"""Does computing latent in float32 (torch) reproduce the pipeline's residue-level AUC for LAO P1 (a half-comparison tie)?"""
+import sys
+REPO = '<repo>/'; HERE = '<scratch>/'
+sys.path.insert(0, REPO + 'projects/ensembits-eval/vendor/Ensembits'); sys.path.insert(0, HERE)
+import numpy as np, torch
+torch.set_num_threads(4)
+from ensembits.featurize import load_model
+from ensembits.descriptor import _descriptor
+import mine05
+ens = load_model(REPO + 'projects/ensembits-eval/vendor/Ensembits/ckpt/bioemu_cath_misato_lam10', device='cpu')
+p = mine05.Protein('lao')
+Z = {}
+for n in p.names:
+    d = _descriptor(torch.from_numpy(p.E[n][[50]]), 'cpu', convention='iupac', chain_break_cutoff=2.5).float()
+    with torch.no_grad(): Z[n] = ens.model.encoder(d.transpose(0, 1).contiguous())
+def auc_for(fn):
+    Vb = np.array([fn(a, b) for a, b in p.between_pairs]); Vs = np.array([fn(a, b) for a, b in p.same_pairs])
+    return mine05.auc(Vb.astype(np.float64), Vs.astype(np.float64))
+print('float64 norm of float32 z diff   :', f'{auc_for(lambda a, b: np.linalg.norm(Z[a].numpy().astype(np.float64) - Z[b].numpy().astype(np.float64), axis=1)):.10f}')
+print('torch float32 linalg.norm        :', f'{auc_for(lambda a, b: torch.linalg.norm(Z[a] - Z[b], dim=-1).numpy()):.10f}')
+print('torch float32 (a-b).pow(2).sum().sqrt():', f'{auc_for(lambda a, b: (Z[a] - Z[b]).pow(2).sum(-1).sqrt().numpy()):.10f}')
+print('torch float32 cdist-style norm   :', f'{auc_for(lambda a, b: torch.norm(Z[a] - Z[b], dim=-1).numpy()):.10f}')
+print('pipeline stored                  : 0.5330153303 (mine float64: 0.5330154938)')

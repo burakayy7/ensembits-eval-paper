@@ -1,0 +1,33 @@
+{
+ "pairs": 92,
+ "set_sizes_in_pdb_ids": {
+  "misato": 16973,
+  "bioemu_cath": 1038,
+  "mdcath_eval": 2275
+ },
+ "all": {
+  "pairs": 92,
+  "either_entry_in_a_training_cache": 8,
+  "both_entries_in_a_training_cache": 2
+ },
+ "movers": {
+  "pairs": 45,
+  "either_entry_in_a_training_cache": 4,
+  "both_entries_in_a_training_cache": 0
+ },
+ "controls": {
+  "pairs": 47,
+  "either_entry_in_a_training_cache": 4,
+  "both_entries_in_a_training_cache": 2
+ },
+ "xray": {
+  "pairs": 67,
+  "either_entry_in_a_training_cache": 8,
+  "both_entries_in_a_training_cache": 2
+ },
+ "cryoem": {
+  "pairs": 25,
+  "either_entry_in_a_training_cache": 0,
+  "both_entries_in_a_training_cache": 0
+ }
+}

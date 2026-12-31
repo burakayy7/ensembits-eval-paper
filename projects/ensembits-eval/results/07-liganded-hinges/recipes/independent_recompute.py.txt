@@ -1,0 +1,265 @@
+import os, json, sys
+os.environ["OMP_NUM_THREADS"] = "1"
+import numpy as np
+import mdtraj as md
+
+ROOT = "/Users/burakayyorgun/Documents/gitclones/simulations"
+RUNS = {
+    "open": ROOT + "/data/runs/run_0126_mbp_open_b_sample",
+    "closed": ROOT + "/data/runs/run_0127_mbp_closed_maltose_sample",
+}
+START = {
+    "open": ROOT + "/data/inputs/ensembits-eval-07/mbp_open_b.pdb",
+    "closed": ROOT + "/data/inputs/ensembits-eval-07/mbp_closed_maltose.pdb",
+}
+A = 10.0  # nm -> angstrom
+
+
+def parse_pdb(path):
+    """Own fixed-column PDB reader. Returns list of dict for ATOM and HETATM lines."""
+    atoms = []
+    for line in open(path):
+        rec = line[:6].strip()
+        if rec not in ("ATOM", "HETATM"):
+            continue
+        atoms.append(dict(
+            rec=rec, name=line[12:16].strip(), alt=line[16], resn=line[17:20].strip(),
+            chain=line[21], resi=int(line[22:26]), icode=line[26],
+            xyz=np.array([float(line[30:38]), float(line[38:46]), float(line[46:54])]),
+            elem=(line[76:78].strip() or line[12:16].strip()[0]),
+        ))
+    return atoms
+
+
+def kabsch_rmsd(X, Y):
+    """RMSD of X onto Y after optimal rigid superposition (no weights). X,Y (N,3)."""
+    Xc = X - X.mean(0)
+    Yc = Y - Y.mean(0)
+    H = Xc.T @ Yc
+    U, S, Vt = np.linalg.svd(H)
+    d = np.sign(np.linalg.det(U @ Vt))
+    S2 = S.copy()
+    S2[-1] *= d
+    e0 = (Xc ** 2).sum() + (Yc ** 2).sum()
+    msd = max((e0 - 2 * S2.sum()) / len(X), 0.0)
+    return float(np.sqrt(msd))
+
+
+report = []
+def P(*a):
+    s = " ".join(str(x) for x in a)
+    print(s)
+    report.append(s)
+
+# ---------- starts ----------
+start = {}
+start_prot = {}
+for st in ("open", "closed"):
+    at = parse_pdb(START[st])
+    prot = [a for a in at if a["rec"] == "ATOM"]
+    het = [a for a in at if a["rec"] == "HETATM"]
+    alts = set(a["alt"] for a in at)
+    P(f"[{st}] start: ATOM={len(prot)} HETATM={len(het)} altlocs={alts} chains={sorted(set(a['chain'] for a in prot))} "
+      f"hetero resn={sorted(set(a['resn'] for a in het))}")
+    resis = []
+    for a in prot:
+        if not resis or resis[-1] != a["resi"]:
+            resis.append(a["resi"])
+    P(f"[{st}] start residues: n={len(resis)} first={resis[0]} last={resis[-1]} contiguous={resis == list(range(1, 371))}")
+    ca = [a for a in prot if a["name"] == "CA"]
+    P(f"[{st}] start CA count={len(ca)}")
+    start_prot[st] = (prot, het, resis)
+    start[st] = np.array([a["xyz"] for a in ca])[5:-5]
+    assert start[st].shape == (360, 3)
+
+# ---------- topology + trajectories ----------
+traj = {}
+topo = {}
+for st in ("open", "closed"):
+    run = RUNS[st]
+    man = json.load(open(run + "/out/ensemble.json"))
+    tf = man["topology"]["file"]
+    cands = [os.path.join(run, tf), os.path.join(run, "out", tf)]
+    P(f"[{st}] manifest topology.file={tf!r}; candidates exist: {[os.path.exists(c) for c in cands]}")
+    top_path = cands[0]
+    t0 = md.load(top_path)
+    topo[st] = t0
+    prot_res = [r for r in t0.topology.residues if r.is_protein]
+    P(f"[{st}] topology atoms={t0.n_atoms} (manifest {man['topology']['atoms']}), residues={t0.n_residues} "
+      f"(manifest {man['topology']['residues']}), protein residues={len(prot_res)}, "
+      f"non-protein={[ (r.name, r.resSeq) for r in t0.topology.residues if not r.is_protein]}")
+    # residue-name alignment
+    sres = []
+    for a in start_prot[st][0]:
+        if not sres or sres[-1][0] != a["resi"]:
+            sres.append((a["resi"], a["resn"]))
+    mism = []
+    if len(sres) != len(prot_res):
+        P(f"[{st}] WARNING residue count mismatch start={len(sres)} topology={len(prot_res)}")
+    for k, ((ri, rn), r) in enumerate(zip(sres, prot_res)):
+        if rn != r.name or ri != r.resSeq:
+            mism.append((k + 1, ri, rn, r.resSeq, r.name))
+    P(f"[{st}] residue name/number mismatches start vs topology (pos, start_resi, start_name, topo_resSeq, topo_name): {len(mism)}")
+    for m in mism:
+        P("      ", m)
+    # topology CA ordering
+    ca_idx = [a.index for a in t0.topology.atoms if a.name == "CA" and a.residue.is_protein]
+    P(f"[{st}] topology CA count={len(ca_idx)}")
+    top_ca_idx = np.array(ca_idx)
+    for r in (1, 2, 3):
+        m = [x for x in man["members"] if x["replica"] == r][0]
+        tr = md.load_dcd(os.path.join(run, m["file"]), top=top_path)
+        P(f"[{st}] r{r}: frames={tr.n_frames} atoms={tr.n_atoms} unitcell={'yes' if tr.unitcell_lengths is not None else 'none'} "
+          f"nan={bool(np.isnan(tr.xyz).any())}")
+        traj[(st, r)] = tr
+    topo[st] = (t0, top_ca_idx)
+
+# CA sets in frames: (100,360,3) angstrom
+ca = {}
+for key, tr in traj.items():
+    idx = topo[key[0]][1]
+    ca[key] = tr.xyz[:, idx, :][:, 5:-5, :] * A
+    assert ca[key].shape == (100, 360, 3)
+
+# sanity: topology.pdb CA vs start CA
+for st in ("open", "closed"):
+    t0, idx = topo[st]
+    x = t0.xyz[0, idx, :][5:-5] * A
+    P(f"[{st}] sanity RMSD(topology.pdb CA set, start-file CA set) = {kabsch_rmsd(x, start[st]):.3f} A")
+
+# ---------- C1 ----------
+other = {"open": "closed", "closed": "open"}
+own = {}
+oth = {}
+P("\n== C1 ==")
+for st in ("open", "closed"):
+    for r in (1, 2, 3):
+        X = ca[(st, r)]
+        ro = np.array([kabsch_rmsd(X[i], start[st]) for i in range(100)])
+        rt = np.array([kabsch_rmsd(X[i], start[other[st]]) for i in range(100)])
+        own[(st, r)] = ro
+        oth[(st, r)] = rt
+        c1 = float(np.mean(ro < rt))
+        P(f"{st} r{r}: C1 = {c1:.2f} ({int((ro<rt).sum())}/100); own-start RMSD mean={ro.mean():.2f} min={ro.min():.2f} max={ro.max():.2f}; "
+          f"other-start RMSD mean={rt.mean():.2f} min={rt.min():.2f} max={rt.max():.2f}; frame0 own={ro[0]:.2f} other={rt[0]:.2f}")
+
+# ---------- C2 ----------
+PICK = sorted({int(round(v)) for v in np.linspace(0, 99, 10)})
+P("\n== C2 ==")
+P("PICK =", PICK)
+between = []
+for a in (1, 2, 3):
+    for b in (1, 2, 3):
+        for i in PICK:
+            for j in PICK:
+                between.append(kabsch_rmsd(ca[("open", a)][i], ca[("closed", b)][j]))
+within = []
+npairs = 0
+for st in ("open", "closed"):
+    for a in (1, 2, 3):
+        for b in range(a + 1, 4):
+            npairs += 1
+            for i in PICK:
+                for j in PICK:
+                    within.append(kabsch_rmsd(ca[(st, a)][i], ca[(st, b)][j]))
+between = np.array(between)
+within = np.array(within)
+srmsd = kabsch_rmsd(start["open"], start["closed"])
+P(f"between values={len(between)} median={np.median(between):.3f} (min {between.min():.2f}, max {between.max():.2f})")
+P(f"within  values={len(within)} ({npairs} pairs) median={np.median(within):.3f} (min {within.min():.2f}, max {within.max():.2f})")
+P(f"between/within = {np.median(between)/np.median(within):.3f}")
+P(f"start-to-start RMSD = {srmsd:.3f}")
+P(f"between/start RMSD = {np.median(between)/srmsd:.3f}")
+# extra descriptive: within medians by state
+for st in ("open", "closed"):
+    w = []
+    for a in (1, 2, 3):
+        for b in range(a + 1, 4):
+            for i in PICK:
+                for j in PICK:
+                    w.append(kabsch_rmsd(ca[(st, a)][i], ca[(st, b)][j]))
+    P(f"  within-{st} median={np.median(w):.3f} (n={len(w)})")
+
+# cross-check own Kabsch against mdtraj.rmsd on a few pairs
+_t = md.Trajectory(ca[("open", 1)][[0, 50, 99]] / A, None)
+_u = md.Trajectory(ca[("closed", 3)][[10, 60, 99]] / A, None)
+_d = max(abs(md.rmsd(_t, _u, frame=k)[k] * A - kabsch_rmsd(ca[("open", 1)][[0, 50, 99]][k], ca[("closed", 3)][[10, 60, 99]][k])) for k in range(3))
+P(f"cross-check max |mdtraj.rmsd - own Kabsch| over 3 pairs = {_d:.2e} A")
+
+# ---------- maltose site ----------
+P("\n== maltose site ==")
+prot, het, resis = start_prot["closed"]
+hv = np.array([a["xyz"] for a in het if a["elem"] != "H"])
+P(f"closed start HETATM heavy atoms={len(hv)} resn={sorted(set(a['resn'] for a in het))}")
+site = []
+resi_to_pos = {r: k + 1 for k, r in enumerate(resis)}
+res_atoms = {}
+for a in prot:
+    if a["elem"] == "H":
+        continue
+    res_atoms.setdefault(a["resi"], []).append(a["xyz"])
+for ri in resis:
+    X = np.array(res_atoms[ri])
+    d = np.sqrt(((X[:, None, :] - hv[None, :, :]) ** 2).sum(-1))
+    if (d <= 4.5).any():
+        site.append(resi_to_pos[ri])
+# resi vs pos equal here
+P(f"site residues (position 1-370; threshold <=4.5 A, any heavy-heavy): n={len(site)}")
+P("   ", site)
+P("   names:", [dict((resi_to_pos[a['resi']], a['resn']) for a in prot)[p] for p in site])
+# strict < vs <= check
+n_strict = 0
+for ri in resis:
+    X = np.array(res_atoms[ri])
+    d = np.sqrt(((X[:, None, :] - hv[None, :, :]) ** 2).sum(-1))
+    if (d < 4.5).any():
+        n_strict += 1
+P(f"   (strict <4.5 gives {n_strict} residues)")
+mass = {"C": 12.011, "O": 15.999}
+# start D
+site_ca_start = np.array([a["xyz"] for a in prot if a["name"] == "CA" and resi_to_pos[a["resi"]] in set(site)])
+het_heavy = [a for a in het if a["elem"] != "H"]
+m = np.array([mass[a["elem"]] for a in het_heavy])
+com = (hv * m[:, None]).sum(0) / m.sum()
+D0 = float(np.linalg.norm(com - site_ca_start.mean(0)))
+P(f"site CA count in start={len(site_ca_start)}; start D = {D0:.3f} A")
+
+t0, ca_idx = topo["closed"]
+tt = t0.topology
+mal_idx = [a.index for a in tt.atoms if a.residue.name in ("ROH", "4GA", "0GA") and a.element.symbol != "H"]
+P(f"closed topology maltose heavy atoms={len(mal_idx)} elements={sorted(set(tt.atom(i).element.symbol for i in mal_idx))}")
+mm = np.array([mass[tt.atom(i).element.symbol] for i in mal_idx])
+prot_ca_atoms = [tt.atom(i) for i in ca_idx]
+site_ca_idx = [ca_idx[p - 1] for p in site]
+assert all(tt.atom(i).residue.index == p - 1 for i, p in zip(site_ca_idx, site))
+Dser = {}
+for r in (1, 2, 3):
+    xyz = traj[("closed", r)].xyz * A
+    mc = (xyz[:, mal_idx, :] * mm[None, :, None]).sum(1) / mm.sum()
+    sc = xyz[:, site_ca_idx, :].mean(1)
+    D = np.linalg.norm(mc - sc, axis=1)
+    Dser[r] = D
+    P(f"closed r{r}: D median={np.median(D):.3f} min={D.min():.3f} max={D.max():.3f} (frame0={D[0]:.3f}, frame99={D[-1]:.3f})")
+# topology.pdb D as sanity
+xyz0 = t0.xyz[0] * A
+D_top = np.linalg.norm((xyz0[mal_idx] * mm[:, None]).sum(0) / mm.sum() - xyz0[site_ca_idx].mean(0))
+P(f"(sanity) D in topology.pdb coordinates = {D_top:.3f}")
+
+# ---------- timelines ----------
+P("\n== timelines (block of 10 frames: mean own-start RMSD, mean other-start RMSD, mean D) ==")
+for key in [("closed", 3), ("closed", 1), ("closed", 2), ("open", 1)]:
+    P(f"-- {key[0]} r{key[1]}")
+    P("frames   own    other   D")
+    for b in range(10):
+        sl = slice(10 * b, 10 * b + 10)
+        o = own[key][sl].mean()
+        t = oth[key][sl].mean()
+        Dm = f"{Dser[key[1]][sl].mean():.2f}" if key[0] == "closed" else "n/a"
+        P(f"{10*b:>2}-{10*b+9:<2}  {o:6.2f} {t:6.2f}  {Dm}")
+
+P("\n== closer-to-own fractions by frame range ==")
+for key in [("closed", 3), ("closed", 1), ("closed", 2), ("open", 1), ("open", 2), ("open", 3)]:
+    c = own[key] < oth[key]
+    P(f"{key[0]} r{key[1]}: frames 0-49 {c[:50].mean():.2f} ({int(c[:50].sum())}/50); frames 50-99 {c[50:].mean():.2f} ({int(c[50:].sum())}/50); all {c.mean():.2f}")
+
+open("/private/tmp/claude-501/s/413566201242/scratchpad/agentcheck07b/report.txt", "w").write("\n".join(report) + "\n")

@@ -1,0 +1,123 @@
+"""Step 1: build the crystal references myself from the input PDBs, and look at
+what the stored references.npz holds. No MD, geometry only."""
+import json
+import sys
+
+import numpy as np
+
+ROOT = "<REPO_ROOT>"
+PROJ = ROOT + "/projects/ensembits-eval"
+OUT = "<SCRATCH>"
+
+BB = ("N", "CA", "C")
+
+
+def read_pdb_chain(path, chain="A"):
+    """Return {resseq: {atomname: xyz}} in angstroms for ATOM records of `chain`,
+    plus the ordered list of (resseq, resname). AltLoc: keep ' ' or 'A'."""
+    order = []
+    res = {}
+    with open(path) as handle:
+        for line in handle:
+            if line.startswith("ENDMDL"):
+                break
+            if not line.startswith("ATOM"):
+                continue
+            if line[21] != chain:
+                continue
+            altloc = line[16]
+            if altloc not in (" ", "A"):
+                continue
+            icode = line[26]
+            name = line[12:16].strip()
+            resseq = int(line[22:26])
+            key = (resseq, icode)
+            if key not in res:
+                res[key] = {}
+                order.append((key, line[17:20].strip()))
+            xyz = (float(line[30:38]), float(line[38:46]), float(line[46:54]))
+            res[key].setdefault(name, xyz)
+    return order, res
+
+
+def kabsch_rmsd(first, second):
+    """RMSD in the same units after least-squares superposition of `first` onto
+    `second`; both (L, 3). Written here from scratch (SVD / Kabsch)."""
+    first = np.asarray(first, float)
+    second = np.asarray(second, float)
+    c1 = first - first.mean(0)
+    c2 = second - second.mean(0)
+    cov = c1.T @ c2
+    u, _, vt = np.linalg.svd(cov)
+    d = np.sign(np.linalg.det(vt.T @ u.T))
+    rot = vt.T @ np.diag([1.0, 1.0, d]) @ u.T
+    moved = c1 @ rot.T
+    return float(np.sqrt(((moved - c2) ** 2).sum(1).mean()))
+
+
+def rg(points):
+    points = np.asarray(points, float)
+    return float(np.sqrt(((points - points.mean(0)) ** 2).sum(1).mean()))
+
+
+def main():
+    report = {}
+    cas = {}
+    bbs = {}
+    for tag, path in (("4AKE", ROOT + "/data/inputs/4ake.pdb"),
+                      ("1AKE", ROOT + "/data/inputs/1ake.pdb")):
+        order, res = read_pdb_chain(path, "A")
+        names = [(k, n) for k, n in order if n not in ("HOH", "AP5")]
+        info = {"n_residues_chainA_protein": len(names),
+                "first": [list(names[0][0]), names[0][1]],
+                "last": [list(names[-1][0]), names[-1][1]],
+                "resseq_min": min(k[0] for k, _ in names),
+                "resseq_max": max(k[0] for k, _ in names),
+                "icodes": sorted({k[1] for k, _ in names}),
+                "hetero_resnames": sorted({n for k, n in order
+                                           if n in ("HOH", "AP5")})}
+        # residues 1..214, in file order
+        keep = [(k, n) for k, n in names if 1 <= k[0] <= 214]
+        info["n_kept"] = len(keep)
+        info["missing_backbone"] = [[list(k), n, a] for k, n in keep
+                                    for a in BB if a not in res[k]]
+        cas[tag] = np.array([res[k]["CA"] for k, _ in keep], float)
+        bbs[tag] = np.array([[res[k][a] for a in BB] for k, _ in keep], float)
+        info["ca_shape"] = list(cas[tag].shape)
+        info["rg_ca_A"] = rg(cas[tag])
+        report[tag] = info
+
+    trim = 5
+    report["crystal_to_crystal_rmsd_all214_A"] = kabsch_rmsd(cas["4AKE"], cas["1AKE"])
+    report["crystal_to_crystal_rmsd_trim5_204_A"] = kabsch_rmsd(
+        cas["4AKE"][trim:-trim], cas["1AKE"][trim:-trim])
+
+    # what the stored reference file holds (data only; allow_pickle stays off)
+    stored = {}
+    for tag, path in (("12b", PROJ + "/data/13-adk-1ake-largebox/systems/references.npz"),
+                      ("exp12", PROJ + "/data/12-adk-explicit-validation/systems/references.npz"),
+                      ("start_ca_12b", PROJ + "/data/13-adk-1ake-largebox/systems/start_ca.npz")):
+        with np.load(path, allow_pickle=False) as handle:
+            entry = {}
+            for key in handle.files:
+                arr = handle[key]
+                entry[key] = {"shape": list(arr.shape), "dtype": str(arr.dtype)}
+                if arr.ndim == 3 and arr.shape[1:] == (3, 3):
+                    entry[key]["max_abs_diff_vs_my_pdb_backbone_A"] = (
+                        float(np.abs(np.asarray(arr, float) - bbs[key.split("_")[0].upper()]).max())
+                        if key.split("_")[0].upper() in bbs else None)
+                    entry[key]["rg_ca_A"] = rg(np.asarray(arr, float)[:, 1])
+                elif arr.ndim == 2 and arr.shape[1] == 3:
+                    entry[key]["rg_A"] = rg(np.asarray(arr, float))
+            stored[tag] = entry
+    report["stored_npz"] = stored
+    with open(OUT + "/refs.json", "w") as handle:
+        json.dump(report, handle, indent=1, sort_keys=True, default=str)
+    np.savez(OUT + "/my_refs.npz", ca_4AKE=cas["4AKE"], ca_1AKE=cas["1AKE"],
+             bb_4AKE=bbs["4AKE"], bb_1AKE=bbs["1AKE"])
+    print(json.dumps(report, indent=1, sort_keys=True, default=str))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

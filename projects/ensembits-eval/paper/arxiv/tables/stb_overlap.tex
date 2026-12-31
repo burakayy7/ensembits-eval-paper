@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Post hoc: $\rho$ on all pairs and on the pairs left when those with a chain whose PDB entry is in the BioEmu-CATH or MISATO cache folders Ensembits was trained on are removed (3 of 74 fold-switching and 15 of 90 apo--holo pairs). By entry id only; a homolog is not seen, and the training sets of AminoAseed and ESM3 were not checked.}\label{tab:stb-overlap}
+\begin{tabular}{lrr}
+\toprule
+row & fold switching, 74 $\to$ 71 pairs & apo--holo, 90 $\to$ 75 pairs \\
+\midrule
+Ensembits latent & 0.523 $\to$ 0.504 [0.272, 0.681] & 0.402 $\to$ 0.517 [0.322, 0.669] \\
+Ensembits level-0 token & 0.523 $\to$ 0.505 [0.272, 0.681] & 0.405 $\to$ 0.520 [0.325, 0.672] \\
+Ensembits latent, centred & 0.627 $\to$ 0.613 [0.389, 0.781] & 0.486 $\to$ 0.590 [0.402, 0.732] \\
+AminoAseed tokens & 0.759 $\to$ 0.748 [0.586, 0.858] & 0.548 $\to$ 0.650 [0.480, 0.774] \\
+ESM3 tokens & 0.623 $\to$ 0.609 [0.389, 0.771] & 0.510 $\to$ 0.608 [0.421, 0.746] \\
+chain lengths alone & 0.496 $\to$ 0.478 [0.246, 0.657] & 0.399 $\to$ 0.514 [0.319, 0.667] \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Sources: \texttt{results/14-structtokenbench-sensitivity/rho\_without\_training\_overlap.csv}, \texttt{training\_overlap.csv}.}
+\end{table}

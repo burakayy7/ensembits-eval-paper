@@ -1,0 +1,1332 @@
+{
+ "experiment": "09-arxiv-closure",
+ "stage": "tokscore",
+ "ensembles": [],
+ "readme_sha256": "13f2bae7cae6f4f082877fad75f33a4203463b937cb3e42ed4999d3474e65830",
+ "no_frames_because": "static structures from the PDB, one frame each",
+ "tokenizers": {
+  "dplm2": {
+   "tokenizer": "dplm2",
+   "pairs_scored": 92,
+   "pairs_incomplete": [],
+   "tokens_used": 7193,
+   "chance_match_of_two_tokens": 0.0002327349769101135,
+   "chance_flip": 0.9997672650230899,
+   "has_latent": true,
+   "groups": {
+    "X-ray": {
+     "movers": 32,
+     "controls": 35,
+     "floor": {
+      "flip": {
+       "median": 0.6882022471910112,
+       "q1": 0.6426093514328808,
+       "q3": 0.7867136886809041,
+       "min": 0.3393939393939394,
+       "max": 0.8494809688581315,
+       "n": 35
+      },
+      "latent": {
+       "median": 2.114985405178379,
+       "q1": 1.907152064274116,
+       "q3": 2.6783336334065115,
+       "min": 0.9144160318305276,
+       "max": 3.3702571454678787,
+       "n": 35
+      }
+     },
+     "auc": {
+      "flip": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.8053571428571429,
+       "interval": [
+        0.69640625,
+        0.8973437500000001
+       ]
+      },
+      "latent": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.8607142857142858,
+       "interval": [
+        0.7651785714285714,
+        0.9357366071428572
+       ]
+      }
+     },
+     "resolution": {
+      "controls": {
+       "flip": {
+        "n": 35,
+        "rho": 0.5829481574552404,
+        "p": 0.00023798276195544335
+       },
+       "latent": {
+        "n": 35,
+        "rho": 0.6461931945041491,
+        "p": 2.7522173029696655e-05
+       }
+      },
+      "movers": {
+       "flip": {
+        "n": 32,
+        "rho": 0.6154836564669026,
+        "p": 0.00017731461415827873
+       },
+       "latent": {
+        "n": 32,
+        "rho": 0.660796462174004,
+        "p": 3.8480703659821245e-05
+       }
+      }
+     },
+     "motion": {
+      "rigid_domain": {
+       "flip": {
+        "estimable": true,
+        "movers": 22,
+        "controls": 35,
+        "auc": 0.8506493506493507,
+        "interval": [
+         0.7415584415584415,
+         0.9337662337662338
+        ],
+        "movers_in_group": 22
+       },
+       "latent": {
+        "estimable": true,
+        "movers": 22,
+        "controls": 35,
+        "auc": 0.887012987012987,
+        "interval": [
+         0.7922077922077922,
+         0.9558441558441558
+        ],
+        "movers_in_group": 22
+       }
+      },
+      "local": {
+       "flip": {
+        "estimable": true,
+        "movers": 10,
+        "controls": 35,
+        "auc": 0.7057142857142857,
+        "interval": [
+         0.5,
+         0.8771428571428571
+        ],
+        "movers_in_group": 10
+       },
+       "latent": {
+        "estimable": true,
+        "movers": 10,
+        "controls": 35,
+        "auc": 0.8028571428571428,
+        "interval": [
+         0.6485714285714286,
+         0.9257142857142857
+        ],
+        "movers_in_group": 10
+       }
+      }
+     },
+     "latent_minus_flip": {
+      "estimable": true,
+      "movers": 32,
+      "controls": 35,
+      "auc": 0.8607142857142858,
+      "auc_other": 0.8053571428571429,
+      "difference": 0.05535714285714288,
+      "interval": [
+       0.7651785714285714,
+       0.9357366071428572
+      ],
+      "interval_other": [
+       0.69640625,
+       0.8973437500000001
+      ],
+      "difference_interval": [
+       0.018750000000000044,
+       0.09910714285714284
+      ],
+      "verdict": "adds"
+     },
+     "against_ensembits": {
+      "dplm2 flip \u2212 Ensembits flip": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.8053571428571429,
+       "auc_other": 0.8642857142857143,
+       "difference": -0.05892857142857144,
+       "interval": [
+        0.69640625,
+        0.8973437500000001
+       ],
+       "interval_other": [
+        0.7660714285714286,
+        0.9410937500000001
+       ],
+       "difference_interval": [
+        -0.13928571428571423,
+        0.012500000000000067
+       ],
+       "verdict": "reflects"
+      },
+      "dplm2 flip \u2212 Ensembits latent": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.8053571428571429,
+       "auc_other": 0.9151785714285714,
+       "difference": -0.10982142857142851,
+       "interval": [
+        0.69640625,
+        0.8973437500000001
+       ],
+       "interval_other": [
+        0.8410491071428572,
+        0.9723214285714286
+       ],
+       "difference_interval": [
+        -0.18660714285714286,
+        -0.04285714285714293
+       ],
+       "verdict": "loses"
+      },
+      "dplm2 latent \u2212 Ensembits flip": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.8607142857142858,
+       "auc_other": 0.8642857142857143,
+       "difference": -0.0035714285714285587,
+       "interval": [
+        0.7651785714285714,
+        0.9357366071428572
+       ],
+       "interval_other": [
+        0.7660714285714286,
+        0.9410937500000001
+       ],
+       "difference_interval": [
+        -0.06160714285714275,
+        0.050892857142857184
+       ],
+       "verdict": "reflects"
+      },
+      "dplm2 latent \u2212 Ensembits latent": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.8607142857142858,
+       "auc_other": 0.9151785714285714,
+       "difference": -0.05446428571428563,
+       "interval": [
+        0.7651785714285714,
+        0.9357366071428572
+       ],
+       "interval_other": [
+        0.8410491071428572,
+        0.9723214285714286
+       ],
+       "difference_interval": [
+        -0.10535714285714293,
+        -0.012500000000000063
+       ],
+       "verdict": "loses"
+      }
+     }
+    },
+    "cryo-EM": {
+     "movers": 13,
+     "controls": 12,
+     "floor": {
+      "flip": {
+       "median": 0.8071919006385025,
+       "q1": 0.7953797789303412,
+       "q3": 0.8939005301691492,
+       "min": 0.7417218543046358,
+       "max": 0.9238845144356955,
+       "n": 12
+      },
+      "latent": {
+       "median": 2.865046706499604,
+       "q1": 2.698681833882317,
+       "q3": 3.535064243672406,
+       "min": 2.4014306653662416,
+       "max": 3.8329874675212268,
+       "n": 12
+      }
+     },
+     "auc": {
+      "flip": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.8141025641025641,
+       "interval": [
+        0.6153846153846154,
+        0.9615384615384616
+       ]
+      },
+      "latent": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.9487179487179487,
+       "interval": [
+        0.8461538461538461,
+        1.0
+       ]
+      }
+     },
+     "resolution": {},
+     "motion": {
+      "rigid_domain": {
+       "flip": {
+        "estimable": true,
+        "movers": 8,
+        "controls": 12,
+        "auc": 0.7395833333333334,
+        "interval": [
+         0.4895833333333333,
+         0.9375
+        ],
+        "movers_in_group": 8
+       },
+       "latent": {
+        "estimable": true,
+        "movers": 8,
+        "controls": 12,
+        "auc": 0.9583333333333334,
+        "interval": [
+         0.84375,
+         1.0
+        ],
+        "movers_in_group": 8
+       }
+      },
+      "local": {
+       "flip": {
+        "estimable": true,
+        "movers": 5,
+        "controls": 12,
+        "auc": 0.9333333333333333,
+        "interval": [
+         0.7666666666666667,
+         1.0
+        ],
+        "movers_in_group": 5
+       },
+       "latent": {
+        "estimable": true,
+        "movers": 5,
+        "controls": 12,
+        "auc": 0.9333333333333333,
+        "interval": [
+         0.7666666666666667,
+         1.0
+        ],
+        "movers_in_group": 5
+       }
+      }
+     },
+     "latent_minus_flip": {
+      "estimable": true,
+      "movers": 13,
+      "controls": 12,
+      "auc": 0.9487179487179487,
+      "auc_other": 0.8141025641025641,
+      "difference": 0.13461538461538458,
+      "interval": [
+       0.8461538461538461,
+       1.0
+      ],
+      "interval_other": [
+       0.6153846153846154,
+       0.9615384615384616
+      ],
+      "difference_interval": [
+       0.02564102564102566,
+       0.2948717948717948
+      ],
+      "verdict": "adds"
+     },
+     "against_ensembits": {
+      "dplm2 flip \u2212 Ensembits flip": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.8141025641025641,
+       "auc_other": 0.8653846153846154,
+       "difference": -0.05128205128205132,
+       "interval": [
+        0.6153846153846154,
+        0.9615384615384616
+       ],
+       "interval_other": [
+        0.6794871794871795,
+        1.0
+       ],
+       "difference_interval": [
+        -0.15384615384615385,
+        0.02564102564102566
+       ],
+       "verdict": "reflects"
+      },
+      "dplm2 flip \u2212 Ensembits latent": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.8141025641025641,
+       "auc_other": 0.9358974358974359,
+       "difference": -0.1217948717948718,
+       "interval": [
+        0.6153846153846154,
+        0.9615384615384616
+       ],
+       "interval_other": [
+        0.8205128205128205,
+        1.0
+       ],
+       "difference_interval": [
+        -0.27564102564102566,
+        -0.019230769230769273
+       ],
+       "verdict": "loses"
+      },
+      "dplm2 latent \u2212 Ensembits flip": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.9487179487179487,
+       "auc_other": 0.8653846153846154,
+       "difference": 0.08333333333333326,
+       "interval": [
+        0.8461538461538461,
+        1.0
+       ],
+       "interval_other": [
+        0.6794871794871795,
+        1.0
+       ],
+       "difference_interval": [
+        -0.006570512820512851,
+        0.21794871794871795
+       ],
+       "verdict": "reflects"
+      },
+      "dplm2 latent \u2212 Ensembits latent": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.9487179487179487,
+       "auc_other": 0.9358974358974359,
+       "difference": 0.012820512820512775,
+       "interval": [
+        0.8461538461538461,
+        1.0
+       ],
+       "interval_other": [
+        0.8205128205128205,
+        1.0
+       ],
+       "difference_interval": [
+        -0.04487179487179482,
+        0.08333333333333337
+       ],
+       "verdict": "reflects"
+      }
+     }
+    }
+   },
+   "status": "scored"
+  },
+  "aminoaseed": {
+   "tokenizer": "aminoaseed",
+   "pairs_scored": 92,
+   "pairs_incomplete": [],
+   "tokens_used": 400,
+   "chance_match_of_two_tokens": 0.004744172828078816,
+   "chance_flip": 0.9952558271719212,
+   "has_latent": true,
+   "groups": {
+    "X-ray": {
+     "movers": 32,
+     "controls": 35,
+     "floor": {
+      "flip": {
+       "median": 0.22088353413654618,
+       "q1": 0.15224315532664678,
+       "q3": 0.3099472486828801,
+       "min": 0.006060606060606061,
+       "max": 0.4879275653923541,
+       "n": 35
+      },
+      "latent": {
+       "median": 41.53412289208775,
+       "q1": 29.480962852940106,
+       "q3": 51.76202798413149,
+       "min": 9.85207593860858,
+       "max": 78.18946004503618,
+       "n": 35
+      }
+     },
+     "auc": {
+      "flip": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.9178571428571428,
+       "interval": [
+        0.8446428571428571,
+        0.9723214285714286
+       ]
+      },
+      "latent": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.9482142857142857,
+       "interval": [
+        0.89375,
+        0.9875
+       ]
+      }
+     },
+     "resolution": {
+      "controls": {
+       "flip": {
+        "n": 35,
+        "rho": 0.5769181428363866,
+        "p": 0.00028573370493868716
+       },
+       "latent": {
+        "n": 35,
+        "rho": 0.694152845658754,
+        "p": 3.749603166733299e-06
+       }
+      },
+      "movers": {
+       "flip": {
+        "n": 32,
+        "rho": 0.6321778480432031,
+        "p": 0.00010386797619960654
+       },
+       "latent": {
+        "n": 32,
+        "rho": 0.6567605037709423,
+        "p": 4.4543209961984976e-05
+       }
+      }
+     },
+     "motion": {
+      "rigid_domain": {
+       "flip": {
+        "estimable": true,
+        "movers": 22,
+        "controls": 35,
+        "auc": 0.9207792207792208,
+        "interval": [
+         0.8441558441558441,
+         0.9792207792207792
+        ],
+        "movers_in_group": 22
+       },
+       "latent": {
+        "estimable": true,
+        "movers": 22,
+        "controls": 35,
+        "auc": 0.9532467532467532,
+        "interval": [
+         0.8974025974025974,
+         0.990909090909091
+        ],
+        "movers_in_group": 22
+       }
+      },
+      "local": {
+       "flip": {
+        "estimable": true,
+        "movers": 10,
+        "controls": 35,
+        "auc": 0.9114285714285715,
+        "interval": [
+         0.8057142857142857,
+         0.9828571428571429
+        ],
+        "movers_in_group": 10
+       },
+       "latent": {
+        "estimable": true,
+        "movers": 10,
+        "controls": 35,
+        "auc": 0.9371428571428572,
+        "interval": [
+         0.8571428571428571,
+         0.9885714285714285
+        ],
+        "movers_in_group": 10
+       }
+      }
+     },
+     "latent_minus_flip": {
+      "estimable": true,
+      "movers": 32,
+      "controls": 35,
+      "auc": 0.9482142857142857,
+      "auc_other": 0.9178571428571428,
+      "difference": 0.03035714285714286,
+      "interval": [
+       0.89375,
+       0.9875
+      ],
+      "interval_other": [
+       0.8446428571428571,
+       0.9723214285714286
+      ],
+      "difference_interval": [
+       0.008035714285714257,
+       0.06160714285714286
+      ],
+      "verdict": "reflects"
+     },
+     "against_ensembits": {
+      "aminoaseed flip \u2212 Ensembits flip": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.9178571428571428,
+       "auc_other": 0.8642857142857143,
+       "difference": 0.05357142857142849,
+       "interval": [
+        0.8446428571428571,
+        0.9723214285714286
+       ],
+       "interval_other": [
+        0.7660714285714286,
+        0.9410937500000001
+       ],
+       "difference_interval": [
+        0.005357142857142838,
+        0.1116071428571429
+       ],
+       "verdict": "adds"
+      },
+      "aminoaseed flip \u2212 Ensembits latent": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.9178571428571428,
+       "auc_other": 0.9151785714285714,
+       "difference": 0.002678571428571419,
+       "interval": [
+        0.8446428571428571,
+        0.9723214285714286
+       ],
+       "interval_other": [
+        0.8410491071428572,
+        0.9723214285714286
+       ],
+       "difference_interval": [
+        -0.04285714285714293,
+        0.05178571428571421
+       ],
+       "verdict": "reflects"
+      },
+      "aminoaseed latent \u2212 Ensembits flip": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.9482142857142857,
+       "auc_other": 0.8642857142857143,
+       "difference": 0.08392857142857135,
+       "interval": [
+        0.89375,
+        0.9875
+       ],
+       "interval_other": [
+        0.7660714285714286,
+        0.9410937500000001
+       ],
+       "difference_interval": [
+        0.03125,
+        0.1473214285714286
+       ],
+       "verdict": "adds"
+      },
+      "aminoaseed latent \u2212 Ensembits latent": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.9482142857142857,
+       "auc_other": 0.9151785714285714,
+       "difference": 0.03303571428571428,
+       "interval": [
+        0.89375,
+        0.9875
+       ],
+       "interval_other": [
+        0.8410491071428572,
+        0.9723214285714286
+       ],
+       "difference_interval": [
+        -0.0008928571428571397,
+        0.07857142857142851
+       ],
+       "verdict": "reflects"
+      }
+     }
+    },
+    "cryo-EM": {
+     "movers": 13,
+     "controls": 12,
+     "floor": {
+      "flip": {
+       "median": 0.44105764282038085,
+       "q1": 0.4055331592096298,
+       "q3": 0.5200995798271997,
+       "min": 0.31456953642384106,
+       "max": 0.6377358490566037,
+       "n": 12
+      },
+      "latent": {
+       "median": 64.85038795993181,
+       "q1": 54.290527789989774,
+       "q3": 72.92172446736154,
+       "min": 42.2075026696204,
+       "max": 103.16226472679585,
+       "n": 12
+      }
+     },
+     "auc": {
+      "flip": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.9551282051282052,
+       "interval": [
+        0.8589743589743589,
+        1.0
+       ]
+      },
+      "latent": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.9615384615384616,
+       "interval": [
+        0.8717948717948718,
+        1.0
+       ]
+      }
+     },
+     "resolution": {},
+     "motion": {
+      "rigid_domain": {
+       "flip": {
+        "estimable": true,
+        "movers": 8,
+        "controls": 12,
+        "auc": 0.9583333333333334,
+        "interval": [
+         0.84375,
+         1.0
+        ],
+        "movers_in_group": 8
+       },
+       "latent": {
+        "estimable": true,
+        "movers": 8,
+        "controls": 12,
+        "auc": 0.96875,
+        "interval": [
+         0.875,
+         1.0
+        ],
+        "movers_in_group": 8
+       }
+      },
+      "local": {
+       "flip": {
+        "estimable": true,
+        "movers": 5,
+        "controls": 12,
+        "auc": 0.95,
+        "interval": [
+         0.8,
+         1.0
+        ],
+        "movers_in_group": 5
+       },
+       "latent": {
+        "estimable": true,
+        "movers": 5,
+        "controls": 12,
+        "auc": 0.95,
+        "interval": [
+         0.8,
+         1.0
+        ],
+        "movers_in_group": 5
+       }
+      }
+     },
+     "latent_minus_flip": {
+      "estimable": true,
+      "movers": 13,
+      "controls": 12,
+      "auc": 0.9615384615384616,
+      "auc_other": 0.9551282051282052,
+      "difference": 0.0064102564102563875,
+      "interval": [
+       0.8717948717948718,
+       1.0
+      ],
+      "interval_other": [
+       0.8589743589743589,
+       1.0
+      ],
+      "difference_interval": [
+       -0.02564102564102566,
+       0.03846153846153855
+      ],
+      "verdict": "reflects"
+     },
+     "against_ensembits": {
+      "aminoaseed flip \u2212 Ensembits flip": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.9551282051282052,
+       "auc_other": 0.8653846153846154,
+       "difference": 0.08974358974358976,
+       "interval": [
+        0.8589743589743589,
+        1.0
+       ],
+       "interval_other": [
+        0.6794871794871795,
+        1.0
+       ],
+       "difference_interval": [
+        0.0,
+        0.21794871794871795
+       ],
+       "verdict": "reflects"
+      },
+      "aminoaseed flip \u2212 Ensembits latent": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.9551282051282052,
+       "auc_other": 0.9358974358974359,
+       "difference": 0.019230769230769273,
+       "interval": [
+        0.8589743589743589,
+        1.0
+       ],
+       "interval_other": [
+        0.8205128205128205,
+        1.0
+       ],
+       "difference_interval": [
+        -0.02564102564102566,
+        0.07692307692307698
+       ],
+       "verdict": "reflects"
+      },
+      "aminoaseed latent \u2212 Ensembits flip": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.9615384615384616,
+       "auc_other": 0.8653846153846154,
+       "difference": 0.09615384615384615,
+       "interval": [
+        0.8717948717948718,
+        1.0
+       ],
+       "interval_other": [
+        0.6794871794871795,
+        1.0
+       ],
+       "difference_interval": [
+        -0.0064102564102563875,
+        0.23717948717948723
+       ],
+       "verdict": "reflects"
+      },
+      "aminoaseed latent \u2212 Ensembits latent": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.9615384615384616,
+       "auc_other": 0.9358974358974359,
+       "difference": 0.02564102564102566,
+       "interval": [
+        0.8717948717948718,
+        1.0
+       ],
+       "interval_other": [
+        0.8205128205128205,
+        1.0
+       ],
+       "difference_interval": [
+        -0.02564102564102566,
+        0.08990384615384675
+       ],
+       "verdict": "reflects"
+      }
+     }
+    }
+   },
+   "status": "scored"
+  },
+  "esm3": {
+   "tokenizer": "esm3",
+   "pairs_scored": 92,
+   "pairs_incomplete": [],
+   "tokens_used": 3808,
+   "chance_match_of_two_tokens": 0.00040468923740841363,
+   "chance_flip": 0.9995953107625916,
+   "has_latent": true,
+   "groups": {
+    "X-ray": {
+     "movers": 32,
+     "controls": 35,
+     "floor": {
+      "flip": {
+       "median": 0.6298076923076923,
+       "q1": 0.5140089533806731,
+       "q3": 0.7137408145472661,
+       "min": 0.22727272727272727,
+       "max": 0.889273356401384,
+       "n": 35
+      },
+      "latent": {
+       "median": 6.766783878946031,
+       "q1": 5.341730147558049,
+       "q3": 8.488819147411103,
+       "min": 1.501280102340302,
+       "max": 14.079675831481657,
+       "n": 35
+      }
+     },
+     "auc": {
+      "flip": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.8446428571428571,
+       "interval": [
+        0.7428571428571429,
+        0.9285714285714286
+       ]
+      },
+      "latent": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.9241071428571429,
+       "interval": [
+        0.8517857142857143,
+        0.9776785714285714
+       ]
+      }
+     },
+     "resolution": {
+      "controls": {
+       "flip": {
+        "n": 35,
+        "rho": 0.5811251297797729,
+        "p": 0.0002516046820317739
+       },
+       "latent": {
+        "n": 35,
+        "rho": 0.6130982305495095,
+        "p": 9.015473440980054e-05
+       }
+      },
+      "movers": {
+       "flip": {
+        "n": 32,
+        "rho": 0.6343792798994187,
+        "p": 9.656993059172925e-05
+       },
+       "latent": {
+        "n": 32,
+        "rho": 0.6086959082435717,
+        "p": 0.00021850900675488566
+       }
+      }
+     },
+     "motion": {
+      "rigid_domain": {
+       "flip": {
+        "estimable": true,
+        "movers": 22,
+        "controls": 35,
+        "auc": 0.8584415584415584,
+        "interval": [
+         0.7545454545454545,
+         0.9402597402597402
+        ],
+        "movers_in_group": 22
+       },
+       "latent": {
+        "estimable": true,
+        "movers": 22,
+        "controls": 35,
+        "auc": 0.9233766233766234,
+        "interval": [
+         0.8467207792207792,
+         0.9766233766233766
+        ],
+        "movers_in_group": 22
+       }
+      },
+      "local": {
+       "flip": {
+        "estimable": true,
+        "movers": 10,
+        "controls": 35,
+        "auc": 0.8142857142857143,
+        "interval": [
+         0.6627857142857143,
+         0.9371428571428572
+        ],
+        "movers_in_group": 10
+       },
+       "latent": {
+        "estimable": true,
+        "movers": 10,
+        "controls": 35,
+        "auc": 0.9257142857142857,
+        "interval": [
+         0.8371428571428572,
+         0.9857142857142858
+        ],
+        "movers_in_group": 10
+       }
+      }
+     },
+     "latent_minus_flip": {
+      "estimable": true,
+      "movers": 32,
+      "controls": 35,
+      "auc": 0.9241071428571429,
+      "auc_other": 0.8446428571428571,
+      "difference": 0.07946428571428577,
+      "interval": [
+       0.8517857142857143,
+       0.9776785714285714
+      ],
+      "interval_other": [
+       0.7428571428571429,
+       0.9285714285714286
+      ],
+      "difference_interval": [
+       0.0267857142857143,
+       0.14196428571428565
+      ],
+      "verdict": "adds"
+     },
+     "against_ensembits": {
+      "esm3 flip \u2212 Ensembits flip": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.8446428571428571,
+       "auc_other": 0.8642857142857143,
+       "difference": -0.019642857142857184,
+       "interval": [
+        0.7428571428571429,
+        0.9285714285714286
+       ],
+       "interval_other": [
+        0.7660714285714286,
+        0.9410937500000001
+       ],
+       "difference_interval": [
+        -0.07946428571428577,
+        0.03749999999999998
+       ],
+       "verdict": "reflects"
+      },
+      "esm3 flip \u2212 Ensembits latent": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.8446428571428571,
+       "auc_other": 0.9151785714285714,
+       "difference": -0.07053571428571426,
+       "interval": [
+        0.7428571428571429,
+        0.9285714285714286
+       ],
+       "interval_other": [
+        0.8410491071428572,
+        0.9723214285714286
+       ],
+       "difference_interval": [
+        -0.13035714285714284,
+        -0.018750000000000044
+       ],
+       "verdict": "loses"
+      },
+      "esm3 latent \u2212 Ensembits flip": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.9241071428571429,
+       "auc_other": 0.8642857142857143,
+       "difference": 0.05982142857142858,
+       "interval": [
+        0.8517857142857143,
+        0.9776785714285714
+       ],
+       "interval_other": [
+        0.7660714285714286,
+        0.9410937500000001
+       ],
+       "difference_interval": [
+        0.018749999999999933,
+        0.1116071428571429
+       ],
+       "verdict": "adds"
+      },
+      "esm3 latent \u2212 Ensembits latent": {
+       "estimable": true,
+       "movers": 32,
+       "controls": 35,
+       "auc": 0.9241071428571429,
+       "auc_other": 0.9151785714285714,
+       "difference": 0.008928571428571508,
+       "interval": [
+        0.8517857142857143,
+        0.9776785714285714
+       ],
+       "interval_other": [
+        0.8410491071428572,
+        0.9723214285714286
+       ],
+       "difference_interval": [
+        -0.016071428571428518,
+        0.03482142857142856
+       ],
+       "verdict": "reflects"
+      }
+     }
+    },
+    "cryo-EM": {
+     "movers": 13,
+     "controls": 12,
+     "floor": {
+      "flip": {
+       "median": 0.8397839587159975,
+       "q1": 0.7791961635076501,
+       "q3": 0.9079525372380712,
+       "min": 0.7527922561429635,
+       "max": 0.9528301886792453,
+       "n": 12
+      },
+      "latent": {
+       "median": 12.546415833489025,
+       "q1": 9.216631646500902,
+       "q3": 15.222541743175189,
+       "min": 8.572021077252725,
+       "max": 23.73756069617011,
+       "n": 12
+      }
+     },
+     "auc": {
+      "flip": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.8269230769230769,
+       "interval": [
+        0.6346153846153846,
+        0.967948717948718
+       ]
+      },
+      "latent": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.9358974358974359,
+       "interval": [
+        0.8141025641025641,
+        1.0
+       ]
+      }
+     },
+     "resolution": {},
+     "motion": {
+      "rigid_domain": {
+       "flip": {
+        "estimable": true,
+        "movers": 8,
+        "controls": 12,
+        "auc": 0.7708333333333334,
+        "interval": [
+         0.5416666666666666,
+         0.9583333333333334
+        ],
+        "movers_in_group": 8
+       },
+       "latent": {
+        "estimable": true,
+        "movers": 8,
+        "controls": 12,
+        "auc": 0.9270833333333334,
+        "interval": [
+         0.7809895833333335,
+         1.0
+        ],
+        "movers_in_group": 8
+       }
+      },
+      "local": {
+       "flip": {
+        "estimable": true,
+        "movers": 5,
+        "controls": 12,
+        "auc": 0.9166666666666666,
+        "interval": [
+         0.75,
+         1.0
+        ],
+        "movers_in_group": 5
+       },
+       "latent": {
+        "estimable": true,
+        "movers": 5,
+        "controls": 12,
+        "auc": 0.95,
+        "interval": [
+         0.8,
+         1.0
+        ],
+        "movers_in_group": 5
+       }
+      }
+     },
+     "latent_minus_flip": {
+      "estimable": true,
+      "movers": 13,
+      "controls": 12,
+      "auc": 0.9358974358974359,
+      "auc_other": 0.8269230769230769,
+      "difference": 0.10897435897435903,
+      "interval": [
+       0.8141025641025641,
+       1.0
+      ],
+      "interval_other": [
+       0.6346153846153846,
+       0.967948717948718
+      ],
+      "difference_interval": [
+       0.019230769230769273,
+       0.23076923076923084
+      ],
+      "verdict": "adds"
+     },
+     "against_ensembits": {
+      "esm3 flip \u2212 Ensembits flip": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.8269230769230769,
+       "auc_other": 0.8653846153846154,
+       "difference": -0.03846153846153855,
+       "interval": [
+        0.6346153846153846,
+        0.967948717948718
+       ],
+       "interval_other": [
+        0.6794871794871795,
+        1.0
+       ],
+       "difference_interval": [
+        -0.11538461538461542,
+        0.019230769230769162
+       ],
+       "verdict": "reflects"
+      },
+      "esm3 flip \u2212 Ensembits latent": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.8269230769230769,
+       "auc_other": 0.9358974358974359,
+       "difference": -0.10897435897435903,
+       "interval": [
+        0.6346153846153846,
+        0.967948717948718
+       ],
+       "interval_other": [
+        0.8205128205128205,
+        1.0
+       ],
+       "difference_interval": [
+        -0.2309294871794872,
+        -0.019230769230769273
+       ],
+       "verdict": "loses"
+      },
+      "esm3 latent \u2212 Ensembits flip": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.9358974358974359,
+       "auc_other": 0.8653846153846154,
+       "difference": 0.07051282051282048,
+       "interval": [
+        0.8141025641025641,
+        1.0
+       ],
+       "interval_other": [
+        0.6794871794871795,
+        1.0
+       ],
+       "difference_interval": [
+        0.0,
+        0.17948717948717952
+       ],
+       "verdict": "reflects"
+      },
+      "esm3 latent \u2212 Ensembits latent": {
+       "estimable": true,
+       "movers": 13,
+       "controls": 12,
+       "auc": 0.9358974358974359,
+       "auc_other": 0.9358974358974359,
+       "difference": 0.0,
+       "interval": [
+        0.8141025641025641,
+        1.0
+       ],
+       "interval_other": [
+        0.8205128205128205,
+        1.0
+       ],
+       "difference_interval": [
+        -0.04487179487179482,
+        0.038461538461538436
+       ],
+       "verdict": "reflects"
+      }
+     }
+    }
+   },
+   "status": "scored"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "files": [
+  {
+   "chain": "2wzb_A",
+   "path": "2wzb_A/raw/2wzb_A.pdb",
+   "bytes": 499175,
+   "sha256": "693eba79632c23d3aeade5abbbb17d0b1ec8472f87d56b5a01c26afed6f14393"
+  },
+  {
+   "chain": "2wzb_A",
+   "path": "2wzb_A/raw/2wzb_A_R1.xtc",
+   "bytes": 29565964,
+   "sha256": "20d28daef77ae1f07f232067b1dbcfdfd0244249ee7b19a9c062ef3a00ef6f09"
+  },
+  {
+   "chain": "2wzb_A",
+   "path": "2wzb_A/raw/2wzb_A_R2.xtc",
+   "bytes": 29572552,
+   "sha256": "49f43a58cc437878b16712f2f7c49af6b27dd53ee07d7398b1e0927145309750"
+  },
+  {
+   "chain": "2wzb_A",
+   "path": "2wzb_A/raw/2wzb_A_R3.xtc",
+   "bytes": 29561040,
+   "sha256": "b43173fc9d1f47dffb0ea5c8203751576d2acf8d355ea06308ef2748a98718a8"
+  }
+ ],
+ "file_count": 4,
+ "total_bytes": 89198731,
+ "total_gb": 0.089,
+ "chains": [
+  "2wzb_A"
+ ]
+}

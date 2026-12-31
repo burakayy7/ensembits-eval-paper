@@ -1,0 +1,26 @@
+import json, math, os
+ROOT = "/Users/burakayyorgun/Documents/gitclones/simulations"
+rec = json.load(open(ROOT + "/projects/ensembits-eval/experiments/08-more-movers/structures.json"))
+def dist(a,b): return math.sqrt(sum((p-q)**2 for p,q in zip(a,b)))
+for key in ("eftu","argk","pgk"):
+    for st in ("open","closed"):
+        s = rec[key]["states"][st]
+        res = {}; nm = {}
+        order=[]
+        for l in open(os.path.join(ROOT,s["input"])):
+            if l.startswith("ATOM"):
+                n=int(l[22:26])
+                if n not in res: res[n]={}; order.append(n); nm[n]=l[17:20]
+                res[n][l[12:16].strip()]=(float(l[30:38]),float(l[38:46]),float(l[46:54]))
+        lens = {"N-CA":[], "CA-C":[], "C-O":[]}
+        for n in order:
+            r=res[n]
+            for k,(p,q) in {"N-CA":("N","CA"),"CA-C":("CA","C"),"C-O":("C","O")}.items():
+                lens[k].append((dist(r[p],r[q]),n,nm[n]))
+        wide = {"N-CA":(1.35,1.60),"CA-C":(1.40,1.65),"C-O":(1.10,1.35)}
+        out=[]
+        for k in lens:
+            mn=min(lens[k]); mx=max(lens[k])
+            bad=[(round(d,3),n,m) for d,n,m in lens[k] if not wide[k][0]<=d<=wide[k][1]]
+            out.append(f"{k} min {mn[0]:.3f}@{mn[1]} max {mx[0]:.3f}@{mx[1]} outside {wide[k]}: {bad}")
+        print(key, st, " | ".join(out))

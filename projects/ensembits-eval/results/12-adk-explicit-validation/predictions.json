@@ -1,0 +1,78 @@
+{
+ "1_G0_all_six": {
+  "observed": true,
+  "p": 0.9
+ },
+ "2_all_4AKE_hold_at_H70": {
+  "observed": true,
+  "labels": {
+   "4AKE_r1": "holds",
+   "4AKE_r2": "holds",
+   "4AKE_r3": "holds"
+  },
+  "p": 0.8
+ },
+ "3a_all_1AKE_hold_at_H70": {
+  "observed": false,
+  "labels": {
+   "1AKE_r1": "crosses",
+   "1AKE_r2": "mixed",
+   "1AKE_r3": "crosses"
+  },
+  "p": 0.35
+ },
+ "3b_at_least_one_1AKE_crosses_at_H70": {
+  "observed": true,
+  "p": 0.45
+ },
+ "4_H0.2_all_hold_and_C2": {
+  "observed": true,
+  "p": 0.9
+ },
+ "5_flip_floor_H0.2_P10_below_0.471": {
+  "observed": true,
+  "value": 0.4205607476635514,
+  "implicit": 0.471183800623053,
+  "p": 0.7
+ },
+ "6_floor_H70_above_H0.2_for_states_holding_both": {
+  "observed": true,
+  "states": [
+   "4AKE"
+  ],
+  "rises": {
+   "4AKE": true
+  },
+  "p": 0.75
+ },
+ "7_latent_adds_over_flip_at_H0.2_P10": {
+  "observed": true,
+  "verdict": {
+   "verdict": "adds",
+   "mean": 0.2124870197300104,
+   "min": 0.13084112149532712,
+   "max": 0.26635514018691586,
+   "triples": 36
+  },
+  "p": 0.75
+ },
+ "8_P1_floor_no_trend_over_B1_B7": {
+  "observed": null,
+  "not_evaluable": "no state holds in every block",
+  "shown_not_scored": {
+   "spearman": {
+    "4AKE": 0.6785714285714287,
+    "1AKE": -0.07142857142857144
+   },
+   "no_trend_by_the_limit": {
+    "4AKE": true,
+    "1AKE": true
+   }
+  },
+  "holds_throughout": {
+   "4AKE": false,
+   "1AKE": false
+  },
+  "p": 0.6
+ }
+}

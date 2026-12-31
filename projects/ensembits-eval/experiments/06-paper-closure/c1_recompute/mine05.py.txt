@@ -1,0 +1,348 @@
+"""Independent re-derivation of experiment 05's model-free numbers (jaccard, angle, classes, stay-apart)
+for LAO, MBP and ARF6. Own numpy only: generalised from verify05c/mine.py; nothing imported from the
+project. Definitions from the experiment README, including 'Changes after this was frozen' items 5, 6, 11.
+
+usage: python -I mine05.py lao|mbp|arf6 [...]
+writes numbers_<key>.json next to this file.
+"""
+import sys, json, bisect
+import numpy as np
+from fractions import Fraction
+from itertools import combinations
+
+HERE = '<scratch>/'
+FRAMES = {1: np.array([50]),
+          5: np.linspace(0, 99, 5).round().astype(int),
+          10: np.linspace(0, 99, 10).round().astype(int)}
+assert FRAMES[5].tolist() == [0, 25, 50, 74, 99] and FRAMES[10].tolist() == list(range(0, 100, 11))
+# item 6: residues left out of the localisation/rigid classes, besides the 5 at each end (1-based positions)
+EXTRA_LEFT_OUT = {'mbp': [311, 312, 313, 314]}
+ROUND = 10          # item 11
+
+
+# ------------------------------------------------------------------ geometry
+def dihedral(a, b, c, d):
+    b1, b2, b3 = b - a, c - b, d - c
+    n1, n2 = np.cross(b1, b2), np.cross(b2, b3)
+    return np.degrees(np.arctan2(np.linalg.norm(b2, axis=-1) * (b1 * n2).sum(-1), (n1 * n2).sum(-1)))
+
+BREAKS = [0]
+def phipsi(x):
+    """x (F,L,3,3) -> phi, psi (F,L) degrees, NaN where undefined (chain end or C-N > 2 A)."""
+    x = np.asarray(x, np.float64)
+    N, CA, C = x[..., 0, :], x[..., 1, :], x[..., 2, :]
+    F, Ln = x.shape[:2]
+    phi = np.full((F, Ln), np.nan); psi = np.full((F, Ln), np.nan)
+    joined = np.linalg.norm(C[:, :-1] - N[:, 1:], axis=-1) <= 2.0
+    BREAKS[0] += int((~joined).sum())
+    phi[:, 1:] = np.where(joined, dihedral(C[:, :-1], N[:, 1:], CA[:, 1:], C[:, 1:]), np.nan)
+    psi[:, :-1] = np.where(joined, dihedral(N[:, :-1], CA[:, :-1], C[:, :-1], N[:, 1:]), np.nan)
+    return phi, psi
+
+def circ_mean(a):
+    r = np.radians(a)
+    s, c = np.sin(r).mean(0), np.cos(r).mean(0)
+    return np.degrees(np.arctan2(s, c)), np.hypot(s, c)
+
+def wrapped_abs(a, b):
+    return np.abs(np.degrees(np.angle(np.exp(1j * np.radians(a - b)))))
+
+def kabsch_rmsd(P, Q):
+    P = np.asarray(P, np.float64); Q = np.asarray(Q, np.float64)
+    Pc, Qc = P - P.mean(0), Q - Q.mean(0)
+    U, S, Vt = np.linalg.svd(Pc.T @ Qc)
+    dd = np.sign(np.linalg.det(Vt.T @ U.T))
+    R = Vt.T @ np.diag([1, 1, dd]) @ U.T
+    return float(np.sqrt(((Pc @ R.T - Qc) ** 2).sum(1).mean()))
+
+def new_knn_stats():
+    return {'residue_frames': 0, 'boundary_ties_f32': 0, 'min_rel_gap': float('inf'), 'set_diff_vs_f64': 0}
+KNN_STATS = new_knn_stats()
+
+def knn_sets(x, count=True):
+    """x (F,L,3,3) -> (F,L,16) neighbour indices by float32 Ca-Ca distance, self included (slot 0)."""
+    ca = np.asarray(x, np.float32)[:, :, 1, :]
+    diff = ca[:, :, None, :] - ca[:, None, :, :]
+    d = np.sqrt((diff * diff).sum(-1))
+    order = np.argsort(d, axis=-1, kind='stable')
+    assert (order[..., 0] == np.arange(ca.shape[1])).all(), 'self is not slot 0'
+    if count:
+        ds = np.take_along_axis(d, order, -1)
+        KNN_STATS['residue_frames'] += ca.shape[0] * ca.shape[1]
+        KNN_STATS['boundary_ties_f32'] += int((ds[..., 15] == ds[..., 16]).sum())
+        KNN_STATS['min_rel_gap'] = min(KNN_STATS['min_rel_gap'], float(((ds[..., 16] - ds[..., 15]) / ds[..., 16]).min()))
+        ca64 = ca.astype(np.float64)
+        d64 = np.linalg.norm(ca64[:, :, None, :] - ca64[:, None, :, :], axis=-1)
+        o64 = np.argsort(d64, axis=-1, kind='stable')[..., :16]
+        KNN_STATS['set_diff_vs_f64'] += int((np.sort(order[..., :16], -1) != np.sort(o64, -1)).any(-1).sum())
+    return order[..., :16]
+
+def count_matrix(x):
+    sets = knn_sets(x)
+    L = x.shape[1]
+    c = np.zeros((L, L), np.int64)
+    rows = np.arange(L)[:, None]
+    for s in sets:
+        c[rows, s] += 1
+    return c
+
+
+# ------------------------------------------------------------------ measures
+def jaccard_pair(cA, cB):
+    low = np.minimum(cA, cB).sum(1); high = np.maximum(cA, cB).sum(1)
+    f = 1.0 - low / high
+    x = np.array([Fraction(int(h - l), int(h)) for l, h in zip(low, high)], dtype=object)
+    return f, x
+
+def angle_pair(phiA, psiA, phiB, psiB):
+    return np.fmax(wrapped_abs(phiA, phiB), wrapped_abs(psiA, psiB))
+
+
+# ------------------------------------------------------------------ statistics
+def auc(x, y):
+    """P(x > y) + 1/2 P(x == y) by exact counting (works on floats and on Fractions); NaNs dropped."""
+    x = list(np.asarray(x, dtype=object).ravel()); y = list(np.asarray(y, dtype=object).ravel())
+    x = [v for v in x if not (isinstance(v, float) and np.isnan(v))]
+    y = sorted(v for v in y if not (isinstance(v, float) and np.isnan(v)))
+    gt = eq = 0
+    for v in x:
+        lo = bisect.bisect_left(y, v); hi = bisect.bisect_right(y, v)
+        gt += lo; eq += hi - lo
+    return (2 * gt + eq) / (2 * len(x) * len(y))
+
+def mean(V):
+    V = np.asarray(V)
+    if V.dtype == object:
+        return sum(V.ravel().tolist(), Fraction(0)) / V.size
+    return float(np.nanmean(V))
+
+def mean_axis(V, axis):
+    if V.dtype == object:
+        return V.sum(axis) / V.shape[axis]
+    return np.nanmean(V, axis=axis)
+
+def rnd(v):
+    """item 11: round to 10 decimals before ranking (exact Fractions need no rounding: their ties are exact)."""
+    v = np.asarray(v)
+    return v if v.dtype == object else np.round(v.astype(np.float64), ROUND)
+
+
+class Protein:
+    def __init__(self, key):
+        self.key = key
+        z = np.load(HERE + f'{key}.npz', allow_pickle=True)
+        self.names = [f'{s}_r{k}' for s in ('open', 'closed') for k in (1, 2, 3)]
+        self.E = {n: z[n] for n in self.names}
+        self.L = L = self.E['open_r1'].shape[1]
+        for n in self.names:
+            assert self.E[n].shape == (100, L, 3, 3) and self.E[n].dtype == np.float32, (n, self.E[n].shape)
+        self.start = {'open': z['start_open'], 'closed': z['start_closed']}
+        assert self.start['open'].shape == (L, 3, 3) == self.start['closed'].shape
+        self.numbers = z['numbers_open']; self.seq = ''.join(z['seq_open'])
+        self.state = {n: n.split('_')[0] for n in self.names}
+        st = self.state
+        self.same_pairs = [(a, b) for a, b in combinations(self.names, 2) if st[a] == st[b]]
+        self.between_pairs = [(a, b) for a in self.names if st[a] == 'open' for b in self.names if st[b] == 'closed']
+        self.triples = [(ref, held, other) for ref in self.names for held in self.names
+                        if held != ref and st[held] == st[ref] for other in self.names if st[other] != st[ref]]
+        assert len(self.same_pairs) == 6 and len(self.between_pairs) == 9 and len(self.triples) == 36
+        self.classes()
+
+    # -------------------------------------------------- residue classes from the two starts
+    def classes(self):
+        L = self.L
+        so, sc = self.start['open'], self.start['closed']
+        sets_o = knn_sets(so[None], count=False)[0]; sets_c = knn_sets(sc[None], count=False)[0]
+        po, qo = phipsi(so[None]); pc, qc = phipsi(sc[None])
+        turn = np.fmax(wrapped_abs(po[0], pc[0]), wrapped_abs(qo[0], qc[0]))
+        same16 = np.array([set(a.tolist()) == set(b.tolist()) for a, b in zip(sets_o, sets_c)])
+        # float64 neighbour sets of the starts, to see whether precision could move a residue between classes
+        def sets64(s):
+            ca = s[:, 1].astype(np.float64)
+            return np.argsort(np.linalg.norm(ca[:, None] - ca[None], axis=-1), axis=-1, kind='stable')[:, :16]
+        s64o, s64c = sets64(so), sets64(sc)
+        same16_64 = np.array([set(a.tolist()) == set(b.tolist()) for a, b in zip(s64o, s64c)])
+        self.start_checks = {'start_sets_f32_vs_f64_differ_open': int((np.sort(sets_o, -1) != np.sort(s64o, -1)).any(-1).sum()),
+                             'start_sets_f32_vs_f64_differ_closed': int((np.sort(sets_c, -1) != np.sort(s64c, -1)).any(-1).sum()),
+                             'same16_f32_vs_f64_differ': int((same16 != same16_64).sum()),
+                             'turn_nan': int(np.isnan(turn).sum()),
+                             'turn_within_1e-6_of_30_or_10': int(((np.abs(turn - 30) < 1e-6) | (np.abs(turn - 10) < 1e-6)).sum())}
+        hinge = np.nan_to_num(turn, nan=0.0) >= 30.0
+        unch = np.nan_to_num(turn, nan=np.inf) < 10.0
+        nn_changed = ~same16
+        moving = nn_changed | hinge
+        rigid = same16 & ~hinge
+        keep = np.zeros(L, bool); keep[5:L - 5] = True
+        extra = [p - 1 for p in EXTRA_LEFT_OUT.get(self.key, [])]
+        keep[extra] = False
+        self.turn = turn
+        self.cls_u = {'hinge': hinge, 'unchanged': unch, 'rigid': rigid, 'nn_changed': nn_changed, 'moving': moving}
+        self.cls_t = {k: v & keep for k, v in self.cls_u.items()}
+        self.left_out = int((~keep).sum())
+        self.left_out_positions = (np.where(~keep)[0] + 1).tolist()
+        self.left_out_extra_residues = [f'{self.seq[p]}{int(self.numbers[p])}' for p in extra]
+
+    # -------------------------------------------------- per-residue pair values at one frame choice
+    def prepare(self, P):
+        idx = FRAMES[P]
+        cm, ang = {}, {}
+        for n in self.names:
+            x = self.E[n][idx]
+            cm[n] = count_matrix(x)
+            phi, psi = phipsi(x)
+            ang[n] = (circ_mean(phi)[0], circ_mean(psi)[0])
+        out = {'jaccard': {}, 'jaccard_exact': {}, 'angle': {}}
+        for a, b in combinations(self.names, 2):
+            f, x = jaccard_pair(cm[a], cm[b])
+            out['jaccard'][(a, b)] = out['jaccard'][(b, a)] = f
+            out['jaccard_exact'][(a, b)] = out['jaccard_exact'][(b, a)] = x
+            v = angle_pair(ang[a][0], ang[a][1], ang[b][0], ang[b][1])
+            out['angle'][(a, b)] = out['angle'][(b, a)] = v
+        return out
+
+    # -------------------------------------------------- the statistics of one measure at one frame choice
+    def analyse(self, D):
+        Vb = np.array([D[p] for p in self.between_pairs]); Vs = np.array([D[p] for p in self.same_pairs])
+        r = {}
+        floor, between = mean(Vs), mean(Vb)
+        r['floor'] = float(floor); r['between'] = float(between); r['ratio'] = float(between / floor)
+        pmb = np.array([mean(v) for v in Vb], dtype=Vb.dtype); pms = np.array([mean(v) for v in Vs], dtype=Vs.dtype)
+        r['same_pair_means'] = [float(v) for v in pms]; r['between_pair_means'] = [float(v) for v in pmb]
+        r['pair_auc'] = auc(rnd(pmb), rnd(pms))                    # item 11: rounded
+        r['pair_auc_unrounded'] = auc(pmb, pms)
+        r['pair_margin'] = float(min(pmb) / max(pms) - 1)
+        r['residue_auc'] = auc(Vb, Vs)                              # not rounded (item 11)
+        sc = []
+        for ref, held, other in self.triples:
+            dh, do = D[(ref, held)], D[(ref, other)]
+            s = (dh < do).astype(float) + 0.5 * (dh == do).astype(float)
+            if dh.dtype != object:
+                s = np.where(np.isnan(dh) | np.isnan(do), np.nan, s)
+            sc.append(float(np.nanmean(s)))
+        r['per_triple'] = sc
+        r['heldout_mean'] = float(np.mean(sc)); r['heldout_min'] = float(min(sc)); r['heldout_max'] = float(max(sc))
+        ties = []
+        for ref, held, other in self.triples:
+            dh, do = D[(ref, held)], D[(ref, other)]
+            ties.append(float(np.mean(dh == do)))
+        r['heldout_fraction_not_tied'] = 1.0 - float(np.mean(ties))   # an inferred meaning of the pipeline's 'decided'
+        shift = mean_axis(Vb, 0); same = mean_axis(Vs, 0); excess = shift - same
+        for tag, cls in (('', self.cls_t), ('_untrimmed', self.cls_u)):
+            h, u, rg = cls['hinge'], cls['unchanged'], cls['rigid']
+            r['n_hinge' + tag] = int(h.sum()); r['n_unchanged' + tag] = int(u.sum()); r['n_rigid' + tag] = int(rg.sum())
+            if h.sum() >= 10 and u.sum() >= 10:
+                r['loc_auc_raw' + tag] = auc(rnd(shift)[h], rnd(shift)[u])
+                r['loc_auc_excess' + tag] = auc(rnd(excess)[h], rnd(excess)[u])
+                r['loc_auc_raw_unrounded' + tag] = auc(shift[h], shift[u])
+                r['loc_auc_excess_unrounded' + tag] = auc(excess[h], excess[u])
+            else:
+                r['loc_auc_raw' + tag] = None; r['loc_auc_excess' + tag] = None
+            rb = Vb[:, rg].ravel(); rs = Vs[:, rg].ravel()
+            r['rigid_auc' + tag] = auc(rb, rs)
+            r['rigid_auc_rounded' + tag] = auc(rnd(rb), rnd(rs))
+            r['rigid_ratio' + tag] = float(mean(rb) / mean(rs))
+            r['rigid_leak' + tag] = bool(r['rigid_auc' + tag] >= 0.65)
+        return r
+
+    # -------------------------------------------------- stay apart (items 5 (i)-(iii))
+    def stay_apart(self):
+        L = self.L
+        T = slice(5, L - 5)
+        ca = {n: self.E[n][:, T, 1, :].astype(np.float64) for n in self.names}
+        sca = {k: self.start[k][T, 1, :].astype(np.float64) for k in self.start}
+        reps = {}
+        for n in self.names:
+            own = self.state[n]; oth = 'closed' if own == 'open' else 'open'
+            r_own = np.array([kabsch_rmsd(f, sca[own]) for f in ca[n]])
+            r_oth = np.array([kabsch_rmsd(f, sca[oth]) for f in ca[n]])
+            reps[n] = {'closer_to_own_start': float((r_own < r_oth).mean()),
+                       'median_from_own_start_A': float(np.median(r_own)),
+                       'median_from_other_start_A': float(np.median(r_oth)),
+                       'first_frame_from_own_A': float(r_own[0]), 'last_frame_from_own_A': float(r_own[-1])}
+        idx = FRAMES[10]
+        def all_pairs(a, b):
+            return np.array([kabsch_rmsd(fa, fb) for fa in ca[a][idx] for fb in ca[b][idx]])
+        def matched(a, b):
+            return np.array([kabsch_rmsd(fa, fb) for fa, fb in zip(ca[a][idx], ca[b][idx])])
+        Bp = [all_pairs(a, b) for a, b in self.between_pairs]; Wp = [all_pairs(a, b) for a, b in self.same_pairs]
+        btw, wth = np.concatenate(Bp), np.concatenate(Wp)
+        assert btw.size == 900 and wth.size == 600
+        start_t = kabsch_rmsd(sca['open'], sca['closed'])
+        start_u = kabsch_rmsd(self.start['open'][:, 1], self.start['closed'][:, 1])
+        s = {'replicas': reps, 'own_side_min': min(v['closer_to_own_start'] for v in reps.values()),
+             'between_median_A': float(np.median(btw)), 'within_median_A': float(np.median(wth)),
+             'between_over_within': float(np.median(btw) / np.median(wth)),
+             'start_rmsd_A': start_t, 'start_rmsd_untrimmed_A': start_u,
+             'between_over_start': float(np.median(btw) / start_t)}
+        s['c1_own_side'] = bool(s['own_side_min'] >= 0.9)
+        s['c2_gap_kept'] = bool(s['between_over_within'] >= 1.25 and np.median(btw) >= 0.5 * start_t)
+        # other readings, for the report only
+        bm, wm = np.median([np.median(v) for v in Bp]), np.median([np.median(v) for v in Wp])
+        tb = np.concatenate([matched(a, b) for a, b in self.between_pairs]); tw = np.concatenate([matched(a, b) for a, b in self.same_pairs])
+        s['alt_median_of_pair_medians'] = {'between': float(bm), 'within': float(wm), 'ratio': float(bm / wm)}
+        s['alt_time_matched'] = {'between': float(np.median(tb)), 'within': float(np.median(tw)),
+                                 'ratio': float(np.median(tb) / np.median(tw))}
+        s['alt_untrimmed_start'] = {'between_over_start': float(np.median(btw) / start_u)}
+        if self.key in EXTRA_LEFT_OUT:          # sensitivity: also leave out MBP 311-314 (item 5 does not say to)
+            keep = np.zeros(L, bool); keep[5:L - 5] = True; keep[[p - 1 for p in EXTRA_LEFT_OUT[self.key]]] = False
+            ca2 = {n: self.E[n][:, keep, 1, :].astype(np.float64) for n in self.names}
+            b2 = np.concatenate([[kabsch_rmsd(fa, fb) for fa in ca2[a][idx] for fb in ca2[b][idx]] for a, b in self.between_pairs])
+            w2 = np.concatenate([[kabsch_rmsd(fa, fb) for fa in ca2[a][idx] for fb in ca2[b][idx]] for a, b in self.same_pairs])
+            st2 = kabsch_rmsd(self.start['open'][keep, 1], self.start['closed'][keep, 1])
+            sh2 = []
+            for n in self.names:
+                own = self.state[n]; oth = 'closed' if own == 'open' else 'open'
+                so2, sc2 = self.start[own][keep, 1], self.start[oth][keep, 1]
+                sh2.append(float(np.mean([kabsch_rmsd(f, so2) < kabsch_rmsd(f, sc2) for f in ca2[n]])))
+            s['alt_also_without_311_314'] = {'between': float(np.median(b2)), 'within': float(np.median(w2)),
+                                             'ratio': float(np.median(b2) / np.median(w2)), 'start': st2,
+                                             'between_over_start': float(np.median(b2) / st2), 'own_side_per_replica': sh2}
+        return s
+
+    def run(self):
+        global KNN_STATS
+        res = {'key': self.key, 'L': self.L, 'numbering': [int(self.numbers[0]), int(self.numbers[-1])],
+               'frames': {f'P{P}': FRAMES[P].tolist() for P in FRAMES},
+               'class_sizes_untrimmed': {k: int(v.sum()) for k, v in self.cls_u.items()},
+               'class_sizes_trimmed': {k: int(v.sum()) for k, v in self.cls_t.items()},
+               'left_out_of_classes': self.left_out, 'left_out_positions_1based': self.left_out_positions,
+               'left_out_extra_residues': self.left_out_extra_residues,
+               'nn_changed_fraction': float(self.cls_u['nn_changed'].mean()),
+               'ca_rmsd_between_starts_A': kabsch_rmsd(self.start['open'][:, 1], self.start['closed'][:, 1]),
+               'start_checks': self.start_checks, 'results': {}}
+        BREAKS[0] = 0
+        for P in (1, 5, 10):
+            D = self.prepare(P)
+            res['results'][f'jaccard_P{P}'] = self.analyse(D['jaccard'])
+            res['results'][f'jaccard_exact_P{P}'] = self.analyse(D['jaccard_exact'])
+            res['results'][f'angle_P{P}'] = self.analyse(D['angle'])
+        res['peptide_breaks_in_used_frames'] = BREAKS[0]
+        KNN_STATS = new_knn_stats()
+        globals()['KNN_STATS'] = KNN_STATS
+        for n in self.names:
+            knn_sets(self.E[n])
+        res['knn_stats_all_600_frames'] = dict(KNN_STATS)
+        res['stay_apart'] = self.stay_apart()
+        return res
+
+
+if __name__ == '__main__':
+    for key in sys.argv[1:]:
+        p = Protein(key)
+        print('==', key, 'L', p.L, 'numbering', int(p.numbers[0]), '..', int(p.numbers[-1]))
+        res = p.run()
+        json.dump(res, open(HERE + f'numbers_{key}.json', 'w'), indent=1)
+        print(' class sizes untrimmed', res['class_sizes_untrimmed'])
+        print(' class sizes trimmed  ', res['class_sizes_trimmed'], 'left out', res['left_out_of_classes'], res['left_out_extra_residues'])
+        print(' start checks', res['start_checks'], 'breaks', res['peptide_breaks_in_used_frames'])
+        print(' knn stats', res['knn_stats_all_600_frames'])
+        for m in ('jaccard', 'angle'):
+            for P in (1, 5, 10):
+                r = res['results'][f'{m}_P{P}']
+                print(f'  {m:8s} P{P:<2d}', ' '.join(f'{k}={r[k]:.6g}' if isinstance(r[k], float) else f'{k}={r[k]}'
+                                                    for k in ('floor', 'between', 'ratio', 'pair_auc', 'pair_margin', 'heldout_mean',
+                                                              'heldout_min', 'heldout_max', 'loc_auc_raw', 'loc_auc_excess',
+                                                              'rigid_auc', 'rigid_ratio')))
+        s = res['stay_apart']
+        print(' stay apart', {k: v for k, v in s.items() if k != 'replicas'})
+        print(' own side', {n: v['closer_to_own_start'] for n, v in s['replicas'].items()})

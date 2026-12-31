@@ -1,0 +1,29 @@
+protein,status,measure,pair_auc_P1,pair_auc_P5,pair_auc_P10,pair_auc_P10_fps,pair_auc_P10_random_min,pair_auc_P10_random_max,pair_auc_P1_ten_draws_min,pair_auc_P1_ten_draws_max,pair_margin_P1,pair_margin_P10,label,label_fps,consistent
+adk,stayed apart,flip,1,1,1,1,1,1,0.86111111,1,0.020979021,0.14912281,already above at P=1,already above at P=1,True
+adk,stayed apart,latent,1,1,1,1,1,1,1,1,0.094324097,0.27284534,already above at P=1,already above at P=1,True
+adk,stayed apart,codeword,1,1,1,1,1,1,1,1,0.08727537,0.23553184,already above at P=1,already above at P=1,True
+adk,stayed apart,jaccard,1,1,1,1,1,1,1,1,0.15608051,0.29806795,already above at P=1,already above at P=1,True
+adk,stayed apart,descriptor,0.96296296,1,1,1,1,1,0.85185185,1,-0.0072999381,0.025050207,rescued,rescued,True
+adk,stayed apart,angle,0.92592593,1,1,1,1,1,0.77777778,1,-0.029708611,0.052680505,rescued,rescued,True
+adk,stayed apart,z_pool,1,1,1,1,1,1,1,1,0.094324097,0.42990282,already above at P=1,already above at P=1,True
+lao,incomplete — did not stay apart,flip,0.76851852,0.7962963,0.88888889,0.9537037,0.88888889,0.9537037,0.56481481,0.88888889,-0.17322835,-0.075949367,not,partly rescued,False
+lao,incomplete — did not stay apart,latent,0.96296296,1,1,1,1,1,0.77777778,1,-0.0013082104,0.089757653,rescued,rescued,True
+lao,incomplete — did not stay apart,codeword,0.7962963,0.88888889,0.88888889,0.96296296,0.90740741,1,0.62962963,0.92592593,-0.15638904,-0.048874484,not,partly rescued,False
+lao,incomplete — did not stay apart,jaccard,0.96296296,1,1,1,1,1,0.77777778,1,-0.0064632324,0.18476268,rescued,rescued,True
+lao,incomplete — did not stay apart,descriptor,0.77777778,1,1,1,1,1,0.64814815,0.98148148,-0.020414251,0.020170424,rescued,rescued,True
+lao,incomplete — did not stay apart,angle,0.44444444,0.7037037,0.7037037,0.66666667,0.66666667,0.81481481,0.38888889,0.72222222,-0.14111253,-0.15683988,not,not,True
+lao,incomplete — did not stay apart,z_pool,0.96296296,1,1,1,1,1,0.77777778,1,-0.0013082104,0.12322427,rescued,rescued,True
+mbp,incomplete — did not stay apart,flip,0.74074074,0.68518519,0.84259259,0.82407407,0.76851852,1,0.64814815,0.77777778,-0.11312217,-0.079470199,not,not,False
+mbp,incomplete — did not stay apart,latent,0.77777778,0.92592593,0.81481481,0.88888889,0.88888889,1,0.7037037,0.85185185,-0.03250467,-0.061704368,not,not,False
+mbp,incomplete — did not stay apart,codeword,0.83333333,0.75925926,0.90740741,0.87037037,0.87037037,1,0.64814815,0.83333333,-0.10209646,-0.082106199,partly rescued,not,False
+mbp,incomplete — did not stay apart,jaccard,0.66666667,0.75925926,0.77777778,0.81481481,0.75925926,0.87037037,0.57407407,0.85185185,-0.10816975,-0.14118928,not,not,True
+mbp,incomplete — did not stay apart,descriptor,0.68518519,0.81481481,0.90740741,0.90740741,0.87037037,1,0.68518519,0.85185185,-0.022902107,-0.01116915,partly rescued,partly rescued,False
+mbp,incomplete — did not stay apart,angle,1,0.94444444,0.94444444,0.92592593,0.85185185,1,0.7962963,0.98148148,0.0092471702,-0.057603029,not,not,False
+mbp,incomplete — did not stay apart,z_pool,0.77777778,0.90740741,0.88888889,0.92592593,0.88888889,0.94444444,0.7037037,0.85185185,-0.03250467,-0.053844564,not,partly rescued,False
+arf6,stayed apart,flip,1,1,1,1,1,1,0.98148148,1,0.097087379,0.40277778,already above at P=1,already above at P=1,True
+arf6,stayed apart,latent,1,1,1,1,1,1,1,1,0.31661694,0.65321231,already above at P=1,already above at P=1,True
+arf6,stayed apart,codeword,1,1,1,1,1,1,1,1,0.34120145,0.75464565,already above at P=1,already above at P=1,True
+arf6,stayed apart,jaccard,1,1,1,1,1,1,1,1,0.69894779,1.2403351,already above at P=1,already above at P=1,True
+arf6,stayed apart,descriptor,1,1,1,1,1,1,0.98148148,1,0.024867046,0.090445241,already above at P=1,already above at P=1,True
+arf6,stayed apart,angle,1,1,1,1,1,1,1,1,0.20441789,0.55346248,already above at P=1,already above at P=1,True
+arf6,stayed apart,z_pool,1,1,1,1,1,1,1,1,0.31661694,0.83144328,already above at P=1,already above at P=1,True

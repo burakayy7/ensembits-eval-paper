@@ -1,0 +1,68 @@
+{
+ "cite": {
+  "open": {
+   "run": "run_0130_eftu_open_sample",
+   "label": "eftu_open",
+   "spec_hash": "73675219d22db88869f8e8d13f39f5c5d0bc0b85220a07ad6ba6a96198863780",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "bc061473906210af"
+  },
+  "closed": {
+   "run": "run_0131_eftu_closed_sample",
+   "label": "eftu_closed",
+   "spec_hash": "87922dc2759e19c636d2aea1d8a0d35557bb43665c48341069b62999e58d93e1",
+   "code_rev": "a91be75+dirty",
+   "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+   "frames": 300,
+   "members": 3,
+   "spacing_ps": [
+    2.0
+   ],
+   "files": "e7a1278765bd0e06"
+  }
+ },
+ "shape": {
+  "open_r1": [
+   100,
+   372,
+   3,
+   3
+  ],
+  "open_r2": [
+   100,
+   372,
+   3,
+   3
+  ],
+  "open_r3": [
+   100,
+   372,
+   3,
+   3
+  ],
+  "closed_r1": [
+   100,
+   372,
+   3,
+   3
+  ],
+  "closed_r2": [
+   100,
+   372,
+   3,
+   3
+  ],
+  "closed_r3": [
+   100,
+   372,
+   3,
+   3
+  ]
+ }
+}

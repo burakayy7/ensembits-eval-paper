@@ -1,0 +1,150 @@
+{
+ "force_field_files": [
+  "amber14/protein.ff14SB.xml",
+  "amber14/tip3p.xml"
+ ],
+ "water": "tip3p",
+ "box_shape": "dodecahedron",
+ "padding_nm": 1.0,
+ "salt_molar": 0.15,
+ "ph": 7.0,
+ "seed": 12,
+ "states": {
+  "4AKE": {
+   "state": "4AKE",
+   "role": "open",
+   "input": "data/inputs/4ake.pdb",
+   "input_sha256": "ff798ee8791878eb58bac1c6bed32042f51b455512ac93b50bda8fa0ff0e7f78",
+   "chain": "A",
+   "chains_removed": 2,
+   "heterogens_removed_in_chain_a": [
+    "HOH"
+   ],
+   "missing_residues_built": {},
+   "nonstandard_residues": [],
+   "heavy_atom_residues_rebuilt": 0,
+   "residues": 214,
+   "first_residue": [
+    "MET",
+    "1"
+   ],
+   "last_residue": [
+    "GLY",
+    "214"
+   ],
+   "protein_atoms_with_hydrogens": 3341,
+   "waters": 11265,
+   "na": 35,
+   "cl": 31,
+   "total_atoms": 37202,
+   "particles_in_system": 37202,
+   "constraints": 35480,
+   "net_charge_e": 0.0,
+   "box_vectors_nm": [
+    [
+     8.237346604080837,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     8.237346604080837,
+     0.0
+    ],
+    [
+     4.118673302040419,
+     4.118673302040419,
+     5.824683642729539
+    ]
+   ],
+   "box_volume_nm3": 395.23,
+   "box_edge_nm": 8.2373,
+   "check_cpu": {
+    "potential_kJ_mol_before_min": -249374.8,
+    "after_200_iter": -533808.1,
+    "stepped_100_steps_at_4fs": true,
+    "positions_finite": true
+   },
+   "solvated_pdb": "4AKE_solvated.pdb",
+   "solvated_pdb_sha256": "db83034ef038459a72a90646b6f006b91bb294b38fcee557cf1f1a8469361def",
+   "build_seconds": 24.2
+  },
+  "1AKE": {
+   "state": "1AKE",
+   "role": "closed",
+   "input": "data/inputs/1ake.pdb",
+   "input_sha256": "651e952f55f1317f50f4e82b7f0e99053397032cd8da5b2896f79d0af9f619a9",
+   "chain": "A",
+   "chains_removed": 3,
+   "heterogens_removed_in_chain_a": [
+    "AP5",
+    "HOH"
+   ],
+   "missing_residues_built": {},
+   "nonstandard_residues": [],
+   "heavy_atom_residues_rebuilt": 0,
+   "residues": 214,
+   "first_residue": [
+    "MET",
+    "1"
+   ],
+   "last_residue": [
+    "GLY",
+    "214"
+   ],
+   "protein_atoms_with_hydrogens": 3341,
+   "waters": 5528,
+   "na": 19,
+   "cl": 15,
+   "total_atoms": 19959,
+   "particles_in_system": 19959,
+   "constraints": 18269,
+   "net_charge_e": 0.0,
+   "box_vectors_nm": [
+    [
+     6.774535092600701,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     6.774535092600701,
+     0.0
+    ],
+    [
+     3.3872675463003503,
+     3.3872675463003503,
+     4.790319703364191
+    ]
+   ],
+   "box_volume_nm3": 219.85,
+   "box_edge_nm": 6.7745,
+   "check_cpu": {
+    "potential_kJ_mol_before_min": -122709.7,
+    "after_200_iter": -289814.7,
+    "stepped_100_steps_at_4fs": true,
+    "positions_finite": true
+   },
+   "solvated_pdb": "1AKE_solvated.pdb",
+   "solvated_pdb_sha256": "eda8e89e6b5c29124ab167ed5c2f6d996b47b98ca967187b0a51a3a0c78da58a",
+   "build_seconds": 11.2
+  }
+ },
+ "rebuild_counts": {
+  "4AKE": {
+   "first_build": 37202,
+   "other_builds_other_seeds": [
+    37256,
+    37484
+   ]
+  },
+  "1AKE": {
+   "first_build": 19959,
+   "other_builds_other_seeds": [
+    19965,
+    19956
+   ]
+  }
+ },
+ "references_npz_sha256": "89de91f319aa25c3235a3d9b42ee4ce2e481bd5069fce023f43b04381fed0c68"
+}

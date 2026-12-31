@@ -1,0 +1,168 @@
+"""Step 3: per-replica per-frame geometry, straight from the DCD segments.
+
+Usage: s03_traj.py <replica name>
+Writes v13b/frames_<name>.npz and v13b/frames_<name>.json
+"""
+import glob
+import json
+import os
+import sys
+import time
+
+import numpy as np
+import mdtraj
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lib13b
+
+ROOT = "<REPO_ROOT>"
+PROJ = ROOT + "/projects/ensembits-eval"
+OUT = os.path.dirname(os.path.abspath(__file__))
+
+REPLICAS = {
+    "4AKE_r1": PROJ + "/data/12-adk-explicit-validation/frames/raw/4AKE_r1.d/4AKE_r1",
+    "4AKE_r2": PROJ + "/data/12-adk-explicit-validation/frames/raw/4AKE_r2.d/4AKE_r2",
+    "4AKE_r3": PROJ + "/data/12-adk-explicit-validation/frames/raw/4AKE_r3.d/4AKE_r3",
+    "1AKE_r1": PROJ + "/data/13-adk-1ake-largebox/frames/raw/1AKE_r1.d/1AKE_r1",
+    "1AKE_r2": PROJ + "/data/13-adk-1ake-largebox/frames/raw/1AKE_r2.d/1AKE_r2",
+    "1AKE_r3": PROJ + "/data/13-adk-1ake-largebox/frames/raw/1AKE_r3.d/1AKE_r3",
+}
+TRIM = 5
+CHECK_EVERY = 35          # exhaustive all-shift check on every Nth frame
+
+
+def read_tsv(path):
+    rows = []
+    with open(path) as handle:
+        header = handle.readline().rstrip("\n").split("\t")
+        for line in handle:
+            parts = line.rstrip("\n").split("\t")
+            if not parts or parts == [""]:
+                continue
+            rows.append(parts)
+    return header, rows
+
+
+def main():
+    name = sys.argv[1]
+    folder = REPLICAS[name]
+    started = time.time()
+    refs = np.load(OUT + "/my_refs.npz")
+    ca4, ca1 = refs["ca_4AKE"], refs["ca_1AKE"]              # angstroms
+    ca4t, ca1t = ca4[TRIM:-TRIM], ca1[TRIM:-TRIM]
+
+    top = mdtraj.load(folder + "/frame0.pdb").topology
+    ca_index = top.select("name CA")
+    heavy_index = top.select("not element H")
+    assert ca_index.size == 214 and heavy_index.size == 1656
+
+    segments = sorted(glob.glob(folder + "/seg_*.dcd"))
+    tsv_segments = sorted(glob.glob(folder + "/seg_*.tsv"))
+    notes = {"n_segments_dcd": len(segments), "n_segments_tsv": len(tsv_segments),
+             "segment_names_sorted_first_last": [os.path.basename(segments[0]),
+                                                 os.path.basename(segments[-1])]}
+
+    ca_all, cl_all, edge_all, vol_all = [], [], [], []
+    maxca_all, radius_all, shifts_used, shifts_avail = [], [], [], []
+    exhaustive_checks = []
+    box_per_frame_constant_in_segment = []
+    for path in segments:
+        traj = mdtraj.load(path, top=top)
+        xyz = traj.xyz                                        # nm, (F, A, 3)
+        vectors = traj.unitcell_vectors                       # nm, (F, 3, 3)
+        if not np.isfinite(xyz).all() or not np.isfinite(vectors).all():
+            raise SystemExit("non-finite value in " + path)
+        box_per_frame_constant_in_segment.append(
+            bool(np.allclose(vectors, vectors[0], atol=0, rtol=0)))
+        ca = xyz[:, ca_index] * 10.0                          # angstroms
+        ca_all.append(ca.astype(np.float32))
+        heavy = xyz[:, heavy_index].astype(np.float64)
+        d_ca = np.linalg.norm(np.diff(xyz[:, ca_index], axis=1), axis=2)
+        maxca_all.append(d_ca.max(1))
+        vol_all.append(np.abs(np.linalg.det(vectors.astype(np.float64))))
+        edge_all.append(np.linalg.norm(vectors[:, 0].astype(np.float64), axis=1))
+        index0 = len(cl_all) * 0
+        for k in range(traj.n_frames):
+            best, used, avail, dbound = lib13b.image_clearance(
+                heavy[k], vectors[k].astype(np.float64), order=2)
+            cl_all.append(best)
+            shifts_used.append(used)
+            shifts_avail.append(avail)
+            radius_all.append(dbound / 2.0)
+            if (len(cl_all) - 1) % CHECK_EVERY == 0:
+                full, used_full, avail_full, _ = lib13b.image_clearance(
+                    heavy[k], vectors[k].astype(np.float64), order=2,
+                    exhaustive=True)
+                exhaustive_checks.append([len(cl_all) - 1, best, full,
+                                          used, used_full, avail_full])
+        del traj, xyz, heavy
+    ca_all = np.concatenate(ca_all)
+    clearance = np.array(cl_all)
+    edge = np.concatenate(edge_all)
+    volume = np.concatenate(vol_all)
+    maxca = np.concatenate(maxca_all)
+
+    # the runner's own per-frame table
+    t_ps, tsv = [], {}
+    columns = None
+    for path in tsv_segments:
+        header, rows = read_tsv(path)
+        columns = header
+        for row in rows:
+            if row[0] != "production":
+                continue
+            for key, value in zip(header, row):
+                tsv.setdefault(key, []).append(value)
+    tsv_t = np.array([float(v) for v in tsv["t_ps"]])
+    runner = {key: np.array([float(v) for v in values])
+              for key, values in tsv.items() if key != "stage"}
+
+    # my own metrics
+    rmsd4 = lib13b.kabsch_rmsd_many(ca_all, ca4)
+    rmsd1 = lib13b.kabsch_rmsd_many(ca_all, ca1)
+    rg = lib13b.radius_of_gyration(ca_all)
+    rmsd4t = lib13b.kabsch_rmsd_many(ca_all[:, TRIM:-TRIM], ca4t)
+    rmsd1t = lib13b.kabsch_rmsd_many(ca_all[:, TRIM:-TRIM], ca1t)
+
+    # spot-check the batched closed form against the explicit rotation
+    spot = [float(abs(lib13b.kabsch_rmsd(ca_all[i], ca4) - rmsd4[i]))
+            for i in (0, 1234, 3500, 6999)]
+
+    notes.update({
+        "n_frames": int(ca_all.shape[0]),
+        "n_residues": int(ca_all.shape[1]),
+        "frame_times_ps_first_last": [float(tsv_t[0]), float(tsv_t[-1])],
+        "frame_times_match_i_plus_1_times_10":
+            bool(np.array_equal(tsv_t, (np.arange(len(tsv_t)) + 1) * 10.0)),
+        "tsv_columns": columns,
+        "tsv_rows_production": int(len(tsv_t)),
+        "box_vectors_present_every_frame": bool(np.isfinite(edge).all()
+                                                and (edge > 0).all()),
+        "box_constant_within_each_segment": sorted(set(box_per_frame_constant_in_segment)),
+        "max_consecutive_ca_distance_nm": float(maxca.max()),
+        "max_consecutive_ca_distance_frame": int(maxca.argmax()),
+        "batched_vs_explicit_rmsd_max_abs_A": max(spot),
+        "shifts_evaluated_min_max": [int(min(shifts_used)), int(max(shifts_used))],
+        "shifts_available_order2": int(shifts_avail[0]),
+        "exhaustive_checks_n": len(exhaustive_checks),
+        "exhaustive_checks_max_abs_diff_nm": max(abs(r[1] - r[2])
+                                                 for r in exhaustive_checks),
+        "diameter_bound_max_nm": float(2.0 * max(radius_all)),
+        "seconds": round(time.time() - started, 1),
+    })
+    np.savez_compressed(
+        OUT + "/frames_" + name + ".npz",
+        ca_A=ca_all, rmsd4_A=rmsd4, rmsd1_A=rmsd1, rg_A=rg,
+        rmsd4_trim_A=rmsd4t, rmsd1_trim_A=rmsd1t,
+        clearance_nm=clearance, edge_nm=edge, volume_nm3=volume,
+        maxca_nm=maxca, radius_nm=np.array(radius_all),
+        shifts_used=np.array(shifts_used),
+        t_ps=tsv_t, **{"runner_" + k: v for k, v in runner.items()})
+    with open(OUT + "/frames_" + name + ".json", "w") as handle:
+        json.dump(notes, handle, indent=1, sort_keys=True)
+    print(name, json.dumps(notes, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

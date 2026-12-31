@@ -1,0 +1,6 @@
+{
+ "readme_sha256_above_the_changes_heading": "caafff4c6391192549bbdf9410799596643d924de84b93b4005f660192fe557c",
+ "frozen_utc": "2026-12-23T06:22:01Z",
+ "covers": "Parts B and C (the lambda sweep, the slot-0 sensitivity, the audit and the tables)",
+ "note": "frozen before any score of this experiment; the C1 summary (agent recomputation) had been read"
+}

@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{How much of experiment 04 shares a PDB entry with the tokenizer's training caches (BioEmu-CATH and MISATO), matched by entry id (post hoc, descriptive; nothing is scored by it). A match means the entry's id is in a training folder, not that the chain or the frames were fitted, and a non-match can still be seen through a homologue.}\label{tab:overlap-counts}
+\begin{tabular}{lrrr}
+\toprule
+pairs & n & either entry id in a training cache & both entries in a training cache \\
+\midrule
+all & 92 & 8 & 2 \\
+movers & 45 & 4 & 0 \\
+controls & 47 & 4 & 2 \\
+X-ray & 67 & 8 & 2 \\
+cryo-EM & 25 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Source: \texttt{09-arxiv-closure/paper\_tables.md}, \S3.}
+\end{table}

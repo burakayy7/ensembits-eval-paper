@@ -1,0 +1,139 @@
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pdblib import sha256, parse, residues_of, dist, STD3, HEAVY
+
+ROOT = '/Users/burakayyorgun/Documents/gitclones/simulations'
+REC = os.path.join(ROOT, 'projects/ensembits-eval/experiments/08-more-movers/structures.json')
+ORIG = os.path.join(ROOT, 'projects/ensembits-eval/data/04-single-chain-hinge')
+PROTS = ['eftu', 'argk', 'pgk', 'murd']
+rec = json.load(open(REC))
+p = print
+
+for prot in PROTS:
+    p('#' * 72)
+    p('##', prot)
+    st = rec[prot]['states']
+    # ---- claim 3b: numbers/built_ids identical between states
+    p('[3b] numbers identical: %s   built_ids identical: %s' % (
+        st['open']['numbers'] == st['closed']['numbers'],
+        st['open']['built_ids'] == st['closed']['built_ids']))
+    seqs = {}
+    seqres_names = {}
+    for state in ('open', 'closed'):
+        s = st[state]
+        clean = os.path.join(ROOT, s['input'])
+        orig = os.path.join(ORIG, s['entry'], s['entry'] + '.pdb')
+        tag = '%s/%s(%s)' % (prot, state, s['entry'])
+        C = parse(clean); O = parse(orig)
+        cres = residues_of(C['atoms'])
+        nums = [r['key'][1] for r in cres]
+        keep = set(nums)
+        och = s['chain']
+
+        # original chain, ATOM records, first model
+        oat = [a for a in O['atoms'] if a.chain == och and a.rec == 'ATOM']
+        ohet = [a for a in O['atoms'] if a.chain == och and a.rec == 'HETATM']
+        ores = residues_of(oat)
+        by_num = {}
+        for r in ores:
+            by_num.setdefault(r['key'][1], []).append(r)
+        multi_icode = {n: [r['key'][2] for r in v] for n, v in by_num.items()
+                       if len(v) > 1 and n in keep}
+        het_at_kept = sorted({(a.resseq, a.resname) for a in ohet if a.resseq in keep})
+
+        # ---- claim 4: atom-by-atom
+        nalt_first = 0  # kept atoms whose original record had a non-blank altloc
+        multi_alt_names = 0  # atom names with >1 altloc among kept residues
+        mism_first = []; mism_A = []
+        missing_counterpart = []  # clean atom with no original atom of that name
+        extra_orig = []  # original heavy atom not in clean
+        maxdev_first = 0.0; maxdev_A = 0.0
+        resname_mism = []
+        for r in cres:
+            n = r['key'][1]
+            cand = by_num.get(n, [])
+            if not cand:
+                missing_counterpart.append(('no orig residue', n, r['resname']))
+                continue
+            orr = cand[0]
+            if orr['resname'] != r['resname']:
+                resname_mism.append((n, r['resname'], orr['resname']))
+            # group original atoms by name
+            g = {}
+            for a in orr['atoms']:
+                if a.element in ('H', 'D'):
+                    continue
+                g.setdefault(a.name, []).append(a)
+            for nm, lst in g.items():
+                if len(lst) > 1:
+                    multi_alt_names += 1
+            cnames = {}
+            for a in r['atoms']:
+                cnames.setdefault(a.name, []).append(a)
+            for nm, lst in cnames.items():
+                if nm not in g:
+                    missing_counterpart.append(('no orig atom', n, r['resname'], nm))
+                    continue
+                o_first = g[nm][0]
+                o_A = next((x for x in g[nm] if x.altloc == 'A'), None)
+                if o_first.altloc != ' ':
+                    nalt_first += 1
+                ca = lst[0]
+                d1 = dist(ca.xyz(), o_first.xyz())
+                maxdev_first = max(maxdev_first, d1)
+                if d1 > 0.001:
+                    mism_first.append((n, r['resname'], nm, round(d1, 3), o_first.altloc))
+                if o_A is not None:
+                    d2 = dist(ca.xyz(), o_A.xyz())
+                    maxdev_A = max(maxdev_A, d2)
+                    if d2 > 0.001:
+                        mism_A.append((n, r['resname'], nm, round(d2, 3)))
+            for nm in g:
+                if nm not in cnames:
+                    extra_orig.append((n, r['resname'], nm))
+        p('[4] %-20s maxdev(first-altloc)=%.4f A mismatches=%d | maxdev(A-record)=%.4f mismatches=%d'
+          % (tag, maxdev_first, len(mism_first), maxdev_A, len(mism_A)))
+        p('      kept atoms taken from a record with a non-blank altloc: %d; atom names with >1 altloc in kept residues: %d'
+          % (nalt_first, multi_alt_names))
+        p('      clean atoms with no original counterpart: %d %s' % (len(missing_counterpart), missing_counterpart[:5]))
+        p('      original heavy atoms of kept residues absent from clean: %d %s' % (len(extra_orig), extra_orig[:8]))
+        p('      resname mismatches: %d %s | kept resnums with >1 insertion code in orig: %s | HETATM sharing a kept resnum: %s'
+          % (len(resname_mism), resname_mism[:5], multi_icode, het_at_kept))
+        if mism_first[:3]: p('      first-altloc mismatch sample:', mism_first[:3])
+        if mism_A[:3]: p('      A-record mismatch sample:', mism_A[:3])
+
+        # ---- claim 2b: missing standard heavy atoms / duplicates / nonstandard
+        miss_std = []; dups = []; nonstd = []
+        for r in cres:
+            rn = r['resname']
+            if rn not in HEAVY:
+                nonstd.append((r['key'][1], rn)); continue
+            names = [a.name for a in r['atoms']]
+            if len(names) != len(set(names)):
+                dups.append((r['key'][1], rn, sorted(names)))
+            m = HEAVY[rn] - set(names)
+            if m:
+                miss_std.append((r['key'][1], rn, sorted(m)))
+            ex = set(names) - HEAVY[rn]
+            if ex:
+                miss_std.append((r['key'][1], rn, 'EXTRA:' + ','.join(sorted(ex))))
+        p('      nonstandard resnames: %s | duplicate atom names: %s' % (nonstd, dups))
+        p('      residues with missing/extra heavy atoms: %d %s' % (len(miss_std), miss_std[:10]))
+
+        # ---- claim 7 prep
+        seqs[state] = ''.join(STD3.get(r['resname'], 'X') for r in cres)
+        seqres_names[state] = parse(clean)['seqres']['A']['res']
+
+        # store for geometry stage
+        globals().setdefault('STORE', {})[(prot, state)] = dict(cres=cres, nums=nums, tag=tag)
+
+    # ---- claim 7
+    s_o, s_c = seqs['open'], seqs['closed']
+    p('[7] open==closed: %s | open==record: %s | closed==record: %s | len %d/%d' % (
+        s_o == s_c, s_o == st['open']['sequence'], s_c == st['closed']['sequence'],
+        len(s_o), len(s_c)))
+    if s_o != s_c:
+        for i, (x, y) in enumerate(zip(s_o, s_c)):
+            if x != y:
+                p('      first seq diff at index %d (resnum %s): %s vs %s' % (i, st['open']['numbers'][i], x, y))
+                break

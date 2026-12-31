@@ -1,0 +1,7 @@
+replica,rmsd_4AKE_A,rmsd_1AKE_A,rg_A,nearer_own,within_2.0A,G0
+4AKE_r1,0.663,7.153,19.413,True,True,True
+4AKE_r2,0.630,7.172,19.539,True,True,True
+4AKE_r3,0.714,7.152,19.515,True,True,True
+1AKE_r1,7.263,0.725,16.368,True,True,True
+1AKE_r2,7.175,0.613,16.399,True,True,True
+1AKE_r3,7.200,0.599,16.362,True,True,True

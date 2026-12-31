@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Same-state floor and held-out score at each depth, per protein, even frames. Each cell is floor/held-out score. For the exact-match flips the floor is the mean share of residues whose code tuple differs between two replicas of one state; for the codeword distances and the latent it is the mean distance between replicas of one state, in codebook units. The held-out score is the share of the 36 triples in which the same-state replica is the closer one (chance 0.5).}\label{tab:depth-md-floors}
+\begin{tabular}{lrrrrrrr}
+\toprule
+protein, frames & L0 & L0+L1 & L0+L1+L2 & c0 & c0+c1 & c0+c1+c2 & latent \\
+\midrule
+AdK, $P=1$ & 0.623/0.539 & 0.924/0.511 & 0.981/0.505 & 3.025/0.586 & 3.787/0.596 & 3.905/0.600 & 3.973/0.620 \\
+AdK, $P=10$ & 0.471/0.584 & 0.815/0.535 & 0.935/0.515 & 2.153/0.631 & 2.925/0.661 & 3.066/0.680 & 2.814/0.753 \\
+ARF6, $P=1$ & 0.576/0.579 & 0.928/0.520 & 0.985/0.504 & 2.923/0.640 & 3.815/0.664 & 3.893/0.673 & 3.982/0.712 \\
+ARF6, $P=10$ & 0.391/0.628 & 0.749/0.577 & 0.896/0.542 & 1.901/0.696 & 2.688/0.739 & 2.911/0.762 & 2.694/0.830 \\
+LIVBP, $P=1$ & 0.567/0.512 & 0.898/0.511 & 0.979/0.501 & 2.535/0.524 & 3.288/0.547 & 3.424/0.553 & 3.331/0.576 \\
+LIVBP, $P=10$ & 0.323/0.543 & 0.685/0.542 & 0.867/0.518 & 1.348/0.557 & 2.139/0.588 & 2.375/0.602 & 2.040/0.655 \\
+EF-Tu, $P=1$ & 0.527/0.555 & 0.897/0.518 & 0.977/0.502 & 2.576/0.605 & 3.469/0.625 & 3.619/0.632 & 3.679/0.658 \\
+EF-Tu, $P=10$ & 0.333/0.603 & 0.707/0.573 & 0.864/0.538 & 1.519/0.636 & 2.357/0.678 & 2.578/0.704 & 2.236/0.785 \\
+PGK, $P=1$ & 0.581/0.504 & 0.908/0.498 & 0.977/0.500 & 2.650/0.515 & 3.395/0.516 & 3.498/0.520 & 3.368/0.541 \\
+PGK, $P=10$ & 0.373/0.525 & 0.702/0.524 & 0.880/0.510 & 1.609/0.539 & 2.303/0.556 & 2.532/0.572 & 2.053/0.603 \\
+\bottomrule
+\end{tabular}
+\end{table}

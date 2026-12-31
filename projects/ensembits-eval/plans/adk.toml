@@ -1,0 +1,44 @@
+name = "ensembits-eval-adk"
+description = """
+Frames of adenylate kinase (E. coli, 214 residues) in two states, for
+experiments/02-adenylate-kinase-calibration: 4AKE, the open apo crystal
+structure, and 1AKE, the closed structure with the inhibitor Ap5A.
+
+Chain A of each, with the inhibitor and the crystal waters dropped, so the two
+runs are the same sequence and the same protein with nothing but the backbone
+different. That makes 1AKE here a closed backbone *without* the ligand that
+holds it closed: expect it to drift, and say so if it does.
+
+The chain is named on the structure, below. A `chains` line among the
+protocol's settings is accepted and written into the spec but the sampling
+adapter does not act on it (found the hard way: the first attempt at this plan
+had it there and simulated both copies in the crystal's asymmetric unit, 428
+residues, which this project then refused because it takes one chain).
+
+A fifth of a nanosecond per replica is short on purpose: this is the first
+look, to get the same-state fluctuation the tokenizer has to see through, not
+to sample the open-closed transition (it will not, at this length from one
+structure).
+
+Replicas are independent runs from one structure with different seeds. They are
+what the experiment's same-state noise floor is made of: what the tokenizer
+does with two runs of one state that nobody would call different.
+"""
+
+stop_on_fail = "error"
+
+[[structures]]
+path = "data/inputs/4ake.pdb"
+chains = ["A"]
+
+[[structures]]
+path = "data/inputs/1ake.pdb"
+chains = ["A"]
+
+[[assays]]
+protocol = "openmm.sample"
+[assays.settings]
+nanoseconds = 0.2
+equilibrate_ns = 0.05
+report_ps = 2           # 100 frames per replica
+replicas = 3            # three same-state runs: three pairs for a noise floor

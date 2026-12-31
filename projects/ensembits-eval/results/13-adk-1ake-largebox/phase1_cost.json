@@ -1,0 +1,198 @@
+{
+ "experiment": "13-adk-1ake-largebox (12b)",
+ "run": {
+  "state": "1AKE only",
+  "replicas": 3,
+  "ns_per_replica": 70.0,
+  "ns_total": 210.0,
+  "atoms": 49302,
+  "built_box_edge_nm": 9.0,
+  "source": "data/13-adk-1ake-largebox/systems/systems.json (measured: the system that was built and hashed)"
+ },
+ "prices_usd": {
+  "instance_g6_xlarge_on_demand_per_hour": 0.8048,
+  "ebs_gp3_per_gb_month": 0.08,
+  "ebs_gb": 150.0,
+  "ebs_per_hour": 0.016438,
+  "public_ipv4_per_hour": 0.005,
+  "s3_flat": 0.15,
+  "all_in_per_instance_hour": 0.826238,
+  "label": "estimated from AWS list prices in us-east-1, not an invoice"
+ },
+ "cross_check_against_experiment_12": {
+  "instance_hours_measured": 16.06,
+  "this_model_would_have_said_usd": 13.42,
+  "experiment_12_recorded_usd": 13.2,
+  "per_instance_hour_experiment_12": 0.8219
+ },
+ "measured_l4_speeds_experiment_12": {
+  "4AKE": {
+   "atoms": 37202,
+   "production_ns_per_day_per_replica": [
+    509.16,
+    507.03,
+    508.83
+   ],
+   "mean_ns_per_day": 508.34,
+   "gate_window_ns_per_day": 534.7,
+   "source": "data/12-adk-explicit-validation/dataset/run_summary.json (70 ns / replica wall seconds) and bench.json"
+  },
+  "1AKE": {
+   "atoms": 19959,
+   "production_ns_per_day_per_replica": [
+    830.03,
+    829.73,
+    828.86
+   ],
+   "mean_ns_per_day": 829.54,
+   "gate_window_ns_per_day": 859.6,
+   "source": "data/12-adk-explicit-validation/dataset/run_summary.json (70 ns / replica wall seconds) and bench.json"
+  }
+ },
+ "estimate_A_atom_count_model": {
+  "ns_per_day": 399.7,
+  "label": "estimated: linear in atom count through two measured L4 speeds",
+  "assumes": "step cost is set by atom count; 12b's wider box enlarges the PME grid, which this model does not see",
+  "same_two_points_as_a_power_law_ns_per_day": 407.4,
+  "functional_form_check": "the linear and power-law fits of the same two measured points agree to under 1%"
+ },
+ "estimate_B_prime_local_ratio_scaled_by_atom_count": {
+  "ns_per_day_by_l4_reference": {
+   "4AKE_exp12_d8.237": 387.7,
+   "1AKE_exp12_d6.775": 357.6
+  },
+  "timed_system": "1AKE_12b_d8.60",
+  "timed_system_atoms": 42639,
+  "evaluated_at_atoms": 49302,
+  "l4_estimate_at_the_timed_atom_count_ns_per_day": {
+   "4AKE_exp12_d8.237": 434.6,
+   "1AKE_exp12_d6.775": 400.9
+  },
+  "atom_count_exponent_from_experiment_12s_two_measured_speeds": -0.7865,
+  "label": "measured ratio at 42639 atoms (this Mac's OpenCL device, interleaved windows), extrapolated to 49302 atoms; the 9.00 nm system was NOT timed locally, so this is one measurement plus one extrapolation"
+ },
+ "estimate_C_gate_window_basis": {
+  "gate_window_ns_per_day": 412.6,
+  "how": "estimated: experiment 12's MEASURED gate speed of 534.7 ns/day at 37,202 atoms, scaled by the log-log slope -0.9205 of the two published L4 points experiment 12's own cost plan used",
+  "basis": "a gate window, not production: this is what LAUNCH_CHECKLIST.md tells the operator to expect from bench.json",
+  "gate_to_production": 1.05,
+  "gate_to_production_measured_in_experiment_12": {
+   "4AKE": 1.0519,
+   "1AKE": 1.0362
+  },
+  "production_equivalent_ns_per_day": 393.0,
+  "all_in_usd_at_the_production_equivalent": 10.98
+ },
+ "planning_speed_ns_per_day": 357.6,
+ "planning_speed_source": "estimate B' (the 8.60 nm local measurement scaled by atom count), the more conservative of the two",
+ "planning_basis": "357.6 ns/day of production is the planning figure and the central row of `scenarios`, from estimate B' (the 8.60 nm local measurement scaled by atom count), the more conservative of the two; the windows behind estimate B' were timed under heavy load and are probably pessimistic. Estimate A (the atom-count model) and estimate C's production equivalent are the optimistic end. `expected_range_usd` is the span.",
+ "expected_range_usd": {
+  "estimate_A_atom_count_model": {
+   "production_ns_per_day": 399.7,
+   "all_in_usd": 10.8
+  },
+  "estimate_C_production_equivalent": {
+   "production_ns_per_day": 393.0,
+   "all_in_usd": 10.98
+  },
+  "estimate_B_prime_planning_central": {
+   "production_ns_per_day": 357.6,
+   "all_in_usd": 12.04
+  },
+  "estimate_B_prime_minus_20_percent": {
+   "production_ns_per_day": 286.1,
+   "all_in_usd": 14.98
+  },
+  "label": "estimated, every row by the one formula above; none of these speeds was measured on an L4 for this system"
+ },
+ "planning_speed_caveat": "the local windows behind estimate B' were timed on the SUPERSEDED 8.60 nm system while other work was on this machine; the medians and the one-minute load averages are below. A contended window reads slow, so the lower end is more likely pessimistic than optimistic, and the extrapolation to the 9.00 nm atom count is on top of that. It is used anyway: an over-estimate of the hours is the safe direction for a budget, and the gate measures the real speed eight minutes after launch.",
+ "local_window_contention_on_the_superseded_8.60_nm_system": {
+  "1AKE_12b_d8.60": {
+   "median_ns_per_day": 68.55,
+   "spread_percent_of_median": 15.2,
+   "one_minute_load_average_during_the_windows": [
+    15.65,
+    27.11,
+    25.65
+   ]
+  },
+  "4AKE_exp12_d8.237": {
+   "median_ns_per_day": 80.18,
+   "spread_percent_of_median": 11.39,
+   "one_minute_load_average_during_the_windows": [
+    18.58,
+    28.99,
+    21.38
+   ]
+  },
+  "1AKE_exp12_d6.775": {
+   "median_ns_per_day": 141.84,
+   "spread_percent_of_median": 8.9,
+   "one_minute_load_average_during_the_windows": [
+    21.04,
+    29.16,
+    20.18
+   ]
+  }
+ },
+ "overhead_hours": 0.15,
+ "extras_overhead_fraction": 0.01,
+ "extras_overhead_note": "ESTIMATED allowance for the wall time the dataset writers cost (full_NNNN.dcd, full_NNNN.npz, extra_NNNN.npz, every checkpoint). The gate's own self-test measures it on the instance and the runner then uses the measurement, so this 1% is a budget line and not a claim about the machine.",
+ "scenarios": {
+  "central": {
+   "ns_per_day": 357.6,
+   "production_hours": 14.09,
+   "instance_hours_incl_overhead": 14.38,
+   "all_in_usd": 12.04,
+   "under_budget": true,
+   "deadman_timer_hours": 17.38
+  },
+  "minus_10_percent": {
+   "ns_per_day": 321.8,
+   "production_hours": 15.66,
+   "instance_hours_incl_overhead": 15.97,
+   "all_in_usd": 13.34,
+   "under_budget": true,
+   "deadman_timer_hours": 18.97
+  },
+  "minus_20_percent": {
+   "ns_per_day": 286.1,
+   "production_hours": 17.62,
+   "instance_hours_incl_overhead": 17.94,
+   "all_in_usd": 14.98,
+   "under_budget": true,
+   "deadman_timer_hours": 20.94
+  }
+ },
+ "budget_usd": 15.0,
+ "break_even_ns_per_day_at_budget": 285.6,
+ "break_even_as_the_gate_window_reads_it": 299.9,
+ "break_even_note": "below this PRODUCTION speed the projected all-in cost of 210 ns exceeds the $15 cap; it is the abort threshold of the gate, which reaches it from its own timed window divided by GATE_TO_PRODUCTION, so the same number appears in bench.json as `slowest_ns_per_day_that_passes`",
+ "one_formula": "cost = (total_ns / production_ns_per_day * 24 + overhead_hours) * all_in_hourly_rate + s3_flat_usd, with overhead_hours = 0.15, all_in_hourly_rate = 0.826238, s3_flat_usd = 0.15 and the production hours multiplied by (1 + extras_overhead = 0.01) for the dataset writers. md/run_explicit.py uses the same expression and the same constants (--overhead-hours, --hourly-rate + --extras-usd-per-hour, --overhead-usd, --extras-overhead-fraction, which its bench stage replaces with a measurement); S3's flat charge is in both, never in the hourly rate.",
+ "bigger_box_than_predicted": {
+  "built_edge_+1_percent": {
+   "what_it_means": "a rebuild at a larger edge, so more water; the atom count rises with the box volume",
+   "box_edge_nm": 9.09,
+   "atoms_estimated": 50692,
+   "ns_per_day_estimate_A": 390.2,
+   "instance_hours": 13.2,
+   "all_in_usd": 11.05,
+   "under_budget": true
+  },
+  "built_edge_+3_percent": {
+   "what_it_means": "a rebuild at a larger edge, so more water; the atom count rises with the box volume",
+   "box_edge_nm": 9.27,
+   "atoms_estimated": 53556,
+   "ns_per_day_estimate_A": 371.8,
+   "instance_hours": 13.84,
+   "all_in_usd": 11.59,
+   "under_budget": true
+  },
+  "same_system_equilibrating_larger": {
+   "what_it_means": "the built system is fixed, so a larger equilibrated box adds no atoms; it enlarges the PME grid only (grid points grow as the cube of the edge: +3% at +1%, +9% at +3%)",
+   "atoms": 49302,
+   "cost_change_from_the_atom_count_model_usd": 0.0,
+   "estimated_cost_change_usd": "under $0.20; PME reciprocal space is a minority of the step and only its grid grows"
+  }
+ }
+}

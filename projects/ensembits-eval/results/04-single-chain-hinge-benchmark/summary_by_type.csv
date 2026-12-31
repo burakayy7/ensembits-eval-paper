@@ -1,0 +1,223 @@
+grouping,category,subgroup,n,measure,median,mean,q1,q3,min,max
+rotation angle,large (>45°),all movers,16,flip,0.47656,0.49024,0.38941,0.61639,0.28655,0.66955
+rotation angle,large (>45°),all movers,16,latent,3.22557,3.16332,2.56516,3.81577,2.03299,4.23912
+rotation angle,large (>45°),all movers,16,codeword,2.41398,2.51016,1.96843,3.2592,1.42473,3.44497
+rotation angle,large (>45°),all movers,16,jaccard,0.12583,0.12812,0.09202,0.16632,0.06751,0.19257
+rotation angle,large (>45°),all movers,16,descriptor,6.87478,6.86752,6.52378,7.46138,5.34673,7.88071
+rotation angle,large (>45°),all movers,16,rmsd,9.40975,9.90042,6.38536,11.82667,4.69882,22.86334
+rotation angle,large (>45°),X-ray,12,flip,0.42545,0.44051,0.38461,0.49469,0.28655,0.6215
+rotation angle,large (>45°),X-ray,12,latent,2.78564,2.95296,2.42373,3.66265,2.03299,4.23912
+rotation angle,large (>45°),X-ray,12,codeword,2.18143,2.26689,1.79737,2.55693,1.42473,3.34972
+rotation angle,large (>45°),X-ray,12,jaccard,0.10052,0.11862,0.08877,0.15949,0.06751,0.19257
+rotation angle,large (>45°),X-ray,12,descriptor,6.75911,6.653,6.20158,6.9361,5.34673,7.88071
+rotation angle,large (>45°),X-ray,12,rmsd,9.40975,10.33332,6.38536,13.57859,4.69882,22.86334
+rotation angle,large (>45°),cryo-EM,4,flip,0.64091,0.63943,0.62258,0.65775,0.60634,0.66955
+rotation angle,large (>45°),cryo-EM,4,latent,3.81965,3.79439,3.74426,3.86978,3.54134,3.99691
+rotation angle,large (>45°),cryo-EM,4,codeword,3.27103,3.23997,3.18307,3.32792,2.97286,3.44497
+rotation angle,large (>45°),cryo-EM,4,jaccard,0.15915,0.15665,0.14855,0.16725,0.13316,0.17512
+rotation angle,large (>45°),cryo-EM,4,descriptor,7.47301,7.51107,7.44838,7.53569,7.44428,7.65397
+rotation angle,large (>45°),cryo-EM,4,rmsd,8.95515,8.60171,6.45665,11.10021,5.25251,11.24403
+rotation angle,medium (20–45°),all movers,14,flip,0.46766,0.49535,0.37416,0.61928,0.22957,0.76235
+rotation angle,medium (20–45°),all movers,14,latent,2.78714,3.06722,2.34784,3.89125,1.80029,4.70218
+rotation angle,medium (20–45°),all movers,14,codeword,2.15863,2.4389,1.74784,3.36933,0.9969,4.06614
+rotation angle,medium (20–45°),all movers,14,jaccard,0.10408,0.11769,0.08818,0.15836,0.06111,0.19138
+rotation angle,medium (20–45°),all movers,14,descriptor,6.78506,6.74011,6.35327,6.94016,5.17233,8.72241
+rotation angle,medium (20–45°),all movers,14,rmsd,3.75158,4.29413,3.13732,5.29094,2.3502,7.51436
+rotation angle,medium (20–45°),X-ray,10,flip,0.39119,0.42803,0.34948,0.46861,0.22957,0.76235
+rotation angle,medium (20–45°),X-ray,10,latent,2.56208,2.70205,2.23678,2.80631,1.80029,4.70218
+rotation angle,medium (20–45°),X-ray,10,codeword,1.78162,2.02455,1.65263,2.16668,0.9969,4.06614
+rotation angle,medium (20–45°),X-ray,10,jaccard,0.0894,0.09551,0.08294,0.10536,0.06111,0.16398
+rotation angle,medium (20–45°),X-ray,10,descriptor,6.60511,6.55067,6.07398,6.81888,5.17233,8.72241
+rotation angle,medium (20–45°),X-ray,10,rmsd,3.65305,3.81331,3.0257,4.00547,2.3502,6.43385
+rotation angle,medium (20–45°),cryo-EM,4,flip,0.67997,0.66366,0.61928,0.72435,0.55587,0.73886
+rotation angle,medium (20–45°),cryo-EM,4,latent,4.13744,3.98013,3.89125,4.22631,3.22278,4.42286
+rotation angle,medium (20–45°),cryo-EM,4,codeword,3.6934,3.4748,3.36933,3.79887,2.67568,3.83671
+rotation angle,medium (20–45°),cryo-EM,4,jaccard,0.17982,0.17313,0.16368,0.18927,0.14149,0.19138
+rotation angle,medium (20–45°),cryo-EM,4,descriptor,6.96231,7.2137,6.93088,7.24513,6.86245,8.06771
+rotation angle,medium (20–45°),cryo-EM,4,rmsd,5.51775,5.49618,4.06896,6.94497,3.43485,7.51436
+rotation angle,none found,all movers,9,flip,0.63043,0.62069,0.59444,0.69632,0.32397,0.86913
+rotation angle,none found,all movers,9,latent,4.28501,3.91633,3.25537,4.50052,2.19811,5.1913
+rotation angle,none found,all movers,9,codeword,3.70429,3.37199,2.85243,3.86561,1.69827,4.8325
+rotation angle,none found,all movers,9,jaccard,0.18562,0.16639,0.10383,0.19435,0.07686,0.25046
+rotation angle,none found,all movers,9,descriptor,7.57992,7.30284,6.75266,7.88051,5.42542,8.23372
+rotation angle,none found,all movers,9,rmsd,4.14119,3.70186,2.801,4.22212,1.5857,6.81849
+rotation angle,none found,X-ray,5,flip,0.59444,0.53546,0.45283,0.60976,0.32397,0.69632
+rotation angle,none found,X-ray,5,latent,4.13775,3.59457,2.61392,4.28501,2.19811,4.73804
+rotation angle,none found,X-ray,5,codeword,3.41599,2.99515,2.19767,3.7982,1.69827,3.86561
+rotation angle,none found,X-ray,5,jaccard,0.16574,0.15218,0.0929,0.18562,0.07686,0.23978
+rotation angle,none found,X-ray,5,descriptor,7.51443,7.08994,6.75266,7.57992,5.42542,8.17727
+rotation angle,none found,X-ray,5,rmsd,3.62314,3.28011,2.801,4.16857,1.5857,4.22212
+rotation angle,none found,cryo-EM,4,flip,0.70468,0.72723,0.665,0.76691,0.63043,0.86913
+rotation angle,none found,cryo-EM,4,latent,4.41374,4.31854,4.05907,4.67321,3.25537,5.1913
+rotation angle,none found,cryo-EM,4,codeword,3.84365,3.84306,3.49133,4.19538,2.85243,4.8325
+rotation angle,none found,cryo-EM,4,jaccard,0.19116,0.18415,0.16693,0.20838,0.10383,0.25046
+rotation angle,none found,cryo-EM,4,descriptor,7.85764,7.56896,7.45779,7.96881,6.32686,8.23372
+rotation angle,none found,cryo-EM,4,rmsd,4.22066,4.22906,3.52,4.92971,1.65642,6.81849
+rotation angle,small (<20°),all movers,6,flip,0.39674,0.44456,0.35899,0.46697,0.33212,0.70495
+rotation angle,small (<20°),all movers,6,latent,2.37778,2.72296,2.28938,2.73189,2.23648,4.23587
+rotation angle,small (<20°),all movers,6,codeword,1.81689,2.17432,1.68294,2.25289,1.64926,3.72637
+rotation angle,small (<20°),all movers,6,jaccard,0.08304,0.09358,0.07968,0.08949,0.06201,0.16317
+rotation angle,small (<20°),all movers,6,descriptor,6.11133,6.26989,5.86308,6.54893,5.44154,7.48004
+rotation angle,small (<20°),all movers,6,rmsd,2.03222,2.23248,1.79277,2.3841,1.74528,3.37083
+rotation angle,small (<20°),X-ray,5,flip,0.39031,0.39248,0.34856,0.40318,0.33212,0.48824
+rotation angle,small (<20°),X-ray,5,latent,2.32593,2.42038,2.2772,2.42962,2.23648,2.83265
+rotation angle,small (<20°),X-ray,5,codeword,1.76916,1.86391,1.6542,1.86462,1.64926,2.38231
+rotation angle,small (<20°),X-ray,5,jaccard,0.08173,0.07966,0.07899,0.08436,0.06201,0.0912
+rotation angle,small (<20°),X-ray,5,descriptor,6.00297,6.02786,5.81645,6.21969,5.44154,6.65867
+rotation angle,small (<20°),X-ray,5,rmsd,1.88721,2.00481,1.76129,2.17723,1.74528,2.45305
+rotation angle,small (<20°),cryo-EM,1,flip,0.70495,0.70495,0.70495,0.70495,0.70495,0.70495
+rotation angle,small (<20°),cryo-EM,1,latent,4.23587,4.23587,4.23587,4.23587,4.23587,4.23587
+rotation angle,small (<20°),cryo-EM,1,codeword,3.72637,3.72637,3.72637,3.72637,3.72637,3.72637
+rotation angle,small (<20°),cryo-EM,1,jaccard,0.16317,0.16317,0.16317,0.16317,0.16317,0.16317
+rotation angle,small (<20°),cryo-EM,1,descriptor,7.48004,7.48004,7.48004,7.48004,7.48004,7.48004
+rotation angle,small (<20°),cryo-EM,1,rmsd,3.37083,3.37083,3.37083,3.37083,3.37083,3.37083
+closure or twist,closure-dominated,all movers,31,flip,0.46957,0.489,0.37534,0.61809,0.22957,0.76235
+closure or twist,closure-dominated,all movers,31,latent,2.82547,3.04512,2.29499,3.86777,1.80029,4.70218
+closure or twist,closure-dominated,all movers,31,codeword,2.17473,2.43517,1.7247,3.28314,0.9969,4.06614
+closure or twist,closure-dominated,all movers,31,jaccard,0.10153,0.1172,0.08304,0.15934,0.06111,0.19257
+closure or twist,closure-dominated,all movers,31,descriptor,6.71741,6.69737,6.06263,7.21034,5.17233,8.72241
+closure or twist,closure-dominated,all movers,31,rmsd,4.28033,5.55216,3.02984,6.99436,1.74528,13.59064
+closure or twist,closure-dominated,X-ray,23,flip,0.40318,0.42911,0.3451,0.48871,0.22957,0.76235
+closure or twist,closure-dominated,X-ray,23,latent,2.50161,2.73444,2.25684,2.87122,1.80029,4.70218
+closure or twist,closure-dominated,X-ray,23,codeword,1.79385,2.09383,1.65173,2.3874,0.9969,4.06614
+closure or twist,closure-dominated,X-ray,23,jaccard,0.08863,0.10068,0.08011,0.10837,0.06111,0.19257
+closure or twist,closure-dominated,X-ray,23,descriptor,6.52379,6.46451,5.90814,6.8524,5.17233,8.72241
+closure or twist,closure-dominated,X-ray,23,rmsd,3.77446,5.37386,2.47577,6.78846,1.74528,13.59064
+closure or twist,closure-dominated,cryo-EM,8,flip,0.66168,0.66116,0.6319,0.70859,0.55587,0.73886
+closure or twist,closure-dominated,cryo-EM,8,latent,4.05549,3.93832,3.74426,4.17957,3.22278,4.42286
+closure or twist,closure-dominated,cryo-EM,8,codeword,3.52276,3.41654,3.2099,3.74134,2.67568,3.83671
+closure or twist,closure-dominated,cryo-EM,8,jaccard,0.16712,0.16471,0.15063,0.17848,0.13316,0.19138
+closure or twist,closure-dominated,cryo-EM,8,descriptor,7.46489,7.36685,6.96662,7.53569,6.86245,8.06771
+closure or twist,closure-dominated,cryo-EM,8,rmsd,6.00384,6.06479,4.06896,7.02211,3.37083,11.05227
+closure or twist,none found,all movers,9,flip,0.63043,0.62069,0.59444,0.69632,0.32397,0.86913
+closure or twist,none found,all movers,9,latent,4.28501,3.91633,3.25537,4.50052,2.19811,5.1913
+closure or twist,none found,all movers,9,codeword,3.70429,3.37199,2.85243,3.86561,1.69827,4.8325
+closure or twist,none found,all movers,9,jaccard,0.18562,0.16639,0.10383,0.19435,0.07686,0.25046
+closure or twist,none found,all movers,9,descriptor,7.57992,7.30284,6.75266,7.88051,5.42542,8.23372
+closure or twist,none found,all movers,9,rmsd,4.14119,3.70186,2.801,4.22212,1.5857,6.81849
+closure or twist,none found,X-ray,5,flip,0.59444,0.53546,0.45283,0.60976,0.32397,0.69632
+closure or twist,none found,X-ray,5,latent,4.13775,3.59457,2.61392,4.28501,2.19811,4.73804
+closure or twist,none found,X-ray,5,codeword,3.41599,2.99515,2.19767,3.7982,1.69827,3.86561
+closure or twist,none found,X-ray,5,jaccard,0.16574,0.15218,0.0929,0.18562,0.07686,0.23978
+closure or twist,none found,X-ray,5,descriptor,7.51443,7.08994,6.75266,7.57992,5.42542,8.17727
+closure or twist,none found,X-ray,5,rmsd,3.62314,3.28011,2.801,4.16857,1.5857,4.22212
+closure or twist,none found,cryo-EM,4,flip,0.70468,0.72723,0.665,0.76691,0.63043,0.86913
+closure or twist,none found,cryo-EM,4,latent,4.41374,4.31854,4.05907,4.67321,3.25537,5.1913
+closure or twist,none found,cryo-EM,4,codeword,3.84365,3.84306,3.49133,4.19538,2.85243,4.8325
+closure or twist,none found,cryo-EM,4,jaccard,0.19116,0.18415,0.16693,0.20838,0.10383,0.25046
+closure or twist,none found,cryo-EM,4,descriptor,7.85764,7.56896,7.45779,7.96881,6.32686,8.23372
+closure or twist,none found,cryo-EM,4,rmsd,4.22066,4.22906,3.52,4.92971,1.65642,6.81849
+closure or twist,twist-dominated,all movers,5,flip,0.43495,0.45745,0.38902,0.46393,0.37136,0.628
+closure or twist,twist-dominated,all movers,5,latent,2.88719,3.09866,2.59782,3.71371,2.46718,3.8274
+closure or twist,twist-dominated,all movers,5,codeword,2.33158,2.37254,2.0156,2.43546,1.82691,3.25314
+closure or twist,twist-dominated,all movers,5,jaccard,0.10381,0.12518,0.09722,0.16462,0.08882,0.17143
+closure or twist,twist-dominated,all movers,5,descriptor,6.76417,6.84851,6.75405,7.05204,6.22802,7.44428
+closure or twist,twist-dominated,all movers,5,rmsd,11.24403,11.96045,6.20278,14.11762,5.37447,22.86334
+closure or twist,twist-dominated,X-ray,4,flip,0.41199,0.41482,0.38461,0.4422,0.37136,0.46393
+closure or twist,twist-dominated,X-ray,4,latent,2.74251,2.91648,2.56516,3.09382,2.46718,3.71371
+closure or twist,twist-dominated,X-ray,4,codeword,2.17359,2.15239,1.96843,2.35755,1.82691,2.43546
+closure or twist,twist-dominated,X-ray,4,jaccard,0.10052,0.11532,0.09512,0.12071,0.08882,0.17143
+closure or twist,twist-dominated,X-ray,4,descriptor,6.75911,6.69957,6.62254,6.83614,6.22802,7.05204
+closure or twist,twist-dominated,X-ray,4,rmsd,10.1602,12.13955,5.9957,16.30405,5.37447,22.86334
+closure or twist,twist-dominated,cryo-EM,1,flip,0.628,0.628,0.628,0.628,0.628,0.628
+closure or twist,twist-dominated,cryo-EM,1,latent,3.8274,3.8274,3.8274,3.8274,3.8274,3.8274
+closure or twist,twist-dominated,cryo-EM,1,codeword,3.25314,3.25314,3.25314,3.25314,3.25314,3.25314
+closure or twist,twist-dominated,cryo-EM,1,jaccard,0.16462,0.16462,0.16462,0.16462,0.16462,0.16462
+closure or twist,twist-dominated,cryo-EM,1,descriptor,7.44428,7.44428,7.44428,7.44428,7.44428,7.44428
+closure or twist,twist-dominated,cryo-EM,1,rmsd,11.24403,11.24403,11.24403,11.24403,11.24403,11.24403
+NN-changed fraction,high (≥0.60),all movers,23,flip,0.63043,0.63492,0.60039,0.70064,0.37136,0.86913
+NN-changed fraction,high (≥0.60),all movers,23,latent,4.11407,3.99423,3.67967,4.30599,2.7488,5.1913
+NN-changed fraction,high (≥0.60),all movers,23,codeword,3.41599,3.3861,2.9471,3.79223,2.14253,4.8325
+NN-changed fraction,high (≥0.60),all movers,23,jaccard,0.17108,0.16888,0.1546,0.18826,0.10383,0.25046
+NN-changed fraction,high (≥0.60),all movers,23,descriptor,7.49627,7.46383,6.96231,7.85764,6.32686,8.72241
+NN-changed fraction,high (≥0.60),all movers,23,rmsd,4.30012,6.64184,3.75866,7.32253,1.65642,22.86334
+NN-changed fraction,high (≥0.60),X-ray,10,flip,0.6021,0.5777,0.50385,0.61979,0.37136,0.76235
+NN-changed fraction,high (≥0.60),X-ray,10,latent,4.0307,3.92592,3.66265,4.27354,2.7488,4.73804
+NN-changed fraction,high (≥0.60),X-ray,10,codeword,3.31355,3.19226,2.71804,3.70265,2.14253,4.06614
+NN-changed fraction,high (≥0.60),X-ray,10,jaccard,0.16858,0.16653,0.15763,0.1827,0.10664,0.23978
+NN-changed fraction,high (≥0.60),X-ray,10,descriptor,7.54717,7.50131,6.93767,7.82259,6.68643,8.72241
+NN-changed fraction,high (≥0.60),X-ray,10,rmsd,4.19535,7.60836,3.29922,10.16854,2.801,22.86334
+NN-changed fraction,high (≥0.60),cryo-EM,13,flip,0.66955,0.67894,0.63043,0.71951,0.55587,0.86913
+NN-changed fraction,high (≥0.60),cryo-EM,13,latent,4.11407,4.04678,3.81189,4.32697,3.22278,5.1913
+NN-changed fraction,high (≥0.60),cryo-EM,13,codeword,3.60055,3.5352,3.25314,3.78625,2.67568,4.8325
+NN-changed fraction,high (≥0.60),cryo-EM,13,jaccard,0.17108,0.17068,0.15368,0.18856,0.10383,0.25046
+NN-changed fraction,high (≥0.60),cryo-EM,13,descriptor,7.48004,7.435,6.97093,7.83476,6.32686,8.23372
+NN-changed fraction,high (≥0.60),cryo-EM,13,rmsd,5.25251,5.89835,4.14119,6.85803,1.65642,11.24403
+NN-changed fraction,mid (0.30–0.60),all movers,22,flip,0.38928,0.38314,0.3345,0.4302,0.22957,0.51117
+NN-changed fraction,mid (0.30–0.60),all movers,22,latent,2.37778,2.42144,2.22176,2.6204,1.80029,2.90979
+NN-changed fraction,mid (0.30–0.60),all movers,22,codeword,1.76928,1.81003,1.65049,2.02736,0.9969,2.39249
+NN-changed fraction,mid (0.30–0.60),all movers,22,jaccard,0.08829,0.08511,0.07739,0.09247,0.06111,0.1185
+NN-changed fraction,mid (0.30–0.60),all movers,22,descriptor,6.22385,6.17812,5.70499,6.70273,5.17233,6.89745
+NN-changed fraction,mid (0.30–0.60),all movers,22,rmsd,3.75158,5.11245,2.37591,6.37608,1.5857,14.11762
+NN-changed fraction,mid (0.30–0.60),X-ray,22,flip,0.38928,0.38314,0.3345,0.4302,0.22957,0.51117
+NN-changed fraction,mid (0.30–0.60),X-ray,22,latent,2.37778,2.42144,2.22176,2.6204,1.80029,2.90979
+NN-changed fraction,mid (0.30–0.60),X-ray,22,codeword,1.76928,1.81003,1.65049,2.02736,0.9969,2.39249
+NN-changed fraction,mid (0.30–0.60),X-ray,22,jaccard,0.08829,0.08511,0.07739,0.09247,0.06111,0.1185
+NN-changed fraction,mid (0.30–0.60),X-ray,22,descriptor,6.22385,6.17812,5.70499,6.70273,5.17233,6.89745
+NN-changed fraction,mid (0.30–0.60),X-ray,22,rmsd,3.75158,5.11245,2.37591,6.37608,1.5857,14.11762
+overall,movers,X-ray,32,flip,0.41031,0.44394,0.36566,0.49469,0.22957,0.76235
+overall,movers,X-ray,32,latent,2.61824,2.89159,2.28934,3.25538,1.80029,4.73804
+overall,movers,X-ray,32,codeword,2.02344,2.24198,1.70613,2.48916,0.9969,4.06614
+overall,movers,X-ray,32,jaccard,0.09205,0.11055,0.08161,0.12775,0.06111,0.23978
+overall,movers,X-ray,32,descriptor,6.67255,6.59162,6.00218,6.89797,5.17233,8.72241
+overall,movers,X-ray,32,rmsd,4.12553,5.89242,2.72538,6.61734,1.5857,22.86334
+overall,same-state controls,X-ray,35,flip,0.25658,0.26801,0.17618,0.33258,0.03922,0.5092
+overall,same-state controls,X-ray,35,latent,1.67039,1.67994,1.28576,2.00157,0.67125,3.0176
+overall,same-state controls,X-ray,35,codeword,1.21984,1.17716,0.75273,1.45156,0.15372,2.68753
+overall,same-state controls,X-ray,35,jaccard,0.03974,0.04092,0.03145,0.05076,0.01283,0.08607
+overall,same-state controls,X-ray,35,descriptor,4.92449,4.82342,4.06342,5.55198,2.06504,6.55352
+overall,same-state controls,X-ray,35,rmsd,0.45199,0.60952,0.33409,0.73859,0.08667,2.36396
+overall,movers,cryo-EM,13,flip,0.66955,0.67894,0.63043,0.71951,0.55587,0.86913
+overall,movers,cryo-EM,13,latent,4.11407,4.04678,3.81189,4.32697,3.22278,5.1913
+overall,movers,cryo-EM,13,codeword,3.60055,3.5352,3.25314,3.78625,2.67568,4.8325
+overall,movers,cryo-EM,13,jaccard,0.17108,0.17068,0.15368,0.18856,0.10383,0.25046
+overall,movers,cryo-EM,13,descriptor,7.48004,7.435,6.97093,7.83476,6.32686,8.23372
+overall,movers,cryo-EM,13,rmsd,5.25251,5.89835,4.14119,6.85803,1.65642,11.24403
+overall,same-state controls,cryo-EM,12,flip,0.48245,0.50174,0.40975,0.57025,0.35964,0.72075
+overall,same-state controls,cryo-EM,12,latent,2.49526,2.64756,2.05268,2.97766,1.72777,4.0752
+overall,same-state controls,cryo-EM,12,codeword,2.13905,2.27369,1.71952,2.58284,1.44063,3.66148
+overall,same-state controls,cryo-EM,12,jaccard,0.07304,0.07817,0.06333,0.08985,0.05121,0.14206
+overall,same-state controls,cryo-EM,12,descriptor,6.05077,6.11141,5.59065,6.56961,4.71314,7.70291
+overall,same-state controls,cryo-EM,12,rmsd,0.81652,1.01123,0.5087,1.32673,0.3171,2.33498
+overall,movers,X-ray + cryo-EM,45,flip,0.48824,0.51183,0.38902,0.63043,0.22957,0.86913
+overall,movers,X-ray + cryo-EM,45,latent,2.90979,3.22531,2.42962,4.11407,1.80029,5.1913
+overall,movers,X-ray + cryo-EM,45,codeword,2.39249,2.61558,1.76939,3.41599,0.9969,4.8325
+overall,movers,X-ray + cryo-EM,45,jaccard,0.10664,0.12792,0.0885,0.17108,0.06111,0.25046
+overall,movers,X-ray + cryo-EM,45,descriptor,6.85211,6.83526,6.22802,7.49627,5.17233,8.72241
+overall,movers,X-ray + cryo-EM,45,rmsd,4.28033,5.89414,3.03814,6.85803,1.5857,22.86334
+overall,same-state controls,X-ray + cryo-EM,47,flip,0.32258,0.32769,0.22218,0.42177,0.03922,0.72075
+overall,same-state controls,X-ray + cryo-EM,47,latent,1.81298,1.92699,1.43678,2.39956,0.67125,4.0752
+overall,same-state controls,X-ray + cryo-EM,47,codeword,1.4351,1.45713,0.92306,1.74609,0.15372,3.66148
+overall,same-state controls,X-ray + cryo-EM,47,jaccard,0.04599,0.05043,0.03381,0.06312,0.01283,0.14206
+overall,same-state controls,X-ray + cryo-EM,47,descriptor,5.24028,5.15227,4.51974,5.96607,2.06504,7.70291
+overall,same-state controls,X-ray + cryo-EM,47,rmsd,0.53512,0.71208,0.37924,0.84743,0.08667,2.36396
+macro-average,one vote per family,X-ray,32,flip,,0.44394,,,,
+macro-average,fold groups as one vote,X-ray,24,flip,,0.47176,,,,
+macro-average,one vote per family,X-ray,32,latent,,2.89159,,,,
+macro-average,fold groups as one vote,X-ray,24,latent,,3.05783,,,,
+macro-average,one vote per family,X-ray,32,codeword,,2.24198,,,,
+macro-average,fold groups as one vote,X-ray,24,codeword,,2.41919,,,,
+macro-average,one vote per family,X-ray,32,jaccard,,0.11055,,,,
+macro-average,fold groups as one vote,X-ray,24,jaccard,,0.11912,,,,
+macro-average,one vote per family,X-ray,32,descriptor,,6.59162,,,,
+macro-average,fold groups as one vote,X-ray,24,descriptor,,6.7333,,,,
+macro-average,one vote per family,cryo-EM,13,flip,,0.67894,,,,
+macro-average,fold groups as one vote,cryo-EM,6,flip,,0.70035,,,,
+macro-average,one vote per family,cryo-EM,13,latent,,4.04678,,,,
+macro-average,fold groups as one vote,cryo-EM,6,latent,,4.13127,,,,
+macro-average,one vote per family,cryo-EM,13,codeword,,3.5352,,,,
+macro-average,fold groups as one vote,cryo-EM,6,codeword,,3.65138,,,,
+macro-average,one vote per family,cryo-EM,13,jaccard,,0.17068,,,,
+macro-average,fold groups as one vote,cryo-EM,6,jaccard,,0.17364,,,,
+macro-average,one vote per family,cryo-EM,13,descriptor,,7.435,,,,
+macro-average,fold groups as one vote,cryo-EM,6,descriptor,,7.43189,,,,
+macro-average,one vote per family,X-ray + cryo-EM,45,flip,,0.51183,,,,
+macro-average,fold groups as one vote,X-ray + cryo-EM,29,flip,,0.51428,,,,
+macro-average,one vote per family,X-ray + cryo-EM,45,latent,,3.22531,,,,
+macro-average,fold groups as one vote,X-ray + cryo-EM,29,latent,,3.25346,,,,
+macro-average,one vote per family,X-ray + cryo-EM,45,codeword,,2.61558,,,,
+macro-average,fold groups as one vote,X-ray + cryo-EM,29,codeword,,2.64721,,,,
+macro-average,one vote per family,X-ray + cryo-EM,45,jaccard,,0.12792,,,,
+macro-average,fold groups as one vote,X-ray + cryo-EM,29,jaccard,,0.12826,,,,
+macro-average,one vote per family,X-ray + cryo-EM,45,descriptor,,6.83526,,,,
+macro-average,fold groups as one vote,X-ray + cryo-EM,29,descriptor,,6.84944,,,,

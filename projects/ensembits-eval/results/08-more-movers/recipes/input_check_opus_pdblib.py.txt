@@ -1,0 +1,120 @@
+"""Minimal independent PDB column parser. Standard library only."""
+import hashlib
+
+STD3 = {
+    'ALA': 'A', 'ARG': 'R', 'ASN': 'N', 'ASP': 'D', 'CYS': 'C', 'GLN': 'Q',
+    'GLU': 'E', 'GLY': 'G', 'HIS': 'H', 'ILE': 'I', 'LEU': 'L', 'LYS': 'K',
+    'MET': 'M', 'PHE': 'F', 'PRO': 'P', 'SER': 'S', 'THR': 'T', 'TRP': 'W',
+    'TYR': 'Y', 'VAL': 'V',
+}
+
+# heavy atoms of each standard residue (no OXT, no hydrogens)
+HEAVY = {
+    'GLY': 'N CA C O',
+    'ALA': 'N CA C O CB',
+    'SER': 'N CA C O CB OG',
+    'CYS': 'N CA C O CB SG',
+    'THR': 'N CA C O CB OG1 CG2',
+    'VAL': 'N CA C O CB CG1 CG2',
+    'LEU': 'N CA C O CB CG CD1 CD2',
+    'ILE': 'N CA C O CB CG1 CG2 CD1',
+    'PRO': 'N CA C O CB CG CD',
+    'MET': 'N CA C O CB CG SD CE',
+    'PHE': 'N CA C O CB CG CD1 CD2 CE1 CE2 CZ',
+    'TYR': 'N CA C O CB CG CD1 CD2 CE1 CE2 CZ OH',
+    'TRP': 'N CA C O CB CG CD1 CD2 NE1 CE2 CE3 CZ2 CZ3 CH2',
+    'ASP': 'N CA C O CB CG OD1 OD2',
+    'GLU': 'N CA C O CB CG CD OE1 OE2',
+    'ASN': 'N CA C O CB CG OD1 ND2',
+    'GLN': 'N CA C O CB CG CD OE1 NE2',
+    'HIS': 'N CA C O CB CG ND1 CD2 CE1 NE2',
+    'LYS': 'N CA C O CB CG CD CE NZ',
+    'ARG': 'N CA C O CB CG CD NE CZ NH1 NH2',
+}
+HEAVY = {k: set(v.split()) for k, v in HEAVY.items()}
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+class Atom:
+    __slots__ = ('rec', 'serial', 'name', 'altloc', 'resname', 'chain',
+                 'resseq', 'icode', 'x', 'y', 'z', 'occ', 'bfac', 'element',
+                 'lineno', 'raw')
+
+    def __init__(self, line, lineno):
+        self.raw = line.rstrip('\n')
+        self.lineno = lineno
+        self.rec = line[0:6].strip()
+        self.serial = line[6:11].strip()
+        self.name = line[12:16].strip()
+        self.altloc = line[16:17]
+        self.resname = line[17:20].strip()
+        self.chain = line[21:22]
+        self.resseq = int(line[22:26])
+        self.icode = line[26:27]
+        self.x = float(line[30:38])
+        self.y = float(line[38:46])
+        self.z = float(line[46:54])
+        self.occ = line[54:60].strip()
+        self.bfac = line[60:66].strip()
+        self.element = line[76:78].strip() if len(line) >= 78 else ''
+
+    @property
+    def key(self):
+        return (self.chain, self.resseq, self.icode)
+
+    def xyz(self):
+        return (self.x, self.y, self.z)
+
+
+def parse(path, first_model_only=True):
+    """Return dict with record counts, atoms (first model), seqres by chain."""
+    atoms = []
+    seqres = {}
+    rec_counts = {}
+    model = 0
+    stop = False
+    with open(path) as fh:
+        for i, line in enumerate(fh, 1):
+            rt = line[0:6].strip()
+            rec_counts[rt] = rec_counts.get(rt, 0) + 1
+            if rt == 'MODEL':
+                model += 1
+                if model > 1 and first_model_only:
+                    stop = True
+            if rt == 'SEQRES':
+                ch = line[11:12]
+                seqres.setdefault(ch, {'lines': [], 'res': [], 'num': None})
+                seqres[ch]['lines'].append(line.rstrip('\n'))
+                seqres[ch]['res'].extend(line[19:70].split())
+                try:
+                    seqres[ch]['num'] = int(line[13:17])
+                except ValueError:
+                    pass
+            if rt in ('ATOM', 'HETATM') and not stop:
+                atoms.append(Atom(line, i))
+    return {'atoms': atoms, 'seqres': seqres, 'rec_counts': rec_counts,
+            'models': model}
+
+
+def residues_of(atoms):
+    """Group atoms into residues in file order, keyed by (chain,resseq,icode)."""
+    out = []
+    idx = {}
+    for a in atoms:
+        k = a.key
+        if k not in idx:
+            idx[k] = len(out)
+            out.append({'key': k, 'resname': a.resname, 'atoms': []})
+        out[idx[k]]['atoms'].append(a)
+    return out
+
+
+def dist(a, b):
+    return ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2) ** 0.5

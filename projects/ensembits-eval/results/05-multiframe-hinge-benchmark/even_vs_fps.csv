@@ -1,0 +1,5 @@
+protein,status,largest_heldout_difference,measure,within_tolerance,v1_even_vs_fps,v1_agree
+adk,stayed apart,0.019600208,flip,True,flip adds/adds; jaccard reflects/reflects; descriptor reflects/reflects,True
+lao,incomplete — did not stay apart,0.023926237,descriptor,True,flip adds/reflects; jaccard reflects/reflects; descriptor reflects/reflects,False
+mbp,incomplete — did not stay apart,0.01996997,angle,True,flip reflects/reflects; jaccard reflects/reflects; descriptor reflects/reflects,True
+arf6,stayed apart,0.012025745,latent,True,flip adds/adds; jaccard reflects/reflects; descriptor reflects/reflects,True

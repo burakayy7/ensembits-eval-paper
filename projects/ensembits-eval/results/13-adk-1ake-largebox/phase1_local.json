@@ -1,0 +1,346 @@
+{
+ "equilibration": {
+  "1AKE_12b_d9.00": {
+   "state": "1AKE",
+   "seed": 1401,
+   "atoms": 49302,
+   "device": {
+    "platform": "OpenCL",
+    "openmm": "8.6.1",
+    "machine": "arm64",
+    "python": "3.11.14",
+    "DeviceName": "Apple M4",
+    "Precision": "single",
+    "DeviceIndex": "0"
+   },
+   "built_edge_nm": 9.0,
+   "equilibration_ps_run": 160.0,
+   "equilibration_ps_in_the_schedule": 160.0,
+   "schedule_fraction_covered": 1.0,
+   "equil_scale": 1.0,
+   "final_edge_nm": 8.8942,
+   "mean_edge_last_20ps_nm": 8.8963,
+   "sd_edge_last_20ps_nm": 0.0045,
+   "final_volume_nm3": 497.511,
+   "mean_volume_last_20ps_nm3": 497.86,
+   "shrink_fraction_final": -0.01176,
+   "shrink_fraction_last_20ps": -0.01153,
+   "wall_seconds": 200.4,
+   "equilibration_wall_s": 198.9,
+   "frame0_rmsd_1ake_A": 0.6712,
+   "frame0_rmsd_4ake_A": 7.1022,
+   "frame0_rg_ca_A": 16.4793,
+   "mean_T_last_20ps_K": 311.26,
+   "last_logged_T_K": 309.33,
+   "log": "data/13-adk-1ake-largebox/local/equil/1AKE_12b_d9.00/1AKE_r1/log_equil.tsv",
+   "measured_note": "measured: the full 160 ps schedule ran to completion on this Mac's OpenCL device at 23:07:28Z on 2026-12-27. The summary fields were recomputed from the run's own log_equil.tsv (the same arithmetic local_benchmark.py uses: the edge of each logged volume, V = (sqrt(2)/2) d^3, averaged over the last 20 ps) because the process was stopped, to stop the machine heating, after this system and before it re-timed the two experiment 12 reference systems; nothing was re-run to produce these numbers"
+  },
+  "4AKE_exp12_d8.237": {
+   "state": "4AKE",
+   "seed": 1201,
+   "atoms": 37202,
+   "device": {
+    "platform": "OpenCL",
+    "openmm": "8.6.1",
+    "machine": "arm64",
+    "python": "3.11.14",
+    "DeviceName": "Apple M4",
+    "Precision": "single",
+    "DeviceIndex": "0"
+   },
+   "built_edge_nm": 8.2373,
+   "equilibration_ps_run": 160.0,
+   "equilibration_ps_in_the_schedule": 160.0,
+   "schedule_fraction_covered": 1.0,
+   "equil_scale": 1.0,
+   "final_edge_nm": 8.0814,
+   "mean_edge_last_20ps_nm": 8.0844,
+   "sd_edge_last_20ps_nm": 0.0045,
+   "final_volume_nm3": 373.205,
+   "mean_volume_last_20ps_nm3": 373.618,
+   "shrink_fraction_final": -0.01893,
+   "shrink_fraction_last_20ps": -0.01857,
+   "wall_seconds": 228.5,
+   "equilibration_wall_s": 226.3,
+   "frame0_rmsd_1ake_A": 7.1916,
+   "frame0_rmsd_4ake_A": 0.6283,
+   "frame0_rg_ca_A": 19.5428,
+   "last_logged_T_K": 312.52,
+   "log": "data/13-adk-1ake-largebox/local/equil/4AKE_exp12_d8.237/4AKE_r1/log_equil.tsv",
+   "log_status": "SOURCE FILE EMPTY. The 8.0844 nm mean and every other field of this entry were computed from data/13-adk-1ake-largebox/local/equil/4AKE_exp12_d8.237/4AKE_r1/log_equil.tsv on 2026-12-27 and recorded here, and the independent reviewer re-read them from that file during the first audit. The file is now 0 bytes: the local re-timing job had reopened it for writing when the job was stopped at the user's request (the laptop was overheating), and it was truncated. It cannot be reproduced without re-running the local equilibration, which has been ruled out (no OpenMM dynamics run on this machine). Nothing here is reconstructed or inferred. The 1AKE small-box file beside it and experiment 12's own 4AKE_r1_equilibration.tsv (the 8.0915 nm side of the comparison) are intact."
+  },
+  "1AKE_exp12_d6.775": {
+   "state": "1AKE",
+   "seed": 1301,
+   "atoms": 19959,
+   "device": {
+    "platform": "OpenCL",
+    "openmm": "8.6.1",
+    "machine": "arm64",
+    "python": "3.11.14",
+    "DeviceName": "Apple M4",
+    "Precision": "single",
+    "DeviceIndex": "0"
+   },
+   "built_edge_nm": 6.7745,
+   "equilibration_ps_run": 160.0,
+   "equilibration_ps_in_the_schedule": 160.0,
+   "schedule_fraction_covered": 1.0,
+   "equil_scale": 1.0,
+   "final_edge_nm": 6.5421,
+   "mean_edge_last_20ps_nm": 6.5474,
+   "sd_edge_last_20ps_nm": 0.0044,
+   "final_volume_nm3": 197.985,
+   "mean_volume_last_20ps_nm3": 198.47,
+   "shrink_fraction_final": -0.03431,
+   "shrink_fraction_last_20ps": -0.03353,
+   "wall_seconds": 158.2,
+   "equilibration_wall_s": 157.0,
+   "frame0_rmsd_1ake_A": 0.6279,
+   "frame0_rmsd_4ake_A": 7.1246,
+   "frame0_rg_ca_A": 16.3807,
+   "last_logged_T_K": 308.61,
+   "log": "data/13-adk-1ake-largebox/local/equil/1AKE_exp12_d6.775/1AKE_r1/log_equil.tsv"
+  },
+  "superseded_1AKE_12b_d8.60": {
+   "state": "1AKE",
+   "seed": 1401,
+   "atoms": 42639,
+   "device": {
+    "platform": "OpenCL",
+    "openmm": "8.6.1",
+    "machine": "arm64",
+    "python": "3.11.14",
+    "DeviceName": "Apple M4",
+    "Precision": "single",
+    "DeviceIndex": "0"
+   },
+   "built_edge_nm": 8.6,
+   "equilibration_ps_run": 160.0,
+   "equilibration_ps_in_the_schedule": 160.0,
+   "schedule_fraction_covered": 1.0,
+   "equil_scale": 1.0,
+   "final_edge_nm": 8.4698,
+   "mean_edge_last_20ps_nm": 8.4716,
+   "sd_edge_last_20ps_nm": 0.008,
+   "final_volume_nm3": 429.647,
+   "mean_volume_last_20ps_nm3": 429.919,
+   "shrink_fraction_final": -0.01513,
+   "shrink_fraction_last_20ps": -0.01493,
+   "wall_seconds": 270.5,
+   "equilibration_wall_s": 268.2,
+   "frame0_rmsd_1ake_A": 0.5981,
+   "frame0_rmsd_4ake_A": 7.1348,
+   "frame0_rg_ca_A": 16.3724,
+   "last_logged_T_K": 312.39,
+   "log": "data/13-adk-1ake-largebox/local/equil/1AKE_12b_d8.60/1AKE_r1/log_equil.tsv",
+   "superseded_note": "the 8.60 nm build of the first draft, equilibrated locally with the same code and the same seed before the box was raised to 9.00 nm; kept as the record that fixes the shrink fraction and the like-for-like device check",
+   "log_status": "the working directory of the superseded 8.60 nm equilibration was deleted when the 9.00 nm build replaced it; the fields here are the ones recorded from its own log on 2026-12-27, when it ran"
+  }
+ },
+ "experiment": "13-adk-1ake-largebox (12b)",
+ "written_utc": "2026-12-28T00:13:25Z",
+ "local_speed": {
+  "device": {
+   "platform": "OpenCL",
+   "openmm": "8.6.1",
+   "machine": "arm64",
+   "python": "3.11.14",
+   "DeviceName": "Apple M4",
+   "Precision": "single",
+   "DeviceIndex": "0"
+  },
+  "window_seconds": 20.0,
+  "rounds": 3,
+  "block_steps": 250,
+  "restraint_held_on": "k_restraint = 1000 kJ/mol/nm^2 on protein heavy atoms in every system, so the comparison is fair",
+  "note": "this machine's absolute speed is not comparable to the L4's; only the ratios below are used. Other agents were using the CPU during these windows; the load averages beside each window say how much.",
+  "systems": {
+   "1AKE_12b_d8.60": {
+    "atoms": 42639,
+    "windows": [
+     {
+      "steps": 3750,
+      "seconds": 20.436,
+      "ns_per_day": 63.42,
+      "load_before": [
+       15.65,
+       15.36,
+       23.69
+      ],
+      "load_after": [
+       18.58,
+       16.06,
+       23.74
+      ],
+      "round": 1
+     },
+     {
+      "steps": 4500,
+      "seconds": 21.063,
+      "ns_per_day": 73.84,
+      "load_before": [
+       27.11,
+       18.39,
+       24.23
+      ],
+      "load_after": [
+       28.99,
+       19.26,
+       24.4
+      ],
+      "round": 2
+     },
+     {
+      "steps": 4250,
+      "seconds": 21.428,
+      "ns_per_day": 68.55,
+      "load_before": [
+       25.65,
+       19.77,
+       24.36
+      ],
+      "load_after": [
+       21.38,
+       19.24,
+       24.04
+      ],
+      "round": 3
+     }
+    ],
+    "median_ns_per_day": 68.55,
+    "min_ns_per_day": 63.42,
+    "max_ns_per_day": 73.84,
+    "spread_percent_of_median": 15.2
+   },
+   "4AKE_exp12_d8.237": {
+    "atoms": 37202,
+    "windows": [
+     {
+      "steps": 5000,
+      "seconds": 20.075,
+      "ns_per_day": 86.08,
+      "load_before": [
+       18.58,
+       16.06,
+       23.74
+      ],
+      "load_after": [
+       21.04,
+       16.76,
+       23.81
+      ],
+      "round": 1
+     },
+     {
+      "steps": 4750,
+      "seconds": 20.474,
+      "ns_per_day": 80.18,
+      "load_before": [
+       28.99,
+       19.26,
+       24.4
+      ],
+      "load_after": [
+       29.16,
+       19.99,
+       24.55
+      ],
+      "round": 2
+     },
+     {
+      "steps": 4500,
+      "seconds": 20.212,
+      "ns_per_day": 76.95,
+      "load_before": [
+       21.38,
+       19.24,
+       24.04
+      ],
+      "load_after": [
+       20.18,
+       19.11,
+       23.88
+      ],
+      "round": 3
+     }
+    ],
+    "median_ns_per_day": 80.18,
+    "min_ns_per_day": 76.95,
+    "max_ns_per_day": 86.08,
+    "spread_percent_of_median": 11.39
+   },
+   "1AKE_exp12_d6.775": {
+    "atoms": 19959,
+    "windows": [
+     {
+      "steps": 8500,
+      "seconds": 20.009,
+      "ns_per_day": 146.81,
+      "load_before": [
+       21.04,
+       16.76,
+       23.81
+      ],
+      "load_after": [
+       27.11,
+       18.39,
+       24.23
+      ],
+      "round": 1
+     },
+     {
+      "steps": 8500,
+      "seconds": 20.711,
+      "ns_per_day": 141.84,
+      "load_before": [
+       29.16,
+       19.99,
+       24.55
+      ],
+      "load_after": [
+       25.65,
+       19.77,
+       24.36
+      ],
+      "round": 2
+     },
+     {
+      "steps": 8000,
+      "seconds": 20.606,
+      "ns_per_day": 134.18,
+      "load_before": [
+       20.18,
+       19.11,
+       23.88
+      ],
+      "load_after": [
+       19.26,
+       18.96,
+       23.71
+      ],
+      "round": 3
+     }
+    ],
+    "median_ns_per_day": 141.84,
+    "min_ns_per_day": 134.18,
+    "max_ns_per_day": 146.81,
+    "spread_percent_of_median": 8.9
+   }
+  },
+  "l4_estimate_from_local_ratio": {
+   "4AKE_exp12_d8.237": {
+    "local_ratio_new_over_reference": 0.855,
+    "l4_reference_ns_per_day_measured": 508.34,
+    "l4_estimate_ns_per_day": 434.6
+   },
+   "1AKE_exp12_d6.775": {
+    "local_ratio_new_over_reference": 0.4833,
+    "l4_reference_ns_per_day_measured": 829.54,
+    "l4_estimate_ns_per_day": 400.9
+   }
+  },
+  "timed_system_note": "these nine windows timed the SUPERSEDED 8.60 nm system (42,639 atoms), not the 9.00 nm system that would be run (49,302 atoms). The 9.00 nm system was not timed locally: the local GPU runs were stopped to stop the machine heating. cost_plan.py therefore scales this measurement to the new atom count with the exponent of experiment 12's two measured L4 speeds and calls it estimate B'."
+ },
+ "note_on_the_two_reference_equilibrations": "4AKE_exp12_d8.237 and 1AKE_exp12_d6.775 are the same local runs of experiment 12's own two systems that were made earlier on 2026-12-27 with this same code and these same seeds; they are the like-for-like device check and were not re-run for the 9.00 nm build. Read `log_status` on the 4AKE entry before quoting its source file."
+}

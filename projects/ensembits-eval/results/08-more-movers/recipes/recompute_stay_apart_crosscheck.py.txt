@@ -1,0 +1,77 @@
+"""Cross-check my own Kabsch RMSD against mdtraj's, and look at ArgK open/r3."""
+import os
+import json
+import numpy as np
+import mdtraj as md
+
+ROOT = "/Users/burakayyorgun/Documents/gitclones/simulations"
+STRUCT = os.path.join(ROOT, "projects/ensembits-eval/experiments/08-more-movers/structures.json")
+NM = 10.0
+
+
+def kabsch_rmsd(P, Q):
+    P = np.asarray(P, float); Q = np.asarray(Q, float)
+    Pc = P - P.mean(0); Qc = Q - Q.mean(0)
+    U, S, Vt = np.linalg.svd(Pc.T @ Qc)
+    d = np.sign(np.linalg.det(Vt.T @ U.T))
+    R = Vt.T @ np.diag([1., 1., d]) @ U.T
+    return float(np.sqrt((((R @ Pc.T).T - Qc) ** 2).sum() / len(P)))
+
+
+def ca_idx(top, numbers):
+    m = {a.residue.resSeq: a.index for a in top.atoms
+         if a.name == "CA" and a.element.symbol == "C"}
+    return np.array([m[n] for n in numbers], int)
+
+
+nums = json.load(open(STRUCT))["argk"]["states"]["open"]["numbers"]
+keep = slice(5, len(nums) - 5)
+
+tops, starts, cas = {}, {}, {}
+for state, run, sp in [("open", "run_0132_argk_open_sample", "argk_open.pdb"),
+                       ("closed", "run_0133_argk_closed_sample", "argk_closed.pdb")]:
+    tp = os.path.join(ROOT, "data/runs", run, "out/topology.pdb")
+    top = md.load_pdb(tp).topology
+    st = md.load_pdb(os.path.join(ROOT, "data/inputs/ensembits-eval-08", sp))
+    starts[state] = st.xyz[0][ca_idx(st.topology, nums)][keep] * NM
+    cas[state] = {}
+    for rep in ("r1", "r2", "r3"):
+        t = md.load_dcd(os.path.join(ROOT, "data/runs", run, f"out/ensemble_{rep}.dcd"), top=tp)
+        cas[state][rep] = t.xyz[:, ca_idx(top, nums), :][:, keep, :] * NM
+    tops[state] = (tp, top)
+
+# --- cross-check against mdtraj.rmsd on a sub-topology ---
+tp, top = tops["open"]
+idx = ca_idx(top, nums)[keep]
+sub = md.load_dcd(os.path.join(ROOT, "data/runs/run_0132_argk_open_sample/out/ensemble_r3.dcd"),
+                  top=tp).atom_slice(idx)
+st_open = md.load_pdb(os.path.join(ROOT, "data/inputs/ensembits-eval-08/argk_open.pdb"))
+st_sub = st_open.atom_slice(ca_idx(st_open.topology, nums)[keep])
+mdt = md.rmsd(sub, st_sub, frame=0) * NM
+mine = np.array([kabsch_rmsd(cas["open"]["r3"][i], starts["open"]) for i in range(100)])
+print("cross-check vs mdtraj.rmsd (argk open/r3 to open start):")
+print("  max abs diff = %.6f A, mean mdtraj = %.4f, mean mine = %.4f"
+      % (np.abs(mdt - mine).max(), mdt.mean(), mine.mean()))
+
+# --- ArgK open/r3 frame by frame ---
+d_own = mine
+d_oth = np.array([kabsch_rmsd(cas["open"]["r3"][i], starts["closed"]) for i in range(100)])
+print("\nargk open/r3, RMSD to own(open) and other(closed) start, every 10th frame:")
+for i in range(0, 100, 10):
+    blk_own, blk_oth = d_own[i:i+10], d_oth[i:i+10]
+    print("  frames %2d-%2d: own %.2f-%.2f  other %.2f-%.2f  closer_to_own %d/10"
+          % (i, i+9, blk_own.min(), blk_own.max(), blk_oth.min(), blk_oth.max(),
+             (blk_own < blk_oth).sum()))
+print("  overall share closer to own = %.3f" % (d_own < d_oth).mean())
+print("  margin |d_own - d_other| median = %.3f A" % np.median(np.abs(d_own - d_oth)))
+
+# --- other argk replicas' shares, for context ---
+print("\nargk all replicas:")
+for state in ("open", "closed"):
+    other = "closed" if state == "open" else "open"
+    for rep in ("r1", "r2", "r3"):
+        a = np.array([kabsch_rmsd(cas[state][rep][i], starts[state]) for i in range(100)])
+        b = np.array([kabsch_rmsd(cas[state][rep][i], starts[other]) for i in range(100)])
+        print("  %s/%s share=%.3f  own med=%.3f other med=%.3f  first50=%.3f last50=%.3f"
+              % (state, rep, (a < b).mean(), np.median(a), np.median(b),
+                 (a[:50] < b[:50]).mean(), (a[50:] < b[50:]).mean()))

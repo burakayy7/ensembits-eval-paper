@@ -1,0 +1,13 @@
+{
+ "readme_sha256_above_the_changes_heading": "8b4de237b6c99df52defba943b8d617577212b32335b90a4505e919415fc52fd",
+ "frozen_utc": "2026-12-27T16:08:56Z",
+ "files": {
+  "data/12-adk-explicit-validation/extract_report.json": "b50f509fb9f7de246a72ea7fe021f92a10683691e26bd90f017a7966990be902",
+  "data/12-adk-explicit-validation/frames_backbone.npz": "28e6aa3fb367e5cea6e36927ff07ac801bcee41e6c9c2f7b2b31e2647ca238bb",
+  "experiments/12-adk-explicit-validation/analysis.py": "0f5c25ad353adbde75b6f624516dd245ad71ca4a31b4c85a3e0b91e5bfe2d1a0",
+  "experiments/12-adk-explicit-validation/package_dataset.py": "1f2c00c208e20df9c4d475e14d1a029aed7b67c4b56fe0da817c963c3791258c",
+  "experiments/12-adk-explicit-validation/report.py": "623b903e41888644f2935fb4a9eb5b780cbc37cfb4c48223ca6d749a711f7eb1",
+  "experiments/12-adk-explicit-validation/run.py": "5c165fcd603aecf2437274a6957e51ce8b1e5c071de0a629475a00a7cb50a15d"
+ },
+ "note": "the backbone arrays and the code, frozen after the README and after the independent recomputation, before any Ensembits score"
+}

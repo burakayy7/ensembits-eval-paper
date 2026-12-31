@@ -1,0 +1,19 @@
+import json
+REPO='/Users/burakayyorgun/Documents/gitclones/simulations'
+R=json.load(open(REPO+'/projects/ensembits-eval/experiments/08-more-movers/structures.json'))['murd']['states']
+def seqres(p):
+    return [l.rstrip('\n') for l in open(p) if l.startswith('SEQRES') and l[11]=='A']
+a=seqres(REPO+'/'+R['open']['input']); b=seqres(REPO+'/'+R['closed']['input'])
+print('clean SEQRES lines differing between states:')
+for i,(x,y) in enumerate(zip(a,b)):
+    if x!=y: print(i+1); print(' open  ',x); print(' closed',y)
+# serial gaps
+for st in ('open','closed'):
+    ser=[int(l[6:11]) for l in open(REPO+'/'+R[st]['input']) if l.startswith('ATOM')]
+    gaps=[(a,b) for a,b in zip(ser,ser[1:]) if b-a!=1]
+    print(st,'serial gaps (n=%d):'%len(gaps),gaps[:8],'last serial',ser[-1],'n',len(ser))
+# original MODRES/SEQADV/ KCX lines in 2UAG
+for l in open(REPO+'/projects/ensembits-eval/data/04-single-chain-hinge/2UAG/2UAG.pdb'):
+    if l.startswith(('MODRES','SEQADV')) or (l.startswith('HETATM') and ' KCX' in l[17:20] and l[21]=='A' and l[12:16].strip() in('N','CA','C')): print(l.rstrip())
+for l in open(REPO+'/projects/ensembits-eval/data/04-single-chain-hinge/1EEH/1EEH.pdb'):
+    if l.startswith(('MODRES','SEQADV')): print(l.rstrip())

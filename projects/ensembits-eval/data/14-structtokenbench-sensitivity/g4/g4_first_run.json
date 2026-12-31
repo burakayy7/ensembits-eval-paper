@@ -1,0 +1,798 @@
+{
+ "pairs_compared": 1640,
+ "sets_compared": [
+  "E-L0",
+  "E-L0-S1",
+  "E-L0-vec",
+  "E-L0-vec-S1",
+  "E-RVQ2",
+  "E-RVQ2-S1",
+  "E-RVQ3",
+  "E-RVQ3-S1",
+  "E-latent",
+  "E-latent-S1"
+ ],
+ "max_relative_difference": 0.0008089305937550558,
+ "pairs_that_differ": 322,
+ "own_dp_vs_biotite_pairs_that_differ": 0,
+ "dtypes": "continuous rows: float32 F.normalize + float32 torch.matmul, x100 in float32, truncated to int32 (biotite SubstitutionMatrix astype); discrete row: float32 F.normalize of the 2048x128 level-0 codebook, cast to float16, float16 torch.matmul, x100 in float16, truncated to int32; alignment DP in int64; S1 mean accumulated in float64 and cast to float32 before subtraction",
+ "per_set": {
+  "E-latent": {
+   "their_file": "E-latent.json",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-L0": {
+   "their_file": "E-L0.json",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-L0-vec": {
+   "their_file": "E-L0-vec.json",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-RVQ2": {
+   "their_file": "E-RVQ2.json",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-RVQ3": {
+   "their_file": "E-RVQ3.json",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-latent-S1": {
+   "their_file": "E-latent+S1.json",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-L0-S1": {
+   "their_file": "E-L0+S1.json",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 0,
+     "max_relative_difference": 0.0,
+     "differing_pairs_index_mine_theirs": []
+    }
+   }
+  },
+  "E-L0-vec-S1": {
+   "their_file": "E-L0-vec+S1.json",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 79,
+     "max_relative_difference": 0.0006176652254478073,
+     "differing_pairs_index_mine_theirs": [
+      [
+       0,
+       7829,
+       7827
+      ],
+      [
+       2,
+       8546,
+       8550
+      ],
+      [
+       3,
+       10707,
+       10708
+      ],
+      [
+       4,
+       13884,
+       13877
+      ],
+      [
+       5,
+       9337,
+       9336
+      ],
+      [
+       6,
+       7147,
+       7148
+      ],
+      [
+       7,
+       24020,
+       24017
+      ],
+      [
+       8,
+       25546,
+       25548
+      ],
+      [
+       9,
+       9607,
+       9605
+      ],
+      [
+       10,
+       10691,
+       10693
+      ],
+      [
+       11,
+       16345,
+       16342
+      ],
+      [
+       12,
+       11982,
+       11988
+      ],
+      [
+       13,
+       6414,
+       6413
+      ],
+      [
+       14,
+       6809,
+       6811
+      ],
+      [
+       15,
+       9219,
+       9221
+      ],
+      [
+       16,
+       11754,
+       11747
+      ],
+      [
+       17,
+       8874,
+       8873
+      ],
+      [
+       18,
+       10903,
+       10898
+      ],
+      [
+       19,
+       16798,
+       16803
+      ],
+      [
+       20,
+       14263,
+       14268
+      ]
+     ]
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 60,
+     "max_relative_difference": 0.0008089305937550558,
+     "differing_pairs_index_mine_theirs": [
+      [
+       0,
+       15664,
+       15660
+      ],
+      [
+       1,
+       5842,
+       5840
+      ],
+      [
+       3,
+       30329,
+       30328
+      ],
+      [
+       4,
+       28372,
+       28370
+      ],
+      [
+       5,
+       15556,
+       15552
+      ],
+      [
+       8,
+       11677,
+       11674
+      ],
+      [
+       9,
+       9933,
+       9934
+      ],
+      [
+       10,
+       3425,
+       3427
+      ],
+      [
+       11,
+       7856,
+       7858
+      ],
+      [
+       12,
+       10321,
+       10322
+      ],
+      [
+       13,
+       25249,
+       25241
+      ],
+      [
+       14,
+       19010,
+       19012
+      ],
+      [
+       15,
+       6631,
+       6632
+      ],
+      [
+       16,
+       7494,
+       7491
+      ],
+      [
+       17,
+       6176,
+       6181
+      ],
+      [
+       19,
+       7793,
+       7790
+      ],
+      [
+       20,
+       16703,
+       16695
+      ],
+      [
+       21,
+       25237,
+       25243
+      ],
+      [
+       22,
+       14440,
+       14441
+      ],
+      [
+       23,
+       25650,
+       25649
+      ]
+     ]
+    }
+   }
+  },
+  "E-RVQ2-S1": {
+   "their_file": "E-RVQ2+S1.json",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 58,
+     "max_relative_difference": 0.0003832396525293817,
+     "differing_pairs_index_mine_theirs": [
+      [
+       2,
+       8375,
+       8377
+      ],
+      [
+       3,
+       10711,
+       10712
+      ],
+      [
+       4,
+       13607,
+       13605
+      ],
+      [
+       7,
+       23733,
+       23731
+      ],
+      [
+       8,
+       25382,
+       25381
+      ],
+      [
+       9,
+       9532,
+       9535
+      ],
+      [
+       10,
+       10496,
+       10498
+      ],
+      [
+       11,
+       16098,
+       16099
+      ],
+      [
+       12,
+       11928,
+       11927
+      ],
+      [
+       19,
+       16594,
+       16597
+      ],
+      [
+       20,
+       14147,
+       14148
+      ],
+      [
+       21,
+       19613,
+       19611
+      ],
+      [
+       23,
+       32237,
+       32234
+      ],
+      [
+       25,
+       10645,
+       10647
+      ],
+      [
+       26,
+       12080,
+       12078
+      ],
+      [
+       27,
+       7995,
+       7994
+      ],
+      [
+       28,
+       15367,
+       15368
+      ],
+      [
+       29,
+       10864,
+       10863
+      ],
+      [
+       33,
+       11540,
+       11538
+      ],
+      [
+       34,
+       22129,
+       22131
+      ]
+     ]
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 46,
+     "max_relative_difference": 0.0006438320885912954,
+     "differing_pairs_index_mine_theirs": [
+      [
+       1,
+       5752,
+       5751
+      ],
+      [
+       3,
+       30193,
+       30192
+      ],
+      [
+       4,
+       27940,
+       27942
+      ],
+      [
+       7,
+       6520,
+       6521
+      ],
+      [
+       8,
+       11576,
+       11570
+      ],
+      [
+       9,
+       9711,
+       9709
+      ],
+      [
+       11,
+       7755,
+       7754
+      ],
+      [
+       13,
+       24951,
+       24950
+      ],
+      [
+       15,
+       6570,
+       6571
+      ],
+      [
+       16,
+       7436,
+       7435
+      ],
+      [
+       19,
+       7691,
+       7689
+      ],
+      [
+       20,
+       16368,
+       16366
+      ],
+      [
+       21,
+       24957,
+       24959
+      ],
+      [
+       22,
+       14350,
+       14351
+      ],
+      [
+       23,
+       25148,
+       25147
+      ],
+      [
+       24,
+       13348,
+       13344
+      ],
+      [
+       25,
+       11047,
+       11048
+      ],
+      [
+       26,
+       7761,
+       7766
+      ],
+      [
+       27,
+       26606,
+       26607
+      ],
+      [
+       29,
+       20734,
+       20735
+      ]
+     ]
+    }
+   }
+  },
+  "E-RVQ3-S1": {
+   "their_file": "E-RVQ3+S1.json",
+   "splits": {
+    "apo_holo": {
+     "pairs_compared": 90,
+     "pairs_that_differ": 40,
+     "max_relative_difference": 0.00024402742868298398,
+     "differing_pairs_index_mine_theirs": [
+      [
+       7,
+       23816,
+       23814
+      ],
+      [
+       9,
+       9510,
+       9509
+      ],
+      [
+       11,
+       16126,
+       16124
+      ],
+      [
+       12,
+       11956,
+       11955
+      ],
+      [
+       16,
+       11631,
+       11632
+      ],
+      [
+       29,
+       10846,
+       10845
+      ],
+      [
+       33,
+       11569,
+       11568
+      ],
+      [
+       34,
+       22066,
+       22065
+      ],
+      [
+       35,
+       14567,
+       14568
+      ],
+      [
+       37,
+       11335,
+       11334
+      ],
+      [
+       39,
+       18757,
+       18756
+      ],
+      [
+       49,
+       7864,
+       7865
+      ],
+      [
+       50,
+       25564,
+       25565
+      ],
+      [
+       54,
+       20608,
+       20610
+      ],
+      [
+       55,
+       10974,
+       10975
+      ],
+      [
+       56,
+       30470,
+       30472
+      ],
+      [
+       57,
+       46192,
+       46189
+      ],
+      [
+       58,
+       26643,
+       26646
+      ],
+      [
+       60,
+       23218,
+       23220
+      ],
+      [
+       61,
+       42645,
+       42643
+      ]
+     ]
+    },
+    "fold_switching": {
+     "pairs_compared": 74,
+     "pairs_that_differ": 39,
+     "max_relative_difference": 0.00039108330074305825,
+     "differing_pairs_index_mine_theirs": [
+      [
+       0,
+       15392,
+       15393
+      ],
+      [
+       3,
+       30153,
+       30152
+      ],
+      [
+       4,
+       28010,
+       28007
+      ],
+      [
+       8,
+       11587,
+       11586
+      ],
+      [
+       12,
+       10051,
+       10049
+      ],
+      [
+       13,
+       24899,
+       24898
+      ],
+      [
+       16,
+       7416,
+       7415
+      ],
+      [
+       19,
+       7668,
+       7671
+      ],
+      [
+       20,
+       16358,
+       16357
+      ],
+      [
+       21,
+       24949,
+       24945
+      ],
+      [
+       22,
+       14333,
+       14335
+      ],
+      [
+       23,
+       25116,
+       25115
+      ],
+      [
+       24,
+       13335,
+       13333
+      ],
+      [
+       27,
+       26611,
+       26612
+      ],
+      [
+       28,
+       41255,
+       41254
+      ],
+      [
+       30,
+       16809,
+       16807
+      ],
+      [
+       34,
+       16304,
+       16303
+      ],
+      [
+       35,
+       10830,
+       10832
+      ],
+      [
+       36,
+       28881,
+       28882
+      ],
+      [
+       38,
+       11096,
+       11098
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "written_utc": "2026-12-28T23:55:46Z"
+}

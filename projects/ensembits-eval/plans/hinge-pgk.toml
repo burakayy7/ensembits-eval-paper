@@ -1,0 +1,37 @@
+name = "ensembits-eval-pgk"
+description = """
+Frames of phosphoglycerate kinase 1 (human), 403 aligned residues, in two states, for experiments/08-more-movers: 2XE6 (open, with 3-phosphoglycerate, 3PG) and 2WZB (closed, with ADP, 3PG, Mg2+, Cl- and trifluoromagnesate, MgF3-, the entry's MGF; corrected 2026-12-26, this line said "ADP, Mg and AlF3 analogue": there is no aluminium in the entry and 3PG and Cl- were left out).
+
+One chain of each, the ATOM records of the residues both states have and the chain's SEQRES records, nothing else
+(`experiments/08-more-movers/prepare.py` wrote the files): the two states are the same sequence and differ in backbone
+only. Ligands, ions and waters are not in the clean file, so each state is simulated WITHOUT its nucleotide, substrate and
+metal, as in experiment 05. The chain has an unresolved gap (10 residues, numbers 132-141); the SEQRES records are
+what lets the platform build it (PDBFixer builds internal gaps; chain ends are left alone), and the built residues are left
+out of every frame's backbone by the analysis, by residue number. Without them the two sides of the gap are bonded across
+8 to 11 Angstrom, which was measured.
+
+Expected after PDBFixer and hydrogens (measured before launch with the adapter's own build, `expected_build.py`):
+413 residues and 6275 atoms in both states, 10 of the residues built; the sealed ensembles must say the same.
+
+The settings are those of plans/hinge-lao.toml, which made experiment 05's frames: three replicas of 0.2 ns per state after a
+50 ps backbone-restrained warm-up and 50 ps of free equilibration, implicit solvent (GBn2), 310 K, a frame every 2 ps.
+Everything not named below is the catalogue's default, as it was there.
+"""
+
+stop_on_fail = "error"
+
+[[structures]]
+path = "data/inputs/ensembits-eval-08/pgk_open.pdb"
+chains = ["A"]
+
+[[structures]]
+path = "data/inputs/ensembits-eval-08/pgk_closed.pdb"
+chains = ["A"]
+
+[[assays]]
+protocol = "openmm.sample"
+[assays.settings]
+nanoseconds = 0.2
+equilibrate_ns = 0.05
+report_ps = 2           # 100 frames per replica
+replicas = 3            # three same-state runs: three pairs for a noise floor

@@ -1,0 +1,76 @@
+"""Step 8: does anything look wrong with the data itself?
+
+Geometry and continuity only: bond-ish distances, finiteness, segment-boundary
+discontinuities, box jumps, and the live monitor's own trace against mine.
+"""
+import json
+import os
+import sys
+
+import numpy as np
+import mdtraj
+
+PROJ = "<REPO_ROOT>/projects/ensembits-eval"
+OUT = os.path.dirname(os.path.abspath(__file__))
+NAMES = ["4AKE_r1", "4AKE_r2", "4AKE_r3", "1AKE_r1", "1AKE_r2", "1AKE_r3"]
+FOLDERS = {n: (PROJ + "/data/12-adk-explicit-validation/frames/raw/%s.d/%s" % (n, n)
+               if n.startswith("4AKE") else
+               PROJ + "/data/13-adk-1ake-largebox/frames/raw/%s.d/%s" % (n, n))
+           for n in NAMES}
+
+
+def main():
+    out = {}
+    for name in NAMES:
+        d = dict(np.load(OUT + "/frames_" + name + ".npz"))
+        ca = d["ca_A"].astype(np.float64) / 10.0          # nm
+        step = np.linalg.norm(np.diff(ca, axis=1), axis=2)  # consecutive Ca
+        rmsd = d["rmsd1_A"] if name.startswith("1AKE") else d["rmsd4_A"]
+        jump = np.abs(np.diff(rmsd))
+        boundary = np.arange(99, 6999, 100)               # 99->100, 199->200, ...
+        inside = np.setdiff1d(np.arange(6999), boundary)
+        edge_jump = np.abs(np.diff(d["edge_nm"]))
+        potential = d["runner_potential_kJ_mol"]
+        entry = {
+            "consecutive_ca_nm_min": float(step.min()),
+            "consecutive_ca_nm_max": float(step.max()),
+            "consecutive_ca_nm_median": float(np.median(step)),
+            "frames_with_a_consecutive_ca_over_1nm": int((step > 1.0).any(1).sum()),
+            "non_finite_values": int((~np.isfinite(d["ca_A"])).sum()),
+            "rmsd_step_median_A": float(np.median(jump)),
+            "rmsd_step_max_A": float(jump.max()),
+            "rmsd_step_median_at_segment_boundaries_A": float(np.median(jump[boundary])),
+            "rmsd_step_median_inside_segments_A": float(np.median(jump[inside])),
+            "rmsd_step_p999_inside_A": float(np.quantile(jump[inside], 0.999)),
+            "rmsd_step_max_at_boundary_A": float(jump[boundary].max()),
+            "edge_step_max_nm": float(edge_jump.max()),
+            "edge_step_max_at_boundary_nm": float(edge_jump[boundary].max()),
+            "potential_min_kJ_mol": float(potential.min()),
+            "potential_max_kJ_mol": float(potential.max()),
+            "potential_step_max_kJ_mol": float(np.abs(np.diff(potential)).max()),
+            "T_K_min": float(d["runner_T_K"].min()),
+            "T_K_max": float(d["runner_T_K"].max()),
+        }
+        # the runner's own live clearance trace (12b only), against mine
+        path = FOLDERS[name] + "/clearance.tsv"
+        if os.path.exists(path):
+            rows = [line.split("\t") for line in
+                    open(path).read().strip().split("\n")[1:]]
+            t_ps = np.array([float(r[0]) for r in rows])
+            live = np.array([float(r[1]) for r in rows])
+            keep = t_ps > 0                      # t = 0 is frame0.pdb, not a frame
+            index = (t_ps[keep] / 10.0).astype(int) - 1
+            entry["live_monitor_rows"] = int(len(rows))
+            entry["live_monitor_min_nm"] = float(live.min())
+            entry["live_vs_mine_max_abs_nm"] = float(
+                np.abs(live[keep] - d["clearance_nm"][index]).max())
+            entry["live_monitor_t_unique"] = bool(len(set(t_ps)) == len(t_ps))
+        out[name] = entry
+        print(name, json.dumps(entry, sort_keys=True), flush=True)
+    with open(OUT + "/sanity.json", "w") as handle:
+        json.dump(out, handle, indent=1, sort_keys=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,98 @@
+{
+ "_schema": {
+  "what": "The pre-registered prediction ledger of experiment 12b (folder 13-adk-1ake-largebox). Copy this file to `predictions_registered.json`, fill every `confidence`, and freeze it with README.md. `report.py` reads `predictions_registered.json` when it exists and this template otherwise, and says which it read.",
+  "fields": {
+   "id": "the key, which is also the key `report.py` scores it under",
+   "text": "the prediction in words, as README.md states it",
+   "confidence": "the person running this fills it: a probability in (0, 1). `null` means not registered yet, and `report.py` prints the row without a confidence rather than inventing one",
+   "rule": "where the evaluation rule is written down: the README reading, and the branch of `report.py:score_predictions` that applies it",
+   "known_before_run": "true when the outcome was already observed in experiment 12 and nothing in this run can change it (the 4AKE half is experiment 12's own frames). A `true` row is scored for the record and flagged `observed_in_exp12`; it is not evidence from this run",
+   "known_note": "what was already observed, and what is new",
+   "observed_in_exp12": "experiment 12's outcome where there is one, for the reader's reference; `null` where the row is new or merged"
+  },
+  "not_a_prediction": "The image-clearance rule (README) is a gate, not a prediction: a window with a replica below 1.0 nm is `incomplete` for Layer B. A prediction that needs an incomplete window is `not evaluable`, with the reason named."
+ },
+ "predictions": {
+  "1_G0_all_six": {
+   "id": "1_G0_all_six",
+   "text": "G0 passes for all six replicas of the merged set: frame 0 of production is nearer its own crystal than the other and within 2.0 A of it.",
+   "confidence": null,
+   "rule": "README, the start-frame gate; report.py:score_predictions, key 1 (all of physical.result.json g0.*.passes)",
+   "known_before_run": false,
+   "known_note": "the three 4AKE rows are experiment 12's and passed there (0.69 to 0.73 A); the three 1AKE rows are new frames from the larger box",
+   "observed_in_exp12": "true (all six of experiment 12's own replicas)"
+  },
+  "2_all_4AKE_hold_at_H70": {
+   "id": "2_all_4AKE_hold_at_H70",
+   "text": "All three 4AKE replicas are labelled `holds` at H70.",
+   "confidence": null,
+   "rule": "README, the drift rule; report.py:score_predictions, key 2 (physical.result.json layer_a.horizons.H70.state_held.4AKE)",
+   "known_before_run": true,
+   "known_note": "these are experiment 12's own 4AKE frames, unchanged; the row is in the ledger so that the merged table is complete, and is flagged observed_in_exp12",
+   "observed_in_exp12": "true (1.00, 0.96, 1.00 of frames nearer the open crystal)"
+  },
+  "3a_all_1AKE_hold_at_H70": {
+   "id": "3a_all_1AKE_hold_at_H70",
+   "text": "All three 1AKE replicas are labelled `holds` at H70 in the larger box.",
+   "confidence": null,
+   "rule": "README, the drift rule; report.py:score_predictions, key 3a (layer_a.horizons.H70.state_held.1AKE)",
+   "known_before_run": false,
+   "known_note": "new. Experiment 12's answer came from a box in which all three 1AKE replicas touched their own image from 5 to 15 ns on, so it tested the box and not the model, and was withdrawn.",
+   "observed_in_exp12": "false in experiment 12, but withdrawn: the 1AKE box was too small (clearance 0.25 to 0.63 nm)"
+  },
+  "3b_at_least_one_1AKE_crosses_at_H70": {
+   "id": "3b_at_least_one_1AKE_crosses_at_H70",
+   "text": "At least one 1AKE replica is labelled `crosses` at H70 in the larger box.",
+   "confidence": null,
+   "rule": "README, the drift rule; report.py:score_predictions, key 3b (any 1AKE replica label == crosses at H70)",
+   "known_before_run": false,
+   "known_note": "new, for the same reason as 3a.",
+   "observed_in_exp12": "true in experiment 12 (r1 and r3), but withdrawn with 3a"
+  },
+  "4_H0.2_all_hold_and_C2": {
+   "id": "4_H0.2_all_hold_and_C2",
+   "text": "At H0.2 all six replicas of the merged set are labelled `holds` and C2 passes.",
+   "confidence": null,
+   "rule": "README, Layer A; report.py:score_predictions, key 4 (every H0.2 replica label == holds and layer_a.horizons.H0.2.c2_gap_kept)",
+   "known_before_run": false,
+   "known_note": "the 4AKE rows are experiment 12's; C2 is a property of the merged pair of states and is computed again here",
+   "observed_in_exp12": "true"
+  },
+  "5_flip_floor_H0.2_P10_below_0.471": {
+   "id": "5_flip_floor_H0.2_P10_below_0.471",
+   "text": "The level-0 `flip` same-state floor at H0.2, P = 10 even, averaged over the two states, is lower than experiment 05's implicit-solvent value for AdK (0.471183800623053; results/09-arxiv-closure/rvq_md_scores.result.json, proteins.adk.choices.P10.floors.flip.same_mean).",
+   "confidence": null,
+   "rule": "README reading of prediction 5 (floors.flip.same_mean at H0.2, P10); report.py:score_predictions, key 5",
+   "known_before_run": false,
+   "known_note": "merged: half the pairs are new frames, so the floor is new even though 4AKE's own pairs are not",
+   "observed_in_exp12": "true (0.421 against 0.471)"
+  },
+  "6_floor_H70_above_H0.2_for_states_holding_both": {
+   "id": "6_floor_H70_above_H0.2_for_states_holding_both",
+   "text": "The same floor at H70 is higher than at H0.2 for each state that is held at both horizons (a state is held when all three of its replicas are labelled `holds`). If no state holds at both, or either window is `incomplete` under the clearance rule, the prediction is not evaluable and the floors are still shown.",
+   "confidence": null,
+   "rule": "README reading of prediction 6 (same_mean_open / same_mean_closed at P10, H70 against H0.2); report.py:score_predictions, key 6",
+   "known_before_run": false,
+   "known_note": "merged; in experiment 12 only 4AKE held at both",
+   "observed_in_exp12": "true (4AKE only: 0.402 to 0.455)"
+  },
+  "7_latent_adds_over_flip_at_H0.2_P10": {
+   "id": "7_latent_adds_over_flip_at_H0.2_P10",
+   "text": "At H0.2, P = 10 even, the held-out verdict of `latent` against `flip` over the 36 triples is `adds` (`multiframe.verdict`: every per-triple gap above 0 and mean at least +0.05).",
+   "confidence": null,
+   "rule": "README reading of prediction 7; report.py:score_predictions, key 7 (scores.result.json windows.H0.2.choices.P10.verdicts.latent_vs_flip.verdict)",
+   "known_before_run": false,
+   "known_note": "merged: the 36 triples each mix an open and a closed replica, so every triple uses new frames",
+   "observed_in_exp12": "true (adds, mean +0.212)"
+  },
+  "8_P1_floor_no_trend": {
+   "id": "8_P1_floor_no_trend",
+   "text": "For a state whose three replicas are labelled `holds` in each of B1..B7, the seven block values of the level-0 `flip` same-state floor at P = 1 have a Spearman rank correlation with the block number of absolute value below 0.786 (the 5% two-sided limit for seven points). A state that does not hold in every block, or a block that is `incomplete` under the clearance rule, is shown, labelled, and does not score the prediction.",
+   "confidence": null,
+   "rule": "README reading of prediction 8; report.py:score_predictions, key 8",
+   "known_before_run": false,
+   "known_note": "merged. In experiment 12 this was not evaluable: 4AKE_r2 was mixed in B5 and every 1AKE block from B2 was confounded by the box.",
+   "observed_in_exp12": "not evaluable (no state held in every block)"
+  }
+ }
+}

@@ -1,0 +1,82 @@
+subset,group,measure,movers_all,movers_part,controls_all,controls_part,auc_all,auc_part,change
+without the pairs that share an entry with a training cache,X-ray,latent,32,28,35,31,0.91517857,0.92050691,0.005328341
+without the pairs that share an entry with a training cache,X-ray,flip,32,28,35,31,0.86428571,0.8859447,0.021658986
+without the pairs that share an entry with a training cache,X-ray,flip2,32,28,35,31,0.88125,0.88940092,0.0081509217
+without the pairs that share an entry with a training cache,X-ray,flip3,32,28,35,31,0.86785714,0.88479263,0.016935484
+without the pairs that share an entry with a training cache,X-ray,codeword,32,28,35,31,0.90089286,0.91935484,0.018461982
+without the pairs that share an entry with a training cache,X-ray,cw2,32,28,35,31,0.90892857,0.91935484,0.010426267
+without the pairs that share an entry with a training cache,X-ray,cw3,32,28,35,31,0.91339286,0.92396313,0.010570276
+without the pairs that share an entry with a training cache,X-ray,jaccard,32,28,35,31,0.98214286,0.98041475,-0.0017281106
+without the pairs that share an entry with a training cache,X-ray,descriptor,32,28,35,31,0.9125,0.92050691,0.0080069124
+without the pairs that share an entry with a training cache,cryo-EM,latent,13,13,12,12,0.93589744,0.93589744,0
+without the pairs that share an entry with a training cache,cryo-EM,flip,13,13,12,12,0.86538462,0.86538462,0
+without the pairs that share an entry with a training cache,cryo-EM,flip2,13,13,12,12,0.86538462,0.86538462,0
+without the pairs that share an entry with a training cache,cryo-EM,flip3,13,13,12,12,0.87179487,0.87179487,0
+without the pairs that share an entry with a training cache,cryo-EM,codeword,13,13,12,12,0.91666667,0.91666667,0
+without the pairs that share an entry with a training cache,cryo-EM,cw2,13,13,12,12,0.92307692,0.92307692,0
+without the pairs that share an entry with a training cache,cryo-EM,cw3,13,13,12,12,0.92948718,0.92948718,0
+without the pairs that share an entry with a training cache,cryo-EM,jaccard,13,13,12,12,0.98076923,0.98076923,0
+without the pairs that share an entry with a training cache,cryo-EM,descriptor,13,13,12,12,0.89102564,0.89102564,0
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,latent,45,41,47,43,0.87612293,0.87918321,0.003060279
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,flip,45,41,47,43,0.80094563,0.81622235,0.015276722
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,flip2,45,41,47,43,0.82222222,0.82926829,0.0070460705
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,flip3,45,41,47,43,0.81182033,0.82359614,0.011775812
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,codeword,45,41,47,43,0.84444444,0.85649461,0.012050167
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,cw2,45,41,47,43,0.85579196,0.86273398,0.006942014
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,cw3,45,41,47,43,0.86335697,0.8712422,0.0078852268
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,jaccard,45,41,47,43,0.94468085,0.94441293,-0.00026791856
+without the pairs that share an entry with a training cache,X-ray + cryo-EM,descriptor,45,41,47,43,0.88085106,0.8825865,0.0017354365
+rigid-domain movers against all controls,X-ray,latent,32,22,35,35,0.91517857,0.91298701,-0.0021915584
+rigid-domain movers against all controls,X-ray,flip,32,22,35,35,0.86428571,0.85324675,-0.011038961
+rigid-domain movers against all controls,X-ray,flip2,32,22,35,35,0.88125,0.89220779,0.010957792
+rigid-domain movers against all controls,X-ray,flip3,32,22,35,35,0.86785714,0.87922078,0.011363636
+rigid-domain movers against all controls,X-ray,codeword,32,22,35,35,0.90089286,0.88571429,-0.015178571
+rigid-domain movers against all controls,X-ray,cw2,32,22,35,35,0.90892857,0.9,-0.0089285714
+rigid-domain movers against all controls,X-ray,cw3,32,22,35,35,0.91339286,0.9038961,-0.0094967532
+rigid-domain movers against all controls,X-ray,jaccard,32,22,35,35,0.98214286,0.98441558,0.0022727273
+rigid-domain movers against all controls,X-ray,descriptor,32,22,35,35,0.9125,0.92077922,0.0082792208
+rigid-domain movers against all controls,cryo-EM,latent,13,8,12,12,0.93589744,0.92708333,-0.0088141026
+rigid-domain movers against all controls,cryo-EM,flip,13,8,12,12,0.86538462,0.83333333,-0.032051282
+rigid-domain movers against all controls,cryo-EM,flip2,13,8,12,12,0.86538462,0.8125,-0.052884615
+rigid-domain movers against all controls,cryo-EM,flip3,13,8,12,12,0.87179487,0.83333333,-0.038461538
+rigid-domain movers against all controls,cryo-EM,codeword,13,8,12,12,0.91666667,0.89583333,-0.020833333
+rigid-domain movers against all controls,cryo-EM,cw2,13,8,12,12,0.92307692,0.90625,-0.016826923
+rigid-domain movers against all controls,cryo-EM,cw3,13,8,12,12,0.92948718,0.91666667,-0.012820513
+rigid-domain movers against all controls,cryo-EM,jaccard,13,8,12,12,0.98076923,0.97916667,-0.0016025641
+rigid-domain movers against all controls,cryo-EM,descriptor,13,8,12,12,0.89102564,0.88541667,-0.0056089744
+rigid-domain movers against all controls,X-ray + cryo-EM,latent,45,30,47,47,0.87612293,0.87021277,-0.0059101655
+rigid-domain movers against all controls,X-ray + cryo-EM,flip,45,30,47,47,0.80094563,0.78510638,-0.015839243
+rigid-domain movers against all controls,X-ray + cryo-EM,flip2,45,30,47,47,0.82222222,0.82269504,0.00047281324
+rigid-domain movers against all controls,X-ray + cryo-EM,flip3,45,30,47,47,0.81182033,0.81205674,0.00023640662
+rigid-domain movers against all controls,X-ray + cryo-EM,codeword,45,30,47,47,0.84444444,0.82624113,-0.01820331
+rigid-domain movers against all controls,X-ray + cryo-EM,cw2,45,30,47,47,0.85579196,0.84397163,-0.011820331
+rigid-domain movers against all controls,X-ray + cryo-EM,cw3,45,30,47,47,0.86335697,0.85248227,-0.010874704
+rigid-domain movers against all controls,X-ray + cryo-EM,jaccard,45,30,47,47,0.94468085,0.94539007,0.00070921986
+rigid-domain movers against all controls,X-ray + cryo-EM,descriptor,45,30,47,47,0.88085106,0.88652482,0.0056737589
+local movers against all controls,X-ray,latent,32,10,35,35,0.91517857,0.92,0.0048214286
+local movers against all controls,X-ray,flip,32,10,35,35,0.86428571,0.88857143,0.024285714
+local movers against all controls,X-ray,flip2,32,10,35,35,0.88125,0.85714286,-0.024107143
+local movers against all controls,X-ray,flip3,32,10,35,35,0.86785714,0.84285714,-0.025
+local movers against all controls,X-ray,codeword,32,10,35,35,0.90089286,0.93428571,0.033392857
+local movers against all controls,X-ray,cw2,32,10,35,35,0.90892857,0.92857143,0.019642857
+local movers against all controls,X-ray,cw3,32,10,35,35,0.91339286,0.93428571,0.020892857
+local movers against all controls,X-ray,jaccard,32,10,35,35,0.98214286,0.97714286,-0.005
+local movers against all controls,X-ray,descriptor,32,10,35,35,0.9125,0.89428571,-0.018214286
+local movers against all controls,cryo-EM,latent,13,5,12,12,0.93589744,0.95,0.014102564
+local movers against all controls,cryo-EM,flip,13,5,12,12,0.86538462,0.91666667,0.051282051
+local movers against all controls,cryo-EM,flip2,13,5,12,12,0.86538462,0.95,0.084615385
+local movers against all controls,cryo-EM,flip3,13,5,12,12,0.87179487,0.93333333,0.061538462
+local movers against all controls,cryo-EM,codeword,13,5,12,12,0.91666667,0.95,0.033333333
+local movers against all controls,cryo-EM,cw2,13,5,12,12,0.92307692,0.95,0.026923077
+local movers against all controls,cryo-EM,cw3,13,5,12,12,0.92948718,0.95,0.020512821
+local movers against all controls,cryo-EM,jaccard,13,5,12,12,0.98076923,0.98333333,0.0025641026
+local movers against all controls,cryo-EM,descriptor,13,5,12,12,0.89102564,0.9,0.008974359
+local movers against all controls,X-ray + cryo-EM,latent,45,15,47,47,0.87612293,0.88794326,0.011820331
+local movers against all controls,X-ray + cryo-EM,flip,45,15,47,47,0.80094563,0.83262411,0.031678487
+local movers against all controls,X-ray + cryo-EM,flip2,45,15,47,47,0.82222222,0.8212766,-0.00094562648
+local movers against all controls,X-ray + cryo-EM,flip3,45,15,47,47,0.81182033,0.81134752,-0.00047281324
+local movers against all controls,X-ray + cryo-EM,codeword,45,15,47,47,0.84444444,0.88085106,0.036406619
+local movers against all controls,X-ray + cryo-EM,cw2,45,15,47,47,0.85579196,0.87943262,0.023640662
+local movers against all controls,X-ray + cryo-EM,cw3,45,15,47,47,0.86335697,0.88510638,0.021749409
+local movers against all controls,X-ray + cryo-EM,jaccard,45,15,47,47,0.94468085,0.94326241,-0.0014184397
+local movers against all controls,X-ray + cryo-EM,descriptor,45,15,47,47,0.88085106,0.86950355,-0.011347518

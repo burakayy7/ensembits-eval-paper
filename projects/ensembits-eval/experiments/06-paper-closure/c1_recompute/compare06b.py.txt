@@ -1,0 +1,113 @@
+"""Compare neural_<key>.json (neural06b.py, my own numbers) with the pipeline's scores.result.json, for the five neural
+measures flip, latent, codeword, descriptor, z_pool, at P1, P5, P10.  Reads the pipeline's JSON output only.
+Writes comparison06b.json (every compared number) and comparison06b_summary.txt."""
+import json, sys
+HERE = '<scratch>/'
+RES = '<repo>/projects/ensembits-eval/results/05-multiframe-hinge-benchmark/'
+scores = json.load(open(RES + 'scores.result.json'))['proteins']
+MEAS = ['flip', 'latent', 'codeword', 'descriptor', 'z_pool']
+SUFFIX = sys.argv[1] if len(sys.argv) > 1 else ''          # e.g. 'descriptor_l2match' handled separately below
+
+rows = []     # dict(protein, measure, P, field, mine, theirs, kind, absdiff, note)
+def add(prot, m, P, field, mine, theirs, kind='scalar', note=''):
+    d = None
+    if kind in ('scalar', 'list', 'extra'):
+        d = abs(float(mine) - float(theirs))
+    rows.append(dict(protein=prot, measure=m, P=P, field=field, mine=mine, theirs=theirs, kind=kind, absdiff=d, note=note))
+
+def add_list(prot, m, P, name, mine, theirs):
+    assert len(mine) == len(theirs), (name, len(mine), len(theirs))
+    inorder = max(abs(a - b) for a, b in zip(mine, theirs)) < 1e-4       # same pair order unless the values are far apart
+    note = 'in order' if inorder else 'SORTED (order differs)'
+    if not inorder:
+        mine, theirs = sorted(mine), sorted(theirs)
+    for i, (a, b) in enumerate(zip(mine, theirs)):
+        add(prot, m, P, f'{name}[{i}]', a, b, 'list', note)
+
+for key in ('lao', 'mbp', 'arf6'):
+    me = json.load(open(HERE + f'neural_{key}.json'))['results']
+    th = scores[key]
+    for P in (1, 5, 10):
+        ch = th['choices'][f'P{P}']
+        for m in MEAS:
+            r = me[f'{m}_P{P}']
+            fl, ho = ch['floors'][m], ch['held_out'][m]
+            add(key, m, P, 'floors.same_mean', r['floor'], fl['same_mean'])
+            add(key, m, P, 'floors.between_mean', r['between'], fl['between_mean'])
+            add(key, m, P, 'floors.ratio', r['ratio'], fl['ratio'])
+            add(key, m, P, 'floors.pair_auc', r['pair_auc'], fl['pair_auc'])
+            add(key, m, P, 'floors.pair_margin', r['pair_margin'], fl['pair_margin'])
+            add(key, m, P, 'floors.residue_auc', r['residue_auc'], fl['residue_auc'])
+            add_list(key, m, P, 'floors.same_pair_means', r['same_pair_means'], fl['same_pair_means'])
+            add_list(key, m, P, 'floors.between_pair_means', r['between_pair_means'], fl['between_pair_means'])
+            add(key, m, P, 'held_out.score', r['heldout_mean'], ho['score'])
+            add(key, m, P, 'held_out.min', r['heldout_min'], ho['min'])
+            add(key, m, P, 'held_out.max', r['heldout_max'], ho['max'])
+            add(key, m, P, 'held_out.decided (inferred meaning)', r['heldout_fraction_not_tied'], ho['decided'], 'extra')
+            add_list(key, m, P, 'held_out.per_triple', r['per_triple'], ho['per_triple'])
+            for tag, lk, rk in (('', 'localisation', 'rigid'), ('_untrimmed', 'localisation_untrimmed', 'rigid_untrimmed')):
+                lo, rg = ch[lk][m], ch[rk][m]
+                add(key, m, P, f'{lk}.hinge', r['n_hinge' + tag], lo['hinge'], 'count')
+                add(key, m, P, f'{lk}.unchanged', r['n_unchanged' + tag], lo['unchanged'], 'count')
+                for a, b in (('loc_auc_raw', 'auc'), ('loc_auc_excess', 'auc_excess')):
+                    if r[a + tag] is None or lo[b] is None:
+                        add(key, m, P, f'{lk}.{b}', r[a + tag], lo[b], 'flag')
+                    else:
+                        add(key, m, P, f'{lk}.{b}', r[a + tag], lo[b])
+                add(key, m, P, f'{rk}.rigid', r['n_rigid' + tag], rg['rigid'], 'count')
+                add(key, m, P, f'{rk}.auc', r['rigid_auc' + tag], rg['auc'])
+                add(key, m, P, f'{rk}.ratio', r['rigid_ratio' + tag], rg['ratio'])
+                add(key, m, P, f'{rk}.leak', r['rigid_leak' + tag], rg['leak'], 'flag')
+
+# ------------------------------------------------------------------ summary
+num = [r for r in rows if r['kind'] in ('scalar', 'list')]
+cnt = [r for r in rows if r['kind'] == 'count']
+flg = [r for r in rows if r['kind'] == 'flag']
+ext = [r for r in rows if r['kind'] == 'extra']
+out = []
+out.append(f'numeric comparisons: {len(num)} ({sum(r["kind"]=="scalar" for r in num)} scalars + {sum(r["kind"]=="list" for r in num)} list elements); '
+           f'integer counts: {len(cnt)}; flags/None: {len(flg)}; extra (inferred meaning of `decided`): {len(ext)}; total rows {len(rows)}')
+w = max(num, key=lambda r: r['absdiff'])
+out.append(f'largest numeric abs diff overall: {w["absdiff"]:.3g} at {w["protein"]} {w["measure"]} P{w["P"]} {w["field"]}')
+out.append('')
+out.append('max abs diff per measure (all proteins, all P):')
+for m in MEAS:
+    rr = [r for r in num if r['measure'] == m]
+    w = max(rr, key=lambda r: r['absdiff'])
+    out.append(f'  {m:10s} n={len(rr):4d} max {w["absdiff"]:.3g}  ({w["protein"]} P{w["P"]} {w["field"]})')
+out.append('')
+out.append('max abs diff per measure, per protein, per P (n numeric, max diff):')
+for m in MEAS:
+    for key in ('lao', 'mbp', 'arf6'):
+        cells = []
+        for P in (1, 5, 10):
+            rr = [r for r in num if r['measure'] == m and r['protein'] == key and r['P'] == P]
+            cells.append(f'P{P}: n={len(rr)} {max(r["absdiff"] for r in rr):.2e}')
+        out.append(f'  {m:10s} {key:5s} ' + ' | '.join(cells))
+out.append('')
+for thr in (1e-9, 1e-7, 1e-6, 1e-5, 1e-4):
+    out.append(f'numeric differences > {thr:g}: {sum(r["absdiff"] > thr for r in num)}')
+out.append('')
+bad = sorted([r for r in num if r['absdiff'] > 1e-6], key=lambda r: -r['absdiff'])
+out.append(f'--- numeric differences above 1e-6: {len(bad)}')
+for r in bad:
+    out.append(f'   {r["protein"]} {r["measure"]} P{r["P"]} {r["field"]}: mine {r["mine"]!r} theirs {r["theirs"]!r} diff {r["absdiff"]:.3g} [{r["note"]}]')
+mid = sorted([r for r in num if 1e-7 < r['absdiff'] <= 1e-6], key=lambda r: -r['absdiff'])
+out.append(f'--- numeric differences in (1e-7, 1e-6]: {len(mid)}')
+for r in mid[:30]:
+    out.append(f'   {r["protein"]} {r["measure"]} P{r["P"]} {r["field"]}: diff {r["absdiff"]:.3g}')
+badc = [r for r in cnt if r['mine'] != r['theirs']]
+badf = [r for r in flg if r['mine'] != r['theirs']]
+out.append(f'--- count mismatches: {len(badc)}')
+for r in badc: out.append(f'   {r}')
+out.append(f'--- flag/None mismatches: {len(badf)}')
+for r in badf: out.append(f'   {r}')
+out.append(f'--- `decided` vs my fraction of untied residue-triple comparisons (meaning inferred, not in README): n={len(ext)}, max abs diff {max(r["absdiff"] for r in ext):.3g}')
+sortedlists = sorted({(r['protein'], r['measure'], r['P'], r['field'].split('[')[0]) for r in num if r['note'].startswith('SORTED')})
+out.append(f'--- list fields compared after sorting (pair order differs): {len(sortedlists)}')
+for s in sortedlists[:20]: out.append(f'   {s}')
+out.append(f'--- exact zero differences: {sum(r["absdiff"] == 0 for r in num)} of {len(num)} numeric')
+out.append('')
+open(HERE + 'comparison06b_summary.txt', 'w').write('\n'.join(out) + '\n')
+json.dump(rows, open(HERE + 'comparison06b.json', 'w'), indent=0)
+print('\n'.join(out))

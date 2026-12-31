@@ -1,0 +1,1292 @@
+{
+ "experiment": "13-adk-1ake-largebox",
+ "stage": "physical",
+ "env": "4ed92802cd6f",
+ "ensembles": [],
+ "test_only": false,
+ "no_frames_because": "the frames came from a GPU instance on AWS, not from the platform's openmm.sample; their hashes are in data_frozen.json and data/13-adk-1ake-largebox/extract_report.json, and the 4AKE half's in experiment 12's data_frozen.json",
+ "readme_sha256_above_the_changes_heading": "3cee142ba39f23386a25b090965c301ff5edd2104bd99cb53e50d92f31937b00",
+ "provenance": {
+  "merged": "4AKE_r1..r3 are experiment 12's frames (rhombic dodecahedron, 8.237 nm as built); 1AKE_r1..r3 are experiment 12b's, in a box sized for the OPEN state instead of the closed one (the edges actually measured are in `provenance`), with identical settings: amber14 ff14SB + TIP3P, 150 mM NaCl, 310 K LangevinMiddle 1/ps, PME, HBonds, 4 fs with hydrogen mass repartitioning, 160 ps restrained equilibration, 10 ps stride, 3 x 70 ns, OpenMM 8.6.1 CUDA mixed on one g6.xlarge",
+  "source_of_replica": {
+   "4AKE_r1": "exp12",
+   "4AKE_r2": "exp12",
+   "4AKE_r3": "exp12",
+   "1AKE_r1": "12b",
+   "1AKE_r2": "12b",
+   "1AKE_r3": "12b"
+  },
+  "test_only": false,
+  "exp12_frames_backbone_npz_sha256": "28e6aa3fb367e5cea6e36927ff07ac801bcee41e6c9c2f7b2b31e2647ca238bb",
+  "4AKE_box_edge_nm": {
+   "built": 8.2373,
+   "production_mean": 8.09
+  },
+  "1AKE_box_edge_nm": {
+   "built": 9.0,
+   "production_mean": {
+    "1AKE_r1": 8.897948265075684,
+    "1AKE_r2": 8.897856712341309,
+    "1AKE_r3": 8.898089408874512
+   },
+   "registered_production_range": [
+    8.75,
+    9.0
+   ]
+  },
+  "note": "every simulation setting is experiment 12's; only the 1AKE box is larger, and 1AKE's own small-box replicas of experiment 12 are not part of this merge"
+ },
+ "crystal_ca_rmsd_A": 7.130700222878167,
+ "crystal_rg_A": {
+  "4AKE": 19.45661487046269,
+  "1AKE": 16.372704372032413
+ },
+ "clearance_measured": true,
+ "g0": {
+  "4AKE_r1": {
+   "rmsd_4AKE_A": 0.6627136718716045,
+   "rmsd_1AKE_A": 7.153187703379721,
+   "rg_A": 19.41275643355932,
+   "nearer_own": true,
+   "own_A": 0.6627136718716045,
+   "within_limit": true,
+   "passes": true
+  },
+  "4AKE_r2": {
+   "rmsd_4AKE_A": 0.630035612303117,
+   "rmsd_1AKE_A": 7.171596575533705,
+   "rg_A": 19.539129504266377,
+   "nearer_own": true,
+   "own_A": 0.630035612303117,
+   "within_limit": true,
+   "passes": true
+  },
+  "4AKE_r3": {
+   "rmsd_4AKE_A": 0.7141464403156461,
+   "rmsd_1AKE_A": 7.152234321482185,
+   "rg_A": 19.514806052543094,
+   "nearer_own": true,
+   "own_A": 0.7141464403156461,
+   "within_limit": true,
+   "passes": true
+  },
+  "1AKE_r1": {
+   "rmsd_4AKE_A": 7.145474453636014,
+   "rmsd_1AKE_A": 0.6169674381000687,
+   "rg_A": 16.391448135549595,
+   "nearer_own": true,
+   "own_A": 0.6169674381000687,
+   "within_limit": true,
+   "passes": true
+  },
+  "1AKE_r2": {
+   "rmsd_4AKE_A": 7.207713747394572,
+   "rmsd_1AKE_A": 0.5609614741774045,
+   "rg_A": 16.407530335696,
+   "nearer_own": true,
+   "own_A": 0.5609614741774045,
+   "within_limit": true,
+   "passes": true
+  },
+  "1AKE_r3": {
+   "rmsd_4AKE_A": 7.184030147719899,
+   "rmsd_1AKE_A": 0.585761498638663,
+   "rg_A": 16.379508847277414,
+   "nearer_own": true,
+   "own_A": 0.585761498638663,
+   "within_limit": true,
+   "passes": true
+  }
+ },
+ "layer_a": {
+  "constants": {
+   "STAY_OWN": 0.9,
+   "STAY_GAP": 1.25,
+   "STAY_START": 0.5,
+   "STAY_TRIM": 5
+  },
+  "clearance_rule": {
+   "clean_at_or_above_nm": 1.2,
+   "incomplete_below_nm": 1.0,
+   "over": "the minimum heavy-atom image clearance of ALL saved frames of the window"
+  },
+  "horizons": {
+   "H0.2": {
+    "frames": [
+     0,
+     20
+    ],
+    "t_ps": [
+     10.0,
+     200.0
+    ],
+    "c1_own_side": true,
+    "c2_gap_kept": true,
+    "between_median_A": 7.393501357880322,
+    "within_median_A": 1.181120618814941,
+    "between_over_within": 6.259734391309227,
+    "start_rmsd_A": 7.249823649809254,
+    "between_over_start": 1.019818096965,
+    "replicas": {
+     "4AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 1.2418472860958987,
+      "median_other_A": 7.559614289470014,
+      "first_own_A": 0.9333383677854081,
+      "last_own_A": 1.2304808175498683,
+      "source": "exp12",
+      "clearance_min_nm": 2.225,
+      "clearance": "clean"
+     },
+     "4AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 1.9108263668495058,
+      "median_other_A": 6.486075903935496,
+      "first_own_A": 0.942950112199257,
+      "last_own_A": 2.4531742816045385,
+      "source": "exp12",
+      "clearance_min_nm": 2.433,
+      "clearance": "clean"
+     },
+     "4AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 1.1487529555031963,
+      "median_other_A": 7.31479533919225,
+      "first_own_A": 0.829888220678626,
+      "last_own_A": 1.4294464021003503,
+      "source": "exp12",
+      "clearance_min_nm": 2.156,
+      "clearance": "clean"
+     },
+     "1AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 0.9409599654240085,
+      "median_other_A": 7.303682744419321,
+      "first_own_A": 0.7561248614589934,
+      "last_own_A": 0.9351650919502212,
+      "source": "12b",
+      "clearance_min_nm": 3.725,
+      "clearance": "clean"
+     },
+     "1AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 0.9418623052537421,
+      "median_other_A": 7.341700095654581,
+      "first_own_A": 0.7870996515473718,
+      "last_own_A": 1.0477906427076722,
+      "source": "12b",
+      "clearance_min_nm": 3.59,
+      "clearance": "clean"
+     },
+     "1AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 0.9374457391845179,
+      "median_other_A": 7.497723281000572,
+      "first_own_A": 0.9428646461113641,
+      "last_own_A": 1.1472683940240427,
+      "source": "12b",
+      "clearance_min_nm": 3.595,
+      "clearance": "clean"
+     }
+    },
+    "state_held": {
+     "4AKE": true,
+     "1AKE": true
+    },
+    "both_states_held": true,
+    "layer_b_status": "clean",
+    "clearance_incomplete_replicas": [],
+    "clearance_warning_replicas": [],
+    "clearance_not_measured_replicas": []
+   },
+   "H10": {
+    "frames": [
+     0,
+     1000
+    ],
+    "t_ps": [
+     10.0,
+     10000.0
+    ],
+    "c1_own_side": true,
+    "c2_gap_kept": true,
+    "between_median_A": 7.0931868033725305,
+    "within_median_A": 2.6730654619829997,
+    "between_over_within": 2.653577663642583,
+    "start_rmsd_A": 7.249823649809254,
+    "between_over_start": 0.978394392194513,
+    "replicas": {
+     "4AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.732408069359882,
+      "median_other_A": 8.119650728519247,
+      "first_own_A": 0.9333383677854081,
+      "last_own_A": 2.76408908000673,
+      "source": "exp12",
+      "clearance_min_nm": 1.361,
+      "clearance": "clean"
+     },
+     "4AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.2851830304141036,
+      "median_other_A": 7.507866428639057,
+      "first_own_A": 0.942950112199257,
+      "last_own_A": 2.0492613646147118,
+      "source": "exp12",
+      "clearance_min_nm": 1.578,
+      "clearance": "clean"
+     },
+     "4AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 1.9826566035244562,
+      "median_other_A": 8.421271967129803,
+      "first_own_A": 0.829888220678626,
+      "last_own_A": 1.870544441962403,
+      "source": "exp12",
+      "clearance_min_nm": 1.571,
+      "clearance": "clean"
+     },
+     "1AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.5853027725446602,
+      "median_other_A": 6.26087774186799,
+      "first_own_A": 0.7561248614589934,
+      "last_own_A": 3.6453545737689796,
+      "source": "12b",
+      "clearance_min_nm": 3.469,
+      "clearance": "clean"
+     },
+     "1AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 0.956,
+      "tail_closer_to_other": 0.044,
+      "median_own_A": 2.7666399940826745,
+      "median_other_A": 6.095041082603053,
+      "first_own_A": 0.7870996515473718,
+      "last_own_A": 2.7309334007509967,
+      "source": "12b",
+      "clearance_min_nm": 3.178,
+      "clearance": "clean"
+     },
+     "1AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.4372607881469106,
+      "median_other_A": 6.229635450871045,
+      "first_own_A": 0.9428646461113641,
+      "last_own_A": 2.89521175846462,
+      "source": "12b",
+      "clearance_min_nm": 3.121,
+      "clearance": "clean"
+     }
+    },
+    "state_held": {
+     "4AKE": true,
+     "1AKE": true
+    },
+    "both_states_held": true,
+    "layer_b_status": "clean",
+    "clearance_incomplete_replicas": [],
+    "clearance_warning_replicas": [],
+    "clearance_not_measured_replicas": []
+   },
+   "H25": {
+    "frames": [
+     0,
+     2500
+    ],
+    "t_ps": [
+     10.0,
+     25000.0
+    ],
+    "c1_own_side": false,
+    "c2_gap_kept": true,
+    "between_median_A": 5.968713504681505,
+    "within_median_A": 3.112639206526091,
+    "between_over_within": 1.9175731938887255,
+    "start_rmsd_A": 7.249823649809254,
+    "between_over_start": 0.8232908540938847,
+    "replicas": {
+     "4AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 3.3223682286259204,
+      "median_other_A": 7.216598474710127,
+      "first_own_A": 0.9333383677854081,
+      "last_own_A": 3.4719923223713343,
+      "source": "exp12",
+      "clearance_min_nm": 1.357,
+      "clearance": "clean"
+     },
+     "4AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.3615086657154825,
+      "median_other_A": 7.912422213034383,
+      "first_own_A": 0.942950112199257,
+      "last_own_A": 2.970270080730182,
+      "source": "exp12",
+      "clearance_min_nm": 1.229,
+      "clearance": "clean"
+     },
+     "4AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 1.8889443844445526,
+      "median_other_A": 8.11974852028144,
+      "first_own_A": 0.829888220678626,
+      "last_own_A": 2.467407252451295,
+      "source": "exp12",
+      "clearance_min_nm": 1.468,
+      "clearance": "clean"
+     },
+     "1AKE_r1": {
+      "label": "mixed",
+      "closer_to_own_start": 0.5668,
+      "tail_closer_to_other": 0.859,
+      "median_own_A": 3.925798747249733,
+      "median_other_A": 4.479543377719807,
+      "first_own_A": 0.7561248614589934,
+      "last_own_A": 4.5620141961068885,
+      "source": "12b",
+      "clearance_min_nm": 2.998,
+      "clearance": "clean"
+     },
+     "1AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 0.9724,
+      "tail_closer_to_other": 0.025,
+      "median_own_A": 3.4449637423070745,
+      "median_other_A": 6.106859690152881,
+      "first_own_A": 0.7870996515473718,
+      "last_own_A": 3.5239385290281104,
+      "source": "12b",
+      "clearance_min_nm": 3.091,
+      "clearance": "clean"
+     },
+     "1AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 3.107854034758457,
+      "median_other_A": 5.774101136174476,
+      "first_own_A": 0.9428646461113641,
+      "last_own_A": 3.202530697667821,
+      "source": "12b",
+      "clearance_min_nm": 3.121,
+      "clearance": "clean"
+     }
+    },
+    "state_held": {
+     "4AKE": true,
+     "1AKE": false
+    },
+    "both_states_held": false,
+    "layer_b_status": "clean",
+    "clearance_incomplete_replicas": [],
+    "clearance_warning_replicas": [],
+    "clearance_not_measured_replicas": []
+   },
+   "H70": {
+    "frames": [
+     0,
+     7000
+    ],
+    "t_ps": [
+     10.0,
+     70000.0
+    ],
+    "c1_own_side": false,
+    "c2_gap_kept": true,
+    "between_median_A": 4.575252542847084,
+    "within_median_A": 3.504370167212606,
+    "between_over_within": 1.305584833946427,
+    "start_rmsd_A": 7.249823649809254,
+    "between_over_start": 0.6310846668618568,
+    "replicas": {
+     "4AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.6497943479203188,
+      "median_other_A": 7.172163749242337,
+      "first_own_A": 0.9333383677854081,
+      "last_own_A": 2.326456889168112,
+      "source": "exp12",
+      "clearance_min_nm": 1.357,
+      "clearance": "clean"
+     },
+     "4AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 0.9637142857142857,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.5376800179368324,
+      "median_other_A": 7.76377578604381,
+      "first_own_A": 0.942950112199257,
+      "last_own_A": 2.3189031403855878,
+      "source": "exp12",
+      "clearance_min_nm": 1.229,
+      "clearance": "clean"
+     },
+     "4AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 1.9911144662412759,
+      "median_other_A": 7.49043801366317,
+      "first_own_A": 0.829888220678626,
+      "last_own_A": 2.5229444712247027,
+      "source": "exp12",
+      "clearance_min_nm": 1.453,
+      "clearance": "clean"
+     },
+     "1AKE_r1": {
+      "label": "mixed",
+      "closer_to_own_start": 0.23242857142857143,
+      "tail_closer_to_other": 0.88,
+      "median_own_A": 4.910554543657025,
+      "median_other_A": 3.6548173089238416,
+      "first_own_A": 0.7561248614589934,
+      "last_own_A": 4.9797862156201536,
+      "source": "12b",
+      "clearance_min_nm": 2.532,
+      "clearance": "clean"
+     },
+     "1AKE_r2": {
+      "label": "crosses",
+      "closer_to_own_start": 0.4888571428571429,
+      "tail_closer_to_other": 1.0,
+      "median_own_A": 4.615721919889472,
+      "median_other_A": 4.324040081748927,
+      "first_own_A": 0.7870996515473718,
+      "last_own_A": 7.871847846358271,
+      "source": "12b",
+      "clearance_min_nm": 2.734,
+      "clearance": "clean"
+     },
+     "1AKE_r3": {
+      "label": "crosses",
+      "closer_to_own_start": 0.4185714285714286,
+      "tail_closer_to_other": 1.0,
+      "median_own_A": 5.359091549012945,
+      "median_other_A": 4.546415284271967,
+      "first_own_A": 0.9428646461113641,
+      "last_own_A": 6.641246464150391,
+      "source": "12b",
+      "clearance_min_nm": 2.595,
+      "clearance": "clean"
+     }
+    },
+    "state_held": {
+     "4AKE": true,
+     "1AKE": false
+    },
+    "both_states_held": false,
+    "layer_b_status": "clean",
+    "clearance_incomplete_replicas": [],
+    "clearance_warning_replicas": [],
+    "clearance_not_measured_replicas": []
+   },
+   "B1": {
+    "frames": [
+     0,
+     1000
+    ],
+    "t_ps": [
+     10.0,
+     10000.0
+    ],
+    "c1_own_side": true,
+    "c2_gap_kept": true,
+    "between_median_A": 7.0931868033725305,
+    "within_median_A": 2.6730654619829997,
+    "between_over_within": 2.653577663642583,
+    "start_rmsd_A": 7.249823649809254,
+    "between_over_start": 0.978394392194513,
+    "replicas": {
+     "4AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.732408069359882,
+      "median_other_A": 8.119650728519247,
+      "first_own_A": 0.9333383677854081,
+      "last_own_A": 2.76408908000673,
+      "source": "exp12",
+      "clearance_min_nm": 1.361,
+      "clearance": "clean"
+     },
+     "4AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.2851830304141036,
+      "median_other_A": 7.507866428639057,
+      "first_own_A": 0.942950112199257,
+      "last_own_A": 2.0492613646147118,
+      "source": "exp12",
+      "clearance_min_nm": 1.578,
+      "clearance": "clean"
+     },
+     "4AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 1.9826566035244562,
+      "median_other_A": 8.421271967129803,
+      "first_own_A": 0.829888220678626,
+      "last_own_A": 1.870544441962403,
+      "source": "exp12",
+      "clearance_min_nm": 1.571,
+      "clearance": "clean"
+     },
+     "1AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.5853027725446602,
+      "median_other_A": 6.26087774186799,
+      "first_own_A": 0.7561248614589934,
+      "last_own_A": 3.6453545737689796,
+      "source": "12b",
+      "clearance_min_nm": 3.469,
+      "clearance": "clean"
+     },
+     "1AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 0.956,
+      "tail_closer_to_other": 0.044,
+      "median_own_A": 2.7666399940826745,
+      "median_other_A": 6.095041082603053,
+      "first_own_A": 0.7870996515473718,
+      "last_own_A": 2.7309334007509967,
+      "source": "12b",
+      "clearance_min_nm": 3.178,
+      "clearance": "clean"
+     },
+     "1AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.4372607881469106,
+      "median_other_A": 6.229635450871045,
+      "first_own_A": 0.9428646461113641,
+      "last_own_A": 2.89521175846462,
+      "source": "12b",
+      "clearance_min_nm": 3.121,
+      "clearance": "clean"
+     }
+    },
+    "state_held": {
+     "4AKE": true,
+     "1AKE": true
+    },
+    "both_states_held": true,
+    "layer_b_status": "clean",
+    "clearance_incomplete_replicas": [],
+    "clearance_warning_replicas": [],
+    "clearance_not_measured_replicas": []
+   },
+   "B2": {
+    "frames": [
+     1000,
+     2000
+    ],
+    "t_ps": [
+     10010.0,
+     20000.0
+    ],
+    "c1_own_side": false,
+    "c2_gap_kept": true,
+    "between_median_A": 5.9200365040755045,
+    "within_median_A": 3.3217138489863802,
+    "between_over_within": 1.7822235066641883,
+    "start_rmsd_A": 7.249823649809254,
+    "between_over_start": 0.8165766217266903,
+    "replicas": {
+     "4AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 3.528153078865426,
+      "median_other_A": 7.013137890025348,
+      "first_own_A": 2.6858446656370907,
+      "last_own_A": 3.37241841890681,
+      "source": "exp12",
+      "clearance_min_nm": 1.357,
+      "clearance": "clean"
+     },
+     "4AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.467825554352527,
+      "median_other_A": 8.26826884356112,
+      "first_own_A": 2.378381465790798,
+      "last_own_A": 2.3625800463450743,
+      "source": "exp12",
+      "clearance_min_nm": 1.229,
+      "clearance": "clean"
+     },
+     "4AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 1.6828885664930593,
+      "median_other_A": 7.941513395745469,
+      "first_own_A": 1.8551285983228705,
+      "last_own_A": 2.4483714045686424,
+      "source": "exp12",
+      "clearance_min_nm": 1.58,
+      "clearance": "clean"
+     },
+     "1AKE_r1": {
+      "label": "mixed",
+      "closer_to_own_start": 0.379,
+      "tail_closer_to_other": 0.621,
+      "median_own_A": 4.393032607772648,
+      "median_other_A": 4.010269495089302,
+      "first_own_A": 3.5091065051759376,
+      "last_own_A": 4.680093688474366,
+      "source": "12b",
+      "clearance_min_nm": 3.092,
+      "clearance": "clean"
+     },
+     "1AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 3.4392417956538948,
+      "median_other_A": 6.289087001947324,
+      "first_own_A": 2.7231059072550994,
+      "last_own_A": 4.278149453337488,
+      "source": "12b",
+      "clearance_min_nm": 3.091,
+      "clearance": "clean"
+     },
+     "1AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 3.4031418588935747,
+      "median_other_A": 5.460379283944697,
+      "first_own_A": 2.9212193585207316,
+      "last_own_A": 3.0193873730761167,
+      "source": "12b",
+      "clearance_min_nm": 3.169,
+      "clearance": "clean"
+     }
+    },
+    "state_held": {
+     "4AKE": true,
+     "1AKE": false
+    },
+    "both_states_held": false,
+    "layer_b_status": "clean",
+    "clearance_incomplete_replicas": [],
+    "clearance_warning_replicas": [],
+    "clearance_not_measured_replicas": []
+   },
+   "B3": {
+    "frames": [
+     2000,
+     3000
+    ],
+    "t_ps": [
+     20010.0,
+     30000.0
+    ],
+    "c1_own_side": false,
+    "c2_gap_kept": true,
+    "between_median_A": 4.704225238223897,
+    "within_median_A": 3.261462497012203,
+    "between_over_within": 1.442366804013045,
+    "start_rmsd_A": 7.249823649809254,
+    "between_over_start": 0.6488744368764979,
+    "replicas": {
+     "4AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 3.5241037599757052,
+      "median_other_A": 6.206307516620829,
+      "first_own_A": 3.5063804307017126,
+      "last_own_A": 2.5233914597150915,
+      "source": "exp12",
+      "clearance_min_nm": 1.62,
+      "clearance": "clean"
+     },
+     "4AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.25098810055068,
+      "median_other_A": 8.12378022427703,
+      "first_own_A": 2.184123109370359,
+      "last_own_A": 2.840528324113228,
+      "source": "exp12",
+      "clearance_min_nm": 1.475,
+      "clearance": "clean"
+     },
+     "4AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.2086429440078876,
+      "median_other_A": 7.516154087867278,
+      "first_own_A": 2.491945962709727,
+      "last_own_A": 3.096522353081072,
+      "source": "exp12",
+      "clearance_min_nm": 1.468,
+      "clearance": "clean"
+     },
+     "1AKE_r1": {
+      "label": "crosses",
+      "closer_to_own_start": 0.098,
+      "tail_closer_to_other": 0.902,
+      "median_own_A": 4.7360819511602195,
+      "median_other_A": 3.512206946829589,
+      "first_own_A": 4.503501649150422,
+      "last_own_A": 6.169336779193046,
+      "source": "12b",
+      "clearance_min_nm": 2.798,
+      "clearance": "clean"
+     },
+     "1AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 0.972,
+      "tail_closer_to_other": 0.028,
+      "median_own_A": 3.981578216911368,
+      "median_other_A": 5.37575599237018,
+      "first_own_A": 4.234387968421658,
+      "last_own_A": 3.920180478458006,
+      "source": "12b",
+      "clearance_min_nm": 3.402,
+      "clearance": "clean"
+     },
+     "1AKE_r3": {
+      "label": "mixed",
+      "closer_to_own_start": 0.814,
+      "tail_closer_to_other": 0.186,
+      "median_own_A": 3.786209644131258,
+      "median_other_A": 5.187702423754203,
+      "first_own_A": 3.237005049137192,
+      "last_own_A": 5.577271371184615,
+      "source": "12b",
+      "clearance_min_nm": 3.372,
+      "clearance": "clean"
+     }
+    },
+    "state_held": {
+     "4AKE": true,
+     "1AKE": false
+    },
+    "both_states_held": false,
+    "layer_b_status": "clean",
+    "clearance_incomplete_replicas": [],
+    "clearance_warning_replicas": [],
+    "clearance_not_measured_replicas": []
+   },
+   "B4": {
+    "frames": [
+     3000,
+     4000
+    ],
+    "t_ps": [
+     30010.0,
+     40000.0
+    ],
+    "c1_own_side": false,
+    "c2_gap_kept": false,
+    "between_median_A": 3.8393220978951157,
+    "within_median_A": 3.2303499090775034,
+    "between_over_within": 1.1885158592591962,
+    "start_rmsd_A": 7.249823649809254,
+    "between_over_start": 0.5295745501335236,
+    "replicas": {
+     "4AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 1.9595504270944448,
+      "median_other_A": 7.180630312141747,
+      "first_own_A": 2.868775081528085,
+      "last_own_A": 1.563268567360839,
+      "source": "exp12",
+      "clearance_min_nm": 1.56,
+      "clearance": "clean"
+     },
+     "4AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.602952087706372,
+      "median_other_A": 7.596596687916725,
+      "first_own_A": 2.6589158359752845,
+      "last_own_A": 3.9249674371234917,
+      "source": "exp12",
+      "clearance_min_nm": 1.418,
+      "clearance": "clean"
+     },
+     "4AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.0184018436326348,
+      "median_other_A": 6.8503384727004715,
+      "first_own_A": 3.184541807196561,
+      "last_own_A": 1.7700310308215534,
+      "source": "exp12",
+      "clearance_min_nm": 1.684,
+      "clearance": "clean"
+     },
+     "1AKE_r1": {
+      "label": "crosses",
+      "closer_to_own_start": 0.0,
+      "tail_closer_to_other": 1.0,
+      "median_own_A": 6.664568233387227,
+      "median_other_A": 2.124859680414614,
+      "first_own_A": 6.186491156771223,
+      "last_own_A": 6.388525433898826,
+      "source": "12b",
+      "clearance_min_nm": 2.532,
+      "clearance": "clean"
+     },
+     "1AKE_r2": {
+      "label": "mixed",
+      "closer_to_own_start": 0.494,
+      "tail_closer_to_other": 0.506,
+      "median_own_A": 4.354554155438798,
+      "median_other_A": 4.360409382261591,
+      "first_own_A": 3.9505017397813136,
+      "last_own_A": 6.1712636807432135,
+      "source": "12b",
+      "clearance_min_nm": 3.172,
+      "clearance": "clean"
+     },
+     "1AKE_r3": {
+      "label": "crosses",
+      "closer_to_own_start": 0.092,
+      "tail_closer_to_other": 0.908,
+      "median_own_A": 5.564472104500431,
+      "median_other_A": 4.214248748504333,
+      "first_own_A": 5.495028762553553,
+      "last_own_A": 5.377130678256972,
+      "source": "12b",
+      "clearance_min_nm": 2.984,
+      "clearance": "clean"
+     }
+    },
+    "state_held": {
+     "4AKE": true,
+     "1AKE": false
+    },
+    "both_states_held": false,
+    "layer_b_status": "clean",
+    "clearance_incomplete_replicas": [],
+    "clearance_warning_replicas": [],
+    "clearance_not_measured_replicas": []
+   },
+   "B5": {
+    "frames": [
+     4000,
+     5000
+    ],
+    "t_ps": [
+     40010.0,
+     50000.0
+    ],
+    "c1_own_side": false,
+    "c2_gap_kept": false,
+    "between_median_A": 3.75899524701304,
+    "within_median_A": 3.3603121531311144,
+    "between_over_within": 1.118644660291585,
+    "start_rmsd_A": 7.249823649809254,
+    "between_over_start": 0.5184947149868867,
+    "replicas": {
+     "4AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 1.9397550712532783,
+      "median_other_A": 7.494019168759348,
+      "first_own_A": 1.5827620554866086,
+      "last_own_A": 2.639429798215318,
+      "source": "exp12",
+      "clearance_min_nm": 1.62,
+      "clearance": "clean"
+     },
+     "4AKE_r2": {
+      "label": "mixed",
+      "closer_to_own_start": 0.749,
+      "tail_closer_to_other": 0.251,
+      "median_own_A": 3.9466335531973153,
+      "median_other_A": 5.947793166188854,
+      "first_own_A": 3.8216040592223646,
+      "last_own_A": 4.8008400247857415,
+      "source": "exp12",
+      "clearance_min_nm": 1.645,
+      "clearance": "clean"
+     },
+     "4AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 1.8227894005685972,
+      "median_other_A": 7.336476920305192,
+      "first_own_A": 1.9330670799629892,
+      "last_own_A": 1.6429695064323062,
+      "source": "exp12",
+      "clearance_min_nm": 1.628,
+      "clearance": "clean"
+     },
+     "1AKE_r1": {
+      "label": "crosses",
+      "closer_to_own_start": 0.002,
+      "tail_closer_to_other": 0.998,
+      "median_own_A": 5.639098644570032,
+      "median_other_A": 2.9525338302574795,
+      "first_own_A": 6.5055386455655055,
+      "last_own_A": 5.6990550090712055,
+      "source": "12b",
+      "clearance_min_nm": 2.636,
+      "clearance": "clean"
+     },
+     "1AKE_r2": {
+      "label": "crosses",
+      "closer_to_own_start": 0.0,
+      "tail_closer_to_other": 1.0,
+      "median_own_A": 6.932558875562146,
+      "median_other_A": 3.138715212635848,
+      "first_own_A": 5.949689187847189,
+      "last_own_A": 7.012669642395438,
+      "source": "12b",
+      "clearance_min_nm": 2.817,
+      "clearance": "clean"
+     },
+     "1AKE_r3": {
+      "label": "crosses",
+      "closer_to_own_start": 0.024,
+      "tail_closer_to_other": 0.976,
+      "median_own_A": 5.9677393043171145,
+      "median_other_A": 4.131842671477083,
+      "first_own_A": 5.777907262949981,
+      "last_own_A": 5.733739777300264,
+      "source": "12b",
+      "clearance_min_nm": 3.075,
+      "clearance": "clean"
+     }
+    },
+    "state_held": {
+     "4AKE": false,
+     "1AKE": false
+    },
+    "both_states_held": false,
+    "layer_b_status": "clean",
+    "clearance_incomplete_replicas": [],
+    "clearance_warning_replicas": [],
+    "clearance_not_measured_replicas": []
+   },
+   "B6": {
+    "frames": [
+     5000,
+     6000
+    ],
+    "t_ps": [
+     50010.0,
+     60000.0
+    ],
+    "c1_own_side": false,
+    "c2_gap_kept": true,
+    "between_median_A": 3.8450920527125922,
+    "within_median_A": 3.0131844145470676,
+    "between_over_within": 1.2760891879531955,
+    "start_rmsd_A": 7.249823649809254,
+    "between_over_start": 0.5303704253294159,
+    "replicas": {
+     "4AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.2251870620794962,
+      "median_other_A": 7.796992996310703,
+      "first_own_A": 2.609797150556802,
+      "last_own_A": 1.7263849853438755,
+      "source": "exp12",
+      "clearance_min_nm": 1.757,
+      "clearance": "clean"
+     },
+     "4AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 0.997,
+      "tail_closer_to_other": 0.003,
+      "median_own_A": 2.423815364962415,
+      "median_other_A": 7.516807165482256,
+      "first_own_A": 4.738260730741679,
+      "last_own_A": 2.3539648476861874,
+      "source": "exp12",
+      "clearance_min_nm": 1.327,
+      "clearance": "clean"
+     },
+     "4AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 1.9846304779684014,
+      "median_other_A": 7.271574462129784,
+      "first_own_A": 1.69718774429861,
+      "last_own_A": 2.086378817813463,
+      "source": "exp12",
+      "clearance_min_nm": 1.453,
+      "clearance": "clean"
+     },
+     "1AKE_r1": {
+      "label": "crosses",
+      "closer_to_own_start": 0.028,
+      "tail_closer_to_other": 0.972,
+      "median_own_A": 5.112559394446929,
+      "median_other_A": 3.5177817061369554,
+      "first_own_A": 5.673222785768291,
+      "last_own_A": 5.130275487624654,
+      "source": "12b",
+      "clearance_min_nm": 3.046,
+      "clearance": "clean"
+     },
+     "1AKE_r2": {
+      "label": "crosses",
+      "closer_to_own_start": 0.0,
+      "tail_closer_to_other": 1.0,
+      "median_own_A": 6.86138182224569,
+      "median_other_A": 3.384912753240971,
+      "first_own_A": 7.133749044332253,
+      "last_own_A": 6.535395830113169,
+      "source": "12b",
+      "clearance_min_nm": 2.734,
+      "clearance": "clean"
+     },
+     "1AKE_r3": {
+      "label": "crosses",
+      "closer_to_own_start": 0.0,
+      "tail_closer_to_other": 1.0,
+      "median_own_A": 6.527436305361844,
+      "median_other_A": 3.3972414271420766,
+      "first_own_A": 5.873642005490102,
+      "last_own_A": 7.1747167772359814,
+      "source": "12b",
+      "clearance_min_nm": 2.595,
+      "clearance": "clean"
+     }
+    },
+    "state_held": {
+     "4AKE": true,
+     "1AKE": false
+    },
+    "both_states_held": false,
+    "layer_b_status": "clean",
+    "clearance_incomplete_replicas": [],
+    "clearance_warning_replicas": [],
+    "clearance_not_measured_replicas": []
+   },
+   "B7": {
+    "frames": [
+     6000,
+     7000
+    ],
+    "t_ps": [
+     60010.0,
+     70000.0
+    ],
+    "c1_own_side": false,
+    "c2_gap_kept": false,
+    "between_median_A": 4.2234533076182785,
+    "within_median_A": 3.455197010958433,
+    "between_over_within": 1.2223480438954015,
+    "start_rmsd_A": 7.249823649809254,
+    "between_over_start": 0.5825594540812589,
+    "replicas": {
+     "4AKE_r1": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 3.0336417865558576,
+      "median_other_A": 6.952116676119289,
+      "first_own_A": 1.5733592037321262,
+      "last_own_A": 2.326456889168112,
+      "source": "exp12",
+      "clearance_min_nm": 1.89,
+      "clearance": "clean"
+     },
+     "4AKE_r2": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.5350498587747534,
+      "median_other_A": 8.303776284101467,
+      "first_own_A": 2.400751116393608,
+      "last_own_A": 2.3189031403855878,
+      "source": "exp12",
+      "clearance_min_nm": 1.397,
+      "clearance": "clean"
+     },
+     "4AKE_r3": {
+      "label": "holds",
+      "closer_to_own_start": 1.0,
+      "tail_closer_to_other": 0.0,
+      "median_own_A": 2.2881575436997004,
+      "median_other_A": 7.292539563783315,
+      "first_own_A": 2.041350735510203,
+      "last_own_A": 2.5229444712247027,
+      "source": "exp12",
+      "clearance_min_nm": 1.547,
+      "clearance": "clean"
+     },
+     "1AKE_r1": {
+      "label": "mixed",
+      "closer_to_own_start": 0.12,
+      "tail_closer_to_other": 0.88,
+      "median_own_A": 4.758969444121417,
+      "median_other_A": 3.960498024275732,
+      "first_own_A": 5.399692901722797,
+      "last_own_A": 4.9797862156201536,
+      "source": "12b",
+      "clearance_min_nm": 3.175,
+      "clearance": "clean"
+     },
+     "1AKE_r2": {
+      "label": "crosses",
+      "closer_to_own_start": 0.0,
+      "tail_closer_to_other": 1.0,
+      "median_own_A": 6.514471943530221,
+      "median_other_A": 3.791687378863844,
+      "first_own_A": 6.5326502635141726,
+      "last_own_A": 7.871847846358271,
+      "source": "12b",
+      "clearance_min_nm": 2.828,
+      "clearance": "clean"
+     },
+     "1AKE_r3": {
+      "label": "crosses",
+      "closer_to_own_start": 0.0,
+      "tail_closer_to_other": 1.0,
+      "median_own_A": 6.326415789762222,
+      "median_other_A": 4.273694698163357,
+      "first_own_A": 7.508598128076469,
+      "last_own_A": 6.641246464150391,
+      "source": "12b",
+      "clearance_min_nm": 3.04,
+      "clearance": "clean"
+     }
+    },
+    "state_held": {
+     "4AKE": true,
+     "1AKE": false
+    },
+    "both_states_held": false,
+    "layer_b_status": "clean",
+    "clearance_incomplete_replicas": [],
+    "clearance_warning_replicas": [],
+    "clearance_not_measured_replicas": []
+   }
+  },
+  "r3": {
+   "4AKE_r1": {
+    "completed": true,
+    "mean_T_K": 311.01140857142855,
+    "T_ok": true,
+    "finite": true,
+    "volume_10_20ns_nm3": 374.44921899999997,
+    "volume_60_70ns_nm3": 374.480843,
+    "volume_change": 8.445470946494282e-05,
+    "volume_ok": true,
+    "volume_full_range_over_mean_10_70ns": 0.018797422290974863,
+    "passes": true
+   },
+   "4AKE_r2": {
+    "completed": true,
+    "mean_T_K": 311.0397657142857,
+    "T_ok": true,
+    "finite": true,
+    "volume_10_20ns_nm3": 374.466147,
+    "volume_60_70ns_nm3": 374.403511,
+    "volume_change": -0.0001672674566227661,
+    "volume_ok": true,
+    "volume_full_range_over_mean_10_70ns": 0.019714039372141702,
+    "passes": true
+   },
+   "4AKE_r3": {
+    "completed": true,
+    "mean_T_K": 311.0256528571429,
+    "T_ok": true,
+    "finite": true,
+    "volume_10_20ns_nm3": 374.50665499999997,
+    "volume_60_70ns_nm3": 374.518955,
+    "volume_change": 3.2843208086719144e-05,
+    "volume_ok": true,
+    "volume_full_range_over_mean_10_70ns": 0.019364498916828187,
+    "passes": true
+   },
+   "1AKE_r1": {
+    "completed": true,
+    "mean_T_K": 311.07925857142857,
+    "T_ok": true,
+    "finite": true,
+    "volume_10_20ns_nm3": 498.139792,
+    "volume_60_70ns_nm3": 498.125554,
+    "volume_change": -2.8582338188254397e-05,
+    "volume_ok": true,
+    "volume_full_range_over_mean_10_70ns": 0.015362794124692394,
+    "passes": true
+   },
+   "1AKE_r2": {
+    "completed": true,
+    "mean_T_K": 311.0420457142857,
+    "T_ok": true,
+    "finite": true,
+    "volume_10_20ns_nm3": 498.032885,
+    "volume_60_70ns_nm3": 498.207678,
+    "volume_change": 0.00035096678405066584,
+    "volume_ok": true,
+    "volume_full_range_over_mean_10_70ns": 0.015955236255750578,
+    "passes": true
+   },
+   "1AKE_r3": {
+    "completed": true,
+    "mean_T_K": 311.0782642857143,
+    "T_ok": true,
+    "finite": true,
+    "volume_10_20ns_nm3": 498.097671,
+    "volume_60_70ns_nm3": 498.21386600000005,
+    "volume_change": 0.00023327754126367672,
+    "volume_ok": true,
+    "volume_full_range_over_mean_10_70ns": 0.016871535760461354,
+    "passes": true
+   }
+  }
+ },
+ "table_vs_backbones_worst_rmsd_difference_A": 5.039884739677092e-05,
+ "table_vs_backbones_worst_rg_difference_A": 5.0681635595850594e-05
+}

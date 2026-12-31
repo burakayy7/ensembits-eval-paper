@@ -1,0 +1,284 @@
+{
+ "experiment": "04-single-chain-hinge-benchmark",
+ "stage": "verify_pairs",
+ "ensembles": [],
+ "no_frames_because": "static structures from the PDB, one frame each",
+ "pairs": [
+  {
+   "pair": "mov-em-abc-exporter-abcb-p-gp-7a69-6c0v",
+   "checks": {
+    "a: every loaded coordinate equals the independent ATOM parse": true,
+    "a: no HETATM residue is among the loaded residues": true,
+    "b: every loaded coordinate equals the independent ATOM parse": true,
+    "b: no HETATM residue is among the loaded residues": true,
+    "a: the 16 nearest neighbours match a brute-force search (differences are exact ties only)": true,
+    "b: the 16 nearest neighbours match a brute-force search (differences are exact ties only)": true,
+    "neighbour counts are integers": true,
+    "Jaccard equals the exact fraction to one rounding (1e-15) for every residue": true,
+    "the residues tied under the exact fractions are exactly those tied under the floats": true,
+    "aligned residue numbers rise in both structures": true,
+    "residue names agree except where the substitutions are listed": true,
+    "a: bonded neighbours are 3.8 A apart (3.5 to 4.0, cis prolines to 3.0 excepted)": true,
+    "b: bonded neighbours are 3.8 A apart (3.5 to 4.0, cis prolines to 3.0 excepted)": true,
+    "no aligned residue is displaced by more than 35 A after one global fit (a misaligned residue would be)": true,
+    "the five measures do not change when one structure is moved rigidly (to 1e-3)": true
+   },
+   "numbers": {
+    "a_hetatm_residues_in_chain": [
+     [
+      1400,
+      "R1Q"
+     ],
+     [
+      1401,
+      "CLR"
+     ],
+     [
+      1402,
+      "CLR"
+     ],
+     [
+      1403,
+      "CLR"
+     ],
+     [
+      1404,
+      "CLR"
+     ],
+     [
+      1405,
+      "CLR"
+     ],
+     [
+      1406,
+      "CLR"
+     ],
+     [
+      1407,
+      "CLR"
+     ],
+     [
+      1408,
+      "CLR"
+     ]
+    ],
+    "b_hetatm_residues_in_chain": [
+     [
+      1301,
+      "ATP"
+     ],
+     [
+      1302,
+      "ATP"
+     ],
+     [
+      1303,
+      "MG"
+     ],
+     [
+      1304,
+      "MG"
+     ]
+    ],
+    "jaccard_distinct_values": 10,
+    "residues": 1154,
+    "masked": 4,
+    "displacement_after_one_fit_median_A": 6.124722153234977,
+    "displacement_after_one_fit_max_A": 20.125663642354652,
+    "numbering_offsets": {
+     "0": 1154
+    },
+    "substitutions": 3,
+    "global_ca_rmsd_A": 6.8234139437763535,
+    "largest_change_of_any_measure_after_moving_b_rigidly": 0.00018262863159179688
+   }
+  },
+  {
+   "pair": "mov-xray-erap1-3mdj-2yd0",
+   "checks": {
+    "a: every loaded coordinate equals the independent ATOM parse": true,
+    "a: no HETATM residue is among the loaded residues": true,
+    "b: every loaded coordinate equals the independent ATOM parse": true,
+    "b: no HETATM residue is among the loaded residues": true,
+    "a: the 16 nearest neighbours match a brute-force search (differences are exact ties only)": true,
+    "b: the 16 nearest neighbours match a brute-force search (differences are exact ties only)": true,
+    "neighbour counts are integers": true,
+    "Jaccard equals the exact fraction to one rounding (1e-15) for every residue": true,
+    "the residues tied under the exact fractions are exactly those tied under the floats": true,
+    "aligned residue numbers rise in both structures": true,
+    "residue names agree except where the substitutions are listed": true,
+    "a: bonded neighbours are 3.8 A apart (3.5 to 4.0, cis prolines to 3.0 excepted)": true,
+    "b: bonded neighbours are 3.8 A apart (3.5 to 4.0, cis prolines to 3.0 excepted)": true,
+    "no aligned residue is displaced by more than 35 A after one global fit (a misaligned residue would be)": true,
+    "the five measures do not change when one structure is moved rigidly (to 1e-3)": true
+   },
+   "numbers": {
+    "a_hetatm_residues_in_chain": [
+     [
+      1000,
+      "ZN"
+     ],
+     [
+      1001,
+      "BES"
+     ],
+     [
+      6000,
+      "NAG"
+     ]
+    ],
+    "b_hetatm_residues_in_chain": [
+     [
+      1943,
+      "NAG"
+     ],
+     [
+      1946,
+      "ZN"
+     ],
+     [
+      1947,
+      "K"
+     ],
+     [
+      1948,
+      "K"
+     ],
+     [
+      1949,
+      "EDO"
+     ],
+     [
+      1950,
+      "BES"
+     ]
+    ],
+    "jaccard_distinct_values": 9,
+    "residues": 815,
+    "masked": 12,
+    "displacement_after_one_fit_median_A": 3.893998210778553,
+    "displacement_after_one_fit_max_A": 19.215822308339046,
+    "numbering_offsets": {
+     "0": 815
+    },
+    "substitutions": 3,
+    "global_ca_rmsd_A": 5.692863811510956,
+    "largest_change_of_any_measure_after_moving_b_rigidly": 5.888938903808594e-05
+   }
+  },
+  {
+   "pair": "con-em-abc-exporter-abcb-p-gp-6qex-7a69",
+   "checks": {
+    "a: every loaded coordinate equals the independent ATOM parse": true,
+    "a: no HETATM residue is among the loaded residues": true,
+    "b: every loaded coordinate equals the independent ATOM parse": true,
+    "b: no HETATM residue is among the loaded residues": true,
+    "a: the 16 nearest neighbours match a brute-force search (differences are exact ties only)": true,
+    "b: the 16 nearest neighbours match a brute-force search (differences are exact ties only)": true,
+    "neighbour counts are integers": true,
+    "Jaccard equals the exact fraction to one rounding (1e-15) for every residue": true,
+    "the residues tied under the exact fractions are exactly those tied under the floats": true,
+    "aligned residue numbers rise in both structures": true,
+    "residue names agree except where the substitutions are listed": true,
+    "a: bonded neighbours are 3.8 A apart (3.5 to 4.0, cis prolines to 3.0 excepted)": true,
+    "b: bonded neighbours are 3.8 A apart (3.5 to 4.0, cis prolines to 3.0 excepted)": true,
+    "no aligned residue is displaced by more than 35 A after one global fit (a misaligned residue would be)": true,
+    "the five measures do not change when one structure is moved rigidly (to 1e-3)": true
+   },
+   "numbers": {
+    "a_hetatm_residues_in_chain": [
+     [
+      1301,
+      "NAG"
+     ],
+     [
+      1302,
+      "NAG"
+     ],
+     [
+      1303,
+      "NAG"
+     ],
+     [
+      1304,
+      "CLR"
+     ],
+     [
+      1305,
+      "CLR"
+     ],
+     [
+      1306,
+      "CLR"
+     ],
+     [
+      1307,
+      "CLR"
+     ],
+     [
+      1308,
+      "CLR"
+     ],
+     [
+      1309,
+      "CLR"
+     ],
+     [
+      1310,
+      "CLR"
+     ]
+    ],
+    "b_hetatm_residues_in_chain": [
+     [
+      1400,
+      "R1Q"
+     ],
+     [
+      1401,
+      "CLR"
+     ],
+     [
+      1402,
+      "CLR"
+     ],
+     [
+      1403,
+      "CLR"
+     ],
+     [
+      1404,
+      "CLR"
+     ],
+     [
+      1405,
+      "CLR"
+     ],
+     [
+      1406,
+      "CLR"
+     ],
+     [
+      1407,
+      "CLR"
+     ],
+     [
+      1408,
+      "CLR"
+     ]
+    ],
+    "jaccard_distinct_values": 6,
+    "residues": 1164,
+    "masked": 4,
+    "displacement_after_one_fit_median_A": 0.35988037098477144,
+    "displacement_after_one_fit_max_A": 6.3956323205935695,
+    "numbering_offsets": {
+     "0": 1164
+    },
+    "substitutions": 0,
+    "global_ca_rmsd_A": 0.8589465934149467,
+    "largest_change_of_any_measure_after_moving_b_rigidly": 0.00019508600234985352
+   }
+  }
+ ],
+ "failed": 0
+}

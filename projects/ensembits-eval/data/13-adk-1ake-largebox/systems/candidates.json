@@ -1,0 +1,43 @@
+{
+ "1AKE_d8.50": {
+  "total_atoms": 41003,
+  "waters": 12530,
+  "na": 38,
+  "cl": 34,
+  "box_edge_nm": 8.5,
+  "box_volume_nm3": 434.25,
+  "build_seconds": 2.3,
+  "primary": false
+ },
+ "1AKE_d8.55": {
+  "total_atoms": 41710,
+  "waters": 12765,
+  "na": 39,
+  "cl": 35,
+  "box_edge_nm": 8.55,
+  "box_volume_nm3": 441.96,
+  "build_seconds": 2.2,
+  "primary": false
+ },
+ "1AKE_d8.60": {
+  "total_atoms": 42642,
+  "waters": 13075,
+  "na": 40,
+  "cl": 36,
+  "box_edge_nm": 8.6,
+  "box_volume_nm3": 449.76,
+  "build_seconds": 2.2,
+  "primary": false
+ },
+ "1AKE_d9.00": {
+  "total_atoms": 49302,
+  "waters": 15291,
+  "na": 46,
+  "cl": 42,
+  "box_edge_nm": 9.0,
+  "box_volume_nm3": 515.48,
+  "build_seconds": 27.7,
+  "primary": true,
+  "net_charge_e": 0.0
+ }
+}

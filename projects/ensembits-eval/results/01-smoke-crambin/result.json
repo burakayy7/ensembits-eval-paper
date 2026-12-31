@@ -1,0 +1,154 @@
+{
+  "experiment": "01-smoke-crambin",
+  "env": "94d66b20b424",
+  "model": {
+    "repo": "https://github.com/OliverLaboratory/Ensembits.git",
+    "commit": "99ce2047dbee8f752b50439a29ea6095c93be320",
+    "checkpoint": "bioemu_cath_misato_lam10",
+    "best_pt_sha256": "f2023eb670c8d230"
+  },
+  "ensembles": [
+    {
+      "run": "run_0023_1crn_sample",
+      "label": "1crn",
+      "spec_hash": "ccf89e89220f5c3fc7041fe4126eedb52691cedafa1f3eb9a9772ed2bd9c0e16",
+      "code_rev": "82ea41c+dirty",
+      "engine_version": "OpenMM 8.6.1.dev-b399af4, pdbfixer, numpy 2.4.6",
+      "frames": 200,
+      "members": 2,
+      "spacing_ps": [
+        10.0
+      ],
+      "files": "a6bb47a22ff479b2"
+    }
+  ],
+  "device": "cpu",
+  "measured": {
+    "replicas_compared": [
+      "r1",
+      "r2"
+    ],
+    "ensemble_vs_ensemble": {
+      "agreement": 0.6957,
+      "chance": 0.0156,
+      "residues": 46,
+      "identical": 32,
+      "distinct_tokens": [
+        46,
+        46
+      ]
+    },
+    "single_vs_single": {
+      "agreement": 0.587,
+      "chance": 0.0128,
+      "residues": 46,
+      "identical": 27,
+      "distinct_tokens": [
+        46,
+        46
+      ]
+    },
+    "single_vs_own_ensemble": {
+      "r1": {
+        "agreement": 0.4348,
+        "chance": 0.0099,
+        "residues": 46,
+        "identical": 20,
+        "distinct_tokens": [
+          46,
+          46
+        ]
+      },
+      "r2": {
+        "agreement": 0.587,
+        "chance": 0.0128,
+        "residues": 46,
+        "identical": 27,
+        "distinct_tokens": [
+          46,
+          46
+        ]
+      }
+    },
+    "static_vs_ensemble": {
+      "r1": {
+        "agreement": 0.5652,
+        "chance": 0.0123,
+        "residues": 46,
+        "identical": 26,
+        "distinct_tokens": [
+          46,
+          46
+        ]
+      },
+      "r2": {
+        "agreement": 0.587,
+        "chance": 0.0128,
+        "residues": 46,
+        "identical": 27,
+        "distinct_tokens": [
+          46,
+          46
+        ]
+      }
+    },
+    "frames_for_ensemble": {
+      "p": 10,
+      "scheme": "even",
+      "per_replica_available": [
+        100,
+        100
+      ],
+      "spacing_ps": [
+        10.0
+      ]
+    },
+    "p_sweep_vs_p10_on_first_replica": {
+      "1": {
+        "agreement": 0.4348,
+        "chance": 0.0099,
+        "residues": 46,
+        "identical": 20,
+        "distinct_tokens": [
+          46,
+          46
+        ]
+      },
+      "2": {
+        "agreement": 0.7826,
+        "chance": 0.017,
+        "residues": 46,
+        "identical": 36,
+        "distinct_tokens": [
+          46,
+          46
+        ]
+      },
+      "5": {
+        "agreement": 0.7609,
+        "chance": 0.0165,
+        "residues": 46,
+        "identical": 35,
+        "distinct_tokens": [
+          46,
+          46
+        ]
+      },
+      "10": {
+        "agreement": 1.0,
+        "chance": 0.0217,
+        "residues": 46,
+        "identical": 46,
+        "distinct_tokens": [
+          46,
+          46
+        ]
+      }
+    }
+  },
+  "not_shown": [
+    "anything about multi-conformation proteins: crambin is rigid",
+    "that these frames are an equilibrium ensemble: one starting structure, implicit solvent, a nanosecond or so",
+    "that Ensembits is good or bad: nothing here has a ground truth"
+  ]
+}

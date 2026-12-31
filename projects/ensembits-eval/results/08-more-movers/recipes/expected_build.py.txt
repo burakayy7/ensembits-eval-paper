@@ -1,0 +1,45 @@
+"""The residues and atoms each experiment-08 simulation will have, and which residues the platform builds, before any of them runs.
+
+    .venvs/openmm/bin/python -I expected_build.py <structures.json> <out.json> [protein key ...]
+
+Runs the adapter's own `prepare` and `solvate` (CPU), as `openmm.sample` does, on each clean input and reads the topology it
+would simulate. Run in the OpenMM environment, not the project's. A check on the plan, not the plan: the sealed ensemble's counts
+are what is held to these.
+"""
+import json, sys
+sys.path.insert(0, "/Users/burakayyorgun/Documents/gitclones/simulations/assay/engines/scripts")
+import openmm_adapter as A
+from pathlib import Path
+
+root = Path("/Users/burakayyorgun/Documents/gitclones/simulations")
+structures = json.loads(Path(sys.argv[1]).read_text())
+only = sys.argv[3:]
+out = {}
+for key, info in structures.items():
+    if key == "livbp" or (only and key not in only):
+        continue
+    out[key] = {}
+    for state, record in info["states"].items():
+        path = root / record["input"]
+        settings = {"water": "implicit", "forcefield": "amber14", "ph": 7.0, "platform": "CPU", "temperature": 310,
+                    "timestep_fs": 2.0, "implicit_model": "gbn2", "chains": ["A"]}
+        findings, notes = [], {}
+        modeller, _ = A.prepare({"settings": settings, "input": path.name, "chains": ["A"]}, path.parent, findings)
+        A.solvate(modeller, settings, findings, notes)
+        top = modeller.topology
+        residues = list(top.residues())
+        ids = [int(r.id) for r in residues]
+        want = record["numbers"] + record["built_ids"]
+        three = {r.name for r in residues}
+        built_found = sorted(set(ids) - set(record["numbers"]))
+        seq = "".join(r.name for r in residues)
+        out[key][state] = {"residues": len(residues), "atoms": top.getNumAtoms(), "chains": len(list(top.chains())),
+                           "ids_equal_numbers_plus_built": sorted(ids) == sorted(want), "built_found": built_found,
+                           "built_expected": record["built_ids"], "loops_built_note": notes.get("loops_built"),
+                           "terminal_skipped": notes.get("terminal_residues_skipped"), "sequence": seq,
+                           "findings": [f["text"][:200] for f in findings if "built" in f["text"] or "missing residues" in f["text"]]}
+        print(key, state, out[key][state]["residues"], "residues", out[key][state]["atoms"], "atoms",
+              "| built", len(built_found), "expected", len(record["built_ids"]), "| ids match plan:", out[key][state]["ids_equal_numbers_plus_built"], flush=True)
+    out[key]["same_sequence_both_states"] = out[key]["open"]["sequence"] == out[key]["closed"]["sequence"]
+    print(key, "same sequence in both states, built loops included:", out[key]["same_sequence_both_states"], flush=True)
+Path(sys.argv[2]).write_text(json.dumps(out, indent=1))

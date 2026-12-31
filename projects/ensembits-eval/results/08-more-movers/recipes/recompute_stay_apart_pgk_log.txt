@@ -1,0 +1,42 @@
+[open] start file: 3026 ATOM records, chains=['A'], icodes=[' '], altlocs=[' ']
+[open] start CA atoms: 403  resseq 4..416
+[open] topology: 6275 ATOM records, 413 residues (4..416), 413 CA atoms
+[open] residues in topology but not start (10): [132, 133, 134, 135, 136, 137, 138, 139, 140, 141]
+[open] residue-name mismatches between start and topology: 0
+[open] mdtraj/file atom-order mismatches: 0
+[open] selected 403 CA atoms, residue numbers verified, names={'CA'}
+[closed] start file: 3026 ATOM records, chains=['A'], icodes=[' '], altlocs=[' ']
+[closed] start CA atoms: 403  resseq 4..416
+[closed] topology: 6275 ATOM records, 413 residues (4..416), 413 CA atoms
+[closed] residues in topology but not start (10): [132, 133, 134, 135, 136, 137, 138, 139, 140, 141]
+[closed] residue-name mismatches between start and topology: 0
+[closed] mdtraj/file atom-order mismatches: 0
+[closed] selected 403 CA atoms, residue numbers verified, names={'CA'}
+L = 403; fitted/measured over L-10 = 393 residues (dropping first 5 and last 5)
+core residue numbers 9..411
+[open] structures.json numbers match mine: True; built_ids [132, 133, 134, 135, 136, 137, 138, 139, 140, 141] absent from my selection: True
+[closed] structures.json numbers match mine: True; built_ids [132, 133, 134, 135, 136, 137, 138, 139, 140, 141] absent from my selection: True
+[open r1] frames=100 atoms=6275 (topology atoms=6275) match=True
+[open r2] frames=100 atoms=6275 (topology atoms=6275) match=True
+[open r3] frames=100 atoms=6275 (topology atoms=6275) match=True
+[closed r1] frames=100 atoms=6275 (topology atoms=6275) match=True
+[closed r2] frames=100 atoms=6275 (topology atoms=6275) match=True
+[closed r3] frames=100 atoms=6275 (topology atoms=6275) match=True
+
+C1 open r1: share=1.0000  median own=1.8675 A  median other=4.4138 A
+C1 open r2: share=1.0000  median own=1.5320 A  median other=4.3884 A
+C1 open r3: share=1.0000  median own=1.7006 A  median other=4.2214 A
+C1 closed r1: share=1.0000  median own=1.8169 A  median other=4.2929 A
+C1 closed r2: share=1.0000  median own=1.5677 A  median other=3.5056 A
+C1 closed r3: share=1.0000  median own=1.5541 A  median other=4.2346 A
+C1 minimum share = 1.0000 (open r1) -> C1 HOLDS
+worst replica open r1: share frames 0-49 = 1.0000, share frames 50-99 = 1.0000
+worst replica median RMSD to open start = 1.8675 A, to closed start = 4.4138 A
+
+between: n=900 median=4.4401 A (min 2.8680, max 5.8944)
+within : n=600 median=1.5617 A (min 1.0079, max 2.8471)
+ratio between/within = 2.8430 (need >= 1.25): True
+RMSD(open start, closed start) = 3.7835 A
+between median / start RMSD = 1.1735 (need >= 0.5): True
+C2 HOLDS
+OVERALL: C1 pass, C2 pass -> separated

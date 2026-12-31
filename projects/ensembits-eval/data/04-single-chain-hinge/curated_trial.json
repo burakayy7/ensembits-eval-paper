@@ -1,0 +1,522 @@
+[
+ {
+  "candidate": {
+   "role": "mover",
+   "family": "AdK",
+   "protein": "adenylate kinase",
+   "uniprot": "P69441",
+   "cluster30": "",
+   "method": "X-RAY DIFFRACTION",
+   "entry_1": "4AKE",
+   "chain_1": "A",
+   "label_1": "open",
+   "resolution_1": "2.2",
+   "entry_2": "1AKE",
+   "chain_2": "A",
+   "label_2": "closed",
+   "resolution_2": "2.0",
+   "partners": "",
+   "space_group_1": "",
+   "space_group_2": "",
+   "motion_note": "hinge",
+   "source": "trial",
+   "notes": "",
+   "assembly_exception": "E. coli adenylate kinase is a monomer in solution; the PDB's assembly 1 is the two-chain asymmetric unit"
+  },
+  "subgroup": "xray",
+  "first": {
+   "entry": "4AKE",
+   "proposed_chain": "A",
+   "record": {
+    "id": "4AKE",
+    "title": "ADENYLATE KINASE",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 2.2,
+    "space_group": null,
+    "deposited": "1995-12-29T00:00:00.000+00:00",
+    "polymer_entities": [
+     {
+      "entity": "1",
+      "type": "Protein",
+      "description": "ADENYLATE KINASE",
+      "molecules": 2,
+      "chains": [
+       "A",
+       "B"
+      ],
+      "uniprot": [
+       "P69441"
+      ],
+      "cluster30": "407_30",
+      "organism": "Escherichia coli",
+      "length": 214
+     }
+    ],
+    "assembly1_polymer_chains": 2,
+    "assembly1_polymer_entities": 1,
+    "doi": null
+   },
+   "failed": [],
+   "flags": [
+    "assembly 1 holds 2 polymer chains, not 1; waived: E. coli adenylate kinase is a monomer in solution; the PDB's assembly 1 is the two-chain asymmetric unit"
+   ],
+   "entity": {
+    "entity": "1",
+    "type": "Protein",
+    "description": "ADENYLATE KINASE",
+    "molecules": 2,
+    "chains": [
+     "A",
+     "B"
+    ],
+    "uniprot": [
+     "P69441"
+    ],
+    "cluster30": "407_30",
+    "organism": "Escherichia coli",
+    "length": 214
+   },
+   "file": "data/04-single-chain-hinge/4AKE/4AKE.pdb",
+   "sha256": "ff798ee8791878eb58bac1c6bed32042f51b455512ac93b50bda8fa0ff0e7f78",
+   "ligands": [],
+   "chain": "A",
+   "observed_by_chain": {
+    "A": 214,
+    "B": 214
+   },
+   "partners": []
+  },
+  "second": {
+   "entry": "1AKE",
+   "proposed_chain": "A",
+   "record": {
+    "id": "1AKE",
+    "title": "STRUCTURE OF THE COMPLEX BETWEEN ADENYLATE KINASE FROM ESCHERICHIA COLI AND THE INHIBITOR AP5A REFINED AT 1.9 ANGSTROMS RESOLUTION: A MODEL FOR A CATALYTIC TRANSITION STATE",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 2.0,
+    "space_group": null,
+    "deposited": "1991-11-08T00:00:00.000+00:00",
+    "polymer_entities": [
+     {
+      "entity": "1",
+      "type": "Protein",
+      "description": "ADENYLATE KINASE",
+      "molecules": 2,
+      "chains": [
+       "A",
+       "B"
+      ],
+      "uniprot": [
+       "P69441"
+      ],
+      "cluster30": "407_30",
+      "organism": "Escherichia coli",
+      "length": 214
+     }
+    ],
+    "assembly1_polymer_chains": 1,
+    "assembly1_polymer_entities": 1,
+    "doi": null
+   },
+   "failed": [],
+   "flags": [],
+   "entity": {
+    "entity": "1",
+    "type": "Protein",
+    "description": "ADENYLATE KINASE",
+    "molecules": 2,
+    "chains": [
+     "A",
+     "B"
+    ],
+    "uniprot": [
+     "P69441"
+    ],
+    "cluster30": "407_30",
+    "organism": "Escherichia coli",
+    "length": 214
+   },
+   "file": "data/04-single-chain-hinge/1AKE/1AKE.pdb",
+   "sha256": "651e952f55f1317f50f4e82b7f0e99053397032cd8da5b2896f79d0af9f619a9",
+   "ligands": [
+    "AP5"
+   ],
+   "chain": "A",
+   "observed_by_chain": {
+    "A": 214,
+    "B": 214
+   },
+   "partners": []
+  },
+  "alignment": {
+   "aligned": 214,
+   "length_1": 214,
+   "length_2": 214,
+   "identity": 1.0,
+   "coverage_of_shorter": 1.0,
+   "substitutions": [],
+   "unknown_residues": 0,
+   "left_out_1": [],
+   "left_out_2": [],
+   "numbering_offsets": {
+    "0": 214
+   },
+   "breaks": 0,
+   "masked_residues": 0,
+   "hetatm_amino_acids_left_out": [
+    [],
+    []
+   ],
+   "incomplete_backbone_left_out": [
+    [],
+    []
+   ]
+  },
+  "failed": [],
+  "flags": [
+   "4AKE: assembly 1 holds 2 polymer chains, not 1; waived: E. coli adenylate kinase is a monomer in solution; the PDB's assembly 1 is the two-chain asymmetric unit"
+  ]
+ },
+ {
+  "candidate": {
+   "role": "mover",
+   "family": "MBP",
+   "protein": "maltodextrin-binding protein",
+   "uniprot": "P0AEX9",
+   "cluster30": "",
+   "method": "X-RAY DIFFRACTION",
+   "entry_1": "1OMP",
+   "chain_1": "A",
+   "label_1": "open",
+   "resolution_1": "1.8",
+   "entry_2": "1ANF",
+   "chain_2": "A",
+   "label_2": "closed",
+   "resolution_2": "1.8",
+   "partners": "",
+   "space_group_1": "",
+   "space_group_2": "",
+   "motion_note": "hinge",
+   "source": "trial",
+   "notes": "",
+   "assembly_exception": ""
+  },
+  "subgroup": "xray",
+  "first": {
+   "entry": "1OMP",
+   "proposed_chain": "A",
+   "record": {
+    "id": "1OMP",
+    "title": "CRYSTALLOGRAPHIC EVIDENCE OF A LARGE LIGAND-INDUCED HINGE-TWIST MOTION BETWEEN THE TWO DOMAINS OF THE MALTODEXTRIN-BINDING PROTEIN INVOLVED IN ACTIVE TRANSPORT AND CHEMOTAXIS",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 1.8,
+    "space_group": null,
+    "deposited": "1992-09-14T00:00:00.000+00:00",
+    "polymer_entities": [
+     {
+      "entity": "1",
+      "type": "Protein",
+      "description": "D-MALTODEXTRIN BINDING PROTEIN",
+      "molecules": 1,
+      "chains": [
+       "A"
+      ],
+      "uniprot": [
+       "P0AEX9"
+      ],
+      "cluster30": "1059_30",
+      "organism": "Escherichia coli",
+      "length": 370
+     }
+    ],
+    "assembly1_polymer_chains": 1,
+    "assembly1_polymer_entities": 1,
+    "doi": null
+   },
+   "failed": [],
+   "flags": [],
+   "entity": {
+    "entity": "1",
+    "type": "Protein",
+    "description": "D-MALTODEXTRIN BINDING PROTEIN",
+    "molecules": 1,
+    "chains": [
+     "A"
+    ],
+    "uniprot": [
+     "P0AEX9"
+    ],
+    "cluster30": "1059_30",
+    "organism": "Escherichia coli",
+    "length": 370
+   },
+   "file": "data/04-single-chain-hinge/1OMP/1OMP.pdb",
+   "sha256": "847028850318dae7726ef7e7c8b8100b434ed60efd0ac75063bb563bd6889f94",
+   "ligands": [],
+   "chain": "A",
+   "observed_by_chain": {
+    "A": 370
+   },
+   "partners": []
+  },
+  "second": {
+   "entry": "1ANF",
+   "proposed_chain": "A",
+   "record": {
+    "id": "1ANF",
+    "title": "MALTODEXTRIN BINDING PROTEIN WITH BOUND MALTOSE",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 1.67,
+    "space_group": null,
+    "deposited": "1997-06-25T00:00:00.000+00:00",
+    "polymer_entities": [
+     {
+      "entity": "1",
+      "type": "Protein",
+      "description": "MALTODEXTRIN-BINDING PROTEIN",
+      "molecules": 1,
+      "chains": [
+       "A"
+      ],
+      "uniprot": [
+       "P0AEX9"
+      ],
+      "cluster30": "1059_30",
+      "organism": "Escherichia coli",
+      "length": 370
+     }
+    ],
+    "assembly1_polymer_chains": 1,
+    "assembly1_polymer_entities": 1,
+    "doi": null
+   },
+   "failed": [],
+   "flags": [],
+   "entity": {
+    "entity": "1",
+    "type": "Protein",
+    "description": "MALTODEXTRIN-BINDING PROTEIN",
+    "molecules": 1,
+    "chains": [
+     "A"
+    ],
+    "uniprot": [
+     "P0AEX9"
+    ],
+    "cluster30": "1059_30",
+    "organism": "Escherichia coli",
+    "length": 370
+   },
+   "file": "data/04-single-chain-hinge/1ANF/1ANF.pdb",
+   "sha256": "1b9545776b2c1d53895215af3ab29c3e798f642eccf451c24fc291d2a647a0f7",
+   "ligands": [
+    "GLC"
+   ],
+   "chain": "A",
+   "observed_by_chain": {
+    "A": 370
+   },
+   "partners": []
+  },
+  "alignment": {
+   "aligned": 370,
+   "length_1": 370,
+   "length_2": 370,
+   "identity": 1.0,
+   "coverage_of_shorter": 1.0,
+   "substitutions": [],
+   "unknown_residues": 0,
+   "left_out_1": [],
+   "left_out_2": [],
+   "numbering_offsets": {
+    "0": 370
+   },
+   "breaks": 0,
+   "masked_residues": 0,
+   "hetatm_amino_acids_left_out": [
+    [],
+    []
+   ],
+   "incomplete_backbone_left_out": [
+    [],
+    []
+   ]
+  },
+  "failed": [],
+  "flags": []
+ },
+ {
+  "candidate": {
+   "role": "mover",
+   "family": "LAO",
+   "protein": "LAO binding protein",
+   "uniprot": "P02911",
+   "cluster30": "",
+   "method": "X-RAY DIFFRACTION",
+   "entry_1": "2LAO",
+   "chain_1": "A",
+   "label_1": "open",
+   "resolution_1": "1.9",
+   "entry_2": "1LST",
+   "chain_2": "A",
+   "label_2": "closed",
+   "resolution_2": "2.0",
+   "partners": "",
+   "space_group_1": "",
+   "space_group_2": "",
+   "motion_note": "hinge",
+   "source": "trial",
+   "notes": "",
+   "assembly_exception": ""
+  },
+  "subgroup": "xray",
+  "first": {
+   "entry": "2LAO",
+   "proposed_chain": "A",
+   "record": {
+    "id": "2LAO",
+    "title": "THREE-DIMENSIONAL STRUCTURES OF THE PERIPLASMIC LYSINE-, ARGININE-, ORNITHINE-BINDING PROTEIN WITH AND WITHOUT A LIGAND",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 1.9,
+    "space_group": null,
+    "deposited": "1993-02-25T00:00:00.000+00:00",
+    "polymer_entities": [
+     {
+      "entity": "1",
+      "type": "Protein",
+      "description": "LYSINE, ARGININE, ORNITHINE-BINDING PROTEIN",
+      "molecules": 1,
+      "chains": [
+       "A"
+      ],
+      "uniprot": [
+       "P02911"
+      ],
+      "cluster30": "1431_30",
+      "organism": "Salmonella typhimurium",
+      "length": 238
+     }
+    ],
+    "assembly1_polymer_chains": 1,
+    "assembly1_polymer_entities": 1,
+    "doi": null
+   },
+   "failed": [],
+   "flags": [],
+   "entity": {
+    "entity": "1",
+    "type": "Protein",
+    "description": "LYSINE, ARGININE, ORNITHINE-BINDING PROTEIN",
+    "molecules": 1,
+    "chains": [
+     "A"
+    ],
+    "uniprot": [
+     "P02911"
+    ],
+    "cluster30": "1431_30",
+    "organism": "Salmonella typhimurium",
+    "length": 238
+   },
+   "file": "data/04-single-chain-hinge/2LAO/2LAO.pdb",
+   "sha256": "0bc08612a191121dc6ae4c7a857907f3572262c0b555e3e18c49bc72326e532a",
+   "ligands": [],
+   "chain": "A",
+   "observed_by_chain": {
+    "A": 238
+   },
+   "partners": []
+  },
+  "second": {
+   "entry": "1LST",
+   "proposed_chain": "A",
+   "record": {
+    "id": "1LST",
+    "title": "THREE-DIMENSIONAL STRUCTURES OF THE PERIPLASMIC LYSINE-, ARGININE-, ORNITHINE-BINDING PROTEIN WITH AND WITHOUT A LIGAND",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 1.8,
+    "space_group": null,
+    "deposited": "1993-02-25T00:00:00.000+00:00",
+    "polymer_entities": [
+     {
+      "entity": "1",
+      "type": "Protein",
+      "description": "LYSINE, ARGININE, ORNITHINE-BINDING PROTEIN",
+      "molecules": 1,
+      "chains": [
+       "A"
+      ],
+      "uniprot": [
+       "P02911"
+      ],
+      "cluster30": "1431_30",
+      "organism": "Salmonella typhimurium",
+      "length": 239
+     }
+    ],
+    "assembly1_polymer_chains": 1,
+    "assembly1_polymer_entities": 1,
+    "doi": null
+   },
+   "failed": [],
+   "flags": [],
+   "entity": {
+    "entity": "1",
+    "type": "Protein",
+    "description": "LYSINE, ARGININE, ORNITHINE-BINDING PROTEIN",
+    "molecules": 1,
+    "chains": [
+     "A"
+    ],
+    "uniprot": [
+     "P02911"
+    ],
+    "cluster30": "1431_30",
+    "organism": "Salmonella typhimurium",
+    "length": 239
+   },
+   "file": "data/04-single-chain-hinge/1LST/1LST.pdb",
+   "sha256": "e2486b03a6714f87493122abae64cf6cee21f4b0ed199b5ac5ac50474d9e172b",
+   "ligands": [
+    "LYS"
+   ],
+   "chain": "A",
+   "observed_by_chain": {
+    "A": 238
+   },
+   "partners": []
+  },
+  "alignment": {
+   "aligned": 238,
+   "length_1": 238,
+   "length_2": 238,
+   "identity": 1.0,
+   "coverage_of_shorter": 1.0,
+   "substitutions": [],
+   "unknown_residues": 0,
+   "left_out_1": [],
+   "left_out_2": [],
+   "numbering_offsets": {
+    "0": 238
+   },
+   "breaks": 0,
+   "masked_residues": 0,
+   "hetatm_amino_acids_left_out": [
+    [],
+    [
+     [
+      "A",
+      240,
+      "LYS"
+     ]
+    ]
+   ],
+   "incomplete_backbone_left_out": [
+    [],
+    []
+   ]
+  },
+  "failed": [],
+  "flags": []
+ }
+]

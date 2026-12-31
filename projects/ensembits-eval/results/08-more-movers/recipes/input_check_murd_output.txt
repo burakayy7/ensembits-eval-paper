@@ -1,0 +1,137 @@
+==================== open 1EEH
+C1 clean sha256 b551d012975f65db777f34241bce196155b2a62576c6a281b95d4f4bd2ccb6b8 OK
+C1 orig  sha256 900d05ff627a1db0802b3ab1bd98d8edd01944b149a37cc1f19958d1c7b859f6 OK
+C2 record types in clean: {'SEQRES': 34, 'ATOM': 3192, 'TER': 1, 'END': 1}
+C2 non-allowed records: 0 TER count 1 END count 1
+C2 TER line: 'TER'  END line: 'END'
+C2 last nonblank line: 'END'
+C2 TER immediately follows last ATOM: True  END last: True
+C2 hydrogens: 0
+C2 occupancy values: {'  1.00': 3192}
+C2 chain ids: {'A': 3192}  TER chain col: (bare TER, no chain col)
+C2 icodes: {' ': 3192}  altloc col: {' ': 3192}
+C2 element col: {' N': 556, ' C': 2004, ' O': 613, ' S': 19}
+C2 element != first letter of atom name: 0
+C2 atoms 3192 record 3192 | residues 425 record 425 | SEQRES lines 34 record 34
+C2 SEQRES chain ids in clean: {'A': 34}
+C2 ATOM line lengths: {86: 3192}
+C3 numbers == record: True  strictly increasing: True  first/last 1 437  len 425
+C3 residue atoms contiguous in file: True
+C4 original: chain-A ATOM 3237, HETATM 235, SEQRES lines 34; all record types {'HEADER': 1, 'TITLE': 1, 'COMPND': 5, 'SOURCE': 7, 'KEYWDS': 1, 'EXPDTA': 1, 'AUTHOR': 2, 'REVDAT': 6, 'JRNL': 8, 'REMARK': 300, 'DBREF': 1, 'SEQRES': 34, 'HET': 1, 'HETNAM': 1, 'FORMUL': 2, 'HELIX': 23, 'SHEET': 20, 'SITE': 5, 'CRYST1': 1, 'ORIGX1': 1, 'ORIGX2': 1, 'ORIGX3': 1, 'SCALE1': 1, 'SCALE2': 1, 'SCALE3': 1, 'ATOM': 3237, 'TER': 1, 'HETATM': 235, 'CONECT': 49, 'MASTER': 1, 'END': 1, '': 1}
+C4 orig chain A icodes: {' ': 3237}  altlocs: {' ': 3237}
+C4 orig hydrogens: 0
+C4 atoms with altlocs (atom names having an altloc record), all chain A: 0; in kept residues: 0; non-selected (second) altloc records: 0; picks not labelled A: 0
+C4 residues with altlocs (kept): []
+C4 selected-altloc occupancy values among altloc atoms: {}
+C4 atom keys whose altloc records disagree on resname: 0
+C4 clean duplicate (res,atom) keys: 0
+C4 max coordinate diff clean-vs-orig(A): 0.00000 A; atoms >0.001: 0; clean atoms w/o counterpart: 0; orig heavy atoms of kept residues missing in clean: 0; resname mismatches: 0; B-factor text differs: 0
+C4 coordinate text columns 31-54 identical for 3192 of 3192
+C4 original chain A has 431 residues / 3237 atoms (all altloc records); residues not in clean: 6 (atoms 45): [(198, 'LYS'), (220, 'ILE'), (221, 'ARG'), (222, 'GLY'), (223, 'ALA'), (224, 'ASP')]
+   record left_out residue_not_aligned atoms: 45  altloc_second: 0 hetatm 235 | orig chain-A HETATM lines: 235 resnames {'UMA': 49, 'HOH': 186}
+   non-water HETATM (resnum,name) in chain: [(450, 'UMA')]
+   orig ATOM residues with numbers in built_ids: [198, 220, 221, 222, 223, 224]
+C5 SEQRES clean == orig chain A, line for line: True  (rstrip compare: True ) nlines 34 34
+C5 SEQRES numRes field: {'437'}  names parsed: 437
+C6 gaps (between kept numbers): [(197, 199), (219, 225), (239, 246)]  ids [198, 220, 221, 222, 223, 224, 240, 241, 242, 243, 244, 245]  count 12
+C6 built_ids == derived: True  numbers_first_last [1, 437] vs [1, 437]
+C7 one-letter seq from clean == record sequence: True len 425 425  X count 0
+C9 segments: [(1, 197, 197), (199, 219, 21), (225, 239, 15), (246, 437, 192)]  consistent offsets (seqres_pos = resnum+off): [[0], [0], [0], [0]]
+C9 offsets:  left/right of each gap -> [([0], [0]), ([0], [0]), ([0], [0])]
+C9 gap 198-198  built residue names via left offset ['LYS'] ; via right offset ['LYS']
+C9 gap 220-224  built residue names via left offset ['ILE', 'ARG', 'GLY', 'ALA', 'ASP'] ; via right offset ['ILE', 'ARG', 'GLY', 'ALA', 'ASP']
+C9 gap 240-245  built residue names via left offset ['ASN', 'HIS', 'GLN', 'GLN', 'GLY', 'GLU'] ; via right offset ['ASN', 'HIS', 'GLN', 'GLN', 'GLY', 'GLU']
+C9/6 SEQRES total residues 437  first kept 1  last kept 437  SEQRES positions before first kept (offset 0): 0 ; after last kept: 0
+C9/6 SEQRES positions neither kept nor in a gap: []
+C9/6 numbers  +built_ids span 1..437 contiguous: True
+C8 top3 C(i)-N(i+1), non-gap: [('1.352', 402, 403), ('1.349', 39, 40), ('1.348', 187, 188)]  min 1.320  n=421; >=1.6: 0
+C8 gap 197->199 (k=1 built): CA-CA 5.51, C-N 3.32, limit 3.8*(k+1)=7.6: CA-CA ok
+C8 gap 219->225 (k=5 built): CA-CA 11.47, C-N 10.60, limit 3.8*(k+1)=22.8: CA-CA ok
+C8 gap 239->246 (k=6 built): CA-CA 6.60, C-N 7.95, limit 3.8*(k+1)=26.6: CA-CA ok
+X nonstandard residue names: [] | residues missing std heavy atoms: [] 0 | extra atoms: [] 0 | dup atom names: []
+X last residue atoms: ['N', 'CA', 'C', 'O', 'OXT']
+X heavy-atom pairs <2.0 A non-adjacent residues (excl SG-SG): 0 []
+X Cys SG count 7
+X cis peptides (|omega|<30): []  omega between 30 and 150: []
+X N-CA min/max ('1.441', 179, '1.493', 246)  CA-C ('1.506', 134, '1.543', 301)  C-O ('1.216', 72, '1.256', 437)
+X N-CA outside 1.38-1.55: []  CA-C outside 1.45-1.62: []
+X B-factor min/max/mean 9.26 48.63 23.24
+X serials start 1 consecutive: False
+X coordinate range x -12.9..49.8
+X first 3 clean ATOM lines:
+   ATOM      1  N   ALA A   1      19.281  26.301  28.128  1.00 33.18           N        
+   ATOM      2  CA  ALA A   1      19.974  26.526  26.829  1.00 33.42           C        
+   ATOM      3  C   ALA A   1      18.992  26.336  25.670  1.00 33.25           C        
+X first SEQRES / TER / END: 'SEQRES   1 A  437  ALA ASP TYR GLN GLY LYS ASN VAL VAL ILE ILE GLY LEU          ' 'TER' 'END'
+==================== closed 2UAG
+C1 clean sha256 2d92a0ddad497d8299e88340e81a8383d7b822aa376b757d62079d00b7c402bb OK
+C1 orig  sha256 1e566e3fc42b5264f020d39f9589965a2da8733521f0d39e0236602c2885cc1b OK
+C2 record types in clean: {'SEQRES': 34, 'ATOM': 3192, 'TER': 1, 'END': 1}
+C2 non-allowed records: 0 TER count 1 END count 1
+C2 TER line: 'TER'  END line: 'END'
+C2 last nonblank line: 'END'
+C2 TER immediately follows last ATOM: True  END last: True
+C2 hydrogens: 0
+C2 occupancy values: {'  1.00': 3192}
+C2 chain ids: {'A': 3192}  TER chain col: (bare TER, no chain col)
+C2 icodes: {' ': 3192}  altloc col: {' ': 3192}
+C2 element col: {' N': 556, ' C': 2004, ' O': 613, ' S': 19}
+C2 element != first letter of atom name: 0
+C2 atoms 3192 record 3192 | residues 425 record 425 | SEQRES lines 34 record 34
+C2 SEQRES chain ids in clean: {'A': 34}
+C2 ATOM line lengths: {86: 3192}
+C3 numbers == record: True  strictly increasing: True  first/last 1 437  len 425
+C3 residue atoms contiguous in file: True
+C4 original: chain-A ATOM 3233, HETATM 523, SEQRES lines 34; all record types {'HEADER': 1, 'TITLE': 1, 'COMPND': 7, 'SOURCE': 8, 'KEYWDS': 1, 'EXPDTA': 1, 'AUTHOR': 1, 'REVDAT': 7, 'JRNL': 8, 'REMARK': 335, 'DBREF': 1, 'SEQADV': 1, 'SEQRES': 34, 'MODRES': 1, 'HET': 5, 'HETNAM': 4, 'FORMUL': 5, 'HELIX': 20, 'SHEET': 20, 'LINK': 14, 'SITE': 23, 'CRYST1': 1, 'ORIGX1': 1, 'ORIGX2': 1, 'ORIGX3': 1, 'SCALE1': 1, 'SCALE2': 1, 'SCALE3': 1, 'ATOM': 3233, 'HETATM': 523, 'TER': 1, 'CONECT': 104, 'MASTER': 1, 'END': 1, '': 1}
+C4 orig chain A icodes: {' ': 3233}  altlocs: {' ': 3205, 'A': 14, 'B': 14}
+C4 orig hydrogens: 0
+C4 atoms with altlocs (atom names having an altloc record), all chain A: 14; in kept residues: 14; non-selected (second) altloc records: 14; picks not labelled A: 0
+C4 residues with altlocs (kept): [33, 151, 203, 394]
+C4 selected-altloc occupancy values among altloc atoms: {'  0.81': 3, '  0.80': 2, '  0.86': 5, '  0.66': 4}
+C4 atom keys whose altloc records disagree on resname: 0
+C4 clean duplicate (res,atom) keys: 0
+C4 max coordinate diff clean-vs-orig(A): 0.00000 A; atoms >0.001: 0; clean atoms w/o counterpart: 0; orig heavy atoms of kept residues missing in clean: 0; resname mismatches: 0; B-factor text differs: 0
+C4 coordinate text columns 31-54 identical for 3192 of 3192
+C4 original chain A has 428 residues / 3233 atoms (all altloc records); residues not in clean: 3 (atoms 27): [(240, 'ASN'), (241, 'HIS'), (245, 'GLU')]
+   record left_out residue_not_aligned atoms: 27  altloc_second: 14 hetatm 523 | orig chain-A HETATM lines: 523 resnames {'KCX': 12, ' MG': 2, 'UMA': 49, 'ADP': 27, 'HOH': 433}
+   non-water HETATM (resnum,name) in chain: [(198, 'KCX'), (450, 'UMA'), (451, 'ADP'), (1000, ' MG'), (1001, ' MG')]
+   orig ATOM residues with numbers in built_ids: [240, 241, 245]
+C5 SEQRES clean == orig chain A, line for line: True  (rstrip compare: True ) nlines 34 34
+C5 SEQRES numRes field: {'437'}  names parsed: 437
+C6 gaps (between kept numbers): [(197, 199), (219, 225), (239, 246)]  ids [198, 220, 221, 222, 223, 224, 240, 241, 242, 243, 244, 245]  count 12
+C6 built_ids == derived: True  numbers_first_last [1, 437] vs [1, 437]
+C7 one-letter seq from clean == record sequence: True len 425 425  X count 0
+C9 segments: [(1, 197, 197), (199, 219, 21), (225, 239, 15), (246, 437, 192)]  consistent offsets (seqres_pos = resnum+off): [[0], [0], [0], [0]]
+C9 offsets:  left/right of each gap -> [([0], [0]), ([0], [0]), ([0], [0])]
+C9 gap 198-198  built residue names via left offset ['KCX'] ; via right offset ['KCX']
+C9 gap 220-224  built residue names via left offset ['ILE', 'ARG', 'GLY', 'ALA', 'ASP'] ; via right offset ['ILE', 'ARG', 'GLY', 'ALA', 'ASP']
+C9 gap 240-245  built residue names via left offset ['ASN', 'HIS', 'GLN', 'GLN', 'GLY', 'GLU'] ; via right offset ['ASN', 'HIS', 'GLN', 'GLN', 'GLY', 'GLU']
+C9/6 SEQRES total residues 437  first kept 1  last kept 437  SEQRES positions before first kept (offset 0): 0 ; after last kept: 0
+C9/6 SEQRES positions neither kept nor in a gap: []
+C9/6 numbers  +built_ids span 1..437 contiguous: True
+C8 top3 C(i)-N(i+1), non-gap: [('1.359', 353, 354), ('1.352', 398, 399), ('1.352', 141, 142)]  min 1.319  n=421; >=1.6: 0
+C8 gap 197->199 (k=1 built): CA-CA 5.57, C-N 3.32, limit 3.8*(k+1)=7.6: CA-CA ok
+C8 gap 219->225 (k=5 built): CA-CA 10.82, C-N 12.04, limit 3.8*(k+1)=22.8: CA-CA ok
+C8 gap 239->246 (k=6 built): CA-CA 6.62, C-N 7.82, limit 3.8*(k+1)=26.6: CA-CA ok
+X nonstandard residue names: [] | residues missing std heavy atoms: [] 0 | extra atoms: [] 0 | dup atom names: []
+X last residue atoms: ['N', 'CA', 'C', 'O', 'OXT']
+X heavy-atom pairs <2.0 A non-adjacent residues (excl SG-SG): 0 []
+X Cys SG count 7
+X cis peptides (|omega|<30): []  omega between 30 and 150: [(410, 411, 148.7)]
+X N-CA min/max ('1.442', 265, '1.496', 1)  CA-C ('1.501', 385, '1.546', 201)  C-O ('1.213', 208, '1.256', 437)
+X N-CA outside 1.38-1.55: []  CA-C outside 1.45-1.62: []
+X B-factor min/max/mean 2.04 46.98 12.51
+X serials start 1 consecutive: False
+X coordinate range x 4.9..71.2
+X first 3 clean ATOM lines:
+   ATOM      1  N   ALA A   1      61.136  -3.060  36.327  1.00 27.64           N        
+   ATOM      2  CA  ALA A   1      62.113  -3.246  35.209  1.00 26.25           C        
+   ATOM      3  C   ALA A   1      62.973  -1.989  35.151  1.00 23.96           C        
+X first SEQRES / TER / END: 'SEQRES   1 A  437  ALA ASP TYR GLN GLY LYS ASN VAL VAL ILE ILE GLY LEU          ' 'TER' 'END'
+==================== CROSS-STATE
+C3 numbers identical: True True  built_ids identical: True
+C7 sequences identical: True  equal record seq (both): True
+C7 position mismatches: []
+C9 built-id names equal across states (left-offset): False  (right-offset): False
+C9 SEQRES names identical between states: False
+X residue names identical position by position: True

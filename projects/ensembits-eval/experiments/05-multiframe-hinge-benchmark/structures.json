@@ -1,0 +1,324 @@
+{
+ "adk": {
+  "protein": "adenylate kinase, E. coli",
+  "role": "high-NN-changed mover, 54 degree closure; the calibration protein of experiments 02 and 03",
+  "pair_id": "mov-xray-adk-classic-4ake-1ake",
+  "residues": 214,
+  "breaks": 0,
+  "ca_rmsd_aligned_A": 7.130700222878168,
+  "ligands_stripped": {
+   "open": [],
+   "closed": [
+    "AP5"
+   ]
+  },
+  "hetatm_amino_acids_not_read": {
+   "open": [],
+   "closed": []
+  },
+  "left_out_to_match": {
+   "open": 0,
+   "closed": 0
+  },
+  "states": {
+   "open": {
+    "entry": "4AKE",
+    "chain": "A",
+    "source_sha256": "ff798ee8791878eb58bac1c6bed32042f51b455512ac93b50bda8fa0ff0e7f78",
+    "input": "data/inputs/4ake.pdb",
+    "run": "run_0118_4ake_sample",
+    "note": "the files of experiments 02 and 03, chain A, named on the structure in plans/adk.toml"
+   },
+   "closed": {
+    "entry": "1AKE",
+    "chain": "A",
+    "source_sha256": "651e952f55f1317f50f4e82b7f0e99053397032cd8da5b2896f79d0af9f619a9",
+    "input": "data/inputs/1ake.pdb",
+    "run": "run_0119_1ake_sample",
+    "note": "the files of experiments 02 and 03, chain A, named on the structure in plans/adk.toml"
+   }
+  }
+ },
+ "lao": {
+  "protein": "lysine/arginine/ornithine-binding protein, S. typhimurium",
+  "role": "rigid low-z classic hinge (52 degrees, 99.9% closure, half of residues change neighbours)",
+  "pair_id": "mov-xray-lao-2lao-1lst",
+  "residues": 238,
+  "breaks": 0,
+  "ca_rmsd_aligned_A": 4.698819889956496,
+  "ligands_stripped": {
+   "open": [],
+   "closed": [
+    "LYS"
+   ]
+  },
+  "hetatm_amino_acids_not_read": {
+   "open": [],
+   "closed": [
+    [
+     "A",
+     240,
+     "LYS"
+    ]
+   ]
+  },
+  "left_out_to_match": {
+   "open": 0,
+   "closed": 0
+  },
+  "states": {
+   "open": {
+    "entry": "2LAO",
+    "chain": "A",
+    "source_sha256": "0bc08612a191121dc6ae4c7a857907f3572262c0b555e3e18c49bc72326e532a",
+    "input": "data/inputs/ensembits-eval-05/lao_open.pdb",
+    "sha256": "3d0b100aeaeef6314e24aee7176a730d273d5996b2f3dd75b850cf2470507272",
+    "residues": 238,
+    "atoms": 1822,
+    "heavy_atoms": 1822,
+    "numbered": [
+     1,
+     238
+    ],
+    "left_out": {
+     "hetatm": 89,
+     "altloc_second": 0,
+     "other_chain": 0,
+     "residue_not_aligned": 0
+    },
+    "sequence": "ALPQTVRIGTDTTYAPFSSKDAKGEFIGFDIDLGNEMCKRMQVKCTWVASDFDALIPSLKAKKIDAIISSLSITDKRQQEIAFSDKLYAADSRLIAAKGSPIQPTLESLKGKHVGVLQGSTQEAYANDNWRTKGVDVVAYANQDLIYSDLTAGRLDAALQDEVAASEGFLKQPAGKEYAFAGPSVKDKKYFGDGTGVGLRKDDTELKAAFDKALTELRQDGTYDKMAKKYFDFNVYGD"
+   },
+   "closed": {
+    "entry": "1LST",
+    "chain": "A",
+    "source_sha256": "e2486b03a6714f87493122abae64cf6cee21f4b0ed199b5ac5ac50474d9e172b",
+    "input": "data/inputs/ensembits-eval-05/lao_closed.pdb",
+    "sha256": "8915d821d8f84262a36d9f8b33307eda5468faca5b34f411aabefe2383b54125",
+    "residues": 238,
+    "atoms": 1805,
+    "heavy_atoms": 1805,
+    "numbered": [
+     1,
+     238
+    ],
+    "left_out": {
+     "hetatm": 209,
+     "altloc_second": 0,
+     "other_chain": 0,
+     "residue_not_aligned": 0
+    },
+    "sequence": "ALPQTVRIGTDTTYAPFSSKDAKGEFIGFDIDLGNEMCKRMQVKCTWVASDFDALIPSLKAKKIDAIISSLSITDKRQQEIAFSDKLYAADSRLIAAKGSPIQPTLESLKGKHVGVLQGSTQEAYANDNWRTKGVDVVAYANQDLIYSDLTAGRLDAALQDEVAASEGFLKQPAGKEYAFAGPSVKDKKYFGDGTGVGLRKDDTELKAAFDKALTELRQDGTYDKMAKKYFDFNVYGD"
+   }
+  }
+ },
+ "livbp": {
+  "protein": "leucine/isoleucine/valine-binding protein, E. coli",
+  "role": "rigid low-z classic hinge, the largest rotation here (58 degrees, 6.5 A RMSD) at low z",
+  "pair_id": "mov-xray-livbp-1z15-1z16",
+  "residues": 344,
+  "breaks": 0,
+  "ca_rmsd_aligned_A": 6.446225805039635,
+  "ligands_stripped": {
+   "open": [],
+   "closed": [
+    "CD",
+    "LEU"
+   ]
+  },
+  "hetatm_amino_acids_not_read": {
+   "open": [],
+   "closed": [
+    [
+     "A",
+     400,
+     "LEU"
+    ]
+   ]
+  },
+  "left_out_to_match": {
+   "open": 0,
+   "closed": 0
+  },
+  "states": {
+   "open": {
+    "entry": "1Z15",
+    "chain": "A",
+    "source_sha256": "3f3c24abce4f3e050232dc506f7a376bdece6c149cdc2ae51543d31fd3818462",
+    "input": "data/inputs/ensembits-eval-05/livbp_open.pdb",
+    "sha256": "dd3818d588a1be4012422728beabfe9c52f40b8c24c1cb6d28d048dcbc94885c",
+    "residues": 344,
+    "atoms": 2591,
+    "heavy_atoms": 2591,
+    "numbered": [
+     1,
+     344
+    ],
+    "left_out": {
+     "hetatm": 224,
+     "altloc_second": 0,
+     "other_chain": 0,
+     "residue_not_aligned": 0
+    },
+    "sequence": "EDIKVAVVGAMSGPVAQYGDQEFTGAEQAVADINAKGGIKGNKLQIVKYDDACDPKQAVAVANKVVNDGIKYVIGHLCSSSTQPASDIYEDEGILMITPAATAPELTARGYQLILRTTGLDSDQGPTAAKYILEKVKPQRIAIVHDKQQYGEGLARAVQDGLKKGNANVVFFDGITAGEKDFSTLVARLKKENIDFVYYGGYHPEMGQILRQARAAGLKTQFMGPEGVANVSLSNIAGESAEGLLVTKPKNYDQVPANKPIVDAIKAKKQDPSGAFVWTTYAALQSLQAGLNQSDDPAEIAKYLKANSVDTVMGPLTWDEKGDLKGFEFGVFDWHANGTATDAK"
+   },
+   "closed": {
+    "entry": "1Z16",
+    "chain": "A",
+    "source_sha256": "08d18e67da692925d9ee418eda4d7bf067c8f24cde0af92830bd5919e901a36b",
+    "input": "data/inputs/ensembits-eval-05/livbp_closed.pdb",
+    "sha256": "b89d1d7960006045c56165b184b516f53201b53b8a48ef5406e0520248bc088b",
+    "residues": 344,
+    "atoms": 2591,
+    "heavy_atoms": 2591,
+    "numbered": [
+     1,
+     344
+    ],
+    "left_out": {
+     "hetatm": 233,
+     "altloc_second": 0,
+     "other_chain": 0,
+     "residue_not_aligned": 0
+    },
+    "sequence": "EDIKVAVVGAMSGPVAQYGDQEFTGAEQAVADINAKGGIKGNKLQIVKYDDACDPKQAVAVANKVVNDGIKYVIGHLCSSSTQPASDIYEDEGILMITPAATAPELTARGYQLILRTTGLDSDQGPTAAKYILEKVKPQRIAIVHDKQQYGEGLARAVQDGLKKGNANVVFFDGITAGEKDFSTLVARLKKENIDFVYYGGYHPEMGQILRQARAAGLKTQFMGPEGVANVSLSNIAGESAEGLLVTKPKNYDQVPANKPIVDAIKAKKQDPSGAFVWTTYAALQSLQAGLNQSDDPAEIAKYLKANSVDTVMGPLTWDEKGDLKGFEFGVFDWHANGTATDAK"
+   }
+  }
+ },
+ "mbp": {
+  "protein": "maltodextrin-binding protein, E. coli",
+  "role": "medium hinge (36 degrees, 98% closure); the largest protein of the panel, 370 residues",
+  "pair_id": "mov-xray-mbp-1omp-1anf",
+  "residues": 370,
+  "breaks": 0,
+  "ca_rmsd_aligned_A": 3.774462489496822,
+  "ligands_stripped": {
+   "open": [],
+   "closed": [
+    "GLC"
+   ]
+  },
+  "hetatm_amino_acids_not_read": {
+   "open": [],
+   "closed": []
+  },
+  "left_out_to_match": {
+   "open": 0,
+   "closed": 0
+  },
+  "states": {
+   "open": {
+    "entry": "1OMP",
+    "chain": "A",
+    "source_sha256": "847028850318dae7726ef7e7c8b8100b434ed60efd0ac75063bb563bd6889f94",
+    "input": "data/inputs/ensembits-eval-05/mbp_open.pdb",
+    "sha256": "b09ff2a6695b12fea9b9b506b394879d21f426ff379af24fda16f36c40dfa0a9",
+    "residues": 370,
+    "atoms": 2862,
+    "heavy_atoms": 2862,
+    "numbered": [
+     1,
+     370
+    ],
+    "left_out": {
+     "hetatm": 73,
+     "altloc_second": 0,
+     "other_chain": 0,
+     "residue_not_aligned": 0
+    },
+    "sequence": "KIEEGKLVIWINGDKGYNGLAEVGKKFEKDTGIKVTVEHPDKLEEKFPQVAATGDGPDIIFWAHDRFGGYAQSGLLAEITPDKAFQDKLYPFTWDAVRYNGKLIAYPIAVEALSLIYNKDLLPNPPKTWEEIPALDKELKAKGKSALMFNLQEPYFTWPLIAADGGYAFKYENGKYDIKDVGVDNAGAKAGLTFLVDLIKNKHMNADTDYSIAEAAFNKGETAMTINGPWAWSNIDTSKVNYGVTVLPTFKGQPSKPFVGVLSAGINAASPNKELAKEFLENYLLTDEGLEAVNKDKPLGAVALKSYEEELAKDPRIAATMENAQKGEIMPNIPQMSAFWYAVRTAVINAASGRQTVDEALKDAQTRITK"
+   },
+   "closed": {
+    "entry": "1ANF",
+    "chain": "A",
+    "source_sha256": "1b9545776b2c1d53895215af3ab29c3e798f642eccf451c24fc291d2a647a0f7",
+    "input": "data/inputs/ensembits-eval-05/mbp_closed.pdb",
+    "sha256": "19317a1ee79d5cecd63f0419e778f9e1d79245b28c44cc81ff866566f53ad179",
+    "residues": 370,
+    "atoms": 2860,
+    "heavy_atoms": 2860,
+    "numbered": [
+     1,
+     370
+    ],
+    "left_out": {
+     "hetatm": 127,
+     "altloc_second": 0,
+     "other_chain": 0,
+     "residue_not_aligned": 0
+    },
+    "sequence": "KIEEGKLVIWINGDKGYNGLAEVGKKFEKDTGIKVTVEHPDKLEEKFPQVAATGDGPDIIFWAHDRFGGYAQSGLLAEITPDKAFQDKLYPFTWDAVRYNGKLIAYPIAVEALSLIYNKDLLPNPPKTWEEIPALDKELKAKGKSALMFNLQEPYFTWPLIAADGGYAFKYENGKYDIKDVGVDNAGAKAGLTFLVDLIKNKHMNADTDYSIAEAAFNKGETAMTINGPWAWSNIDTSKVNYGVTVLPTFKGQPSKPFVGVLSAGINAASPNKELAKEFLENYLLTDEGLEAVNKDKPLGAVALKSYEEELAKDPRIAATMENAQKGEIMPNIPQMSAFWYAVRTAVINAASGRQTVDEALKDAQTRITK"
+   }
+  }
+ },
+ "arf6": {
+  "protein": "ADP-ribosylation factor 6, human",
+  "role": "high-NN-changed mover that is a nucleotide switch rather than a hinge (82% of residues change neighbours)",
+  "pair_id": "mov-xray-arf6-1e0s-2j5x",
+  "residues": 164,
+  "breaks": 0,
+  "ca_rmsd_aligned_A": 4.168574486616971,
+  "ligands_stripped": {
+   "open": [
+    "BME",
+    "GDP",
+    "NH4"
+   ],
+   "closed": [
+    "GSP",
+    "MG"
+   ]
+  },
+  "hetatm_amino_acids_not_read": {
+   "open": [],
+   "closed": []
+  },
+  "left_out_to_match": {
+   "open": 9,
+   "closed": 0
+  },
+  "states": {
+   "open": {
+    "entry": "1E0S",
+    "chain": "A",
+    "source_sha256": "445d84d98dbc09dd78fbe91c94dbfea72e0bfaf7a5a365869fdc34ba4a0bb240",
+    "input": "data/inputs/ensembits-eval-05/arf6_open.pdb",
+    "sha256": "339fd9644138a41f226ae0d7afda6b98a978a6c0c4beee82d520430be2bdf66c",
+    "residues": 164,
+    "atoms": 1332,
+    "heavy_atoms": 1332,
+    "numbered": [
+     11,
+     174
+    ],
+    "left_out": {
+     "hetatm": 124,
+     "altloc_second": 0,
+     "other_chain": 0,
+     "residue_not_aligned": 66
+    },
+    "sequence": "NKEMRILMLGLDAAGKTTILYKLKLGQSVTTIPTVGFNVETVTYKNVKFNVWDVGGQDKIRPLWRHYYTGTQGLIFVVDCADRDRIDEARQELHRIINDREMRDAIILIFANKQDLPDAMKPHEIQEKLGLTRIRDRNWYVQPSCATSGDGLYEGLTWLTSNYK"
+   },
+   "closed": {
+    "entry": "2J5X",
+    "chain": "A",
+    "source_sha256": "096faa4a6412ca5d7b9903f688dba629e518b11428e366a0b4a067d260c7f1ea",
+    "input": "data/inputs/ensembits-eval-05/arf6_closed.pdb",
+    "sha256": "f42292f7d1ad73b77ec9cb69d7a7e464eb6af0866a792244a982e3d6721ae733",
+    "residues": 164,
+    "atoms": 1321,
+    "heavy_atoms": 1321,
+    "numbered": [
+     11,
+     174
+    ],
+    "left_out": {
+     "hetatm": 98,
+     "altloc_second": 0,
+     "other_chain": 1314,
+     "residue_not_aligned": 0
+    },
+    "sequence": "NKEMRILMLGLDAAGKTTILYKLKLGQSVTTIPTVGFNVETVTYKNVKFNVWDVGGQDKIRPLWRHYYTGTQGLIFVVDCADRDRIDEARQELHRIINDREMRDAIILIFANKQDLPDAMKPHEIQEKLGLTRIRDRNWYVQPSCATSGDGLYEGLTWLTSNYK"
+   }
+  }
+ }
+}
