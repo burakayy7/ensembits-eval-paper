@@ -69,7 +69,7 @@ runs started from (`1ake.pdb`, `4ake.pdb`, `1crn.pdb`, and the folders `ensembit
 
 ## Written for this repository
 
-`README.md`, `DATA.md`, `DATA_MANIFEST.tsv`, `THIRD_PARTY.md`, `PROVENANCE.md`, `MANIFEST.sha256`, `.gitignore`.
+`README.md`, `DATA.md`, `DATA_MANIFEST.tsv`, `THIRD_PARTY.md`, `PROVENANCE.md`, `PAPER_MAP.md`, `MANIFEST.sha256`, `.gitignore`.
 (`LICENSE` is the one the repository was created with.)
 
 ## Notes that still name the removed manuscript files
@@ -125,3 +125,31 @@ Not checked from this repository: that the numbers in S1–S24 equal the ones in
 all 810 three-decimal numbers in the tables were found verbatim in the older build's tables, which are not copied here.
 
 Nothing was re-simulated, and no tokenizer was run, for this copy. Every stored result is as the original checkout produced it.
+
+## Checked against the submitted paper (2026-12-31)
+
+The paper's LaTeX as submitted to arXiv was read against this repository (it is not in this repository). A number found in the
+right file is *traced*, not proved right. A search of the whole repository could not tell the paper's numbers from decoys (the
+same numbers with the last digit changed matched 88% to 99% of the time), so those searches are not used here. Only the checks
+below, where a decoy test shows the check can fail, are counted.
+
+| what was checked | result |
+|---|---|
+| availability: the paper's code-availability sentence names code, pair manifests and supplementary tables | all three are here; `PAPER_MAP.md` says where |
+| pair counts | the manifest has 108 rows and 92 included, 32 + 35 X-ray and 13 + 12 cryo-EM; `index.json` carries the manifest's SHA-256 and it matches; StructTokenBench 74 and 90 pairs; training-cache overlap 8 of 92 (4 movers, 4 controls, X-ray), and 74 to 71 and 90 to 75 pairs in S14 |
+| numbers against the supplementary table the paper cites | 80 of 93 are printed in that table (decoys: 17 of 89). The other 13 are in a neighbouring table or follow from one: minimum–maximum ranges of the single-frame floors (S1 prints quartiles; the ranges are in `results/04-…/per_protein_results.csv`: 0.039–0.509 and 0.671–3.018), the P = 1 floors 0.53–0.62 (in S10, cited as S8), the −0.021 and −0.048 (means of S10's held-out scores over the four blind proteins), the +0.058 and the range +0.031 to +0.081 (S23 and S10), 0.006 (S14, 0.520 against 0.514), and the AUCs 0.913 and 0.915 (S23 prints their difference) |
+| single-frame AUCs | read directly from `results/04-…/evaluations.csv`: X-ray 0.994, 0.982, 0.915, 0.912, 0.864 and cryo-EM 0.987, 0.981, 0.936, 0.891, 0.865 for RMSD, Jaccard, latent, descriptor and level-0 token; the six differences in the paper's table follow from them |
+| StructTokenBench table and macros | 51 of 52 found in `results/14-…` and `experiments/14-…` (decoys 12 of 52); the 52nd, 0.9997, is stored as 0.999691 |
+| appendix on the size of level-0 flips | 18 of 18 in `results/09-…` and `experiments/09-…` (decoys 7 of 18) |
+| state-separation table | 26 of 26 in `results/05-…` and `results/08-…` (decoys 7 of 26) |
+| Holm table | 23 of 26 in `results/09-…` (decoys 1 of 26); the other three are raw p-values stored at another precision, and the adjusted values built from them are there |
+| λ sweep | PGK at λ = 5 is +0.0933 and at λ = 10 +0.0782, and LIVBP at λ = 500 is the other cell that changes label, in `results/08-…/lambda_contrasts.csv` |
+| ATLAS start structure | 4.30 Å from 2WZB, 0.97 Å from 2XE6, none of 3,003 frames nearer 2WZB: `results/10-…/report.md` |
+| explicit-solvent table and settings | all 29 table values in S24; atoms, box edges, temperatures, time step, barostat, salt and OpenMM 8.6.1 in `results/13-…` and `env/requirements-md.txt` |
+| settings of the implicit-solvent runs | 0.2 ns, GBn2, 310 K, three replicas, a frame every 2 ps in `plans/`; 0.15 M salt, amber14 and OpenMM 8.6.1 only in the original checkout's run records (135 runs; every version string reads 8.6.1) |
+| tokens against the authors' inference script | recorded in `experiments/09-arxiv-closure/README.md` (23,094 tokens, none different) |
+
+Not checked: the paper's figures and references, its statements about other people's work, and the prose numbers of the appendix
+paragraphs on per-residue localisation and sensitivity (they are in `results/`, but so are many other numbers, and decoys matched them
+as often as the real values). The multi-frame, single-frame and other-tokenizer tables of the main text rest on the supplementary
+tables above and on an earlier audit of an older build of the paper, not on a fresh recomputation from the trajectories.

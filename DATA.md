@@ -9,8 +9,9 @@ is given a copy can check it.
 from the files on disk on 2026-12-30, and for the explicit-solvent set they were checked against the list the same files
 were hashed into on 2026-12-28 (all 69 matched).
 
-**None of this has been deposited anywhere that this repository knows about.** The paper (whose manuscript is not in this repository)
-says the processed trajectory archives are available at this repository; that needs a deposit first (see the first row).
+**None of this has been deposited anywhere that this repository knows about.** The paper's code-availability statement promises
+code, pair manifests and supplementary tables, all of which are here (`PAPER_MAP.md`); it does not promise the trajectories or
+arrays below. If they are to be shared, they need a deposit first (see the first row).
 
 | what | files | size | where it is now |
 |---|---|---|---|

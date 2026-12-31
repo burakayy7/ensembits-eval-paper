@@ -3,9 +3,10 @@
 The code, protocols, stored results and supplementary tables behind a paper that evaluates the Ensembits protein-structure
 tokenizer on protein hinges: does a token say something stable about how a protein moves, or only about the run it was given?
 
-The paper's working title is *Evaluating the Ensembits Tokenizer on Protein Hinges*. Its arXiv identifier will be added here
-once it exists. The manuscript itself (text, bibliography and figures) is not in this repository. It holds the data and the
-experiments the paper rests on, and the Supplementary Tables S1–S24 that the paper cites.
+The paper is *Evaluating the Ensembits Tokenizer on Protein Hinges* (Burak Ayyorgun, December 2026), submitted to arXiv; its
+identifier will be added here once it exists. The paper says that the code, the pair manifests and the supplementary tables are
+available in this repository, and they are: `PAPER_MAP.md` says where each of them, each result and each setting the paper states
+is kept. The manuscript itself (text, bibliography and figures) is not in this repository.
 
 ## Where to look
 
@@ -13,10 +14,11 @@ Files sit at the path they had in the working checkout (see `PROVENANCE.md`), so
 
 | you want | go to |
 |---|---|
+| where each result, pair manifest and setting in the paper is kept | `PAPER_MAP.md` |
 | Supplementary Tables S1–S24 | `supplementary/` (`S<n>.tex`, `supplement.tex`, `supplement.pdf`, and an index of the tables in `README.md`) |
 | what an experiment asked, written before its numbers, and its notes | `projects/ensembits-eval/experiments/<nn>-<name>/README.md` |
 | the numbers an experiment produced, as stored files | `projects/ensembits-eval/results/<nn>-<name>/` |
-| the structure pairs that were scored | `projects/ensembits-eval/data/09-arxiv-closure/pairs/` and `.../data/14-structtokenbench-sensitivity/pairs_manifest.json` |
+| the structure pairs that were scored (the manifests) | `projects/ensembits-eval/results/04-single-chain-hinge-benchmark/pairs_manifest.csv` (92 pairs included, of 108 candidates), their coordinates in `projects/ensembits-eval/data/09-arxiv-closure/pairs/`, and `projects/ensembits-eval/data/14-structtokenbench-sensitivity/pairs_manifest.json` (74 fold-switching and 90 apo–holo pairs) |
 | the evaluation library | `projects/ensembits-eval/ensembits_eval/` |
 | the project's own account of itself | `projects/ensembits-eval/README.md` |
 | what is *not* here, with sizes and SHA-256 | `DATA.md`, `DATA_MANIFEST.tsv` |
