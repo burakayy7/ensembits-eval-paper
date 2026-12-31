@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\fontsize{7}{8.4}\selectfont\setlength{\tabcolsep}{3pt}
+\caption{Reading the quantizer one level deeper. Columns 2--4: the latent's lead over that depth in the blind macro (ARF6, LIVBP, EF-Tu, PGK), as the label that survives a change of frames, the macro gap in held-out score (chance 0.5), and that gap as a share of the level-0 gap. Column 5: the same contrast as a difference of whole-protein AUCs on the single-frame X-ray pairs (32 movers, 35 controls). Every outperforming cell is \emph{not closed} under the closing rule of the main text; every other cell is \emph{closed}.}\label{tab:depth-macro}
+\begin{tabular}{llllll}
+\toprule
+depth & $P=1$ & $P=5$ & $P=10$ (primary) & single frame, X-ray & agree? \\
+\midrule
+L0 flip & outperforms $+$0.084 (1.00) & outperforms $+$0.123 (1.00) & outperforms $+$0.143 (1.00) & outperforms $+$0.051 & agree \\
+L0+L1 flip & outperforms $+$0.109 (1.31) & outperforms $+$0.150 (1.22) & outperforms $+$0.164 (1.15) & inconclusive $+$0.034 & differ \\
+L0+L1+L2 flip & outperforms $+$0.120 (1.43) & outperforms $+$0.170 (1.38) & outperforms $+$0.191 (1.33) & inconclusive $+$0.047 & differ \\
+\M{c0} & inconclusive $+$0.050 (1.00) & outperforms $+$0.090 (1.00) & outperforms $+$0.111 (1.00) & inconclusive $+$0.014 & differ \\
+\M{c0+c1} & inconclusive $+$0.033 (0.67) & outperforms $+$0.064 (0.71) & outperforms $+$0.078 (0.70) & inconclusive $+$0.006 & differ \\
+\M{c0+c1+c2} & inconclusive $+$0.027 (0.54) & inconclusive $+$0.050 (0.55) & outperforms $+$0.058 (0.52) & inconclusive $+$0.002 & differ \\
+\bottomrule
+\end{tabular}
+\end{table}

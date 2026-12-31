@@ -1,11 +1,11 @@
 # ensembits-eval-paper
 
-The code, protocols and stored results behind a paper that evaluates the Ensembits protein-structure
+The code, protocols, stored results and supplementary tables behind a paper that evaluates the Ensembits protein-structure
 tokenizer on protein hinges: does a token say something stable about how a protein moves, or only about the run it was given?
 
 The paper's working title is *Evaluating the Ensembits Tokenizer on Protein Hinges*. Its arXiv identifier will be added here
-once it exists. The paper itself (text, LaTeX source, bibliography, figures and tables) is not in this repository, which holds
-the data and the experiments it rests on.
+once it exists. The manuscript itself (text, bibliography and figures) is not in this repository. It holds the data and the
+experiments the paper rests on, and the Supplementary Tables S1–S24 that the paper cites.
 
 ## Where to look
 
@@ -13,6 +13,7 @@ Files sit at the path they had in the working checkout (see `PROVENANCE.md`), so
 
 | you want | go to |
 |---|---|
+| Supplementary Tables S1–S24 | `supplementary/` (`S<n>.tex`, `supplement.tex`, `supplement.pdf`, and an index of the tables in `README.md`) |
 | what an experiment asked, written before its numbers, and its notes | `projects/ensembits-eval/experiments/<nn>-<name>/README.md` |
 | the numbers an experiment produced, as stored files | `projects/ensembits-eval/results/<nn>-<name>/` |
 | the structure pairs that were scored | `projects/ensembits-eval/data/09-arxiv-closure/pairs/` and `.../data/14-structtokenbench-sensitivity/pairs_manifest.json` |

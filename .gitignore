@@ -20,3 +20,10 @@ projects/ensembits-eval/data/12-adk-explicit-validation/dataset/restart/
 projects/ensembits-eval/data/06-paper-closure/ckpt/*/
 projects/ensembits-eval/data/14-structtokenbench-sensitivity/ensembits.npz
 projects/ensembits-eval/data/14-structtokenbench-sensitivity/reference/
+
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
